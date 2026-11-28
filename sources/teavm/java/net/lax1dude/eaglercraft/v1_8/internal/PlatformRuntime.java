@@ -484,6 +484,19 @@ public class PlatformRuntime {
 	public static long freeMemory() {
 		return 1073741824l;
 	}
+
+	/**
+	 * Opt-in browser diagnostics. Query string and localStorage activation are intentionally
+	 * explicit so verbose profiling never adds cost or console noise to ordinary production use.
+	 */
+	@JSBody(params = { }, script = "try { var cfg = window.__KUACK_FRAME_PERF__; if (!cfg || typeof cfg !== 'object') { var enabled = /(?:^|[?&])perfDebug=(?:1|true)(?:&|$)/i.test(window.location.search || ''); try { enabled = enabled || window.localStorage.getItem('kuack.perfDebug') === '1'; } catch (e) {} cfg = window.__KUACK_FRAME_PERF__ = { enabled: enabled, reportEvery: 120 }; } if (cfg.enabled && !cfg.__announced) { cfg.__announced = true; console.info('[Kuack performance diagnostics] ENABLED. To disable: set window.__KUACK_FRAME_PERF__.enabled = false and reload. For next load, remove ?perfDebug=1 or localStorage key kuack.perfDebug. Reports are sampled; DevTools output perturbs timing.'); } return !!cfg.enabled; } catch (e) { return false; }")
+	public static native boolean isFramePerformanceDebugEnabled();
+
+	@JSBody(params = { }, script = "try { var cfg = window.__KUACK_FRAME_PERF__; var n = cfg && Number(cfg.reportEvery); return Number.isFinite(n) ? Math.max(30, Math.min(600, Math.floor(n))) : 120; } catch (e) { return 120; }")
+	public static native int getFramePerformanceDebugReportInterval();
+
+	@JSBody(params = { "report" }, script = "var cfg = window.__KUACK_FRAME_PERF__; if (cfg && cfg.enabled === false) return; var p = window.performance || {}; var mem = p.memory || null; var env = { runtime: 'browser / TeaVM', userAgent: navigator.userAgent || 'unknown', visibility: document.visibilityState || 'unknown', viewport: (window.innerWidth || 0) + 'x' + (window.innerHeight || 0), devicePixelRatio: window.devicePixelRatio || 1, hardwareConcurrency: navigator.hardwareConcurrency || null, deviceMemoryGiB: navigator.deviceMemory || null, jsHeap: mem ? { usedMiB: +(mem.usedJSHeapSize / 1048576).toFixed(1), totalMiB: +(mem.totalJSHeapSize / 1048576).toFixed(1), limitMiB: +(mem.jsHeapSizeLimit / 1048576).toFixed(1), note: 'Chromium-specific; JS heap only, not GPU/native memory' } : 'Not exposed by this browser', cpu: 'No standard browser API exposes total device CPU utilization; see estimated main-thread loop occupancy in the report.', gpu: 'WebGL GPU execution time is asynchronous and not measured by these CPU spans.' }; console.groupCollapsed('[Kuack frame diagnostics] sampled performance window'); console.log(report); console.log('Browser/device snapshot (best-effort; unavailable metrics are not inferred):', env); console.groupEnd();")
+	public static native void logFramePerformanceDebug(String report);
 	
 	public static String getCallingClass(int backTrace) {
 		return null;

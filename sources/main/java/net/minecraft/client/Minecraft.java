@@ -22,6 +22,7 @@ import com.google.common.collect.Lists;
 import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EagUtils;
+import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.EaglerXBungeeVersion;
 import net.lax1dude.eaglercraft.v1_8.Gamepad;
 import net.lax1dude.eaglercraft.v1_8.HString;
@@ -866,12 +867,14 @@ public class Minecraft implements IThreadListener {
 	 * Called repeatedly from run()
 	 */
 	private void runGameLoop() throws IOException {
+		FramePerformanceDebug.beginFrame();
 		long i = System.nanoTime();
 		this.mcProfiler.startSection("root");
 		if (Display.isCloseRequested()) {
 			this.shutdown();
 		}
 
+		FramePerformanceDebug.beginSection("frame.timer_and_pause_state");
 		if (this.isGamePaused && this.theWorld != null) {
 			float f = this.timer.renderPartialTicks;
 			this.timer.updateTimer();
@@ -879,7 +882,9 @@ public class Minecraft implements IThreadListener {
 		} else {
 			this.timer.updateTimer();
 		}
+		FramePerformanceDebug.endSection();
 
+		FramePerformanceDebug.beginSection("frame.scheduled_executables");
 		this.mcProfiler.startSection("scheduledExecutables");
 		synchronized (this.scheduledTasks) {
 			while (!this.scheduledTasks.isEmpty()) {
@@ -888,8 +893,10 @@ public class Minecraft implements IThreadListener {
 		}
 
 		this.mcProfiler.endSection();
+		FramePerformanceDebug.endSection();
 		long l = System.nanoTime();
 		this.mcProfiler.startSection("tick");
+		FramePerformanceDebug.beginSection("frame.simulation_ticks");
 
 		if (this.timer.elapsedTicks > 1) {
 			long watchdog = System.currentTimeMillis();
@@ -904,6 +911,7 @@ public class Minecraft implements IThreadListener {
 		} else if (this.timer.elapsedTicks == 1) {
 			this.runTick();
 		}
+		FramePerformanceDebug.endSection();
 
 		// Process network traffic between ticks, every frame, so incoming packets
 		// (block updates, entity movement, keepalive, ...) reach the game within a
@@ -911,23 +919,30 @@ public class Minecraft implements IThreadListener {
 		// makes singleplayer feel as close to the in-memory server it is as the
 		// browser event loop allows. Cheap no-op when nothing is queued.
 		this.mcProfiler.endStartSection("network");
+		FramePerformanceDebug.beginSection("frame.network_and_local_server_poll");
 		if (this.theWorld != null && !this.isGamePaused) {
 			SingleplayerServerController.pollLocalConnections();
 			this.playerController.processNetworkPackets();
 		}
+		FramePerformanceDebug.endSection();
 
 		this.mcProfiler.endStartSection("preRenderErrors");
 		long i1 = System.nanoTime() - l;
 		this.checkGLError("Pre render");
 		this.mcProfiler.endStartSection("sound");
+		FramePerformanceDebug.beginSection("frame.audio_listener_update");
 		this.mcSoundHandler.setListener(this.thePlayer, this.timer.renderPartialTicks);
+		FramePerformanceDebug.endSection();
 		this.mcProfiler.endSection();
 		this.mcProfiler.startSection("render");
 
 		if (!Display.contextLost()) {
 			this.mcProfiler.startSection("EaglercraftGPU_optimize");
+			FramePerformanceDebug.beginSection("render.gpu_resource_optimization_cpu");
 			EaglercraftGPU.optimize();
+			FramePerformanceDebug.endSection();
 			this.mcProfiler.endSection();
+			FramePerformanceDebug.beginSection("render.framebuffer_clear_and_setup");
 			_wglBindFramebuffer(0x8D40, null);
 			GlStateManager.viewport(0, 0, this.displayWidth, this.displayHeight);
 			GlStateManager.clearColor(0.0f, 0.0f, 0.0f, 1.0f);
@@ -940,28 +955,40 @@ public class Minecraft implements IThreadListener {
 			}
 
 			this.mcProfiler.endSection();
+			FramePerformanceDebug.endSection();
 			if (!this.skipRenderWorld) {
 				this.mcProfiler.endStartSection("gameRenderer");
+				FramePerformanceDebug.beginSection("render.entity_renderer_and_hud");
 				this.entityRenderer.func_181560_a(this.timer.renderPartialTicks, i);
+				FramePerformanceDebug.endSection();
 				this.mcProfiler.endSection();
 			}
 
 			this.mcProfiler.endSection();
-			if (this.gameSettings.showDebugInfo && this.gameSettings.showDebugProfilerChart
-					&& !this.gameSettings.hideGUI) {
+			boolean showProfilerChart = this.gameSettings.showDebugInfo && this.gameSettings.showDebugProfilerChart
+					&& !this.gameSettings.hideGUI;
+			if (showProfilerChart || FramePerformanceDebug.isEnabled()) {
 				if (!this.mcProfiler.profilingEnabled) {
 					this.mcProfiler.clearProfiling();
 				}
 
 				this.mcProfiler.profilingEnabled = true;
-				this.displayDebugInfo(i1);
+				if (showProfilerChart) {
+					FramePerformanceDebug.beginSection("render.profiler_debug_overlay");
+					this.displayDebugInfo(i1);
+					FramePerformanceDebug.endSection();
+				} else {
+					this.prevFrameTime = System.nanoTime();
+				}
 			} else {
 				this.mcProfiler.profilingEnabled = false;
 				this.prevFrameTime = System.nanoTime();
 			}
 
+			FramePerformanceDebug.beginSection("render.achievement_overlay_and_gl_cleanup");
 			this.guiAchievement.updateAchievementWindow();
 			GlStateManager.popMatrix();
+			FramePerformanceDebug.endSection();
 		}
 
 		this.mcProfiler.startSection("root");
@@ -990,15 +1017,21 @@ public class Minecraft implements IThreadListener {
 
 		if (this.isFramerateLimitBelowMax()) {
 			this.mcProfiler.startSection("fpslimit_wait");
+			FramePerformanceDebug.beginSection("frame.framerate_limiter_wait");
 			Display.sync(this.getLimitFramerate());
+			FramePerformanceDebug.endSection();
 			this.mcProfiler.endSection();
 		}
 
+		FramePerformanceDebug.beginSection("frame.cursor_and_loop_bookkeeping");
 		Mouse.tickCursorShape();
+		FramePerformanceDebug.endSection();
 		this.mcProfiler.endSection();
+		FramePerformanceDebug.endFrame();
 	}
 
 	public void updateDisplay() {
+		FramePerformanceDebug.beginSection("frame.display_present_input_and_resize");
 		this.mcProfiler.startSection("display_update");
 		if (Display.isVSyncSupported()) {
 			Display.setVSync(this.gameSettings.enableVsync);
@@ -1008,6 +1041,7 @@ public class Minecraft implements IThreadListener {
 		Display.update();
 		this.mcProfiler.endSection();
 		this.checkWindowResize();
+		FramePerformanceDebug.endSection();
 	}
 
 	protected void checkWindowResize() {

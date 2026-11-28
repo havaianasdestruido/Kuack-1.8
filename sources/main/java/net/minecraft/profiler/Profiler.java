@@ -8,6 +8,7 @@ import java.util.Map;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
+import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 
@@ -70,6 +71,9 @@ public class Profiler {
 			this.sectionList.add(this.profilingSection);
 			this.timestampList.add(Long.valueOf(System.nanoTime()));
 		}
+		if (this.profilingEnabled) {
+			FramePerformanceDebug.beginProfilerSection(this.profilingSection);
+		}
 	}
 
 	/**+
@@ -96,6 +100,7 @@ public class Profiler {
 			this.profilingSection = !this.sectionList.isEmpty()
 					? (String) this.sectionList.get(this.sectionList.size() - 1)
 					: "";
+			FramePerformanceDebug.endSection();
 		}
 	}
 

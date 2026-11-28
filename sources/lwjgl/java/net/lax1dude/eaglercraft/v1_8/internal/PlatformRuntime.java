@@ -448,6 +448,19 @@ public class PlatformRuntime {
 	public static long freeMemory() {
 		return Runtime.getRuntime().freeMemory();
 	}
+
+	/** Browser-only opt-in diagnostics are deliberately disabled on desktop. */
+	public static boolean isFramePerformanceDebugEnabled() {
+		return false;
+	}
+
+	public static int getFramePerformanceDebugReportInterval() {
+		return 120;
+	}
+
+	public static void logFramePerformanceDebug(String report) {
+		System.out.println("[Kuack frame diagnostics] " + report);
+	}
 	
 	public static String getCallingClass(int backTrace) {
 		StackTraceElement[] astacktraceelement = Thread.currentThread().getStackTrace();

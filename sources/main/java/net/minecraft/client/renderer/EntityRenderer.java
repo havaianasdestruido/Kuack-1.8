@@ -14,6 +14,7 @@ import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
 
 import net.lax1dude.eaglercraft.v1_8.Display;
+import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
@@ -1096,12 +1097,16 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	public void renderWorld(float partialTicks, long finishTimeNano) {
+		FramePerformanceDebug.beginSection("world.lightmap_update");
 		this.updateLightmap(partialTicks);
+		FramePerformanceDebug.endSection();
 		if (this.mc.getRenderViewEntity() == null) {
 			this.mc.setRenderViewEntity(this.mc.thePlayer);
 		}
 
+		FramePerformanceDebug.beginSection("world.camera_target_and_entity_pick");
 		this.getMouseOver(partialTicks);
+		FramePerformanceDebug.endSection();
 
 		boolean fxaa = !this.mc.gameSettings.shaders
 				&& ((this.mc.gameSettings.fxaa == 0 && this.mc.gameSettings.fancyGraphics)
@@ -1118,7 +1123,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		this.mc.mcProfiler.startSection("center");
 		boolean dlights = DynamicLightsStateManager.isDynamicLightsRender();
 		if (dlights) {
+			FramePerformanceDebug.beginSection("world.dynamic_light_source_collection");
 			updateDynamicLightListEagler(partialTicks);
+			FramePerformanceDebug.endSection();
 		}
 		if (this.mc.gameSettings.anaglyph && !this.mc.gameSettings.shaders) {
 			if (dlights) {
@@ -1182,13 +1189,16 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		this.updateFogColor(partialTicks);
 		GlStateManager.clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		this.mc.mcProfiler.endStartSection("camera");
+		FramePerformanceDebug.beginSection("world.camera_transform");
 		this.setupCameraTransform(partialTicks, pass);
 		boolean isDynamicLights = DynamicLightsStateManager.isDynamicLightsRender();
 		if (isDynamicLights) {
 			DynamicLightsStateManager.setupInverseViewMatrix();
 		}
 		ActiveRenderInfo.updateRenderInfo(this.mc.thePlayer, this.mc.gameSettings.thirdPersonView == 2);
+		FramePerformanceDebug.endSection();
 		this.mc.mcProfiler.endStartSection("culling");
+		FramePerformanceDebug.beginSection("world.frustum_and_view_position_setup");
 		Frustum frustum = new Frustum();
 		Entity entity = this.mc.getRenderViewEntity();
 		double d0 = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * (double) partialTicks;
@@ -1198,6 +1208,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		TileEntityRendererDispatcher.staticPlayerY = d1;
 		TileEntityRendererDispatcher.staticPlayerZ = d2;
 		frustum.setPosition(d0, d1, d2);
+		FramePerformanceDebug.endSection();
 		if (this.mc.gameSettings.renderDistanceChunks >= 4) {
 			this.setupFog(-1, partialTicks);
 			this.mc.mcProfiler.endStartSection("sky");
@@ -1207,7 +1218,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			GlStateManager.gluPerspective(vigg, (float) this.mc.displayWidth / (float) this.mc.displayHeight, 0.05F,
 					this.farPlaneDistance * 4.0F);
 			GlStateManager.matrixMode(GL_MODELVIEW);
+			FramePerformanceDebug.beginSection("world.sky_render");
 			renderglobal.renderSky(partialTicks, pass);
+			FramePerformanceDebug.endSection();
 			GlStateManager.matrixMode(GL_PROJECTION);
 			GlStateManager.loadIdentity();
 			GlStateManager.gluPerspective(vigg, (float) this.mc.displayWidth / (float) this.mc.displayHeight, 0.05F,
@@ -1226,14 +1239,19 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		this.mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
 		RenderHelper.disableStandardItemLighting();
 		this.mc.mcProfiler.endStartSection("terrain_setup");
+		FramePerformanceDebug.beginSection("world.visible_chunk_selection_and_culling");
 		renderglobal.setupTerrain(entity, (double) partialTicks, frustum, this.frameCount++,
 				this.mc.thePlayer.isSpectator());
+		FramePerformanceDebug.endSection();
 		if (pass == 0 || pass == 2) {
 			this.mc.mcProfiler.endStartSection("updatechunks");
+			FramePerformanceDebug.beginSection("world.chunk_mesh_rebuild_and_upload");
 			this.mc.renderGlobal.updateChunks(finishTimeNano);
+			FramePerformanceDebug.endSection();
 		}
 
 		this.mc.mcProfiler.endStartSection("terrain");
+		FramePerformanceDebug.beginSection("world.opaque_and_cutout_block_layers");
 		GlStateManager.matrixMode(GL_MODELVIEW);
 		GlStateManager.pushMatrix();
 		GlStateManager.disableAlpha();
@@ -1244,6 +1262,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		this.mc.getTextureManager().getTexture(TextureMap.locationBlocksTexture).setBlurMipmap(false, false);
 		renderglobal.renderBlockLayer(EnumWorldBlockLayer.CUTOUT, (double) partialTicks, pass, entity);
 		this.mc.getTextureManager().getTexture(TextureMap.locationBlocksTexture).restoreLastBlurMipmap();
+		FramePerformanceDebug.endSection();
 		GlStateManager.alphaFunc(GL_GREATER, 0.1F);
 		GlStateManager.shadeModel(GL_FLAT);
 		if (!this.debugView) {
@@ -1252,7 +1271,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			GlStateManager.pushMatrix();
 			RenderHelper.enableStandardItemLighting();
 			this.mc.mcProfiler.endStartSection("entities");
+			FramePerformanceDebug.beginSection("world.entity_and_tile_entity_rendering");
 			renderglobal.renderEntities(entity, frustum, partialTicks);
+			FramePerformanceDebug.endSection();
 			RenderHelper.disableStandardItemLighting();
 			this.disableLightmap();
 			GlStateManager.matrixMode(GL_MODELVIEW);
@@ -1293,17 +1314,22 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		GlStateManager.enableBlend();
 		GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, 1, 1, 0);
 		this.mc.getTextureManager().getTexture(TextureMap.locationBlocksTexture).setBlurMipmap(false, false);
+		FramePerformanceDebug.beginSection("world.block_damage_overlay");
 		renderglobal.drawBlockDamageTexture(Tessellator.getInstance(), Tessellator.getInstance().getWorldRenderer(),
 				entity, partialTicks);
+		FramePerformanceDebug.endSection();
 		this.mc.getTextureManager().getTexture(TextureMap.locationBlocksTexture).restoreLastBlurMipmap();
 		GlStateManager.disableBlend();
 		if (!this.debugView) {
 			this.enableLightmap();
 			this.mc.mcProfiler.endStartSection("litParticles");
+			FramePerformanceDebug.beginSection("world.lit_particle_rendering");
 			effectrenderer.renderLitParticles(entity, partialTicks);
+			FramePerformanceDebug.endSection();
 			RenderHelper.disableStandardItemLighting();
 			this.setupFog(0, partialTicks);
 			this.mc.mcProfiler.endStartSection("particles");
+			FramePerformanceDebug.beginSection("world.particle_rendering");
 			if (isDynamicLights) {
 				DynamicLightsStateManager.bindAcceleratedEffectRenderer(effectrenderer);
 				DynamicLightsStateManager.reportForwardRenderObjectPosition2(0.0f, 0.0f, 0.0f);
@@ -1312,15 +1338,18 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			if (isDynamicLights) {
 				effectrenderer.acceleratedParticleRenderer = null;
 			}
+			FramePerformanceDebug.endSection();
 			this.disableLightmap();
 		}
 
 		GlStateManager.depthMask(false);
 		GlStateManager.enableCull();
 		this.mc.mcProfiler.endStartSection("weather");
+		FramePerformanceDebug.beginSection("world.weather_and_border");
 		this.renderRainSnow(partialTicks);
 		GlStateManager.depthMask(true);
 		renderglobal.renderWorldBorder(entity, partialTicks);
+		FramePerformanceDebug.endSection();
 		GlStateManager.disableBlend();
 		GlStateManager.enableCull();
 		GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
@@ -1331,7 +1360,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		this.mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
 		GlStateManager.shadeModel(GL_SMOOTH);
 		this.mc.mcProfiler.endStartSection("translucent");
+		FramePerformanceDebug.beginSection("world.translucent_block_layer");
 		renderglobal.renderBlockLayer(EnumWorldBlockLayer.TRANSLUCENT, (double) partialTicks, pass, entity);
+		FramePerformanceDebug.endSection();
 		GlStateManager.shadeModel(GL_FLAT);
 		GlStateManager.depthMask(true);
 		GlStateManager.enableCull();
@@ -1343,11 +1374,13 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		}
 
 		this.mc.mcProfiler.endStartSection("hand");
+		FramePerformanceDebug.beginSection("world.first_person_hand_and_compass");
 		if (this.renderHand) {
 			GlStateManager.clear(GL_DEPTH_BUFFER_BIT);
 			this.renderHand(partialTicks, pass);
 			this.renderWorldDirections(partialTicks);
 		}
+		FramePerformanceDebug.endSection();
 
 	}
 
@@ -1368,6 +1401,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	private void renderCloudsCheck(RenderGlobal renderGlobalIn, float partialTicks, int pass) {
 		if (this.mc.gameSettings.func_181147_e() != 0) {
 			this.mc.mcProfiler.endStartSection("clouds");
+			FramePerformanceDebug.beginSection("world.cloud_layers");
 			GlStateManager.matrixMode(GL_PROJECTION);
 			GlStateManager.loadIdentity();
 			GlStateManager.gluPerspective(this.getFOVModifier(partialTicks, true),
@@ -1384,6 +1418,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 					(float) this.mc.displayWidth / (float) this.mc.displayHeight, 0.05F,
 					this.farPlaneDistance * MathHelper.SQRT_2);
 			GlStateManager.matrixMode(GL_MODELVIEW);
+			FramePerformanceDebug.endSection();
 		}
 
 	}
