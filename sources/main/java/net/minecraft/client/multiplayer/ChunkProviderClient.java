@@ -1,8 +1,9 @@
 package net.minecraft.client.multiplayer;
 
 import java.util.List;
+import java.util.Set;
 
-import com.google.common.collect.Lists;
+import com.google.common.collect.Sets;
 
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
@@ -51,7 +52,7 @@ public class ChunkProviderClient implements IChunkProvider {
 	 * identical contents to chunkMapping's values. However it is
 	 * never actually added to.
 	 */
-	private List<Chunk> chunkListing = Lists.newArrayList();
+	private Set<Chunk> chunkListing = Sets.newLinkedHashSet();
 	private World worldObj;
 
 	public ChunkProviderClient(World worldIn) {
@@ -78,7 +79,9 @@ public class ChunkProviderClient implements IChunkProvider {
 		}
 
 		this.chunkMapping.remove(ChunkCoordIntPair.chunkXZ2Int(parInt1, parInt2));
-		this.chunkListing.remove(chunk);
+		if (chunk != this.blankChunk) {
+			this.chunkListing.remove(chunk);
+		}
 	}
 
 	/**+
@@ -126,8 +129,8 @@ public class ChunkProviderClient implements IChunkProvider {
 	public boolean unloadQueuedChunks() {
 		long i = System.currentTimeMillis();
 
-		for (int j = 0, k = this.chunkListing.size(); j < k; ++j) {
-			this.chunkListing.get(j).func_150804_b(System.currentTimeMillis() - i > 5L);
+		for (Chunk chunk : this.chunkListing) {
+			chunk.func_150804_b(System.currentTimeMillis() - i > 5L);
 		}
 
 		if (System.currentTimeMillis() - i > 100L) {
