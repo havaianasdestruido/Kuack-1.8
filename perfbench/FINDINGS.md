@@ -974,3 +974,149 @@ baseline is unchanged; the three touched files that were already in the baseline
 pre-existing platform-resolution errors). A full browser smoke run is not possible in CI; the
 packet paths are unchanged in structure, only in *when* they drain.
 
+---
+
+## #23 `WorldServer.pendingTickListEntriesThisTick` — O(K²) drain and redstone diode lookup → O(K)
+
+**File:** `sources/main/java/net/minecraft/world/WorldServer.java` (`pendingTickListEntriesThisTick`, `tickUpdates`, `isBlockTickPending`, `func_175712_a`)
+
+**Bottleneck.** Every server tick (20 Hz), `tickUpdates` transfers up to `K = 1,000` due `NextTickListEntry` items from `pendingTickListEntriesTreeSet` into `pendingTickListEntriesThisTick` (`ArrayList`) and immediately drains it from index 0 via `iterator.remove()` — shifting `K-1, K-2, ..., 1` elements (`~499,500` copies/tick at cap, O(K²)). During `updateTick`, redstone repeaters and comparators (`BlockRedstoneDiode`, `BlockRedstoneComparator`) call `world.isBlockTickPending(pos, this)`, which performs an O(K) linear scan of `pendingTickListEntriesThisTick` per diode update (another O(K²)).
+
+**Fix.** Replace `ArrayList` with `ArrayDeque<NextTickListEntry>` drained via O(1) `pollFirst()` (zero node allocations, zero array shifts). For `isBlockTickPending`, short-circuit on empty (avoiding garbage `NextTickListEntry` allocation when called outside `tickUpdates`), scan the deque for small batches (`size <= 64` or `< 4` probes), and lazily build a reusable `HashSet<NextTickListEntry>` once `++pendingTickProbeCount >= 4 && size > 64`, keeping it synchronized with `pollFirst()` and destructive `func_175712_a(..., true)` removals. All entries originate from `pendingTickListEntriesTreeSet`/`pendingTickListEntriesHashSet` (guaranteed unique under `NextTickListEntry.equals`/`hashCode`), preserving exact FIFO order and membership semantics.
+
+**Verification.** `./perfbench/run_bench.sh perfbench.VerifyPendingTicks` — 156,259 checks across 600 randomized schedules (0/1/many probes, pre- and post-promotion `func_175712_a`, empty probes), **0 failures**.
+
+**Benchmark** (`./perfbench/run_bench.sh perfbench.PendingTicksBench`, OpenJDK 25, `-Xmx2g -XX:+UseParallelGC`, median of 11 trials):
+
+| workload | K=16 (old → new) | K=64 | K=128 | K=250 | K=500 | K=1000 |
+|---|---:|---:|---:|---:|---:|---:|
+| head-drain only (µs) | 0.15 → 0.06 (**2.48×**) | 0.62 → 0.22 (**2.87×**) | 1.58 → 0.42 (**3.72×**) | 3.62 → 0.68 (**5.30×**) | 6.84 → 1.33 (**5.12×**) | 19.78 → 2.95 (**6.70×**) |
+| drain + diode probes (µs) | 0.21 → 0.18 (**1.16×**) | 1.74 → 1.42 (**1.23×**) | 6.53 → 3.17 (**2.06×**) | 23.21 → 5.06 (**4.58×**) | 117.73 → 12.80 (**9.20×**) | 472.24 → 24.86 (**19.00×**) |
+
+---
+
+## #24 `ChunkProviderClient.chunkListing` — O(C²) bulk/border chunk unload → O(C)
+
+**File:** `sources/main/java/net/minecraft/client/multiplayer/ChunkProviderClient.java` (`chunkListing`, `unloadChunk`, `unloadQueuedChunks`)
+
+**Bottleneck.** Client-side counterpart to #5 (`ChunkProviderServer.loadedChunks`): `chunkListing` was a private `ArrayList<Chunk>` holding `C = (2R+1)²` loaded chunks (441 at R=10, 1,089 at R=16, 4,225 at R=32). Every `unloadChunk(x, z)` called `chunkListing.remove(chunk)` — an O(C) linear identity scan and array shift (O(C²) on teleport/dimension/respawn bulk unloads, O(R·C) on border crossings, and a full scan returning `false` when unloading an absent chunk because `provideChunk` returns `blankChunk`).
+
+**Fix.** Switch private `chunkListing` to `Sets.newLinkedHashSet()`, guard `if (chunk != this.blankChunk)` before `chunkListing.remove(chunk)`, and iterate `chunkListing` with an enhanced for-loop in `unloadQueuedChunks()`. `Chunk` uses identity `equals`/`hashCode` and `loadChunk` always constructs a fresh `Chunk`, so insertion-order iteration and counts are identical.
+
+**Verification.** `./perfbench/run_bench.sh perfbench.VerifyClientChunkUnload` — 592,659 checks across 2,000 randomized load/unload/missing-chunk/iteration trials, **0 failures**.
+
+**Benchmark** (`./perfbench/run_bench.sh perfbench.ClientChunkUnloadBench`, OpenJDK 25, median of 11 trials):
+
+| workload | R=5 (121) | R=10 (441) | R=16 (1089) | R=32 (4225) |
+|---|---:|---:|---:|---:|
+| bulk unload all C (µs) | 1.82 → 1.87 (0.97×) | 18.24 → 7.01 (**2.60×**) | 96.01 → 19.94 (**4.82×**) | 1046.09 → 79.58 (**13.14×**) |
+| steady border crossing 2R+1 + 4 misses (µs) | 0.35 → 0.26 (**1.35×**) | 2.10 → 0.56 (**3.77×**) | 7.17 → 0.86 (**8.39×**) | 49.11 → 1.73 (**28.40×**) |
+| `unloadQueuedChunks()` raw iteration (µs) | 0.06 → 0.20 | 0.18 → 0.70 | 0.46 → 2.30 | 2.39 → 8.92 |
+
+Tradeoff noted: raw empty-loop iteration adds ~0.5–1.8 µs/tick at R=10–16 (negligible next to `System.currentTimeMillis()` + `Chunk.func_150804_b` per chunk), in exchange for eliminating O(C²) unload stalls.
+
+---
+
+## #25 `LongHashMap.getHashedKey` — 2D chunk-grid hash collapse O(√C) → O(1)
+
+**File:** `sources/main/java/net/minecraft/util/LongHashMap.java` (`getHashedKey`)
+
+**Bottleneck.** Every `LongHashMap` in the engine (`ChunkProviderClient.chunkMapping`, `ChunkProviderServer.id2ChunkMap`, `PlayerManager.playerInstances`, `BiomeCache.cacheMap`, `Teleporter.destinationCoordinateCache`) keys entries by `ChunkCoordIntPair.chunkXZ2Int(x, z) = (x & 0xFFFFFFFFL) | ((z & 0xFFFFFFFFL) << 32)`. Vanilla `getHashedKey(k)` computed `hash((int)(k ^ (k >>> 32))) = hash(x ^ z)`. Over a `(2R+1) × (2R+1)` chunk grid of `C = (2R+1)²` chunks, `x ^ z` only takes `O(R) = O(√C)` distinct values — cramming 441 chunks into 32 buckets (R=10), 1,089 chunks into 64 buckets (R=16), and 4,225 chunks into 128 buckets (R=32) out of 4,096–8,192 slots. Every chunk lookup (`getBlockState`, lighting, rendering, collision, entity ticking) walked an `O(√C)` collision chain.
+
+**Fix.** Mix the low and high 32-bit halves asymmetrically using 32-bit `int` arithmetic only (TeaVM-native `Math.imul` + shifts/XOR, avoiding emulated 64-bit `long` multiplication): `h = (lo * 0x9E3779B9) ^ (hi * 0xC2B2AE35); h ^= h >>> 16; h *= 0x85EBCA6B; h ^= h >>> 13;`. `LongHashMap` exposes no iteration order and `getHashedKey` is `private static`, so external behavior is strictly identical.
+
+**Verification.** `./perfbench/run_bench.sh perfbench.VerifyLongHashMap` — 59,679 differential checks against `java.util.HashMap` across origin/large/negative/overflow-edge 2D grids, table growth past 3,072, boundary longs, and 50,000 randomized fuzz operations, **0 failures**.
+
+**Benchmark** (`./perfbench/run_bench.sh perfbench.LongHashMapBench`, real `net.minecraft.util.LongHashMap`, OpenJDK 25, median of 11 trials):
+
+| R (chunks) | buckets used (old → new) | max chain (old → new) | avg probes (old → new) | full-grid `getValueByKey` (µs) | add+remove all C (µs) |
+|---|---:|---:|---:|---:|---:|
+| R=5 (121) | 16 → 98 | 11 → 2 | 4.49 → 1.19 | 0.46 → 0.25 (**1.85×**) | 5.21 → 4.59 (**1.14×**) |
+| R=10 (441) | 32 → 351 | 21 → 3 | 7.97 → 1.22 | 2.97 → 0.92 (**3.23×**) | 20.32 → 11.09 (**1.83×**) |
+| R=16 (1089) | 64 → 814 | 33 → 5 | 15.63 → 1.29 | 24.79 → 2.64 (**9.38×**) | 57.75 → 24.33 (**2.37×**) |
+| R=24 (2401) | 64 → 1609 | 49 → 7 | 19.75 → 1.44 | 160.81 → 6.81 (**23.61×**) | 243.59 → 102.39 (**2.38×**) |
+| R=32 (4225) | 128 → 2888 | 65 → 6 | 31.57 → 1.41 | 600.51 → 9.18 (**65.39×**) | 426.60 → 92.59 (**4.61×**) |
+
+---
+
+## #26 `EffectRenderer` — O(N·D) dead-particle removal, O(S·M) cap eviction, and O(S·N) pre-add layer scans → O(N+D) / O(S)
+
+**Files:** `sources/main/java/net/minecraft/client/particle/EffectRenderer.java`, `sources/main/java/net/minecraft/client/particle/EntityFX.java`
+
+**Bottleneck.** Three distinct quadratic paths in the 20 Hz client particle engine:
+1. `updateEffectAlphaLayer` (8 layers/tick, up to 4,000 particles/layer) and `updateEffects` (`particleEmitters`) allocated an `ArrayList` every tick and called `parList.removeAll(arraylist)` — O(N·D) linear scans on HotSpot (and O(N·D) shifts on TeaVM if `ArrayList.removeAll` uses `AbstractCollection.removeAll`), plus full-list scans even when `D = 0`.
+2. `addEffect` called `fxLayers[i][j].remove(0)` on an `ArrayList` while at `maxParticles` (O(S·M) shifts).
+3. `EntityFirework` sparks and `EntitySpellParticleFX` ambient/beacon particles call `setAlphaF(...)` during construction *before* `addEffect()`, triggering `moveToAlphaLayer` which scanned all 4 opaque layers (`contains` + `remove`, up to 16,000 `equals()` checks per spawned particle) only to find the particle was not added yet.
+
+**Fix.**
+- Back private `fxLayers[i][j]` with a private power-of-2 circular ring buffer (`ParticleLayer`) providing O(1) indexed `get(i)`, O(1) `add`, O(1) `removeFirst()`, single-pass `remove(effect)`, and O(N) two-pointer in-place compaction.
+- Collect dead particles lazily (0 allocations for D=0 or D=1, local `HashSet` for D≥2; exact `Entity.equals`/`hashCode` semantics since no `EntityFX` subclass overrides them) and compact in place in O(N) on both HotSpot and TeaVM; apply the same pattern to `particleEmitters`.
+- Add package-private `boolean addedToEffectRenderer` on `EntityFX` (set to `true` in `addEffect`) so `moveToLayer` returns in O(1) for particles not yet added to `EffectRenderer`, and merges `contains`+`remove` into one pass when already added.
+
+**Verification.** `./perfbench/run_bench.sh perfbench.VerifyEffectRenderer` — exercises the real production `EffectRenderer` against a verbatim vanilla `ArrayList` copy across randomized multi-layer ticks, mid-tick spawns/evictions/layer moves, pre-add `moveToAlphaLayer`, 5,500-particle cap wrap-around, `clearEffects`, single-dead fast path, and duplicate-`entityId` edge cases: 255 full-tick trace & state checks, **0 failures**.
+
+**Benchmark** (`./perfbench/run_bench.sh perfbench.EffectRendererBench`, real `EffectRenderer`, OpenJDK 25, median of 11 trials):
+
+| workload | size | vanilla µs | patched µs | speedup |
+|---|---|---:|---:|---:|
+| `updateEffects()` dead removal (`D = N/4`) | N=128 / 512 / 1024 / 2048 / 4000 | 4.30 / 33.26 / 136.84 / 612.92 / 2931.97 | 2.26 / 4.00 / 7.38 / 18.61 / 80.86 | **1.90× / 8.31× / 18.53× / 32.93× / 36.26×** |
+| `updateEffects()` steady-state (`D = 0`) | N=4000 | 38.80 | 27.93 | **1.39×** |
+| `addEffect()` cap eviction (`M = 4000`) | S=32 / 128 / 512 / 2000 | 3.16 / 12.62 / 50.19 / 194.94 | 0.29 / 0.49 / 2.19 / 9.97 | **10.79× / 25.62× / 22.89× / 19.56×** |
+| `moveToAlphaLayer()` pre-add (`S = 200`) | N=128 / 512 / 1024 / 2048 / 4000 | 16.79 / 77.92 / 178.26 / 368.09 / 1675.82 | 1.65 / 0.09 / 0.09 / 0.09 / 0.09 | **10.19× / 882× / 1,911× / 3,920× / 18,293×** |
+
+---
+
+## #27 `BiomeCache.cleanupCache` — O(N·E) forward `ArrayList.remove(k--)` → O(N) in-place compaction
+
+**File:** `sources/main/java/net/minecraft/world/biome/BiomeCache.java` (`cleanupCache`)
+
+**Bottleneck.** Called every server tick via `WorldServer.tick()` → `WorldChunkManager.cleanupCache()` (fires every 7.5 s). Expired `BiomeCache.Block` entries were removed from `ArrayList` `cache` via `this.cache.remove(k--)`, shifting all trailing elements on each eviction (O(N·E) after exploration/chunk-generation waves).
+
+**Fix.** Replace `cache.remove(k--)` with a zero-allocation two-pointer in-place compaction followed by tail trimming (`cache.remove(k)` from `size - 1` down to `write`), preserving exact surviving order and `cacheMap.remove` order.
+
+**Verification.** `./perfbench/run_bench.sh perfbench.VerifyBiomeCacheCleanup` — 66,436 checks across 2,000 trials (0%, 50%, 100%, exact `l == 30000/30001/0/-1` boundaries, random), **0 failures**.
+
+**Benchmark** (`./perfbench/run_bench.sh perfbench.BiomeCacheCleanupBench`, OpenJDK 25, median of 11 trials):
+
+| workload | N=256 (E=128) | N=512 (E=256) | N=1024 (E=512) | N=2048 (E=1024) | N=4096 (E=2048) | N=2048 (E=0) |
+|---|---:|---:|---:|---:|---:|---:|
+| vanilla → compacted (µs) | 2.88 → 1.53 (**1.88×**) | 7.19 → 2.98 (**2.41×**) | 20.10 → 5.85 (**3.44×**) | 56.84 → 9.97 (**5.70×**) | 178.16 → 24.85 (**7.17×**) | 2.83 → 2.58 (**1.10×**) |
+
+---
+
+## #28 `BlockRedstoneTorch` toggle history — O(T²) `ArrayList.remove(0)` + linear scan → O(T)
+
+**File:** `sources/main/java/net/minecraft/block/BlockRedstoneTorch.java` (`toggles`, `isBurnedOut`, `updateTick`)
+
+**Bottleneck.** Per-world torch burnout history was stored in an `ArrayList<Toggle>`. Every redstone torch `updateTick` expired old entries (>60 ticks) via `list.remove(0)` (O(E·L) array shifts) and `isBurnedOut` scanned the entire world's toggle list linearly to count occurrences of `pos` (O(L) per torch update → O(T²) per tick in active redstone circuits).
+
+**Fix.** Replace the per-world `ArrayList<Toggle>` with a private `ToggleHistory` pairing an `ArrayDeque<Toggle>` (O(1) FIFO head expiration via `pollFirst()`) with a `HashMap<BlockPos, int[]>` per-position counter (incremented on add, decremented and removed at 0 on expiry, copying `MutableBlockPos` keys defensively). Keeps `static class Toggle` intact and preserves exact 60-tick FIFO expiration and ≥8 burnout thresholds.
+
+**Verification.** `./perfbench/run_bench.sh perfbench.VerifyRedstoneTorch` — 90,315 checks covering exact 7 vs 8 thresholds, exact `dt == 60` vs `61` expiry boundaries, non-monotonic time jumps, fresh equal `BlockPos` instances, and full counter-map cleanup, **0 failures**.
+
+**Benchmark** (`./perfbench/run_bench.sh perfbench.RedstoneTorchBench`, OpenJDK 25, median of 9 trials, µs/tick):
+
+| active torches T (window L) | T=16 (240) | T=64 (960) | T=128 (1920) | T=256 (3840) | T=512 (7680) |
+|---|---:|---:|---:|---:|---:|
+| vanilla → patched (µs/tick) | 0.64 → 0.12 (**5.36×**) | 12.18 → 0.37 (**32.79×**) | 39.29 → 0.77 (**50.97×**) | 192.80 → 1.47 (**131.39×**) | 743.64 → 6.14 (**121.20×**) |
+
+---
+
+## #29 `Stitcher.Slot` subtree bounding-box pruning — O(N²) atlas packing → O(N√N)
+
+**File:** `sources/main/java/net/minecraft/client/renderer/texture/Stitcher.java` (`allocateSlot`, `Slot`)
+
+**Bottleneck.** During startup and every resource-pack reload, `Stitcher.doStitch()` inserts `N` sprites (550–700 in vanilla 1.8, 1,500–3,000 with PBR/large packs) via recursive DFS over `stitchSlots`. Because filled subtrees never recorded their remaining free capacity, every sprite walked all previously filled root strips and sub-slots down to their leaves — O(N²) recursive visits.
+
+**Fix.** Track `maxFreeWidth` and `maxFreeHeight` on each `Stitcher.Slot` (initialized to `(width, height)`, zeroed on leaf occupancy, updated bottom-up from children's maxima on successful placement). `Slot.addSlot` rejects `i > maxFreeWidth || j > maxFreeHeight` in O(1), and `allocateSlot` skips completely full root slots (`maxFreeWidth == 0`). Because `(maxFreeWidth, maxFreeHeight)` is an exact upper bound on every descendant free leaf, pruning is sound and produces bit-for-bit identical placements.
+
+**Verification.** `./perfbench/run_bench.sh perfbench.VerifyStitcher` — exercises the real production `Stitcher` against a verbatim unpruned copy across 80 randomized trials (uniform, mixed non-square, mipmaps, pow2/non-pow2): 18,444 sprite UV/origin checks, **0 failures**.
+
+**Benchmark** (`./perfbench/run_bench.sh perfbench.StitcherBench`, real `Stitcher`, OpenJDK 25, median of 9 trials):
+
+| atlas shape | N=256 (ms) | N=700 (ms) | N=1500 (ms) | N=3000 (ms) |
+|---|---:|---:|---:|---:|
+| uniform 16×16 (vanilla shape) | 0.663 → 0.159 (**4.16×**) | 4.195 → 0.324 (**12.94×**) | 18.873 → 0.766 (**24.64×**) | 60.558 → 1.555 (**38.94×**) |
+| mixed 16/32/48/64 pack | 0.431 → 0.153 (**2.82×**) | 3.049 → 0.427 (**7.15×**) | 18.184 → 1.208 (**15.06×**) | 72.038 → 2.493 (**28.89×**) |
+
+
