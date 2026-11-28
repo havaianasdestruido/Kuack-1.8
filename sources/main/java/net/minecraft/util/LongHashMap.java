@@ -47,18 +47,13 @@ public class LongHashMap<V> {
 	 * returns the hashed key given the original key
 	 */
 	private static int getHashedKey(long originalKey) {
-		/**+
-		 * the hash function
-		 */
-		return hash((int) (originalKey ^ originalKey >>> 32));
-	}
-
-	/**+
-	 * the hash function
-	 */
-	private static int hash(int integer) {
-		integer = integer ^ integer >>> 20 ^ integer >>> 12;
-		return integer ^ integer >>> 7 ^ integer >>> 4;
+		int lo = (int) originalKey;
+		int hi = (int) (originalKey >>> 32);
+		int h = (lo * 0x9E3779B9) ^ (hi * 0xC2B2AE35);
+		h ^= h >>> 16;
+		h *= 0x85EBCA6B;
+		h ^= h >>> 13;
+		return h;
 	}
 
 	/**+
