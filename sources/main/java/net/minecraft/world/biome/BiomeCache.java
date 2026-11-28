@@ -75,15 +75,25 @@ public class BiomeCache {
 		if (j > 7500L || j < 0L) {
 			this.lastCleanupTime = i;
 
-			for (int k = 0; k < this.cache.size(); ++k) {
+			int write = 0;
+			int size = this.cache.size();
+			for (int k = 0; k < size; ++k) {
 				BiomeCache.Block biomecache$block = (BiomeCache.Block) this.cache.get(k);
 				long l = i - biomecache$block.lastAccessTime;
 				if (l > 30000L || l < 0L) {
-					this.cache.remove(k--);
 					long i1 = (long) biomecache$block.xPosition & 4294967295L
 							| ((long) biomecache$block.zPosition & 4294967295L) << 32;
 					this.cacheMap.remove(i1);
+				} else {
+					if (write != k) {
+						this.cache.set(write, biomecache$block);
+					}
+					++write;
 				}
+			}
+
+			for (int k = size - 1; k >= write; --k) {
+				this.cache.remove(k);
 			}
 		}
 

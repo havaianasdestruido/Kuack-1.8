@@ -4,6 +4,7 @@ import com.google.common.base.Predicate;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -122,7 +123,10 @@ public class WorldServer extends World implements IThreadListener {
 					new WeightedRandomChestContent(Items.apple, 0, 2, 3, 5),
 					new WeightedRandomChestContent(Items.bread, 0, 2, 3, 3),
 					new WeightedRandomChestContent(Item.getItemFromBlock(Blocks.log2), 0, 1, 3, 10) });
-	private List<NextTickListEntry> pendingTickListEntriesThisTick = Lists.newArrayList();
+	private final ArrayDeque<NextTickListEntry> pendingTickListEntriesThisTick = new ArrayDeque<NextTickListEntry>();
+	private Set<NextTickListEntry> pendingTickListEntriesThisTickSet = null;
+	private boolean pendingTickListEntriesThisTickSetBuilt = false;
+	private int pendingTickProbeCount = 0;
 
 	public WorldServer(MinecraftServer server, ISaveHandler saveHandlerIn, WorldInfo info, int dimensionId,
 			Profiler profilerIn) {
@@ -427,7 +431,24 @@ public class WorldServer extends World implements IThreadListener {
 	}
 
 	public boolean isBlockTickPending(BlockPos blockpos, Block block) {
+		if (this.pendingTickListEntriesThisTick.isEmpty()) {
+			return false;
+		}
 		NextTickListEntry nextticklistentry = new NextTickListEntry(blockpos, block);
+		if (this.pendingTickListEntriesThisTickSetBuilt) {
+			return this.pendingTickListEntriesThisTickSet.contains(nextticklistentry);
+		}
+		if (++this.pendingTickProbeCount >= 4 && this.pendingTickListEntriesThisTick.size() > 64) {
+			if (this.pendingTickListEntriesThisTickSet == null) {
+				this.pendingTickListEntriesThisTickSet = Sets
+						.newHashSetWithExpectedSize(this.pendingTickListEntriesThisTick.size());
+			} else {
+				this.pendingTickListEntriesThisTickSet.clear();
+			}
+			this.pendingTickListEntriesThisTickSet.addAll(this.pendingTickListEntriesThisTick);
+			this.pendingTickListEntriesThisTickSetBuilt = true;
+			return this.pendingTickListEntriesThisTickSet.contains(nextticklistentry);
+		}
 		return this.pendingTickListEntriesThisTick.contains(nextticklistentry);
 	}
 
@@ -533,16 +554,19 @@ public class WorldServer extends World implements IThreadListener {
 
 					this.pendingTickListEntriesTreeSet.remove(nextticklistentry);
 					this.pendingTickListEntriesHashSet.remove(nextticklistentry);
-					this.pendingTickListEntriesThisTick.add(nextticklistentry);
+					this.pendingTickListEntriesThisTick.addLast(nextticklistentry);
 				}
 
 				this.theProfiler.endSection();
 				this.theProfiler.startSection("ticking");
-				Iterator iterator = this.pendingTickListEntriesThisTick.iterator();
+				this.pendingTickListEntriesThisTickSetBuilt = false;
+				this.pendingTickProbeCount = 0;
 
-				while (iterator.hasNext()) {
-					NextTickListEntry nextticklistentry1 = (NextTickListEntry) iterator.next();
-					iterator.remove();
+				while (!this.pendingTickListEntriesThisTick.isEmpty()) {
+					NextTickListEntry nextticklistentry1 = this.pendingTickListEntriesThisTick.pollFirst();
+					if (this.pendingTickListEntriesThisTickSetBuilt) {
+						this.pendingTickListEntriesThisTickSet.remove(nextticklistentry1);
+					}
 					byte b0 = 0;
 					if (this.isAreaLoaded(nextticklistentry1.position.add(-b0, -b0, -b0),
 							nextticklistentry1.position.add(b0, b0, b0))) {
@@ -569,7 +593,14 @@ public class WorldServer extends World implements IThreadListener {
 				}
 
 				this.theProfiler.endSection();
-				this.pendingTickListEntriesThisTick.clear();
+				if (!this.pendingTickListEntriesThisTick.isEmpty()) {
+					this.pendingTickListEntriesThisTick.clear();
+				}
+				if (this.pendingTickListEntriesThisTickSetBuilt) {
+					this.pendingTickListEntriesThisTickSet.clear();
+					this.pendingTickListEntriesThisTickSetBuilt = false;
+				}
+				this.pendingTickProbeCount = 0;
 				return !this.pendingTickListEntriesTreeSet.isEmpty();
 			}
 		}
@@ -604,6 +635,9 @@ public class WorldServer extends World implements IThreadListener {
 					if (flag) {
 						this.pendingTickListEntriesHashSet.remove(nextticklistentry);
 						iterator.remove();
+						if (i == 1 && this.pendingTickListEntriesThisTickSetBuilt) {
+							this.pendingTickListEntriesThisTickSet.remove(nextticklistentry);
+						}
 					}
 
 					if (arraylist == null) {

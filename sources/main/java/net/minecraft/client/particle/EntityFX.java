@@ -42,6 +42,7 @@ public class EntityFX extends Entity {
 	protected float particleGreen;
 	protected float particleBlue;
 	protected float particleAlpha;
+	boolean addedToEffectRenderer;
 	protected EaglerTextureAtlasSprite particleIcon;
 	public static double interpPosX;
 	public static double interpPosY;
