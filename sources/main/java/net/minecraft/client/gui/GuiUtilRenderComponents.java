@@ -1,5 +1,6 @@
 package net.minecraft.client.gui;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,9 +44,13 @@ public class GuiUtilRenderComponents {
 		ChatComponentText chatcomponenttext = new ChatComponentText("");
 		ArrayList arraylist = Lists.newArrayList();
 		ArrayList arraylist1 = Lists.newArrayList(parIChatComponent);
+		// Split remainders precede the unprocessed snapshot, newest first.
+		ArrayDeque<IChatComponent> pending = null;
+		int j = 0;
 
-		for (int j = 0; j < arraylist1.size(); ++j) {
-			IChatComponent ichatcomponent = (IChatComponent) arraylist1.get(j);
+		while (j < arraylist1.size() || (pending != null && !pending.isEmpty())) {
+			IChatComponent ichatcomponent = pending != null && !pending.isEmpty()
+					? pending.removeFirst() : (IChatComponent) arraylist1.get(j++);
 			String s = ichatcomponent.getUnformattedTextForChat();
 			boolean flag = false;
 			if (s.contains("\n")) {
@@ -54,7 +59,10 @@ public class GuiUtilRenderComponents {
 				s = s.substring(0, k + 1);
 				ChatComponentText chatcomponenttext1 = new ChatComponentText(s1);
 				chatcomponenttext1.setChatStyle(ichatcomponent.getChatStyle().createShallowCopy());
-				arraylist1.add(j + 1, chatcomponenttext1);
+				if (pending == null) {
+					pending = new ArrayDeque<IChatComponent>();
+				}
+				pending.addFirst(chatcomponenttext1);
 				flag = true;
 			}
 
@@ -82,7 +90,10 @@ public class GuiUtilRenderComponents {
 
 					ChatComponentText chatcomponenttext3 = new ChatComponentText(s3);
 					chatcomponenttext3.setChatStyle(ichatcomponent.getChatStyle().createShallowCopy());
-					arraylist1.add(j + 1, chatcomponenttext3);
+					if (pending == null) {
+						pending = new ArrayDeque<IChatComponent>();
+					}
+					pending.addFirst(chatcomponenttext3);
 				}
 
 				i1 = parFontRenderer.getStringWidth(s2);
