@@ -1,10 +1,9 @@
 package net.minecraft.block;
 
-import java.util.List;
+import java.util.ArrayDeque;
 import java.util.Map;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 
-import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
 import net.minecraft.block.state.IBlockState;
@@ -38,32 +37,20 @@ import net.minecraft.world.World;
  * 
  */
 public class BlockRedstoneTorch extends BlockTorch {
-	private static Map<World, List<BlockRedstoneTorch.Toggle>> toggles = Maps.newHashMap();
+	private static Map<World, BlockRedstoneTorch.ToggleHistory> toggles = Maps.newHashMap();
 	private final boolean isOn;
 
 	private boolean isBurnedOut(World worldIn, BlockPos pos, boolean turnOff) {
-		if (!toggles.containsKey(worldIn)) {
-			toggles.put(worldIn, Lists.newArrayList());
-		}
-
-		List list = (List) toggles.get(worldIn);
-		if (turnOff) {
-			list.add(new BlockRedstoneTorch.Toggle(pos, worldIn.getTotalWorldTime()));
-		}
-
-		int i = 0;
-
-		for (int j = 0; j < list.size(); ++j) {
-			BlockRedstoneTorch.Toggle blockredstonetorch$toggle = (BlockRedstoneTorch.Toggle) list.get(j);
-			if (blockredstonetorch$toggle.pos.equals(pos)) {
-				++i;
-				if (i >= 8) {
-					return true;
-				}
+		BlockRedstoneTorch.ToggleHistory history = toggles.get(worldIn);
+		if (history == null) {
+			if (!turnOff) {
+				return false;
 			}
+			history = new BlockRedstoneTorch.ToggleHistory();
+			toggles.put(worldIn, history);
 		}
 
-		return false;
+		return history.isBurnedOut(pos, worldIn.getTotalWorldTime(), turnOff);
 	}
 
 	protected BlockRedstoneTorch(boolean isOn) {
@@ -119,11 +106,10 @@ public class BlockRedstoneTorch extends BlockTorch {
 
 	public void updateTick(World world, BlockPos blockpos, IBlockState iblockstate, EaglercraftRandom random) {
 		boolean flag = this.shouldBeOff(world, blockpos, iblockstate);
-		List list = (List) toggles.get(world);
+		BlockRedstoneTorch.ToggleHistory history = toggles.get(world);
 
-		while (list != null && !list.isEmpty()
-				&& world.getTotalWorldTime() - ((BlockRedstoneTorch.Toggle) list.get(0)).time > 60L) {
-			list.remove(0);
+		if (history != null) {
+			history.prune(world.getTotalWorldTime());
 		}
 
 		if (this.isOn) {
@@ -217,6 +203,36 @@ public class BlockRedstoneTorch extends BlockTorch {
 		public Toggle(BlockPos pos, long time) {
 			this.pos = pos;
 			this.time = time;
+		}
+	}
+
+	private static final class ToggleHistory {
+		final ArrayDeque<BlockRedstoneTorch.Toggle> queue = new ArrayDeque<BlockRedstoneTorch.Toggle>();
+		final Map<BlockPos, int[]> counts = Maps.newHashMap();
+
+		void prune(long worldTime) {
+			while (!this.queue.isEmpty() && worldTime - this.queue.peekFirst().time > 60L) {
+				BlockRedstoneTorch.Toggle expired = this.queue.pollFirst();
+				int[] cnt = this.counts.get(expired.pos);
+				if (cnt != null && --cnt[0] <= 0) {
+					this.counts.remove(expired.pos);
+				}
+			}
+		}
+
+		boolean isBurnedOut(BlockPos pos, long worldTime, boolean turnOff) {
+			if (turnOff) {
+				BlockPos key = (pos instanceof BlockPos.MutableBlockPos) ? new BlockPos(pos) : pos;
+				this.queue.addLast(new BlockRedstoneTorch.Toggle(key, worldTime));
+				int[] cnt = this.counts.get(key);
+				if (cnt == null) {
+					this.counts.put(key, new int[] { 1 });
+					return false;
+				}
+				return ++cnt[0] >= 8;
+			}
+			int[] cnt = this.counts.get(pos);
+			return cnt != null && cnt[0] >= 8;
 		}
 	}
 }
