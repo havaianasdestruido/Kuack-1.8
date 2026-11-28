@@ -2,9 +2,9 @@ package net.minecraft.client.particle;
 
 import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.*;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.minecraft.AcceleratedEffectRenderer;
@@ -14,6 +14,7 @@ import java.util.concurrent.Callable;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import com.google.common.collect.Sets;
 
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
@@ -64,7 +65,7 @@ public class EffectRenderer {
 	private static final ResourceLocation particleMaterialsTextures = new ResourceLocation(
 			"eagler:glsl/deferred/particles_s.png");
 	protected World worldObj;
-	private List<EntityFX>[][] fxLayers = new List[4][];
+	private ParticleLayer[][] fxLayers = new ParticleLayer[4][];
 	private List<EntityParticleEmitter> particleEmitters = Lists.newArrayList();
 	private TextureManager renderer;
 	/**+
@@ -81,10 +82,10 @@ public class EffectRenderer {
 		this.renderer = rendererIn;
 
 		for (int i = 0; i < 4; ++i) {
-			this.fxLayers[i] = new List[2];
+			this.fxLayers[i] = new ParticleLayer[2];
 
 			for (int j = 0; j < 2; ++j) {
-				this.fxLayers[i][j] = Lists.newArrayList();
+				this.fxLayers[i][j] = new ParticleLayer();
 			}
 		}
 
@@ -181,11 +182,13 @@ public class EffectRenderer {
 		}
 		int i = effect.getFXLayer();
 		int j = effect.getAlpha() != 1.0F ? 0 : 1;
-		while (this.fxLayers[i][j].size() >= maxParticles) {
-			this.fxLayers[i][j].remove(0);
+		ParticleLayer layer = this.fxLayers[i][j];
+		while (layer.size() >= maxParticles) {
+			layer.removeFirst();
 		}
 
-		this.fxLayers[i][j].add(effect);
+		effect.addedToEffectRenderer = true;
+		layer.add(effect);
 	}
 
 	public void updateEffects() {
@@ -193,17 +196,59 @@ public class EffectRenderer {
 			this.updateEffectLayer(i);
 		}
 
-		ArrayList arraylist = Lists.newArrayList();
+		int emitterCount = this.particleEmitters.size();
+		if (emitterCount > 0) {
+			EntityParticleEmitter singleDead = null;
+			Set<EntityParticleEmitter> deadSet = null;
 
-		for (int i = 0, l = this.particleEmitters.size(); i < l; ++i) {
-			EntityParticleEmitter entityparticleemitter = this.particleEmitters.get(i);
-			entityparticleemitter.onUpdate();
-			if (entityparticleemitter.isDead) {
-				arraylist.add(entityparticleemitter);
+			for (int i = 0; i < emitterCount; ++i) {
+				EntityParticleEmitter entityparticleemitter = this.particleEmitters.get(i);
+				entityparticleemitter.onUpdate();
+				if (entityparticleemitter.isDead) {
+					if (singleDead == null) {
+						singleDead = entityparticleemitter;
+					} else {
+						if (deadSet == null) {
+							deadSet = Sets.newHashSet();
+							deadSet.add(singleDead);
+						}
+						deadSet.add(entityparticleemitter);
+					}
+				}
+			}
+
+			if (deadSet != null) {
+				int write = 0;
+				int curSize = this.particleEmitters.size();
+				for (int read = 0; read < curSize; ++read) {
+					EntityParticleEmitter emitter = this.particleEmitters.get(read);
+					if (!deadSet.contains(emitter)) {
+						if (write != read) {
+							this.particleEmitters.set(write, emitter);
+						}
+						++write;
+					}
+				}
+				for (int k = curSize - 1; k >= write; --k) {
+					this.particleEmitters.remove(k);
+				}
+			} else if (singleDead != null) {
+				int write = 0;
+				int curSize = this.particleEmitters.size();
+				for (int read = 0; read < curSize; ++read) {
+					EntityParticleEmitter emitter = this.particleEmitters.get(read);
+					if (!singleDead.equals(emitter)) {
+						if (write != read) {
+							this.particleEmitters.set(write, emitter);
+						}
+						++write;
+					}
+				}
+				for (int k = curSize - 1; k >= write; --k) {
+					this.particleEmitters.remove(k);
+				}
 			}
 		}
-
-		this.particleEmitters.removeAll(arraylist);
 	}
 
 	private void updateEffectLayer(int parInt1) {
@@ -213,18 +258,31 @@ public class EffectRenderer {
 
 	}
 
-	private void updateEffectAlphaLayer(List<EntityFX> parList) {
-		ArrayList arraylist = Lists.newArrayList();
+	private void updateEffectAlphaLayer(ParticleLayer parList) {
+		EntityFX singleDead = null;
+		Set<EntityFX> deadSet = null;
 
 		for (int i = 0; i < parList.size(); ++i) {
-			EntityFX entityfx = (EntityFX) parList.get(i);
+			EntityFX entityfx = parList.get(i);
 			this.tickParticle(entityfx);
 			if (entityfx.isDead) {
-				arraylist.add(entityfx);
+				if (singleDead == null) {
+					singleDead = entityfx;
+				} else {
+					if (deadSet == null) {
+						deadSet = Sets.newHashSet();
+						deadSet.add(singleDead);
+					}
+					deadSet.add(entityfx);
+				}
 			}
 		}
 
-		parList.removeAll(arraylist);
+		if (deadSet != null) {
+			parList.removeAllInSet(deadSet);
+		} else if (singleDead != null) {
+			parList.removeMatching(singleDead);
+		}
 	}
 
 	private void tickParticle(final EntityFX parEntityFX) {
@@ -376,13 +434,13 @@ public class EffectRenderer {
 		float f5 = MathHelper.cos(entityIn.rotationPitch * 0.017453292F);
 
 		for (int i = 0; i < 2; ++i) {
-			List list = this.fxLayers[3][i];
+			ParticleLayer list = this.fxLayers[3][i];
 			if (!list.isEmpty()) {
 				Tessellator tessellator = Tessellator.getInstance();
 				WorldRenderer worldrenderer = tessellator.getWorldRenderer();
 
 				for (int j = 0; j < list.size(); ++j) {
-					EntityFX entityfx = (EntityFX) list.get(j);
+					EntityFX entityfx = list.get(j);
 					entityfx.renderParticle(worldrenderer, entityIn, parFloat1, f1, f5, f2, f3, f4);
 				}
 			}
@@ -484,9 +542,11 @@ public class EffectRenderer {
 	}
 
 	private void moveToLayer(EntityFX effect, int parInt1, int parInt2) {
+		if (effect == null || !effect.addedToEffectRenderer) {
+			return;
+		}
 		for (int i = 0; i < 4; ++i) {
-			if (this.fxLayers[i][parInt1].contains(effect)) {
-				this.fxLayers[i][parInt1].remove(effect);
+			if (this.fxLayers[i][parInt1].remove(effect)) {
 				this.fxLayers[i][parInt2].add(effect);
 			}
 		}
@@ -503,5 +563,152 @@ public class EffectRenderer {
 		}
 
 		return "" + i;
+	}
+
+	private static final class ParticleLayer {
+		private static final EntityFX[] EMPTY = new EntityFX[0];
+		private EntityFX[] elements = EMPTY;
+		private int head = 0;
+		private int size = 0;
+
+		int size() {
+			return this.size;
+		}
+
+		boolean isEmpty() {
+			return this.size == 0;
+		}
+
+		EntityFX get(int index) {
+			return this.elements[(this.head + index) & (this.elements.length - 1)];
+		}
+
+		void add(EntityFX effect) {
+			int len = this.elements.length;
+			if (this.size == len) {
+				this.grow();
+				len = this.elements.length;
+			}
+			this.elements[(this.head + this.size) & (len - 1)] = effect;
+			++this.size;
+		}
+
+		void removeFirst() {
+			int len = this.elements.length;
+			this.elements[this.head] = null;
+			this.head = (this.head + 1) & (len - 1);
+			--this.size;
+		}
+
+		boolean remove(EntityFX effect) {
+			int n = this.size;
+			if (n == 0) {
+				return false;
+			}
+			EntityFX[] arr = this.elements;
+			int mask = arr.length - 1;
+			int h = this.head;
+			for (int i = 0; i < n; ++i) {
+				EntityFX cur = arr[(h + i) & mask];
+				if (effect == null ? cur == null : effect.equals(cur)) {
+					if (i == 0) {
+						arr[h] = null;
+						this.head = (h + 1) & mask;
+					} else {
+						for (int k = i; k < n - 1; ++k) {
+							arr[(h + k) & mask] = arr[(h + k + 1) & mask];
+						}
+						arr[(h + n - 1) & mask] = null;
+					}
+					--this.size;
+					return true;
+				}
+			}
+			return false;
+		}
+
+		void removeMatching(EntityFX singleDead) {
+			int n = this.size;
+			if (n == 0) {
+				return;
+			}
+			EntityFX[] arr = this.elements;
+			int mask = arr.length - 1;
+			int h = this.head;
+			int write = 0;
+			for (int read = 0; read < n; ++read) {
+				EntityFX cur = arr[(h + read) & mask];
+				if (!singleDead.equals(cur)) {
+					if (write != read) {
+						arr[(h + write) & mask] = cur;
+					}
+					++write;
+				}
+			}
+			for (int k = write; k < n; ++k) {
+				arr[(h + k) & mask] = null;
+			}
+			this.size = write;
+			if (write == 0) {
+				this.head = 0;
+			}
+		}
+
+		void removeAllInSet(Set<EntityFX> deadSet) {
+			int n = this.size;
+			if (n == 0) {
+				return;
+			}
+			EntityFX[] arr = this.elements;
+			int mask = arr.length - 1;
+			int h = this.head;
+			int write = 0;
+			for (int read = 0; read < n; ++read) {
+				EntityFX cur = arr[(h + read) & mask];
+				if (!deadSet.contains(cur)) {
+					if (write != read) {
+						arr[(h + write) & mask] = cur;
+					}
+					++write;
+				}
+			}
+			for (int k = write; k < n; ++k) {
+				arr[(h + k) & mask] = null;
+			}
+			this.size = write;
+			if (write == 0) {
+				this.head = 0;
+			}
+		}
+
+		void clear() {
+			int n = this.size;
+			if (n > 0) {
+				EntityFX[] arr = this.elements;
+				int mask = arr.length - 1;
+				int h = this.head;
+				for (int i = 0; i < n; ++i) {
+					arr[(h + i) & mask] = null;
+				}
+				this.head = 0;
+				this.size = 0;
+			}
+		}
+
+		private void grow() {
+			int oldLen = this.elements.length;
+			int newLen = (oldLen == 0) ? 16 : (oldLen << 1);
+			EntityFX[] next = new EntityFX[newLen];
+			if (this.size > 0) {
+				int firstPart = Math.min(this.size, oldLen - this.head);
+				System.arraycopy(this.elements, this.head, next, 0, firstPart);
+				int rem = this.size - firstPart;
+				if (rem > 0) {
+					System.arraycopy(this.elements, 0, next, firstPart, rem);
+				}
+			}
+			this.elements = next;
+			this.head = 0;
+		}
 	}
 }
