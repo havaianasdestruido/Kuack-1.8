@@ -123,12 +123,16 @@ public class Stitcher {
 	 */
 	private boolean allocateSlot(Stitcher.Holder parHolder) {
 		for (int i = 0; i < this.stitchSlots.size(); ++i) {
-			if (((Stitcher.Slot) this.stitchSlots.get(i)).addSlot(parHolder)) {
+			Stitcher.Slot slot = (Stitcher.Slot) this.stitchSlots.get(i);
+			if (slot.maxFreeWidth == 0) {
+				continue;
+			}
+			if (slot.addSlot(parHolder)) {
 				return true;
 			}
 
 			parHolder.rotate();
-			if (((Stitcher.Slot) this.stitchSlots.get(i)).addSlot(parHolder)) {
+			if (slot.addSlot(parHolder)) {
 				return true;
 			}
 
@@ -281,6 +285,8 @@ public class Stitcher {
 		private final int originY;
 		private final int width;
 		private final int height;
+		private int maxFreeWidth;
+		private int maxFreeHeight;
 		private List<Stitcher.Slot> subSlots;
 		private Stitcher.Holder holder;
 
@@ -289,6 +295,8 @@ public class Stitcher {
 			this.originY = parInt2;
 			this.width = widthIn;
 			this.height = heightIn;
+			this.maxFreeWidth = widthIn;
+			this.maxFreeHeight = heightIn;
 		}
 
 		public Stitcher.Holder getStitchHolder() {
@@ -309,9 +317,11 @@ public class Stitcher {
 			} else {
 				int i = holderIn.getWidth();
 				int j = holderIn.getHeight();
-				if (i <= this.width && j <= this.height) {
+				if (i <= this.maxFreeWidth && j <= this.maxFreeHeight) {
 					if (i == this.width && j == this.height) {
 						this.holder = holderIn;
+						this.maxFreeWidth = 0;
+						this.maxFreeHeight = 0;
 						return true;
 					} else {
 						if (this.subSlots == null) {
@@ -339,6 +349,19 @@ public class Stitcher {
 
 						for (int m = 0, n = this.subSlots.size(); m < n; ++m) {
 							if (this.subSlots.get(m).addSlot(holderIn)) {
+								int mw = 0;
+								int mh = 0;
+								for (int p = 0; p < n; ++p) {
+									Stitcher.Slot c = this.subSlots.get(p);
+									if (c.maxFreeWidth > mw) {
+										mw = c.maxFreeWidth;
+									}
+									if (c.maxFreeHeight > mh) {
+										mh = c.maxFreeHeight;
+									}
+								}
+								this.maxFreeWidth = mw;
+								this.maxFreeHeight = mh;
 								return true;
 							}
 						}
