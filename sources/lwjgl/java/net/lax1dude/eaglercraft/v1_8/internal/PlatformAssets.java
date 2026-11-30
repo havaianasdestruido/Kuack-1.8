@@ -31,7 +31,7 @@ import net.lax1dude.eaglercraft.v1_8.opengl.ImageData;
 public class PlatformAssets {
 	
 	static URL getDesktopResourceURL(String path) {
-		File f = new File("resources", path);
+		File f = new File(System.getProperty("kuack.resources", "resources"), path);
 		if(f.isFile()) {
 			try {
 				return f.toURI().toURL();
@@ -44,7 +44,7 @@ public class PlatformAssets {
 	}
 	
 	public static final byte[] getResourceBytes(String path) {
-		File loadFile = new File("resources", path);
+		File loadFile = new File(System.getProperty("kuack.resources", "resources"), path);
 		byte[] ret = new byte[(int) loadFile.length()];
 		try(FileInputStream is = new FileInputStream(loadFile)) {
 			int i, j = 0;
