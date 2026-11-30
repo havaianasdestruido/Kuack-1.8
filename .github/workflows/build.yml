@@ -44,6 +44,8 @@ jobs:
     name: Compile web client
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -150,7 +152,7 @@ jobs:
           git config user.name "ci"
           git add -A
           git commit -qm "dist $GITHUB_SHA"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/dist-${{ github.run_id }}
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/dist-${{ github.run_id }} 2>&1 | tail -5
         continue-on-error: true
 
       - name: Upload web build
