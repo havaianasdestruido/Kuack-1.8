@@ -18,17 +18,16 @@ import net.lax1dude.eaglercraft.v1_8.internal.PlatformRuntime;
  * and cannot be reliably measured from this Java code.
  */
 public final class FramePerformanceDebug {
-	private static final boolean ENABLED = PlatformRuntime.isFramePerformanceDebugEnabled();
+	private static boolean ENABLED;
 	private static final int REPORT_EVERY = clamp(PlatformRuntime.getFramePerformanceDebugReportInterval(), 30, 600);
 	private static final int MAX_NESTING = 24;
 	private static final int MAX_REPORTED_SECTIONS = 512;
-	private static final long[] frameSamples = ENABLED ? new long[REPORT_EVERY] : null;
-	private static final long[] intervalSamples = ENABLED ? new long[REPORT_EVERY] : null;
-	private static final long[] summaryScratch = ENABLED ? new long[REPORT_EVERY] : null;
-	private static final Map<String, SectionStats> sections = ENABLED
-			? new LinkedHashMap<String, SectionStats>() : null;
-	private static final String[] sectionStack = ENABLED ? new String[MAX_NESTING] : null;
-	private static final long[] sectionStartedAt = ENABLED ? new long[MAX_NESTING] : null;
+	private static long[] frameSamples;
+	private static long[] intervalSamples;
+	private static long[] summaryScratch;
+	private static Map<String, SectionStats> sections;
+	private static String[] sectionStack;
+	private static long[] sectionStartedAt;
 	private static int stackSize;
 	private static int overflowNesting;
 	private static boolean sectionLimitReached;
@@ -46,7 +45,7 @@ public final class FramePerformanceDebug {
 	private FramePerformanceDebug() {
 	}
 
-	/** True only when the explicit browser diagnostics opt-in was present at startup. */
+	/** True for the current frame when browser diagnostics are enabled. */
 	public static boolean isEnabled() {
 		return ENABLED;
 	}
@@ -57,6 +56,22 @@ public final class FramePerformanceDebug {
 
 	/** Begin timing this game-loop iteration. No-op in normal production use. */
 	public static void beginFrame() {
+		boolean enabled = PlatformRuntime.isFramePerformanceDebugEnabled();
+		if (enabled != ENABLED) {
+			ENABLED = enabled;
+			if (enabled) {
+				// Allocate only on activation, and start a fresh window after every re-enable.
+				frameSamples = new long[REPORT_EVERY];
+				intervalSamples = new long[REPORT_EVERY];
+				summaryScratch = new long[REPORT_EVERY];
+				sections = new LinkedHashMap<String, SectionStats>();
+				sectionStack = new String[MAX_NESTING];
+				sectionStartedAt = new long[MAX_NESTING];
+				frameCount = samplesWritten = sampleCursor = 0;
+				lastFrameStartedAt = intervalElapsed = intervalWork = 0L;
+				sectionLimitReached = nestingLimitReached = false;
+			}
+		}
 		if (!ENABLED) return;
 		long now = System.nanoTime();
 		frameStartedAt = now;
