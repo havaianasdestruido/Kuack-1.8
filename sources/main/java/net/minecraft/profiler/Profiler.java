@@ -56,6 +56,7 @@ public class Profiler {
 		this.profilingMap.clear();
 		this.profilingSection = "";
 		this.sectionList.clear();
+		this.timestampList.clear();
 	}
 
 	/**+

@@ -1,15 +1,16 @@
 # Opt-in browser frame diagnostics
 
-The client has a sampled, console-only frame profiler for diagnosing production performance. It is **off by default** and does not send telemetry or persist frame data. Browser diagnostics are enabled only in the TeaVM/browser runtime; desktop/LWJGL deliberately leaves them disabled.
+The client has a partial, sampled, console-only frame profiler for diagnosing production performance. It is **off by default** and does not send telemetry or persist frame data. Browser diagnostics are enabled only in the TeaVM/browser runtime; desktop/LWJGL deliberately leaves them disabled.
 
 ## Enable
 
-Use either method, then reload the client:
+Use any of the following:
 
-- Add `?perfDebug=1` to the client URL (keep any existing query parameters).
+- Add `?profiler=1` (or the legacy `?perfDebug=1`) to the client URL.
+- After the client starts, run `window.kuackProfiler.enable()` or `window.kuackProfiler.disable()` in the console. Changes take effect at the next game-loop frame; re-enabling starts a fresh sample window.
 - In the browser console run `localStorage.setItem('kuack.perfDebug', '1')`, then reload.
 
-To disable the persistent setting, run `localStorage.removeItem('kuack.perfDebug')` and reload. To suppress further console output in the current page, run `window.__KUACK_FRAME_PERF__.enabled = false`; profiling collection is still active until reload, so reload after disabling for normal performance.
+To disable the persistent setting for future loads, run `localStorage.removeItem('kuack.perfDebug')`. `window.kuackProfiler.disable()` stops collection on the next frame; it does not remove the query parameter or the persistent setting.
 
 By default, one report is emitted per 120 frames. The browser adapter can be configured before the client initializes with `window.__KUACK_FRAME_PERF__ = { enabled: true, reportEvery: 60 }`; `reportEvery` is clamped to 30–600 frames. Query-string and localStorage activation use the default window.
 
@@ -30,3 +31,7 @@ Browser APIs do not expose portable whole-device CPU utilization or total system
 These timers measure CPU-side work submitted by the renderer. WebGL work is asynchronous, so they **do not measure GPU execution time**. Use browser performance tooling / WebGL timer-query support where available for GPU-bound investigations. DevTools, console rendering, background-tab throttling, thermal/power management, refresh-rate changes, and this instrumentation itself can perturb timing. Compare repeated runs under the same conditions; use the report to locate likely hot paths, then validate with a browser profiler.
 
 This is opt-in production diagnostic instrumentation, not a substitute for a dedicated sampling profiler. It does not capture arbitrary statements or every method with no existing profiler scope; those need an explicit scope added around the code being investigated.
+
+## Remaining gaps
+
+This is not yet the complete `kuackProfiler` API: snapshot, top, reset, setInterval and setThreshold are not implemented. It does not yet report per-element timings, network bytes, worker timing, GL counters or GPU timer queries, long tasks, allocation rates, or frame threshold warnings. The interval is a frame count, not seconds. Java heap memory is not available: the TeaVM runtime memory methods return constants. No browser benchmark or overhead measurement is provided by this document.
