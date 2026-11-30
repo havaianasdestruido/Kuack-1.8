@@ -1120,3 +1120,42 @@ Tradeoff noted: raw empty-loop iteration adds ~0.5–1.8 µs/tick at R=10–16 (
 | mixed 16/32/48/64 pack | 0.431 → 0.153 (**2.82×**) | 3.049 → 0.427 (**7.15×**) | 18.184 → 1.208 (**15.06×**) | 72.038 → 2.493 (**28.89×**) |
 
 
+
+## #30 ViewFrustum.updateChunkPositions — avoid redundant position allocations
+
+**Status:** CONFIRMED. `RenderGlobal.setupTerrain` invokes this after movement exceeds four
+blocks or a chunk coordinate changes. At render distance R it visits n = 16(2R+1)^2 pooled
+render-section slots; at R=12, n=10,000. Most slots stay at the same coordinates when walking.
+
+**File:** `sources/main/java/net/minecraft/client/renderer/ViewFrustum.java`.
+
+**Bottleneck and fix:** the original allocates one `BlockPos` for each slot before comparing it
+with its current position. Compare the three coordinates first and construct a `BlockPos` only
+when `setPosition` is needed. The scan is still O(n) time; position allocations go from O(n)
+to O(k), where k is the number of changed slots (worst case k=n). This is a reduction in
+redundant work, **not** an O(n²) algorithm or an asymptotic improvement in traversal time.
+
+**Verification:** `./perfbench/run_bench.sh perfbench.VerifyViewFrustum` compares the original
+loop with production on real RenderChunk instances across radii 2, 4, 8, 12, 16, repeated positions,
+walking, negative/fractional coordinates, chunk seams, large world coordinates and random
+teleports. It checks coordinates, bounds, face offsets and the exact `setPosition` call sequence:
+130,389,231 checks, 0 failures. GL matrix functions are stubbed; this does not verify real GL output.
+
+**Benchmark:** `./perfbench/run_bench.sh perfbench.ViewFrustumBench`, OpenJDK 25.0.5,
+`-Xmx2g -XX:+UseParallelGC`, 256 warmup calls and median of 15 trials of 64 calls each.
+Real ViewFrustum and RenderChunk execute on the JVM with no-op GL matrix stubs; timings and
+allocation totals do not represent TeaVM/JavaScript, GPU work, frame time or game FPS. One
+isolated run, walking +5 blocks X per update:
+
+| Radius | Slots | Old µs/call | New µs/call | Speedup | Old B/call | New B/call |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1,296 | 29.7 | 16.9 | 1.76× | 40,464 | 10,440 |
+| 8 | 4,624 | 43.3 | 30.0 | 1.44× | 128,656 | 19,720 |
+| 12 | 10,000 | 221.1 | 189.3 | 1.17× | 266,000 | 29,000 |
+| 16 | 17,424 | 372.3 | 340.8 | 1.09× | 452,496 | 38,280 |
+
+Allocation counts include work in `setPosition`, not only position objects. Alternate teleports
+1,000 blocks apart move every slot; old → new µs/call were 72.4 → 72.2 (R=4), 438.6 → 448.2
+(R=8), 1,041.8 → 1,113.4 (R=12), and 1,858.1 → 2,036.3 (R=16), with identical allocated
+bytes per call. This synthetic worst case can regress; timings vary across runs. Test on actual
+browsers before drawing conclusions about the effect on frame time.

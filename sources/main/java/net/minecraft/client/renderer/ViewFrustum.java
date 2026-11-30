@@ -88,9 +88,11 @@ public class ViewFrustum {
 				for (int l1 = 0; l1 < this.countChunksY; ++l1) {
 					int i2 = l1 * 16;
 					RenderChunk renderchunk = this.renderChunks[(j1 * this.countChunksY + l1) * this.countChunksX + l];
-					BlockPos blockpos = new BlockPos(i1, i2, k1);
-					if (!blockpos.equals(renderchunk.getPosition())) {
-						renderchunk.setPosition(blockpos);
+					BlockPos blockpos = renderchunk.getPosition();
+					// Only allocate a position for a slot whose coordinates actually changed.
+					if (blockpos == null || blockpos.getX() != i1 || blockpos.getY() != i2
+							|| blockpos.getZ() != k1) {
+						renderchunk.setPosition(new BlockPos(i1, i2, k1));
 					}
 				}
 			}
