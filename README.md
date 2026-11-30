@@ -142,6 +142,8 @@ Under **Options -> Video Settings -> Performance Presets...**, you can switch be
 
 Manually changing a preset-managed video setting transitions the active preset to **Custom** while preserving your individual tweaks. The selected preset persists in your saved options.
 
+**Arduino Uno R3** is the default preset for new players: on first launch (no saved options) the client applies the Arduino Uno R3 profile, including its video settings, and saves it so it persists between sessions. If you have an explicit preset choice saved — including **Custom** after tweaking a video setting — that choice is always respected and the default is never applied over it. Legacy saves that predate the preset option keep their existing video settings as **Custom** instead of being overwritten.
+
 ## Resource Packs
 
 EaglercraftX 1.8 allows you to use any vanilla Minecraft 1.8 resource pack in your browser by importing it as a zip file, resource packs are saved to your browser's local storage and are saved between page refreshes. This can be used to add the original C418 soundtrack back into the game, download and import [this pack](https://bafybeiayojww5jfyzvlmtuk7l5ufkt7nlfto7mhwmzf2vs4bvsjd5ouiuq.ipfs.nftstorage.link/?filename=Music_For_Eaglercraft.zip) to add music back to Eaglercraft. A known bug with the debug desktop runtime is that sound files in resource packs do not play, this may be fixed in the future but is not a high priority issue.

@@ -45,6 +45,20 @@ public class PerformancePresets {
 
 	public static final int PRESET_COUNT = 7;
 
+	/**
+	 * Preset used when the user has never made an explicit choice.
+	 *
+	 * <p>
+	 * This is only a fallback for first runs (no saved options) and legacy
+	 * saves that predate the {@code performancePreset} option and whose
+	 * video settings are still at their construction defaults. Once a user
+	 * picks a preset (or tweaks a preset-managed setting, which transitions
+	 * to {@link #PRESET_CUSTOM}), that choice is saved via
+	 * {@code GameSettings.saveOptions()} and is always respected on later
+	 * loads — the default never overwrites an explicit choice.
+	 */
+	public static final int DEFAULT_PRESET = PRESET_ARDUINO_UNO_R3;
+
 	private static final String[] KEYS = new String[] {
 		"bacteria",
 		"abacus",
