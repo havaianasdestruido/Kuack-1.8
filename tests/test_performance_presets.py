@@ -142,7 +142,7 @@ class PerformancePresetsTests(unittest.TestCase):
                             "en_US.lang has empty value for %s" % lang_key)
 
     def test_game_settings_persistence_and_application(self):
-        self.assertIn("public int performancePreset = PerformancePresets.PRESET_CUSTOM;",
+        self.assertIn("public int performancePreset = PerformancePresets.DEFAULT_PRESET;",
                       self.game_settings_src)
         self.assertIn("public void applyPerformancePreset(int presetId)",
                       self.game_settings_src)
@@ -153,6 +153,27 @@ class PerformancePresetsTests(unittest.TestCase):
         self.assertIn('PERFORMANCE_PRESET("options.performancePreset", false, false)',
                       self.game_settings_src)
         self.assertIn("isPresetManagedOption(parOptions)",
+                      self.game_settings_src)
+
+    def test_default_preset_is_arduino_uno_r3(self):
+        self.assertIn("public static final int DEFAULT_PRESET = PRESET_ARDUINO_UNO_R3;",
+                      self.presets_src)
+        self.assertIn("public int performancePreset = PerformancePresets.DEFAULT_PRESET;",
+                      self.game_settings_src)
+
+    def test_default_preset_applied_only_without_explicit_choice(self):
+        # First run (no saved options): apply default and persist it.
+        self.assertIn("PerformancePresets.applyToSettings(PerformancePresets.DEFAULT_PRESET, this);",
+                      self.game_settings_src)
+        self.assertIn("this.saveOptions();", self.game_settings_src)
+        # Saved options: track whether an explicit preset was found so the
+        # default never overwrites a user's choice.
+        self.assertIn("boolean presetFound = false;", self.game_settings_src)
+        self.assertIn("presetFound = true;", self.game_settings_src)
+        self.assertIn("if (!presetFound) {", self.game_settings_src)
+        # Legacy saves with customized video settings are preserved as
+        # Custom instead of being overwritten by the default.
+        self.assertIn("this.performancePreset = PerformancePresets.PRESET_CUSTOM;",
                       self.game_settings_src)
 
     def test_gui_wiring(self):

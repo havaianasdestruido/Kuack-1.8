@@ -207,8 +207,14 @@ public class GameSettings {
 	public boolean enableDynamicLights = false;
 	/**+
 	 * Selected performance preset, one of PerformancePresets.PRESET_*.
+	 *
+	 * <p>
+	 * Defaults to {@link PerformancePresets#DEFAULT_PRESET} (Arduino Uno R3)
+	 * so first runs start on that profile. If saved options contain an
+	 * explicit {@code performancePreset} entry, that value always wins and
+	 * the default is never applied over it.
 	 */
-	public int performancePreset = PerformancePresets.PRESET_CUSTOM;
+	public int performancePreset = PerformancePresets.DEFAULT_PRESET;
 
 	/**+
 	 * Whether gamepad (controller) input is enabled.
@@ -852,6 +858,13 @@ public class GameSettings {
 	public void loadOptions() {
 		byte[] options = EagRuntime.getStorage("g");
 		if (options == null) {
+			// First run: the user has never saved options, so there is no
+			// explicit preset choice to respect. Apply the default preset
+			// (Arduino Uno R3) including its video settings, then persist
+			// it so later launches load the saved choice instead of
+			// re-applying the default.
+			PerformancePresets.applyToSettings(PerformancePresets.DEFAULT_PRESET, this);
+			this.saveOptions();
 			return;
 		}
 		loadOptions(options);
@@ -862,6 +875,7 @@ public class GameSettings {
 	 * has replaced the previous 'loadOptions'
 	 */
 	public void loadOptions(byte[] data) {
+		boolean presetFound = false;
 		try {
 			BufferedReader bufferedreader = new BufferedReader(
 					new InputStreamReader(EaglerZLIB.newGZIPInputStream(new EaglerInputStream(data))));
@@ -1205,11 +1219,35 @@ public class GameSettings {
 
 					if (astring[0].equals("performancePreset") && astring.length >= 2) {
 						this.performancePreset = PerformancePresets.fromKey(astring[1]);
+						presetFound = true;
 					}
 
 					deferredShaderConf.readOption(astring[0], astring[1]);
 				} catch (Exception var8) {
 					logger.warn("Skipping bad option: " + s);
+				}
+			}
+
+			if (!presetFound) {
+				// No explicit preset choice in this save (legacy save that
+				// predates the performancePreset option, or an imported old
+				// profile). Only fall back to the default preset when the
+				// user has not customized any preset-managed video setting;
+				// otherwise preserve their settings and label them Custom
+				// so the default never overwrites an existing choice.
+				// The literals below are the construction defaults for the
+				// preset-managed fields (see field initializers and the
+				// constructor); keep them in sync if those change.
+				boolean customized = this.renderDistanceChunks != 4 || this.fancyGraphics != false
+						|| this.ambientOcclusion != 0 || this.clouds != 1 || this.particleSetting != 0
+						|| this.fxaa != 0 || this.mipmapLevels != 4 || this.allowBlockAlternatives != true
+						|| this.field_181151_V != true || this.fog != true || this.enableDynamicLights != false
+						|| this.disableBlur != false || this.viewBobbing != true
+						|| this.enableFNAWSkins != true || this.chunkFix != true;
+				if (!customized) {
+					PerformancePresets.applyToSettings(PerformancePresets.DEFAULT_PRESET, this);
+				} else {
+					this.performancePreset = PerformancePresets.PRESET_CUSTOM;
 				}
 			}
 
