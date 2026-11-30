@@ -29,7 +29,11 @@ import net.minecraft.client.settings.KeyBinding;
  */
 public class GuiControls extends GuiScreen {
 	private static final GameSettings.Options[] optionsArr = new GameSettings.Options[] {
-			GameSettings.Options.INVERT_MOUSE, GameSettings.Options.SENSITIVITY, GameSettings.Options.TOUCHSCREEN };
+			GameSettings.Options.INVERT_MOUSE, GameSettings.Options.SENSITIVITY, GameSettings.Options.TOUCHSCREEN,
+			GameSettings.Options.GAMEPAD_ENABLE, GameSettings.Options.GAMEPAD_PRESET_LEGACY,
+			GameSettings.Options.GAMEPAD_PRESET_XBOX, GameSettings.Options.GAMEPAD_PRESET_PLAYSTATION,
+			GameSettings.Options.GAMEPAD_PRESET_SWITCH, GameSettings.Options.GAMEPAD_LOOK,
+			GameSettings.Options.GAMEPAD_LOOK_INVERT, GameSettings.Options.GAMEPAD_DEADZONE };
 	private GuiScreen parentScreen;
 	protected String screenTitle = "Controls";
 	private GameSettings options;
@@ -52,7 +56,9 @@ public class GuiControls extends GuiScreen {
 	 * window resizes, the buttonList is cleared beforehand.
 	 */
 	public void initGui() {
-		this.keyBindingList = new GuiKeyBindingList(this, this.mc);
+		int optionRows = (optionsArr.length + 1) / 2;
+		int listTop = 18 + 24 * optionRows - 3;
+		this.keyBindingList = new GuiKeyBindingList(this, this.mc, listTop);
 		this.buttonList.add(new GuiButton(200, this.width / 2 - 155, this.height - 29, 150, 20,
 				I18n.format("gui.done", new Object[0])));
 		this.buttonList.add(this.buttonReset = new GuiButton(201, this.width / 2 - 155 + 160, this.height - 29, 150, 20,
@@ -84,11 +90,27 @@ public class GuiControls extends GuiScreen {
 	}
 
 	/**+
+	 * Refreshes the display string of every option button, so the mutually
+	 * exclusive gamepad preset buttons all update when one of them is clicked.
+	 */
+	private void refreshOptionButtons() {
+		for (GuiButton button : this.buttonList) {
+			if (button instanceof GuiOptionButton) {
+				GameSettings.Options option = ((GuiOptionButton) button).returnEnumOptions();
+				if (option != null) {
+					button.displayString = this.options.getKeyBinding(option);
+				}
+			}
+		}
+	}
+
+	/**+
 	 * Called by the controls from the buttonList when activated.
 	 * (Mouse pressed for buttons)
 	 */
 	protected void actionPerformed(GuiButton parGuiButton) {
 		if (parGuiButton.id == 200) {
+			this.options.saveOptions();
 			this.mc.displayGuiScreen(this.parentScreen);
 		} else if (parGuiButton.id == 201) {
 			KeyBinding[] arr = this.mc.gameSettings.keyBindings;
@@ -99,8 +121,7 @@ public class GuiControls extends GuiScreen {
 			KeyBinding.resetKeyBindingArrayAndHash();
 		} else if (parGuiButton.id < 100 && parGuiButton instanceof GuiOptionButton) {
 			this.options.setOptionValue(((GuiOptionButton) parGuiButton).returnEnumOptions(), 1);
-			parGuiButton.displayString = this.options
-					.getKeyBinding(GameSettings.Options.getEnumOptions(parGuiButton.id));
+			this.refreshOptionButtons();
 		}
 
 	}
