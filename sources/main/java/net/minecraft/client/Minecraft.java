@@ -2596,7 +2596,7 @@ public class Minecraft implements IThreadListener {
 			return;
 		}
 		String[] bundledPacks = new String[] {
-			"Xray_Ultimate_26.X_v5.4.4.zip",
+			"Xray_1.8.zip",
 			"1994 Retro 0.1.2.1V.zip"
 		};
 		List<EaglerFolderResourcePack> existing = EaglerFolderResourcePack
