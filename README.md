@@ -112,7 +112,7 @@ EaglercraftX 1.8 includes an integrated voice-chat service that can be used in s
 
 EaglercraftX 1.8 has full gamepad (controller) support on the browser client, built on the browser's standard Gamepad API. Any controller that the browser exposes through that API works, and the left analog stick moves the player while the right analog stick drives the camera. Buttons are mapped to the game's normal actions (move, jump, sneak, sprint, attack, use item, pick block, open inventory, drop, chat, hotbar and pause), and because the gamepad drives the same virtual key/mouse input the keyboard and mouse use, the actions respect whatever key bindings you have configured in the controls screen.
 
-Four control presets are included, each inspired by a different console layout, and each can be toggled on independently from the **Video Settings** screen:
+Four control presets are included, each inspired by a different console layout, and each can be toggled on independently from the **Controls** (input) screen:
 
 - **Legacy Console** — the button layout of the old Minecraft console edition.
 - **Xbox** — the standard Xbox face-button layout.
