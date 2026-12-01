@@ -59,8 +59,16 @@ public class ChunkUpdateManager {
 		float f2 = (float) entity.posZ;
 		ChunkCompileTaskGenerator.Type chunkcompiletaskgenerator$type = generator.getType();
 		generator.setStatus(ChunkCompileTaskGenerator.Status.COMPILING);
+		
+		// Distant Horizons LOD integration
+		int lodLevel = generator.getLODLevel();
+		
 		if (chunkcompiletaskgenerator$type == ChunkCompileTaskGenerator.Type.REBUILD_CHUNK) {
-			generator.getRenderChunk().rebuildChunk(f, f1, f2, generator);
+			if (lodLevel == 0) {
+				generator.getRenderChunk().rebuildChunk(f, f1, f2, generator);
+			} else {
+				generator.getRenderChunk().rebuildChunkLOD(f, f1, f2, generator, lodLevel);
+			}
 		} else if (chunkcompiletaskgenerator$type == ChunkCompileTaskGenerator.Type.RESORT_TRANSPARENCY) {
 			RenderChunk r = generator.getRenderChunk();
 			try {
@@ -79,7 +87,8 @@ public class ChunkUpdateManager {
 		generator.setStatus(ChunkCompileTaskGenerator.Status.UPLOADING);
 
 		final CompiledChunk compiledchunk = generator.getCompiledChunk();
-		if (chunkcompiletaskgenerator$type == ChunkCompileTaskGenerator.Type.REBUILD_CHUNK) {
+		if (chunkcompiletaskgenerator$type == ChunkCompileTaskGenerator.Type.REBUILD_CHUNK || 
+			chunkcompiletaskgenerator$type == ChunkCompileTaskGenerator.Type.REBUILD_CHUNK_LOD) {
 			EnumWorldBlockLayer[] en = EnumWorldBlockLayer._VALUES;
 			for (int i = 0; i < en.length; ++i) {
 				EnumWorldBlockLayer enumworldblocklayer = en[i];
@@ -87,27 +96,29 @@ public class ChunkUpdateManager {
 					this.uploadChunk(enumworldblocklayer,
 							generator.getRegionRenderCacheBuilder().getWorldRendererByLayer(enumworldblocklayer),
 							generator.getRenderChunk(), compiledchunk);
-					generator.setStatus(ChunkCompileTaskGenerator.Status.DONE);
 				}
 			}
 			generator.getRenderChunk().setCompiledChunk(compiledchunk);
+			generator.setStatus(ChunkCompileTaskGenerator.Status.DONE);
 		} else if (chunkcompiletaskgenerator$type == ChunkCompileTaskGenerator.Type.RESORT_TRANSPARENCY) {
 			if(!compiledchunk.isLayerEmpty(EnumWorldBlockLayer.TRANSLUCENT)) {
 				this.uploadChunk(EnumWorldBlockLayer.TRANSLUCENT, generator.getRegionRenderCacheBuilder()
-								.getWorldRendererByLayer(EnumWorldBlockLayer.TRANSLUCENT),
+						.getWorldRendererByLayer(EnumWorldBlockLayer.TRANSLUCENT),
 						generator.getRenderChunk(), compiledchunk);
 			}
 			if(!compiledchunk.isLayerEmpty(EnumWorldBlockLayer.REALISTIC_WATER)) {
 				this.uploadChunk(EnumWorldBlockLayer.REALISTIC_WATER, generator.getRegionRenderCacheBuilder()
-								.getWorldRendererByLayer(EnumWorldBlockLayer.REALISTIC_WATER),
+						.getWorldRendererByLayer(EnumWorldBlockLayer.REALISTIC_WATER),
 						generator.getRenderChunk(), compiledchunk);
 			}
 			generator.getRenderChunk().setCompiledChunk(compiledchunk);
 			generator.setStatus(ChunkCompileTaskGenerator.Status.DONE);
 		}
+	}			generator.setStatus(ChunkCompileTaskGenerator.Status.DONE);
+		}
 	}
 	
-	public boolean updateChunks(long timeout) {
+	public boolean updateChunks(long timeout, int[] lodDistances) {
 		Entity entity = Minecraft.getMinecraft().getRenderViewEntity();
 		if (entity == null) {
 			stopChunkUpdates();
@@ -152,6 +163,17 @@ public class ChunkUpdateManager {
 				double dx = (double) pos.getX() + 8.0D - entity.posX;
 				double dy = (double) pos.getY() + 8.0D - entity.posY;
 				double dz = (double) pos.getZ() + 8.0D - entity.posZ;
+				
+				// Distant Horizons LOD integration: adjust distance calculation for LOD levels
+				int lodLevel = task.getLODLevel();
+				if (lodLevel > 0 && lodDistances != null && lodLevel <= lodDistances.length) {
+					// Scale distance for LOD level to prioritize appropriately
+					double lodScale = (double) lodDistances[lodLevel - 1] / (double) this.renderDistanceChunks;
+					dx *= lodScale;
+					dy *= lodScale;
+					dz *= lodScale;
+				}
+				
 				double distance = dx * dx + dy * dy + dz * dz;
 				if (distance < bestDistance) {
 					bestDistance = distance;
@@ -179,8 +201,9 @@ public class ChunkUpdateManager {
 		return didWork;
 	}
 
-	public boolean updateChunkLater(RenderChunk chunkRenderer) {
-		final ChunkCompileTaskGenerator task = chunkRenderer.makeCompileTaskChunk();
+	public boolean updateChunkLater(RenderChunk chunkRenderer, int lodLevel) {
+		final ChunkCompileTaskGenerator task = (lodLevel == 0) ? chunkRenderer.makeCompileTaskChunk()
+				: chunkRenderer.makeCompileTaskLOD(lodLevel);
 		if (queue.size() >= 100) {
 			task.finish();
 			return false;
@@ -211,10 +234,12 @@ public class ChunkUpdateManager {
 		}
 	}
 
-	public boolean updateChunkNow(RenderChunk chunkRenderer) {
+	public boolean updateChunkNow(RenderChunk chunkRenderer, int lodLevel) {
 		Entity entity = Minecraft.getMinecraft().getRenderViewEntity();
 		if (entity != null) {
-			runGenerator(chunkRenderer.makeCompileTaskChunk(), entity);
+			ChunkCompileTaskGenerator task = (lodLevel == 0) ? chunkRenderer.makeCompileTaskChunk()
+					: chunkRenderer.makeCompileTaskLOD(lodLevel);
+			runGenerator(task, entity);
 			++chunkUpdatesTotalImmediate;
 		}
 		return true;
@@ -233,7 +258,7 @@ public class ChunkUpdateManager {
 		}
 	}
 
-	public boolean updateTransparencyLater(RenderChunk chunkRenderer) {
+	public boolean updateTransparencyLater(RenderChunk chunkRenderer, int lodLevel) {
 		if (isAlreadyQueued(chunkRenderer)) {
 			return true;
 		}

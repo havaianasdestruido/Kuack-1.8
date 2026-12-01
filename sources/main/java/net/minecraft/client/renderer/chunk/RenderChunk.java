@@ -55,6 +55,11 @@ public class RenderChunk {
 		OUTSIDE, OUTSIDE_BB, INTERSECT, INSIDE
 	}
 
+	// Distant Horizons LOD integration
+	public static enum LODLevel {
+		LOD0, LOD1, LOD2, LOD3, LOD4
+	}
+
 	private World world;
 	private final RenderGlobal renderGlobal;
 	public static int renderChunksUpdated;
@@ -67,12 +72,14 @@ public class RenderChunk {
 	public AxisAlignedBB boundingBox;
 	private int frameIndex = -1;
 	private boolean needsUpdate = true;
-	public int shadowLOD0FrameIndex = -1;
-	public int shadowLOD1FrameIndex = -1;
-	public int shadowLOD2FrameIndex = -1;
-	public ShadowFrustumState shadowLOD0InFrustum = ShadowFrustumState.OUTSIDE;
-	public ShadowFrustumState shadowLOD1InFrustum = ShadowFrustumState.OUTSIDE;
-	public ShadowFrustumState shadowLOD2InFrustum = ShadowFrustumState.OUTSIDE;
+	
+	// Distant Horizons LOD integration
+	public int[] lodFrameIndices = {-1, -1, -1, -1, -1}; // LOD0-LOD4
+	public ShadowFrustumState[] lodInFrustum = {
+		ShadowFrustumState.OUTSIDE, ShadowFrustumState.OUTSIDE, 
+		ShadowFrustumState.OUTSIDE, ShadowFrustumState.OUTSIDE, ShadowFrustumState.OUTSIDE
+	};
+	
 	private EnumMap<EnumFacing, BlockPos> field_181702_p = Maps.newEnumMap(EnumFacing.class);
 
 	public RenderChunk(World worldIn, RenderGlobal renderGlobalIn, BlockPos blockPosIn, int indexIn) {
@@ -131,18 +138,15 @@ public class RenderChunk {
 	}
 
 	public void rebuildChunk(float x, float y, float z, ChunkCompileTaskGenerator generator) {
-		CompiledChunk compiledchunk = new CompiledChunk();
-		boolean flag = true;
-		BlockPos blockpos = this.position;
-		BlockPos blockpos1 = blockpos.add(15, 15, 15);
+		this.rebuildChunkInternal(x, y, z, generator, 0); // LOD0 (normal)
+	}
 
-		RegionRenderCache regionrendercache;
-		if (generator.getStatus() != ChunkCompileTaskGenerator.Status.COMPILING) {
-			return;
-		}
+	// Distant Horizons LOD integration
+	public void rebuildChunkLOD(float x, float y, float z, ChunkCompileTaskGenerator generator, int lodLevel) {
+		this.rebuildChunkInternal(x, y, z, generator, lodLevel);
+	}
 
-		regionrendercache = new RegionRenderCache(this.world, blockpos.add(-1, -1, -1), blockpos1.add(1, 1, 1), 1);
-		generator.setCompiledChunk(compiledchunk);
+	private void rebuildChunkInternal(float x, float y, float z, ChunkCompileTaskGenerator generator, int lodLevel) {
 
 		VisGraph visgraph = new VisGraph();
 		HashSet hashset = Sets.newHashSet();
@@ -239,6 +243,15 @@ public class RenderChunk {
 		ChunkCompileTaskGenerator chunkcompiletaskgenerator;
 		this.finishCompileTask();
 		this.compileTask = new ChunkCompileTaskGenerator(this, ChunkCompileTaskGenerator.Type.REBUILD_CHUNK);
+		chunkcompiletaskgenerator = this.compileTask;
+		return chunkcompiletaskgenerator;
+	}
+
+	// Distant Horizons LOD integration
+	public ChunkCompileTaskGenerator makeCompileTaskLOD(int lodLevel) {
+		ChunkCompileTaskGenerator chunkcompiletaskgenerator;
+		this.finishCompileTask();
+		this.compileTask = new ChunkCompileTaskGenerator(this, ChunkCompileTaskGenerator.Type.REBUILD_CHUNK_LOD, lodLevel);
 		chunkcompiletaskgenerator = this.compileTask;
 		return chunkcompiletaskgenerator;
 	}

@@ -33,16 +33,21 @@ public class ViewFrustum {
 	protected int countChunksX;
 	protected int countChunksZ;
 	public RenderChunk[] renderChunks;
+	
+	// Distant Horizons LOD integration
+	protected RenderChunk[][] lodRenderChunks; // [lodLevel][slotIndex]
+	protected int[] lodCountChunksX;
+	protected int[] lodCountChunksZ;
 
 	public ViewFrustum(World worldIn, int renderDistanceChunks, RenderGlobal parRenderGlobal,
-			IRenderChunkFactory renderChunkFactory) {
+			IRenderChunkFactory renderChunkFactory, int[] lodDistances) {
 		this.renderGlobal = parRenderGlobal;
 		this.world = worldIn;
-		this.setCountChunksXYZ(renderDistanceChunks);
-		this.createRenderChunks(renderChunkFactory);
+		this.setCountChunksXYZ(renderDistanceChunks, lodDistances);
+		this.createRenderChunks(renderChunkFactory, lodDistances);
 	}
 
-	protected void createRenderChunks(IRenderChunkFactory renderChunkFactory) {
+	protected void createRenderChunks(IRenderChunkFactory renderChunkFactory, int[] lodDistances) {
 		int i = this.countChunksX * this.countChunksY * this.countChunksZ;
 		this.renderChunks = new RenderChunk[i];
 		int j = 0;
@@ -58,6 +63,33 @@ public class ViewFrustum {
 			}
 		}
 
+		// Distant Horizons LOD integration - create LOD render chunks
+		if (lodDistances != null && lodDistances.length > 0) {
+			this.lodCountChunksX = new int[lodDistances.length];
+			this.lodCountChunksZ = new int[lodDistances.length];
+			
+			for (int lod = 0; lod < lodDistances.length; lod++) {
+				int lodI = lodDistances[lod] * 2 + 1;
+				this.lodCountChunksX[lod] = lodI;
+				this.lodCountChunksZ[lod] = lodI;
+				int lodSize = lodI * this.countChunksY * lodI;
+				this.lodRenderChunks[lod] = new RenderChunk[lodSize];
+				int lodJ = 0;
+
+				for (int k = 0; k < lodI; ++k) {
+					for (int l = 0; l < this.countChunksY; ++l) {
+						for (int i1 = 0; i1 < lodI; ++i1) {
+							int j1 = (i1 * this.countChunksY + l) * lodI + k;
+							// Distant Horizons LOD chunks use scaled coordinates
+							int lodScale = lodDistances[lod] / renderDistanceChunks;
+							BlockPos blockpos = new BlockPos(k * 16 * lodScale, l * 16, i1 * 16 * lodScale);
+							this.lodRenderChunks[lod][j1] = renderChunkFactory.makeRenderChunk(this.world, this.renderGlobal, blockpos,
+									lodJ++);
+						}
+					}
+				}
+			}
+		}
 	}
 
 	public void deleteGlResources() {
@@ -67,11 +99,21 @@ public class ViewFrustum {
 
 	}
 
-	protected void setCountChunksXYZ(int renderDistanceChunks) {
+	protected void setCountChunksXYZ(int renderDistanceChunks, int[] lodDistances) {
 		int i = renderDistanceChunks * 2 + 1;
 		this.countChunksX = i;
 		this.countChunksY = 16;
 		this.countChunksZ = i;
+		
+		// Distant Horizons LOD integration - allocate slots for each LOD level
+		if (lodDistances != null && lodDistances.length > 0) {
+			this.lodRenderChunks = new RenderChunk[lodDistances.length][];
+			for (int lod = 0; lod < lodDistances.length; lod++) {
+				int lodI = lodDistances[lod] * 2 + 1;
+				int lodSize = lodI * this.countChunksY * lodI;
+				this.lodRenderChunks[lod] = new RenderChunk[lodSize];
+			}
+		}
 	}
 
 	public void updateChunkPositions(double viewEntityX, double viewEntityZ) {
@@ -98,6 +140,71 @@ public class ViewFrustum {
 			}
 		}
 
+	}
+
+	// Distant Horizons LOD integration: update LOD chunk positions
+	public void updateLODChunkPositions(double viewEntityX, double viewEntityZ, int lod) {
+		if (this.lodRenderChunks == null || lod >= this.lodRenderChunks.length) {
+			return;
+		}
+		int lodI = this.lodCountChunksX[lod];
+		int i = MathHelper.floor_double(viewEntityX) - 8;
+		int j = MathHelper.floor_double(viewEntityZ) - 8;
+		int k = lodI * 16;
+
+		for (int l = 0; l < lodI; ++l) {
+			int i1 = this.func_178157_a(i, k, l);
+
+			for (int j1 = 0; j1 < this.lodCountChunksZ[lod]; ++j1) {
+				int k1 = this.func_178157_a(j, k, j1);
+
+				for (int l1 = 0; l1 < this.countChunksY; ++l1) {
+					int i2 = l1 * 16;
+					int lodIndex = (j1 * this.countChunksY + l1) * lodI + l;
+					if (lodIndex >= this.lodRenderChunks[lod].length) {
+						continue;
+					}
+					RenderChunk renderchunk = this.lodRenderChunks[lod][lodIndex];
+					BlockPos blockpos = renderchunk.getPosition();
+					// Only allocate a position for a slot whose coordinates actually changed.
+					if (blockpos == null || blockpos.getX() != i1 || blockpos.getY() != i2
+							|| blockpos.getZ() != k1) {
+						renderchunk.setPosition(new BlockPos(i1, i2, k1));
+					}
+				}
+			}
+		}
+	}
+
+	// Distant Horizons LOD integration: get LOD render chunk
+	protected RenderChunk getRenderChunkLOD(BlockPos pos, int lod) {
+		if (this.lodRenderChunks == null || lod >= this.lodRenderChunks.length) {
+			return null;
+		}
+		int i = MathHelper.bucketInt(pos.getX(), 16);
+		int j = MathHelper.bucketInt(pos.getY(), 16);
+		int k = MathHelper.bucketInt(pos.getZ(), 16);
+		if (j >= 0 && j < this.countChunksY) {
+			int lodI = this.lodCountChunksX[lod];
+			i = i % lodI;
+			if (i < 0) {
+				i += lodI;
+			}
+
+			k = k % this.lodCountChunksZ[lod];
+			if (k < 0) {
+				k += this.lodCountChunksZ[lod];
+			}
+
+			int l = (k * this.countChunksY + j) * lodI + i;
+			if (l >= 0 && l < this.lodRenderChunks[lod].length) {
+				return this.lodRenderChunks[lod][l];
+			} else {
+				return null;
+			}
+		} else {
+			return null;
+		}
 	}
 
 	private int func_178157_a(int parInt1, int parInt2, int parInt3) {
