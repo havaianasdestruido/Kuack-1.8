@@ -333,3 +333,22 @@ Detailed deliverables: `perfbench/CROSS_RUNTIME.md` (execution/benchmark strateg
 `perfbench/HOTSPOTS.md` (hotspot inventory), `perfbench/OPPORTUNITY_MATRIX.md` (candidate matrix),
 `perfbench/LUTS.md` (table design contract), `perfbench/FINDINGS.md` and `perfbench/REPORT.md`
 (measured findings and final report).
+
+### Experimental desktop release packages
+
+Publishing a GitHub release triggers `.github/workflows/release-desktop.yml`. It
+checks out the release tag, compiles the LWJGL desktop client on Windows, and
+attaches `Kuack-1.8.jar` and `Kuack-1.8-setup.exe` to that release. The workflow
+must exist on the default branch and the release tag must contain the desktop build
+scripts. Drafts are built when published; a failed job can be rerun in Actions.
+An interrupted upload may leave only one asset attached. The workflow needs permission to write release contents.
+
+The JAR includes desktop dependencies, Windows/Linux x64 native libraries and
+assets; run it with `java -jar Kuack-1.8.jar` (JDK/JRE 17). The Windows EXE is
+an **unsigned installer** that bundles a Java runtime. Both extract runtime files
+to a temporary directory at startup; worlds and other writable client data are
+kept in `~/.kuack-1.8`, not the temporary directory. macOS natives are not included.
+The desktop backend is experimental: the CI checks compilation and embedded runtime
+extraction, but does not exercise rendering, audio, multiplayer or gameplay.
+
+To build the JAR locally with JDK 17 and Python 3: `python scripts/build-desktop.py`.
