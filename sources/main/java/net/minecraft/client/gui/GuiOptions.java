@@ -42,7 +42,7 @@ import net.minecraft.world.EnumDifficulty;
  */
 public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 	private static final GameSettings.Options[] field_146440_f = new GameSettings.Options[] {
-			GameSettings.Options.FOV };
+			GameSettings.Options.FOV, GameSettings.Options.REPORT_CRACKED_CLIENT };
 	private final GuiScreen field_146441_g;
 	private final GameSettings game_settings_1;
 	private GuiButton field_175357_i;

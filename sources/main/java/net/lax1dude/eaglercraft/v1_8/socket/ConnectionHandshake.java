@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 import net.lax1dude.eaglercraft.v1_8.ArrayUtils;
+import net.lax1dude.eaglercraft.v1_8.ClientIdentity;
 import net.lax1dude.eaglercraft.v1_8.EaglerInputStream;
 import net.lax1dude.eaglercraft.v1_8.EaglerOutputStream;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftUUID;
@@ -70,7 +71,8 @@ public class ConnectionHandshake {
 			d.writeShort(1); // supported game protocols count
 			d.writeShort(47); // client supports 1.8 protocol
 			
-			String clientBrand = EaglercraftVersion.projectForkName;
+			boolean reportCrackedClient = mc.gameSettings == null || mc.gameSettings.reportCrackedClient;
+			String clientBrand = ClientIdentity.getEaglerHandshakeBrand(reportCrackedClient);
 			d.writeByte(clientBrand.length());
 			d.writeBytes(clientBrand);
 			

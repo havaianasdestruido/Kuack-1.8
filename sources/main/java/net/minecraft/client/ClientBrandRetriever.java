@@ -1,5 +1,7 @@
 package net.minecraft.client;
 
+import net.lax1dude.eaglercraft.v1_8.ClientIdentity;
+
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
  * 
@@ -22,6 +24,8 @@ package net.minecraft.client;
  */
 public class ClientBrandRetriever {
 	public static String getClientModName() {
-		return "eagler";
+		Minecraft mc = Minecraft.getMinecraft();
+		boolean reportCrackedClient = mc == null || mc.gameSettings == null || mc.gameSettings.reportCrackedClient;
+		return ClientIdentity.getMinecraftBrand(reportCrackedClient);
 	}
 }

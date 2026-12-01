@@ -237,6 +237,9 @@ public class GameSettings {
 	 */
 	public float gamepadDeadzone = 0.15F;
 
+	/** Whether to use the original client brand strings (the default). */
+	public boolean reportCrackedClient = true;
+
 	public int voiceListenRadius = 16;
 	public float voiceListenVolume = 0.5f;
 	public float voiceSpeakVolume = 0.5f;
@@ -620,6 +623,10 @@ public class GameSettings {
 			this.gamepadLookInvert = !this.gamepadLookInvert;
 		}
 
+		if (parOptions == GameSettings.Options.REPORT_CRACKED_CLIENT) {
+			this.reportCrackedClient = !this.reportCrackedClient;
+		}
+
 		if (parOptions == GameSettings.Options.PERFORMANCE_PRESET) {
 			int nextPreset = this.performancePreset < 0 ? 0
 					: (this.performancePreset + parInt1) % PerformancePresets.PRESET_COUNT;
@@ -731,6 +738,8 @@ public class GameSettings {
 			return this.gamepadLookEnabled;
 		case GAMEPAD_LOOK_INVERT:
 			return this.gamepadLookInvert;
+		case REPORT_CRACKED_CLIENT:
+			return this.reportCrackedClient;
 		default:
 			return false;
 		}
@@ -1217,6 +1226,10 @@ public class GameSettings {
 						this.gamepadDeadzone = this.parseFloat(astring[1]);
 					}
 
+					if (astring[0].equals("reportCrackedClient") && (astring[1].equals("true") || astring[1].equals("false"))) {
+						this.reportCrackedClient = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("performancePreset") && astring.length >= 2) {
 						this.performancePreset = PerformancePresets.fromKey(astring[1]);
 						presetFound = true;
@@ -1370,6 +1383,7 @@ public class GameSettings {
 			printwriter.println("gamepadLookEnabled:" + this.gamepadLookEnabled);
 			printwriter.println("gamepadLookInvert:" + this.gamepadLookInvert);
 			printwriter.println("gamepadDeadzone:" + this.gamepadDeadzone);
+			printwriter.println("reportCrackedClient:" + this.reportCrackedClient);
 			printwriter.println("performancePreset:" + PerformancePresets.getKey(this.performancePreset));
 
 			for (KeyBinding keybinding : this.keyBindings) {
@@ -1515,7 +1529,8 @@ public class GameSettings {
 		GAMEPAD_LOOK("options.gamepad.look", false, true),
 		GAMEPAD_LOOK_INVERT("options.gamepad.lookInvert", false, true),
 		GAMEPAD_DEADZONE("options.gamepad.deadzone", true, false, 0.0F, 0.5F, 0.05F),
-		PERFORMANCE_PRESET("options.performancePreset", false, false);
+		PERFORMANCE_PRESET("options.performancePreset", false, false),
+		REPORT_CRACKED_CLIENT("options.reportCrackedClient", false, true);
 
 		private final boolean enumFloat;
 		private final boolean enumBoolean;

@@ -897,6 +897,7 @@ options.gamepad.preset.switch=Nintendo Switch Preset
 options.gamepad.look=Gamepad Look
 options.gamepad.lookInvert=Invert Gamepad Look
 options.gamepad.deadzone=Gamepad Deadzone
+options.reportCrackedClient=Report cracked client
 options.performancePreset=Performance Preset
 options.performancePresetsButton=Performance Presets...
 options.performancePresets.title=Performance Presets

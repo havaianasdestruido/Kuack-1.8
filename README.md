@@ -100,6 +100,12 @@ This is an ongoing renderer port, not the upstream Sodium mod or a claim of feat
 
 The browser client drives its render loop from the browser's `requestAnimationFrame` callback, so every frame is presented on a display refresh and the camera advances by an even amount while it is being turned. The loop used to fall back to a `setTimeout` timer whenever the VSync option was off, which produced frames faster than the display could show them and then presented them unevenly; that is what made the view appear to move in steps while walking and looking around. The measured refresh interval is also used to keep the **Max Framerate** limiter from sleeping on top of an already completed vsync wait, which would cost a whole frame every time it overshot. The **VSync** option now only controls whether that limiter waits at all in the browser, since a WebGL canvas cannot present faster than the display anyway. The desktop debug runtime still paces frames with the GL swap and behaves as before.
 
+## Client identity reporting
+
+The **Report cracked client** toggle in Options defaults to On and is saved with your settings. On reports `eagler` on `MC|Brand` and `Kuack` in the Eagler handshake. Off sends the vanilla `MC|Brand` value `vanilla` and the upstream EaglercraftX handshake name instead (the handshake version remains `u35`). Reconnect for both values to take effect.
+
+This changes self-reported brand strings only. It does not authenticate a paid Minecraft account, change the server's online/cracked mode, or hide the Eaglercraft WebSocket protocol and other identifying behavior. Servers may still detect or reject the client. Use at your own risk, respect server rules, and do not abuse this; servers may ban you for spoofing.
+
 ## Network latency
 
 The browser client does not have a socket I/O thread, so the game used to drain all network traffic once per game tick (20 Hz): packets could sit for up to 50 ms before being handled, which is what made singleplayer feel like it had measurable ping and lag even though the integrated server is an in-process worker. The render loop now also polls the integrated-server/LAN connection and decodes waiting packets on every frame, and the integrated server worker decodes local player packets on its own loop instead of at the next server tick, so inbound packets are handled within one frame of arrival. The player list ping shown in the tab list and the window title is updated every 5 seconds instead of every 30. See `perfbench/FINDINGS.md` #22 for the measured queueing analysis.
