@@ -205,6 +205,9 @@ public class GameSettings {
 	public boolean enableUpdateSvc = true;
 	public boolean enableFNAWSkins = true;
 	public boolean enableDynamicLights = false;
+	// These affect self-reported network brands only, not authentication.
+	public boolean spoofVanillaBrand = false;
+	public boolean spoofOfficialEaglerBrand = false;
 	/**+
 	 * Selected performance preset, one of PerformancePresets.PRESET_*.
 	 *
@@ -1197,6 +1200,14 @@ public class GameSettings {
 						this.enableDynamicLights = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("spoofVanillaBrand")) {
+						this.spoofVanillaBrand = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("spoofOfficialEaglerBrand")) {
+						this.spoofOfficialEaglerBrand = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("gamepadEnabled")) {
 						this.gamepadEnabled = astring[1].equals("true");
 					}
@@ -1365,6 +1376,8 @@ public class GameSettings {
 			printwriter.println("voicePTTKey:" + this.voicePTTKey);
 			printwriter.println("enableFNAWSkins:" + this.enableFNAWSkins);
 			printwriter.println("enableDynamicLights:" + this.enableDynamicLights);
+			printwriter.println("spoofVanillaBrand:" + this.spoofVanillaBrand);
+			printwriter.println("spoofOfficialEaglerBrand:" + this.spoofOfficialEaglerBrand);
 			printwriter.println("gamepadEnabled:" + this.gamepadEnabled);
 			printwriter.println("gamepadPreset:" + this.gamepadPreset);
 			printwriter.println("gamepadLookEnabled:" + this.gamepadLookEnabled);

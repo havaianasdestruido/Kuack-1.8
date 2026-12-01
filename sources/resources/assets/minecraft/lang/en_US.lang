@@ -3197,3 +3197,8 @@ item.banner.straight_cross.lightBlue=Light Blue Cross
 item.banner.straight_cross.magenta=Magenta Cross
 item.banner.straight_cross.orange=Orange Cross
 item.banner.straight_cross.white=White Cross
+
+options.networkIdentity=Network Identity...
+options.networkIdentity.vanilla=Vanilla game brand
+options.networkIdentity.eagler=Official Eagler brand
+options.networkIdentity.warning=These options only change self-reported brands on future connections. They do not authenticate your account or guarantee access. Servers and gateways can still identify this client. Use at your own risk; respect server rules or you may be banned.

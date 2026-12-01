@@ -23,8 +23,8 @@ everything that is **bold** is a prority.
     - [x] mesher scratch reuse: `BlockModelRenderer` no longer allocates per rendered block (−85% allocation, 1.05–1.07× on the AO path) — see `perfbench/FINDINGS.md` #21
   - [ ] particle physics: `EntityFX` runs the full entity collision path (`World.getCollidingBoundingBoxes`, 79-95 ns/call, ~0.76 ms/tick at 4,000 particles) — needs allocation reuse in collision code, tracked at the top of `perfbench/HOTSPOTS.md`
   - [ ] the AO property lookups in the mesher (`perfbench/HOTSPOTS.md` — a block-property LUT there was measured and rejected; the per-block allocations are now fixed)
-- [ ] toggle between reporting or not that the client is cracked (for some servers that rejects cracked users, use at your own risk, dont abuse this or you may get banned from some servers, dont be an asshole)
-- - [ ] _oficial client spoofing_
+- [ ] toggle between reporting or not that the client is cracked (the protocol has no cracked-status flag; brand spoofing does not provide account authentication)
+  - [x] _official client brand spoofing_ (optional self-reported Eagler and vanilla brands; see README for limitations and risks)
 - [x] auto-detect the system/browser language and use it as the default language instead of always `en_US` (an explicit or saved `lang:` option still overrides it, and unsupported languages fall back to `en_US`)
 
 ## stuff i may add later
