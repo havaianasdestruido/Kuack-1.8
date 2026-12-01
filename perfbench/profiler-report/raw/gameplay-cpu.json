@@ -1,0 +1,488 @@
+{
+ "totalSampledMs": 270338.362,
+ "top": [
+  {
+   "key": "getError @ :0",
+   "fn": "getError",
+   "url": "",
+   "line": 0,
+   "selfMs": 190606.98400000003,
+   "hits": 7
+  },
+  {
+   "key": "$rt_arraycls @ classes.js:10",
+   "fn": "$rt_arraycls",
+   "url": "classes.js",
+   "line": 10,
+   "selfMs": 13635.333999999997,
+   "hits": 1070
+  },
+  {
+   "key": "(program) @ :0",
+   "fn": "(program)",
+   "url": "",
+   "line": 0,
+   "selfMs": 12455.818,
+   "hits": 1
+  },
+  {
+   "key": "(garbage collector) @ :0",
+   "fn": "(garbage collector)",
+   "url": "",
+   "line": 0,
+   "selfMs": 2975.709,
+   "hits": 1
+  },
+  {
+   "key": "AMz @ classes.js:3947",
+   "fn": "AMz",
+   "url": "classes.js",
+   "line": 3947,
+   "selfMs": 2246.637000000001,
+   "hits": 306
+  },
+  {
+   "key": "Vc @ classes.js:3740",
+   "fn": "Vc",
+   "url": "classes.js",
+   "line": 3740,
+   "selfMs": 1739.4190000000006,
+   "hits": 373
+  },
+  {
+   "key": "Ie @ classes.js:3837",
+   "fn": "Ie",
+   "url": "classes.js",
+   "line": 3837,
+   "selfMs": 1471.2670000000026,
+   "hits": 726
+  },
+  {
+   "key": "(idle) @ :0",
+   "fn": "(idle)",
+   "url": "",
+   "line": 0,
+   "selfMs": 1425.104,
+   "hits": 1
+  },
+  {
+   "key": "(anonymous) @ classes.js:30",
+   "fn": "(anonymous)",
+   "url": "classes.js",
+   "line": 30,
+   "selfMs": 1326.890999999998,
+   "hits": 573
+  },
+  {
+   "key": "Long_lo @ classes.js:43",
+   "fn": "Long_lo",
+   "url": "classes.js",
+   "line": 43,
+   "selfMs": 1148.6740000000004,
+   "hits": 206
+  },
+  {
+   "key": "$rt_exception @ classes.js:14",
+   "fn": "$rt_exception",
+   "url": "classes.js",
+   "line": 14,
+   "selfMs": 1073.196,
+   "hits": 19
+  },
+  {
+   "key": "Hl @ classes.js:3679",
+   "fn": "Hl",
+   "url": "classes.js",
+   "line": 3679,
+   "selfMs": 1022.5540000000002,
+   "hits": 479
+  },
+  {
+   "key": "Bk @ classes.js:3676",
+   "fn": "Bk",
+   "url": "classes.js",
+   "line": 3676,
+   "selfMs": 978.9749999999997,
+   "hits": 635
+  },
+  {
+   "key": "I @ classes.js:6778",
+   "fn": "I",
+   "url": "classes.js",
+   "line": 6778,
+   "selfMs": 961.8170000000001,
+   "hits": 38
+  },
+  {
+   "key": "Long_create @ classes.js:42",
+   "fn": "Long_create",
+   "url": "classes.js",
+   "line": 42,
+   "selfMs": 922.3019999999991,
+   "hits": 126
+  },
+  {
+   "key": "CG1 @ classes.js:32419",
+   "fn": "CG1",
+   "url": "classes.js",
+   "line": 32419,
+   "selfMs": 883.432,
+   "hits": 248
+  },
+  {
+   "key": "Long_hi @ classes.js:43",
+   "fn": "Long_hi",
+   "url": "classes.js",
+   "line": 43,
+   "selfMs": 867.6590000000003,
+   "hits": 283
+  },
+  {
+   "key": "(anonymous) @ classes.js:26",
+   "fn": "(anonymous)",
+   "url": "classes.js",
+   "line": 26,
+   "selfMs": 809.4059999999998,
+   "hits": 26
+  },
+  {
+   "key": "A.AMv @ classes.js:43116",
+   "fn": "A.AMv",
+   "url": "classes.js",
+   "line": 43116,
+   "selfMs": 768.4830000000006,
+   "hits": 265
+  },
+  {
+   "key": "CBJ @ classes.js:36025",
+   "fn": "CBJ",
+   "url": "classes.js",
+   "line": 36025,
+   "selfMs": 761.0350000000001,
+   "hits": 8
+  },
+  {
+   "key": "Long_shr @ classes.js:45508",
+   "fn": "Long_shr",
+   "url": "classes.js",
+   "line": 45508,
+   "selfMs": 718.975,
+   "hits": 14
+  },
+  {
+   "key": "now @ :0",
+   "fn": "now",
+   "url": "",
+   "line": 0,
+   "selfMs": 676.9819999999992,
+   "hits": 517
+  },
+  {
+   "key": "Dz5 @ classes.js:6031",
+   "fn": "Dz5",
+   "url": "classes.js",
+   "line": 6031,
+   "selfMs": 615.3149999999999,
+   "hits": 241
+  },
+  {
+   "key": "Dsf @ classes.js:6033",
+   "fn": "Dsf",
+   "url": "classes.js",
+   "line": 6033,
+   "selfMs": 595.6199999999997,
+   "hits": 233
+  },
+  {
+   "key": "A.Ij @ classes.js:26622",
+   "fn": "A.Ij",
+   "url": "classes.js",
+   "line": 26622,
+   "selfMs": 527.424,
+   "hits": 7
+  },
+  {
+   "key": "AZy @ classes.js:3829",
+   "fn": "AZy",
+   "url": "classes.js",
+   "line": 3829,
+   "selfMs": 469.75900000000024,
+   "hits": 239
+  },
+  {
+   "key": "A.Bal @ classes.js:22866",
+   "fn": "A.Bal",
+   "url": "classes.js",
+   "line": 22866,
+   "selfMs": 468.99600000000004,
+   "hits": 47
+  },
+  {
+   "key": "A.GB @ classes.js:23151",
+   "fn": "A.GB",
+   "url": "classes.js",
+   "line": 23151,
+   "selfMs": 443.826,
+   "hits": 8
+  },
+  {
+   "key": "bindVertexArray @ :0",
+   "fn": "bindVertexArray",
+   "url": "",
+   "line": 0,
+   "selfMs": 424.38800000000003,
+   "hits": 59
+  },
+  {
+   "key": "A.AMG @ classes.js:5186",
+   "fn": "A.AMG",
+   "url": "classes.js",
+   "line": 5186,
+   "selfMs": 412.97499999999985,
+   "hits": 428
+  },
+  {
+   "key": "uniform4f @ :0",
+   "fn": "uniform4f",
+   "url": "",
+   "line": 0,
+   "selfMs": 411.09799999999996,
+   "hits": 13
+  },
+  {
+   "key": "bufferSubData @ :0",
+   "fn": "bufferSubData",
+   "url": "",
+   "line": 0,
+   "selfMs": 394.143,
+   "hits": 50
+  },
+  {
+   "key": "A.AI$ @ classes.js:22878",
+   "fn": "A.AI$",
+   "url": "classes.js",
+   "line": 22878,
+   "selfMs": 384.37299999999993,
+   "hits": 211
+  },
+  {
+   "key": "BSO @ classes.js:7365",
+   "fn": "BSO",
+   "url": "classes.js",
+   "line": 7365,
+   "selfMs": 372.91800000000006,
+   "hits": 29
+  },
+  {
+   "key": "Cil @ classes.js:6938",
+   "fn": "Cil",
+   "url": "classes.js",
+   "line": 6938,
+   "selfMs": 369.86,
+   "hits": 11
+  },
+  {
+   "key": "Long_shl @ classes.js:45508",
+   "fn": "Long_shl",
+   "url": "classes.js",
+   "line": 45508,
+   "selfMs": 365.2769999999998,
+   "hits": 196
+  },
+  {
+   "key": "requestAnimationFrame @ :0",
+   "fn": "requestAnimationFrame",
+   "url": "",
+   "line": 0,
+   "selfMs": 364.542,
+   "hits": 6
+  },
+  {
+   "key": "R @ classes.js:3763",
+   "fn": "R",
+   "url": "classes.js",
+   "line": 3763,
+   "selfMs": 331.28399999999993,
+   "hits": 182
+  },
+  {
+   "key": "A.A3p @ classes.js:42650",
+   "fn": "A.A3p",
+   "url": "classes.js",
+   "line": 42650,
+   "selfMs": 323.169,
+   "hits": 35
+  },
+  {
+   "key": "DqR @ classes.js:28329",
+   "fn": "DqR",
+   "url": "classes.js",
+   "line": 28329,
+   "selfMs": 321.874,
+   "hits": 6
+  },
+  {
+   "key": "Long_fromInt @ classes.js:43",
+   "fn": "Long_fromInt",
+   "url": "classes.js",
+   "line": 43,
+   "selfMs": 321.16799999999995,
+   "hits": 14
+  },
+  {
+   "key": "Long_shru @ classes.js:45509",
+   "fn": "Long_shru",
+   "url": "classes.js",
+   "line": 45509,
+   "selfMs": 307.82500000000005,
+   "hits": 16
+  },
+  {
+   "key": "B8p @ classes.js:4942",
+   "fn": "B8p",
+   "url": "classes.js",
+   "line": 4942,
+   "selfMs": 305.29600000000005,
+   "hits": 7
+  },
+  {
+   "key": "uniformMatrix4fv @ :0",
+   "fn": "uniformMatrix4fv",
+   "url": "",
+   "line": 0,
+   "selfMs": 304.58000000000015,
+   "hits": 38
+  },
+  {
+   "key": "DRc @ classes.js:24212",
+   "fn": "DRc",
+   "url": "classes.js",
+   "line": 24212,
+   "selfMs": 294.986,
+   "hits": 6
+  },
+  {
+   "key": "CKH @ classes.js:4861",
+   "fn": "CKH",
+   "url": "classes.js",
+   "line": 4861,
+   "selfMs": 287.89700000000005,
+   "hits": 5
+  },
+  {
+   "key": "Du5 @ classes.js:24227",
+   "fn": "Du5",
+   "url": "classes.js",
+   "line": 24227,
+   "selfMs": 278.976,
+   "hits": 4
+  },
+  {
+   "key": "bindFramebuffer @ :0",
+   "fn": "bindFramebuffer",
+   "url": "",
+   "line": 0,
+   "selfMs": 273.90899999999993,
+   "hits": 22
+  },
+  {
+   "key": "Long_fromNumber @ classes.js:43",
+   "fn": "Long_fromNumber",
+   "url": "classes.js",
+   "line": 43,
+   "selfMs": 271.53000000000026,
+   "hits": 288
+  },
+  {
+   "key": "C9X @ classes.js:19139",
+   "fn": "C9X",
+   "url": "classes.js",
+   "line": 19139,
+   "selfMs": 266.523,
+   "hits": 16
+  },
+  {
+   "key": "ZV @ classes.js:19064",
+   "fn": "ZV",
+   "url": "classes.js",
+   "line": 19064,
+   "selfMs": 250.91800000000012,
+   "hits": 147
+  },
+  {
+   "key": "DON @ classes.js:21718",
+   "fn": "DON",
+   "url": "classes.js",
+   "line": 21718,
+   "selfMs": 244.31899999999987,
+   "hits": 148
+  },
+  {
+   "key": "drawElements @ :0",
+   "fn": "drawElements",
+   "url": "",
+   "line": 0,
+   "selfMs": 243.91299999999998,
+   "hits": 35
+  },
+  {
+   "key": "DT_ @ classes.js:24229",
+   "fn": "DT_",
+   "url": "classes.js",
+   "line": 24229,
+   "selfMs": 233.803,
+   "hits": 5
+  },
+  {
+   "key": "D4b @ classes.js:22877",
+   "fn": "D4b",
+   "url": "classes.js",
+   "line": 22877,
+   "selfMs": 225.56799999999998,
+   "hits": 134
+  },
+  {
+   "key": "Long_mul @ classes.js:45507",
+   "fn": "Long_mul",
+   "url": "classes.js",
+   "line": 45507,
+   "selfMs": 218.209,
+   "hits": 14
+  },
+  {
+   "key": "drawArrays @ :0",
+   "fn": "drawArrays",
+   "url": "",
+   "line": 0,
+   "selfMs": 216.613,
+   "hits": 6
+  },
+  {
+   "key": "bindTexture @ :0",
+   "fn": "bindTexture",
+   "url": "",
+   "line": 0,
+   "selfMs": 213.50300000000004,
+   "hits": 38
+  },
+  {
+   "key": "uniform1f @ :0",
+   "fn": "uniform1f",
+   "url": "",
+   "line": 0,
+   "selfMs": 212.247,
+   "hits": 8
+  },
+  {
+   "key": "CcM @ classes.js:5191",
+   "fn": "CcM",
+   "url": "classes.js",
+   "line": 5191,
+   "selfMs": 204.01299999999995,
+   "hits": 141
+  }
+ ],
+ "distinctFrames": 1556,
+ "startTime": 2019058097,
+ "endTime": 2289396676
+}

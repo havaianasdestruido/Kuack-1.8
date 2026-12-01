@@ -1,0 +1,21 @@
+{
+ "procs": [
+  {
+   "pid": 4716,
+   "Rss": 1299.1,
+   "Pss": 1295.7,
+   "Shared_Clean": 3,
+   "Private_Clean": 134.3,
+   "Private_Dirty": 1159.2,
+   "Anonymous": 1159.2,
+   "Swap": 0,
+   "kind": "browser",
+   "cmd": "/tmp/chromium --allow-pre-commit-input --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-"
+  }
+ ],
+ "total": {
+  "Rss": 1299.1,
+  "Pss": 1295.7,
+  "Swap": 0
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "what": "Headless Chromium (same @sparticuz build + SwiftShader flags), one blank page with an empty 1280x720 WebGL2 canvas, no game. Sum of RSS of the browser process tree measured from /proc/<pid>/smaps_rollup of the puppeteer child.",
+ "total_mib": 163.9,
+ "note": "Used as the browser baseline when attributing the 1299 MiB game session RSS. Measured, not estimated."
+}

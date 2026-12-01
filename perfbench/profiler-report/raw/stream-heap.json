@@ -1,0 +1,348 @@
+{
+ "totalMiB": 6.268947601318359,
+ "top": [
+  {
+   "key": "ji_PrintStream_write0 @ classes.js:119233",
+   "fn": "ji_PrintStream_write0",
+   "selfMiB": 1.8443107604980469,
+   "samples": 0
+  },
+  {
+   "key": "$rt_ustr @ classes.js:906",
+   "fn": "$rt_ustr",
+   "selfMiB": 0.4376411437988281,
+   "samples": 0
+  },
+  {
+   "key": "fn @ classes.js:114087",
+   "fn": "fn",
+   "selfMiB": 0.4242973327636719,
+   "samples": 0
+  },
+  {
+   "key": "$rt_suspending @ classes.js:1351431",
+   "fn": "$rt_suspending",
+   "selfMiB": 0.26210784912109375,
+   "samples": 0
+  },
+  {
+   "key": "cgcc_Lists_newArrayList @ classes.js:192871",
+   "fn": "cgcc_Lists_newArrayList",
+   "selfMiB": 0.21923446655273438,
+   "samples": 0
+  },
+  {
+   "key": "nmu_Vec3i @ classes.js:559934",
+   "fn": "nmu_Vec3i",
+   "selfMiB": 0.19141387939453125,
+   "samples": 0
+  },
+  {
+   "key": "ju_HashMap__init_2 @ classes.js:167900",
+   "fn": "ju_HashMap__init_2",
+   "selfMiB": 0.18775177001953125,
+   "samples": 0
+  },
+  {
+   "key": "jl_String__init_3 @ classes.js:116259",
+   "fn": "jl_String__init_3",
+   "selfMiB": 0.16861724853515625,
+   "samples": 0
+  },
+  {
+   "key": "nlev_EaglercraftRandom_nextInt @ classes.js:208776",
+   "fn": "nlev_EaglercraftRandom_nextInt",
+   "selfMiB": 0.13741302490234375,
+   "samples": 0
+  },
+  {
+   "key": "$rt_createCharArray @ classes.js:106",
+   "fn": "$rt_createCharArray",
+   "selfMiB": 0.132476806640625,
+   "samples": 0
+  },
+  {
+   "key": "$rt_createArray @ classes.js:67",
+   "fn": "$rt_createArray",
+   "selfMiB": 0.12966156005859375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmw_ChunkCache_getLightForExt @ classes.js:1299492",
+   "fn": "$java.nmw_ChunkCache_getLightForExt",
+   "selfMiB": 0.1002197265625,
+   "samples": 0
+  },
+  {
+   "key": "subarray @ :0",
+   "fn": "subarray",
+   "selfMiB": 0.09711456298828125,
+   "samples": 0
+  },
+  {
+   "key": "nmu_BlockPos_offset0 @ classes.js:561102",
+   "fn": "nmu_BlockPos_offset0",
+   "selfMiB": 0.095245361328125,
+   "samples": 0
+  },
+  {
+   "key": "$java.ju_IdentityHashMap__init_ @ classes.js:477433",
+   "fn": "$java.ju_IdentityHashMap__init_",
+   "selfMiB": 0.09391021728515625,
+   "samples": 0
+  },
+  {
+   "key": "$rt_createIntArray @ classes.js:130",
+   "fn": "$rt_createIntArray",
+   "selfMiB": 0.09387969970703125,
+   "samples": 0
+  },
+  {
+   "key": "cgcc_Sets_newIdentityHashSet @ classes.js:373223",
+   "fn": "cgcc_Sets_newIdentityHashSet",
+   "selfMiB": 0.0937957763671875,
+   "samples": 0
+  },
+  {
+   "key": "(anonymous) @ classes.js:115846",
+   "fn": "(anonymous)",
+   "selfMiB": 0.06897735595703125,
+   "samples": 0
+  },
+  {
+   "key": "nmp_Profiler_endSection @ classes.js:192244",
+   "fn": "nmp_Profiler_endSection",
+   "selfMiB": 0.06618881225585938,
+   "samples": 0
+  },
+  {
+   "key": "ju_ArrayList__init_3 @ classes.js:194380",
+   "fn": "ju_ArrayList__init_3",
+   "selfMiB": 0.06275177001953125,
+   "samples": 0
+  },
+  {
+   "key": "Int32Array @ :0",
+   "fn": "Int32Array",
+   "selfMiB": 0.06259918212890625,
+   "samples": 0
+  },
+  {
+   "key": "ju_LinkedHashMap_putImpl @ classes.js:411219",
+   "fn": "ju_LinkedHashMap_putImpl",
+   "selfMiB": 0.062591552734375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcr_RenderGlobal_setupTerrain @ classes.js:714689",
+   "fn": "$java.nmcr_RenderGlobal_setupTerrain",
+   "selfMiB": 0.06253433227539062,
+   "samples": 0
+  },
+  {
+   "key": "jl_String__init_4 @ classes.js:116287",
+   "fn": "jl_String__init_4",
+   "selfMiB": 0.06253433227539062,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcrc_RenderChunk_setPosition @ classes.js:663386",
+   "fn": "$java.nmcrc_RenderChunk_setPosition",
+   "selfMiB": 0.0625152587890625,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcr_RenderGlobal_func_181562_a @ classes.js:715658",
+   "fn": "$java.nmcr_RenderGlobal_func_181562_a",
+   "selfMiB": 0.06250762939453125,
+   "samples": 0
+  },
+  {
+   "key": "var$1.onmessage @ classes.js:432638",
+   "fn": "var$1.onmessage",
+   "selfMiB": 0.0355224609375,
+   "samples": 0
+  },
+  {
+   "key": "nme_Entity_getBrightnessForRender @ classes.js:234786",
+   "fn": "nme_Entity_getBrightnessForRender",
+   "selfMiB": 0.03424072265625,
+   "samples": 0
+  },
+  {
+   "key": "get length @ :0",
+   "fn": "get length",
+   "selfMiB": 0.03414154052734375,
+   "samples": 0
+  },
+  {
+   "key": "nmp_Profiler_endStartSection @ classes.js:192649",
+   "fn": "nmp_Profiler_endStartSection",
+   "selfMiB": 0.0333251953125,
+   "samples": 0
+  },
+  {
+   "key": "nmb_Block_isOpaqueCube @ classes.js:213099",
+   "fn": "nmb_Block_isOpaqueCube",
+   "selfMiB": 0.0329437255859375,
+   "samples": 0
+  },
+  {
+   "key": "ju_HashSet_iterator @ classes.js:201124",
+   "fn": "ju_HashSet_iterator",
+   "selfMiB": 0.03214263916015625,
+   "samples": 0
+  },
+  {
+   "key": "nlevo_GlStateManager_pushMatrix @ classes.js:206690",
+   "fn": "nlevo_GlStateManager_pushMatrix",
+   "selfMiB": 0.0318603515625,
+   "samples": 0
+  },
+  {
+   "key": "nmu_IntegerCache_func_181756_a @ classes.js:1149355",
+   "fn": "nmu_IntegerCache_func_181756_a",
+   "selfMiB": 0.0316162109375,
+   "samples": 0
+  },
+  {
+   "key": "nme_DataWatcher_addObject @ classes.js:1057359",
+   "fn": "nme_DataWatcher_addObject",
+   "selfMiB": 0.031585693359375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcp_EntitySmokeFX__init_ @ classes.js:1192325",
+   "fn": "$java.nmcp_EntitySmokeFX__init_",
+   "selfMiB": 0.0315399169921875,
+   "samples": 0
+  },
+  {
+   "key": "jl_AbstractStringBuilder_insert @ classes.js:117811",
+   "fn": "jl_AbstractStringBuilder_insert",
+   "selfMiB": 0.031494140625,
+   "samples": 0
+  },
+  {
+   "key": "(anonymous) @ classes.js:570",
+   "fn": "(anonymous)",
+   "selfMiB": 0.031475067138671875,
+   "samples": 0
+  },
+  {
+   "key": "nmem_EntityZombie_getEyeHeight @ classes.js:455490",
+   "fn": "nmem_EntityZombie_getEyeHeight",
+   "selfMiB": 0.03147125244140625,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmep_EntitySquid_isInWater @ classes.js:490846",
+   "fn": "$java.nmep_EntitySquid_isInWater",
+   "selfMiB": 0.03145599365234375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmn_PacketBuffer_readShort @ classes.js:471303",
+   "fn": "$java.nmn_PacketBuffer_readShort",
+   "selfMiB": 0.03131103515625,
+   "samples": 0
+  },
+  {
+   "key": "(anonymous) @ classes.js:575",
+   "fn": "(anonymous)",
+   "selfMiB": 0.03131103515625,
+   "samples": 0
+  },
+  {
+   "key": "nlevo_FixedFunctionPipeline_update @ classes.js:762862",
+   "fn": "nlevo_FixedFunctionPipeline_update",
+   "selfMiB": 0.03131103515625,
+   "samples": 0
+  },
+  {
+   "key": "ju_HashMap__init_0 @ classes.js:167884",
+   "fn": "ju_HashMap__init_0",
+   "selfMiB": 0.03130340576171875,
+   "samples": 0
+  },
+  {
+   "key": "$rt_createBooleanArray @ classes.js:138",
+   "fn": "$rt_createBooleanArray",
+   "selfMiB": 0.031299591064453125,
+   "samples": 0
+  },
+  {
+   "key": "nmeaa_ServersideAttributeMap_registerAttribute @ classes.js:1196855",
+   "fn": "nmeaa_ServersideAttributeMap_registerAttribute",
+   "selfMiB": 0.031291961669921875,
+   "samples": 0
+  },
+  {
+   "key": "nmwc_Chunk__init_ @ classes.js:999677",
+   "fn": "nmwc_Chunk__init_",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "$rt_createByteArray @ classes.js:114",
+   "fn": "$rt_createByteArray",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "nme_EntityLivingBase_onEntityUpdate @ classes.js:239955",
+   "fn": "nme_EntityLivingBase_onEntityUpdate",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "nlevo_GlStateManager_bindTexture @ classes.js:206329",
+   "fn": "nlevo_GlStateManager_bindTexture",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "nme_EntityLivingBase_onLivingUpdate @ classes.js:245849",
+   "fn": "nme_EntityLivingBase_onLivingUpdate",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "nmcrc_SetVisibility__init_ @ classes.js:1118915",
+   "fn": "nmcrc_SetVisibility__init_",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcr_ViewFrustum_updateChunkPositions @ classes.js:1010745",
+   "fn": "$java.nmcr_ViewFrustum_updateChunkPositions",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "nlevi_PlatformOpenGL__wglGenVertexArrays @ classes.js:177693",
+   "fn": "nlevi_PlatformOpenGL__wglGenVertexArrays",
+   "selfMiB": 0.0312652587890625,
+   "samples": 0
+  },
+  {
+   "key": "cgcc_Maps_newHashMap @ classes.js:209097",
+   "fn": "cgcc_Maps_newHashMap",
+   "selfMiB": 0.0312652587890625,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmnpc_C0BPacketEntityAction__init_1 @ classes.js:598477",
+   "fn": "$java.nmnpc_C0BPacketEntityAction__init_1",
+   "selfMiB": 0.031261444091796875,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcp_EntitySplashFX$Factory_getEntityFX @ classes.js:849010",
+   "fn": "$java.nmcp_EntitySplashFX$Factory_getEntityFX",
+   "selfMiB": 0.03125762939453125,
+   "samples": 0
+  }
+ ],
+ "distinct": 57
+}

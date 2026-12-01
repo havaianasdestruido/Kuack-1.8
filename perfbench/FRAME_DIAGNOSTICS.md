@@ -32,6 +32,14 @@ These timers measure CPU-side work submitted by the renderer. WebGL work is asyn
 
 This is opt-in production diagnostic instrumentation, not a substitute for a dedicated sampling profiler. It does not capture arbitrary statements or every method with no existing profiler scope; those need an explicit scope added around the code being investigated.
 
+## Measured breakdown
+
+A full CPU / RAM / frame-time breakdown taken with this profiler from a real client session
+(menus, world creation, mining, chunk streaming) is in
+[`profiler-report/REPORT.md`](profiler-report/REPORT.md). It includes the reduction scripts
+(`profiler-report/analyse.py`), the raw captures (`profiler-report/raw/`) and the exact runtime
+setup (`profiler-report/REFERENCE.md`), including the caveat that the capture machine has no GPU.
+
 ## Remaining gaps
 
 This is not yet the complete `kuackProfiler` API: snapshot, top, reset, setInterval and setThreshold are not implemented. It does not yet report per-element timings, network bytes, worker timing, GL counters or GPU timer queries, long tasks, allocation rates, or frame threshold warnings. The interval is a frame count, not seconds. Java heap memory is not available: the TeaVM runtime memory methods return constants. No browser benchmark or overhead measurement is provided by this document.
