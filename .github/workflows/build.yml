@@ -112,8 +112,8 @@ jobs:
               productionFavicon: $favicon,
               generateOfflineDownload: true,
               offlineDownloadTemplate: $offline,
-              minifying: false,
-              writeSourceMap: true,
+              minifying: true,
+              writeSourceMap: false,
               keepTemporaryFiles: false
             }' > "$RUNNER_TEMP/eagler-build-config.json"
 
@@ -175,7 +175,7 @@ jobs:
     name: Publish HTML files to release
     # Publish successful branch pushes as prereleases, and v* tags as releases.
     # Pull requests and manual builds only upload Actions artifacts.
-    if: false
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     concurrency:
