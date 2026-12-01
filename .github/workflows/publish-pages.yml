@@ -44,7 +44,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.run_id != '')
     steps:
       - name: Download web build from the triggering run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: eaglercraft-web
           path: site
@@ -58,10 +58,42 @@ jobs:
           touch site/.nojekyll
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        id: upload-pages-artifact
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
+          # upload-pages-artifact@v4+ drops dotfiles by default; .nojekyll is
+          # created above on purpose and must survive into the deployment.
+          include-hidden-files: true
+
+      # deploy-pages resolves the "github-pages" artifact through the artifacts
+      # API. The artifact can take a few seconds to show up there, which used to
+      # surface as a spurious failure:
+      #   No artifacts named "github-pages" were found for this workflow run.
+      # Poll the API first so the deploy step never races the upload.
+      - name: Wait for the Pages artifact to become available
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 120))
+          while :; do
+            if gh api \
+                "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=github-pages&per_page=100" \
+                --jq '[.artifacts[] | select(.expired == false)] | length' \
+                | grep -qE '^[1-9][0-9]*$'; then
+              echo "github-pages artifact is available"
+              exit 0
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error::The github-pages artifact never became visible to the artifacts API"
+              exit 1
+            fi
+            echo "github-pages artifact not visible yet, retrying in 3s"
+            sleep 3
+          done
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
