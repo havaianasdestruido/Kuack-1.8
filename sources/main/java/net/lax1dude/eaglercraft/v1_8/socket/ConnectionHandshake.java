@@ -70,11 +70,15 @@ public class ConnectionHandshake {
 			d.writeShort(1); // supported game protocols count
 			d.writeShort(47); // client supports 1.8 protocol
 			
-			String clientBrand = EaglercraftVersion.projectForkName;
+			boolean spoofOfficial = mc.gameSettings.spoofOfficialClient;
+			String clientBrand = spoofOfficial ? EaglercraftVersion.projectOriginName : EaglercraftVersion.projectForkName;
 			d.writeByte(clientBrand.length());
 			d.writeBytes(clientBrand);
 			
 			String clientVers = EaglercraftVersion.projectOriginVersion;
+			if (mc.gameSettings.reportCrackedStatus) {
+				clientVers += " (cracked)";
+			}
 			d.writeByte(clientVers.length());
 			d.writeBytes(clientVers);
 			

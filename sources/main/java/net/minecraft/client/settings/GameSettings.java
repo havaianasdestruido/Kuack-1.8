@@ -203,6 +203,10 @@ public class GameSettings {
 	public boolean shadersAODisable = false;
 	public EaglerDeferredConfig deferredShaderConf = new EaglerDeferredConfig();
 	public boolean enableUpdateSvc = true;
+	/** Whether the Eagler handshake identifies this client as a cracked/offline client. */
+	public boolean reportCrackedStatus = true;
+	/** Whether to advertise the upstream EaglercraftX brand instead of this fork's identity. */
+	public boolean spoofOfficialClient = false;
 	public boolean enableFNAWSkins = true;
 	public boolean enableDynamicLights = false;
 	/**+
@@ -1161,6 +1165,14 @@ public class GameSettings {
 						this.enableUpdateSvc = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("reportCrackedStatus")) {
+						this.reportCrackedStatus = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("spoofOfficialClient")) {
+						this.spoofOfficialClient = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("voiceListenRadius")) {
 						voiceListenRadius = Integer.parseInt(astring[1]);
 					}
@@ -1359,6 +1371,8 @@ public class GameSettings {
 			printwriter.println("fxaa:" + this.fxaa);
 			printwriter.println("shaders:" + this.shaders);
 			printwriter.println("enableUpdateSvc:" + this.enableUpdateSvc);
+			printwriter.println("reportCrackedStatus:" + this.reportCrackedStatus);
+			printwriter.println("spoofOfficialClient:" + this.spoofOfficialClient);
 			printwriter.println("voiceListenRadius:" + this.voiceListenRadius);
 			printwriter.println("voiceListenVolume:" + this.voiceListenVolume);
 			printwriter.println("voiceSpeakVolume:" + this.voiceSpeakVolume);
