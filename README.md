@@ -352,3 +352,17 @@ The desktop backend is experimental: the CI checks compilation and embedded runt
 extraction, but does not exercise rendering, audio, multiplayer or gameplay.
 
 To build the JAR locally with JDK 17 and Python 3: `python scripts/build-desktop.py`.
+
+### Network identity
+
+Options → Network Identity contains two independent, **off by default** settings:
+Vanilla game brand changes the outgoing remote-server `MC|Brand` payload from
+`eagler` to `vanilla`; Official Eagler brand changes the Eagler WebSocket
+handshake brand from `Kuack` to `EaglercraftX` (the origin version is unchanged).
+Changes apply on the next connection. The vanilla setting does not change
+singleplayer, LAN connections, or the debug display. These are self-reported strings, not a
+cracked-status flag: there is no such client flag in this handshake. They do
+not provide a Microsoft/Mojang account, bypass server authentication, make the
+client an official Minecraft client, or guarantee access. Gateways can replace
+or inspect brands and can still identify Eagler connections. Use at your own
+risk, respect server rules, and do not abuse these options; servers may ban you.

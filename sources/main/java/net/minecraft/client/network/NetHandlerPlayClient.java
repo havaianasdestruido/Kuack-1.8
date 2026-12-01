@@ -311,7 +311,9 @@ public class NetHandlerPlayClient implements INetHandlerPlayClient {
 		this.gameController.playerController.setGameType(packetIn.getGameType());
 		this.gameController.gameSettings.sendSettingsToServer();
 		this.netManager.sendPacket(new C17PacketCustomPayload("MC|Brand",
-				(new PacketBuffer(Unpooled.buffer())).writeString(ClientBrandRetriever.getClientModName())));
+				(new PacketBuffer(Unpooled.buffer())).writeString(
+						!this.netManager.isLocalChannel() && this.gameController.gameSettings.spoofVanillaBrand
+								? "vanilla" : ClientBrandRetriever.getClientModName())));
 		if (VoiceClientController.isClientSupported()) {
 			VoiceClientController.initializeVoiceClient((pkt) -> this.netManager
 					.sendPacket(new C17PacketCustomPayload(VoiceClientController.SIGNAL_CHANNEL, pkt)));
