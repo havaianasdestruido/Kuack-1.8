@@ -1,0 +1,306 @@
+{
+ "totalMiB": 6.10601806640625,
+ "top": [
+  {
+   "key": "(anonymous) @ classes.js:457",
+   "fn": "(anonymous)",
+   "selfMiB": 1.8443336486816406,
+   "samples": 0
+  },
+  {
+   "key": "$rt_ustr @ classes.js:906",
+   "fn": "$rt_ustr",
+   "selfMiB": 1.0940933227539062,
+   "samples": 0
+  },
+  {
+   "key": "$rt_suspending @ classes.js:1351431",
+   "fn": "$rt_suspending",
+   "selfMiB": 0.6890830993652344,
+   "samples": 0
+  },
+  {
+   "key": "fn @ classes.js:114087",
+   "fn": "fn",
+   "selfMiB": 0.20177078247070312,
+   "samples": 0
+  },
+  {
+   "key": "jl_AbstractStringBuilder_toString @ classes.js:118406",
+   "fn": "jl_AbstractStringBuilder_toString",
+   "selfMiB": 0.16098785400390625,
+   "samples": 0
+  },
+  {
+   "key": "Int8Array @ :0",
+   "fn": "Int8Array",
+   "selfMiB": 0.15652084350585938,
+   "samples": 0
+  },
+  {
+   "key": "subarray @ :0",
+   "fn": "subarray",
+   "selfMiB": 0.13045501708984375,
+   "samples": 0
+  },
+  {
+   "key": "nmbp_PropertyHelper_equals @ classes.js:461175",
+   "fn": "nmbp_PropertyHelper_equals",
+   "selfMiB": 0.091766357421875,
+   "samples": 0
+  },
+  {
+   "key": "nmb_Block_addCollisionBoxesToList @ classes.js:213054",
+   "fn": "nmb_Block_addCollisionBoxesToList",
+   "selfMiB": 0.071319580078125,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmu_BlockPos$2$1_computeNext @ classes.js:1129314",
+   "fn": "$java.nmu_BlockPos$2$1_computeNext",
+   "selfMiB": 0.07040786743164062,
+   "samples": 0
+  },
+  {
+   "key": "$java.ju_BitSet_set1 @ classes.js:572393",
+   "fn": "$java.ju_BitSet_set1",
+   "selfMiB": 0.06766891479492188,
+   "samples": 0
+  },
+  {
+   "key": "(anonymous) @ classes.js:580",
+   "fn": "(anonymous)",
+   "selfMiB": 0.06590652465820312,
+   "samples": 0
+  },
+  {
+   "key": "(anonymous) @ classes.js:565",
+   "fn": "(anonymous)",
+   "selfMiB": 0.06287765502929688,
+   "samples": 0
+  },
+  {
+   "key": "ju_ArrayList__init_3 @ classes.js:194380",
+   "fn": "ju_ArrayList__init_3",
+   "selfMiB": 0.06275177001953125,
+   "samples": 0
+  },
+  {
+   "key": "cgcc_Lists_newArrayList @ classes.js:192871",
+   "fn": "cgcc_Lists_newArrayList",
+   "selfMiB": 0.06268692016601562,
+   "samples": 0
+  },
+  {
+   "key": "nmcrc_CompiledChunk__init_ @ classes.js:1107972",
+   "fn": "nmcrc_CompiledChunk__init_",
+   "selfMiB": 0.06256103515625,
+   "samples": 0
+  },
+  {
+   "key": "ju_EnumSet_noneOf @ classes.js:602955",
+   "fn": "ju_EnumSet_noneOf",
+   "selfMiB": 0.06254196166992188,
+   "samples": 0
+  },
+  {
+   "key": "Int32Array @ :0",
+   "fn": "Int32Array",
+   "selfMiB": 0.06254196166992188,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcrc_RenderChunk_rebuildChunk @ classes.js:663611",
+   "fn": "$java.nmcrc_RenderChunk_rebuildChunk",
+   "selfMiB": 0.062530517578125,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcr_ViewFrustum_updateChunkPositions @ classes.js:1010745",
+   "fn": "$java.nmcr_ViewFrustum_updateChunkPositions",
+   "selfMiB": 0.06250762939453125,
+   "samples": 0
+  },
+  {
+   "key": "nmcr_RegionRenderCache_getBlockState @ classes.js:1299733",
+   "fn": "nmcr_RegionRenderCache_getBlockState",
+   "selfMiB": 0.038967132568359375,
+   "samples": 0
+  },
+  {
+   "key": "cgcc_AbstractIterator_hasNext @ classes.js:648713",
+   "fn": "cgcc_AbstractIterator_hasNext",
+   "selfMiB": 0.03564453125,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcre_RenderManager_getEntityRenderObject @ classes.js:694379",
+   "fn": "$java.nmcre_RenderManager_getEntityRenderObject",
+   "selfMiB": 0.032958984375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmwc_Chunk_getLightSubtracted @ classes.js:1001821",
+   "fn": "$java.nmwc_Chunk_getLightSubtracted",
+   "selfMiB": 0.032958984375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcr_RenderGlobal_playAuxSFX @ classes.js:723696",
+   "fn": "$java.nmcr_RenderGlobal_playAuxSFX",
+   "selfMiB": 0.0328826904296875,
+   "samples": 0
+  },
+  {
+   "key": "jl_AbstractStringBuilder_insert @ classes.js:117811",
+   "fn": "jl_AbstractStringBuilder_insert",
+   "selfMiB": 0.032520294189453125,
+   "samples": 0
+  },
+  {
+   "key": "nlevo_InstancedFontRenderer_render @ classes.js:188935",
+   "fn": "nlevo_InstancedFontRenderer_render",
+   "selfMiB": 0.0322265625,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcgi_GuiInventory_drawGuiContainerBackgroundLayer @ classes.js:940880",
+   "fn": "$java.nmcgi_GuiInventory_drawGuiContainerBackgroundLayer",
+   "selfMiB": 0.0319366455078125,
+   "samples": 0
+  },
+  {
+   "key": "nme_Entity_getVectorForRotation @ classes.js:235212",
+   "fn": "nme_Entity_getVectorForRotation",
+   "selfMiB": 0.0318603515625,
+   "samples": 0
+  },
+  {
+   "key": "(anonymous) @ classes.js:1347730",
+   "fn": "(anonymous)",
+   "selfMiB": 0.03182220458984375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nlevoed_DynamicLightsStateManager_isInDynamicLightsPass @ classes.js:999282",
+   "fn": "$java.nlevoed_DynamicLightsStateManager_isInDynamicLightsPass",
+   "selfMiB": 0.03173828125,
+   "samples": 0
+  },
+  {
+   "key": "nlevo_GlStateManager_shadeModel @ classes.js:206403",
+   "fn": "nlevo_GlStateManager_shadeModel",
+   "selfMiB": 0.0316619873046875,
+   "samples": 0
+  },
+  {
+   "key": "nmu_ChatComponentTranslation_initializeFromFormat @ classes.js:462727",
+   "fn": "nmu_ChatComponentTranslation_initializeFromFormat",
+   "selfMiB": 0.031436920166015625,
+   "samples": 0
+  },
+  {
+   "key": "nmb_Block_getPlayerRelativeBlockHardness @ classes.js:213287",
+   "fn": "nmb_Block_getPlayerRelativeBlockHardness",
+   "selfMiB": 0.0314178466796875,
+   "samples": 0
+  },
+  {
+   "key": "nlevib_EaglerArrayBufferAllocator_getDataView8 @ classes.js:281697",
+   "fn": "nlevib_EaglerArrayBufferAllocator_getDataView8",
+   "selfMiB": 0.031341552734375,
+   "samples": 0
+  },
+  {
+   "key": "ji_PrintStream_write0 @ classes.js:119233",
+   "fn": "ji_PrintStream_write0",
+   "selfMiB": 0.031337738037109375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcg_GuiIngameMenu_keyTyped @ classes.js:997671",
+   "fn": "$java.nmcg_GuiIngameMenu_keyTyped",
+   "selfMiB": 0.031322479248046875,
+   "samples": 0
+  },
+  {
+   "key": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+   "fn": "nmc_Minecraft_runGameLoop",
+   "selfMiB": 0.03131103515625,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcrc_VisGraph_func_178604_a @ classes.js:1107600",
+   "fn": "$java.nmcrc_VisGraph_func_178604_a",
+   "selfMiB": 0.03131103515625,
+   "samples": 0
+  },
+  {
+   "key": "$rt_createIntArray @ classes.js:130",
+   "fn": "$rt_createIntArray",
+   "selfMiB": 0.031299591064453125,
+   "samples": 0
+  },
+  {
+   "key": "$java.ji_OutputStreamWriter_flush @ classes.js:1093346",
+   "fn": "$java.ji_OutputStreamWriter_flush",
+   "selfMiB": 0.0312957763671875,
+   "samples": 0
+  },
+  {
+   "key": "jl_String__init_3 @ classes.js:116259",
+   "fn": "jl_String__init_3",
+   "selfMiB": 0.031291961669921875,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcrc_RenderChunk_makeCompileTaskChunk @ classes.js:664206",
+   "fn": "$java.nmcrc_RenderChunk_makeCompileTaskChunk",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "nme_EntityLivingBase_onEntityUpdate @ classes.js:239955",
+   "fn": "nme_EntityLivingBase_onEntityUpdate",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcg_GuiNewChat_calculateChatboxWidth @ classes.js:822719",
+   "fn": "$java.nmcg_GuiNewChat_calculateChatboxWidth",
+   "selfMiB": 0.031280517578125,
+   "samples": 0
+  },
+  {
+   "key": "ju_HashSet_iterator @ classes.js:201124",
+   "fn": "ju_HashSet_iterator",
+   "selfMiB": 0.0312652587890625,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmce_EntityPlayerSP_onUpdateWalkingPlayer @ classes.js:872663",
+   "fn": "$java.nmce_EntityPlayerSP_onUpdateWalkingPlayer",
+   "selfMiB": 0.0312652587890625,
+   "samples": 0
+  },
+  {
+   "key": "ju_HashMap_putImpl @ classes.js:168102",
+   "fn": "ju_HashMap_putImpl",
+   "selfMiB": 0.0312652587890625,
+   "samples": 0
+  },
+  {
+   "key": "nme_Entity_setPosition @ classes.js:232402",
+   "fn": "nme_Entity_setPosition",
+   "selfMiB": 0.031261444091796875,
+   "samples": 0
+  },
+  {
+   "key": "(BYTECODE_COMPILER) @ :0",
+   "fn": "(BYTECODE_COMPILER)",
+   "selfMiB": 0.031261444091796875,
+   "samples": 0
+  }
+ ],
+ "distinct": 50
+}

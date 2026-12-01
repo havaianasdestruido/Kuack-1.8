@@ -1,0 +1,1004 @@
+{
+ "totalSampledMs": 122480.542,
+ "top": [
+  {
+   "key": "getError @ :0",
+   "fn": "getError",
+   "url": "",
+   "line": 0,
+   "selfMs": 48010.02,
+   "hits": 6
+  },
+  {
+   "key": "(program) @ :0",
+   "fn": "(program)",
+   "url": "",
+   "line": 0,
+   "selfMs": 28546.751,
+   "hits": 1
+  },
+  {
+   "key": "$rt_arraycls @ classes.js:162",
+   "fn": "$rt_arraycls",
+   "url": "classes.js",
+   "line": 162,
+   "selfMs": 7837.978999999999,
+   "hits": 833
+  },
+  {
+   "key": "(garbage collector) @ :0",
+   "fn": "(garbage collector)",
+   "url": "",
+   "line": 0,
+   "selfMs": 2110.368,
+   "hits": 1
+  },
+  {
+   "key": "Long_create @ classes.js:822",
+   "fn": "Long_create",
+   "url": "classes.js",
+   "line": 822,
+   "selfMs": 1718.9299999999985,
+   "hits": 253
+  },
+  {
+   "key": "Long_lo @ classes.js:837",
+   "fn": "Long_lo",
+   "url": "classes.js",
+   "line": 837,
+   "selfMs": 1676.0160000000005,
+   "hits": 158
+  },
+  {
+   "key": "jlr_Array_getLength @ classes.js:121515",
+   "fn": "jlr_Array_getLength",
+   "url": "classes.js",
+   "line": 121515,
+   "selfMs": 1673.6320000000007,
+   "hits": 218
+  },
+  {
+   "key": "nlev_EaglercraftRandom_nextInt @ classes.js:208776",
+   "fn": "nlev_EaglercraftRandom_nextInt",
+   "url": "classes.js",
+   "line": 208776,
+   "selfMs": 1535.7919999999995,
+   "hits": 31
+  },
+  {
+   "key": "$rt_exception @ classes.js:257",
+   "fn": "$rt_exception",
+   "url": "classes.js",
+   "line": 257,
+   "selfMs": 1516.161,
+   "hits": 29
+  },
+  {
+   "key": "Long_shr @ classes.js:1351309",
+   "fn": "Long_shr",
+   "url": "classes.js",
+   "line": 1351309,
+   "selfMs": 1260.4829999999997,
+   "hits": 28
+  },
+  {
+   "key": "(anonymous) @ classes.js:480",
+   "fn": "(anonymous)",
+   "url": "classes.js",
+   "line": 480,
+   "selfMs": 1132.6160000000002,
+   "hits": 15
+  },
+  {
+   "key": "jl_AbstractStringBuilder_insert @ classes.js:117811",
+   "fn": "jl_AbstractStringBuilder_insert",
+   "url": "classes.js",
+   "line": 117811,
+   "selfMs": 872.248,
+   "hits": 287
+  },
+  {
+   "key": "postMessage @ :0",
+   "fn": "postMessage",
+   "url": "",
+   "line": 0,
+   "selfMs": 859.8199999999998,
+   "hits": 13
+  },
+  {
+   "key": "jl_System_nanoTime @ classes.js:118990",
+   "fn": "jl_System_nanoTime",
+   "url": "classes.js",
+   "line": 118990,
+   "selfMs": 769.2879999999997,
+   "hits": 539
+  },
+  {
+   "key": "nmwc_Chunk_getBlockState @ classes.js:1001171",
+   "fn": "nmwc_Chunk_getBlockState",
+   "url": "classes.js",
+   "line": 1001171,
+   "selfMs": 732.584,
+   "hits": 141
+  },
+  {
+   "key": "nmcm_WorldClient_doVoidFogParticles @ classes.js:857224",
+   "fn": "nmcm_WorldClient_doVoidFogParticles",
+   "url": "classes.js",
+   "line": 857224,
+   "selfMs": 588.606,
+   "hits": 6
+  },
+  {
+   "key": "$java.nmcrc_RenderChunk_rebuildChunk @ classes.js:663611",
+   "fn": "$java.nmcrc_RenderChunk_rebuildChunk",
+   "url": "classes.js",
+   "line": 663611,
+   "selfMs": 540.77,
+   "hits": 10
+  },
+  {
+   "key": "Long_shru @ classes.js:1351312",
+   "fn": "Long_shru",
+   "url": "classes.js",
+   "line": 1351312,
+   "selfMs": 529.889,
+   "hits": 17
+  },
+  {
+   "key": "jl_String_equals @ classes.js:116843",
+   "fn": "jl_String_equals",
+   "url": "classes.js",
+   "line": 116843,
+   "selfMs": 504.38799999999975,
+   "hits": 472
+  },
+  {
+   "key": "jl_String_hashCode @ classes.js:116910",
+   "fn": "jl_String_hashCode",
+   "url": "classes.js",
+   "line": 116910,
+   "selfMs": 496.57000000000016,
+   "hits": 358
+  },
+  {
+   "key": "Long_hi @ classes.js:834",
+   "fn": "Long_hi",
+   "url": "classes.js",
+   "line": 834,
+   "selfMs": 481.7130000000002,
+   "hits": 157
+  },
+  {
+   "key": "Long_fromInt @ classes.js:825",
+   "fn": "Long_fromInt",
+   "url": "classes.js",
+   "line": 825,
+   "selfMs": 479.92599999999993,
+   "hits": 13
+  },
+  {
+   "key": "$java.nmcm_ChunkProviderClient_provideChunk @ classes.js:1310784",
+   "fn": "$java.nmcm_ChunkProviderClient_provideChunk",
+   "url": "classes.js",
+   "line": 1310784,
+   "selfMs": 465.29399999999987,
+   "hits": 161
+  },
+  {
+   "key": "(idle) @ :0",
+   "fn": "(idle)",
+   "url": "",
+   "line": 0,
+   "selfMs": 459.793,
+   "hits": 1
+  },
+  {
+   "key": "uniform4f @ :0",
+   "fn": "uniform4f",
+   "url": "",
+   "line": 0,
+   "selfMs": 410.8660000000001,
+   "hits": 11
+  },
+  {
+   "key": "nmp_Profiler_startSection @ classes.js:192144",
+   "fn": "nmp_Profiler_startSection",
+   "url": "classes.js",
+   "line": 192144,
+   "selfMs": 376.4919999999998,
+   "hits": 184
+  },
+  {
+   "key": "$java.nmcrc_VisGraph_func_178604_a @ classes.js:1107600",
+   "fn": "$java.nmcrc_VisGraph_func_178604_a",
+   "url": "classes.js",
+   "line": 1107600,
+   "selfMs": 361.6569999999999,
+   "hits": 15
+  },
+  {
+   "key": "now @ :0",
+   "fn": "now",
+   "url": "",
+   "line": 0,
+   "selfMs": 351.64499999999987,
+   "hits": 370
+  },
+  {
+   "key": "nmp_Profiler_endSection @ classes.js:192244",
+   "fn": "nmp_Profiler_endSection",
+   "url": "classes.js",
+   "line": 192244,
+   "selfMs": 323.10400000000016,
+   "hits": 176
+  },
+  {
+   "key": "cgcc_AbstractIterator_hasNext @ classes.js:648713",
+   "fn": "cgcc_AbstractIterator_hasNext",
+   "url": "classes.js",
+   "line": 648713,
+   "selfMs": 321.54,
+   "hits": 48
+  },
+  {
+   "key": "jl_System_doArrayCopy @ classes.js:118850",
+   "fn": "jl_System_doArrayCopy",
+   "url": "classes.js",
+   "line": 118850,
+   "selfMs": 302.144,
+   "hits": 176
+  },
+  {
+   "key": "nmcr_RegionRenderCache_getBlockState @ classes.js:1299733",
+   "fn": "nmcr_RegionRenderCache_getBlockState",
+   "url": "classes.js",
+   "line": 1299733,
+   "selfMs": 292.79599999999994,
+   "hits": 43
+  },
+  {
+   "key": "$java.nmcr_BlockModelRenderer_renderModelStandard @ classes.js:811071",
+   "fn": "$java.nmcr_BlockModelRenderer_renderModelStandard",
+   "url": "classes.js",
+   "line": 811071,
+   "selfMs": 285.45799999999997,
+   "hits": 9
+  },
+  {
+   "key": "bindFramebuffer @ :0",
+   "fn": "bindFramebuffer",
+   "url": "",
+   "line": 0,
+   "selfMs": 285.30000000000007,
+   "hits": 23
+  },
+  {
+   "key": "bindVertexArray @ :0",
+   "fn": "bindVertexArray",
+   "url": "",
+   "line": 0,
+   "selfMs": 281.233,
+   "hits": 27
+  },
+  {
+   "key": "bindTexture @ :0",
+   "fn": "bindTexture",
+   "url": "",
+   "line": 0,
+   "selfMs": 276.192,
+   "hits": 21
+  },
+  {
+   "key": "viewport @ :0",
+   "fn": "viewport",
+   "url": "",
+   "line": 0,
+   "selfMs": 256.461,
+   "hits": 11
+  },
+  {
+   "key": "(anonymous) @ classes.js:580",
+   "fn": "(anonymous)",
+   "url": "classes.js",
+   "line": 580,
+   "selfMs": 248.478,
+   "hits": 14
+  },
+  {
+   "key": "nmc_Minecraft_runTick @ classes.js:152776",
+   "fn": "nmc_Minecraft_runTick",
+   "url": "classes.js",
+   "line": 152776,
+   "selfMs": 244.68299999999996,
+   "hits": 7
+  },
+  {
+   "key": "uniform1f @ :0",
+   "fn": "uniform1f",
+   "url": "",
+   "line": 0,
+   "selfMs": 237.835,
+   "hits": 9
+  },
+  {
+   "key": "Long_mul @ classes.js:1351282",
+   "fn": "Long_mul",
+   "url": "classes.js",
+   "line": 1351282,
+   "selfMs": 234.45100000000002,
+   "hits": 18
+  },
+  {
+   "key": "nmw_World_getBlockState @ classes.js:611443",
+   "fn": "nmw_World_getBlockState",
+   "url": "classes.js",
+   "line": 611443,
+   "selfMs": 220.26100000000005,
+   "hits": 78
+  },
+  {
+   "key": "(anonymous) @ classes.js:575",
+   "fn": "(anonymous)",
+   "url": "classes.js",
+   "line": 575,
+   "selfMs": 214.82100000000003,
+   "hits": 129
+  },
+  {
+   "key": "nmb_Block_shouldSideBeRendered @ classes.js:212957",
+   "fn": "nmb_Block_shouldSideBeRendered",
+   "url": "classes.js",
+   "line": 212957,
+   "selfMs": 214.75300000000001,
+   "hits": 10
+  },
+  {
+   "key": "$java.nmcr_BlockRendererDispatcher_getModelFromBlockState @ classes.js:711509",
+   "fn": "$java.nmcr_BlockRendererDispatcher_getModelFromBlockState",
+   "url": "classes.js",
+   "line": 711509,
+   "selfMs": 201.225,
+   "hits": 9
+  },
+  {
+   "key": "drawArrays @ :0",
+   "fn": "drawArrays",
+   "url": "",
+   "line": 0,
+   "selfMs": 199.328,
+   "hits": 11
+  },
+  {
+   "key": "nlev_FramePerformanceDebug_endSection @ classes.js:649033",
+   "fn": "nlev_FramePerformanceDebug_endSection",
+   "url": "classes.js",
+   "line": 649033,
+   "selfMs": 197.86900000000003,
+   "hits": 168
+  },
+  {
+   "key": "jl_AbstractStringBuilder_toString @ classes.js:118406",
+   "fn": "jl_AbstractStringBuilder_toString",
+   "url": "classes.js",
+   "line": 118406,
+   "selfMs": 192.212,
+   "hits": 147
+  },
+  {
+   "key": "$java.nmcr_BlockModelRenderer_renderModel0 @ classes.js:810839",
+   "fn": "$java.nmcr_BlockModelRenderer_renderModel0",
+   "url": "classes.js",
+   "line": 810839,
+   "selfMs": 184.077,
+   "hits": 9
+  },
+  {
+   "key": "Long_fromNumber @ classes.js:828",
+   "fn": "Long_fromNumber",
+   "url": "classes.js",
+   "line": 828,
+   "selfMs": 177.72500000000002,
+   "hits": 247
+  },
+  {
+   "key": "Long_shl @ classes.js:1351306",
+   "fn": "Long_shl",
+   "url": "classes.js",
+   "line": 1351306,
+   "selfMs": 168.53000000000003,
+   "hits": 102
+  },
+  {
+   "key": "drawElements @ :0",
+   "fn": "drawElements",
+   "url": "",
+   "line": 0,
+   "selfMs": 155.67899999999997,
+   "hits": 22
+  },
+  {
+   "key": "$java.nlevm_ChunkUpdateManager_runGenerator @ classes.js:815903",
+   "fn": "$java.nlevm_ChunkUpdateManager_runGenerator",
+   "url": "classes.js",
+   "line": 815903,
+   "selfMs": 154.65400000000002,
+   "hits": 10
+  },
+  {
+   "key": "ju_HashMap_entryByKey @ classes.js:167986",
+   "fn": "ju_HashMap_entryByKey",
+   "url": "classes.js",
+   "line": 167986,
+   "selfMs": 153.67400000000012,
+   "hits": 196
+  },
+  {
+   "key": "(anonymous) @ classes.js:565",
+   "fn": "(anonymous)",
+   "url": "classes.js",
+   "line": 565,
+   "selfMs": 145.48300000000006,
+   "hits": 133
+  },
+  {
+   "key": "$java.nmcr_BlockRendererDispatcher_renderBlock @ classes.js:711300",
+   "fn": "$java.nmcr_BlockRendererDispatcher_renderBlock",
+   "url": "classes.js",
+   "line": 711300,
+   "selfMs": 142.98,
+   "hits": 8
+  },
+  {
+   "key": "nme_EntityLivingBase_onEntityUpdate @ classes.js:239955",
+   "fn": "nme_EntityLivingBase_onEntityUpdate",
+   "url": "classes.js",
+   "line": 239955,
+   "selfMs": 142.499,
+   "hits": 30
+  },
+  {
+   "key": "ju_AbstractCollection_isEmpty @ classes.js:168954",
+   "fn": "ju_AbstractCollection_isEmpty",
+   "url": "classes.js",
+   "line": 168954,
+   "selfMs": 139.22099999999995,
+   "hits": 49
+  },
+  {
+   "key": "(anonymous) @ classes.js:570",
+   "fn": "(anonymous)",
+   "url": "classes.js",
+   "line": 570,
+   "selfMs": 128.006,
+   "hits": 64
+  },
+  {
+   "key": "ju_HashMap_putImpl @ classes.js:168102",
+   "fn": "ju_HashMap_putImpl",
+   "url": "classes.js",
+   "line": 168102,
+   "selfMs": 127.88099999999991,
+   "hits": 120
+  }
+ ],
+ "distinctFrames": 1169,
+ "roots": [
+  {
+   "key": "(anonymous) @ classes.js:115846",
+   "inclMs": 73614.296
+  },
+  {
+   "key": "(program) @ :0",
+   "inclMs": 28546.751
+  },
+  {
+   "key": "fn @ classes.js:114087",
+   "inclMs": 17537.984
+  },
+  {
+   "key": "(garbage collector) @ :0",
+   "inclMs": 2110.368
+  },
+  {
+   "key": "(idle) @ :0",
+   "inclMs": 459.793
+  },
+  {
+   "key": "var$1.onmessage @ classes.js:432638",
+   "inclMs": 178.587
+  },
+  {
+   "key": "nlevib_EaglerArrayByteBuffer_putFloat0 @ classes.js:427630",
+   "inclMs": 9.407
+  },
+  {
+   "key": "Long_mul @ classes.js:1351282",
+   "inclMs": 3.715
+  },
+  {
+   "key": "(anonymous) @ classes.js:565",
+   "inclMs": 2.032
+  },
+  {
+   "key": "$java.nmcm_ChunkProviderClient_provideChunk @ classes.js:1310784",
+   "inclMs": 1.944
+  },
+  {
+   "key": "Long_lo @ classes.js:837",
+   "inclMs": 1.84
+  },
+  {
+   "key": "ju_ArrayList_size @ classes.js:194453",
+   "inclMs": 1.503
+  },
+  {
+   "key": "nmw_World_getBlockState @ classes.js:611443",
+   "inclMs": 1.167
+  },
+  {
+   "key": "nmwc_Chunk_getBlockState @ classes.js:1001171",
+   "inclMs": 0.88
+  },
+  {
+   "key": "nmb_BlockAir_isOpaqueCube @ classes.js:286104",
+   "inclMs": 0.736
+  },
+  {
+   "key": "ju_HashMap_putImpl @ classes.js:168102",
+   "inclMs": 0.549
+  },
+  {
+   "key": "nmb_Block_randomDisplayTick @ classes.js:213182",
+   "inclMs": 0.478
+  },
+  {
+   "key": "$java.nlevo_WorldRenderer_grow @ classes.js:829178",
+   "inclMs": 0.47
+  },
+  {
+   "key": "jl_String_equals @ classes.js:116843",
+   "inclMs": 0.449
+  },
+  {
+   "key": "nlev_EaglercraftRandom_nextInt @ classes.js:208776",
+   "inclMs": 0.437
+  },
+  {
+   "key": "jl_Integer_hashCode @ classes.js:117671",
+   "inclMs": 0.437
+  },
+  {
+   "key": "$java.nmcr_RegionRenderCache_getBlockStateRawFaster @ classes.js:1299768",
+   "inclMs": 0.431
+  },
+  {
+   "key": "$java.nmcr_BlockModelRenderer_renderModelStandardQuads @ classes.js:811731",
+   "inclMs": 0.422
+  },
+  {
+   "key": "ju_HashMap_get @ classes.js:167963",
+   "inclMs": 0.41
+  },
+  {
+   "key": "jl_String__init_2 @ classes.js:116283",
+   "inclMs": 0.4
+  },
+  {
+   "key": "nmb_Block_isOpaqueCube @ classes.js:213099",
+   "inclMs": 0.278
+  },
+  {
+   "key": "$java.nmw_World_isValid @ classes.js:609463",
+   "inclMs": 0.265
+  },
+  {
+   "key": "$java.cgcc_SingletonImmutableBiMap_get @ classes.js:851977",
+   "inclMs": 0.254
+  },
+  {
+   "key": "Long_shr @ classes.js:1351309",
+   "inclMs": 0.251
+  },
+  {
+   "key": "nmnps_S19PacketEntityHeadLook__init_ @ classes.js:586112",
+   "inclMs": 0.24
+  },
+  {
+   "key": "jl_AbstractStringBuilder_toString @ classes.js:118406",
+   "inclMs": 0.239
+  },
+  {
+   "key": "nmwb_BiomeGenBase_getBiome @ classes.js:227505",
+   "inclMs": 0.237
+  },
+  {
+   "key": "$java.nmcr_RenderGlobal_func_181562_a @ classes.js:715658",
+   "inclMs": 0.236
+  },
+  {
+   "key": "jl_Long_divideUnsigned @ classes.js:204492",
+   "inclMs": 0.234
+  },
+  {
+   "key": "jl_AbstractStringBuilder_insert @ classes.js:117811",
+   "inclMs": 0.233
+  },
+  {
+   "key": "nmb_Block_getBlockLayer @ classes.js:213922",
+   "inclMs": 0.232
+  },
+  {
+   "key": "$java.nmcr_BlockFluidRenderer_renderFluid @ classes.js:812525",
+   "inclMs": 0.23
+  },
+  {
+   "key": "nme_EntityLivingBase_isEntityAlive @ classes.js:243498",
+   "inclMs": 0.222
+  },
+  {
+   "key": "(anonymous) @ classes.js:575",
+   "inclMs": 0.221
+  },
+  {
+   "key": "nmu_BlockPos_offset @ classes.js:561039",
+   "inclMs": 0.22
+  },
+  {
+   "key": "jl_Object_hashCode @ classes.js:1092",
+   "inclMs": 0.217
+  },
+  {
+   "key": "cgcc_AbstractIterator_next @ classes.js:648755",
+   "inclMs": 0.213
+  },
+  {
+   "key": "nmb_Block_getRenderType @ classes.js:212756",
+   "inclMs": 0.194
+  },
+  {
+   "key": "Long_fromInt @ classes.js:825",
+   "inclMs": 0.185
+  },
+  {
+   "key": "nmb_BlockAir_getRenderType @ classes.js:286098",
+   "inclMs": 0.182
+  },
+  {
+   "key": "nmu_EnumFacing_getOpposite @ classes.js:433419",
+   "inclMs": 0.18
+  },
+  {
+   "key": "nmwb_BiomeGenBase_getFloatTemperature @ classes.js:226977",
+   "inclMs": 0.177
+  },
+  {
+   "key": "nlevib_EaglerArrayFloatBuffer_put @ classes.js:428030",
+   "inclMs": 0.116
+  }
+ ],
+ "inclusiveTop": [
+  {
+   "key": "(root) @ :0",
+   "inclMs": 122480.542
+  },
+  {
+   "key": "(anonymous) @ classes.js:115846",
+   "inclMs": 73614.296
+  },
+  {
+   "key": "otp_Platform_launchThread @ classes.js:115822",
+   "inclMs": 73612.413
+  },
+  {
+   "key": "(anonymous) @ classes.js:565",
+   "inclMs": 73610.982
+  },
+  {
+   "key": "jl_Thread$SleepHandler_run @ classes.js:280504",
+   "inclMs": 73604.451
+  },
+  {
+   "key": "otpp_AsyncCallbackWrapper_complete @ classes.js:175250",
+   "inclMs": 61616.044
+  },
+  {
+   "key": "(anonymous) @ classes.js:171325",
+   "inclMs": 61614.875
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351410",
+   "inclMs": 58171.659
+  },
+  {
+   "key": "nlevit_MainClass_main @ classes.js:1215",
+   "inclMs": 58132.364
+  },
+  {
+   "key": "nlevit_ClientMain__main @ classes.js:119820",
+   "inclMs": 58131.929
+  },
+  {
+   "key": "nmcm_Main_appMain @ classes.js:138955",
+   "inclMs": 58131.455
+  },
+  {
+   "key": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+   "inclMs": 58125.012
+  },
+  {
+   "key": "nmc_Minecraft_checkGLError @ classes.js:148979",
+   "inclMs": 33753.106
+  },
+  {
+   "key": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+   "inclMs": 33752.474
+  },
+  {
+   "key": "getError @ :0",
+   "inclMs": 33751.293
+  },
+  {
+   "key": "(program) @ :0",
+   "inclMs": 28546.751
+  },
+  {
+   "key": "fn @ classes.js:114087",
+   "inclMs": 17537.984
+  },
+  {
+   "key": "(anonymous) @ classes.js:570",
+   "inclMs": 16950.806
+  },
+  {
+   "key": "nlevi_PlatformInput$asyncRequestAnimationFrame$lambda$_19_0_onAnimationFrame$exported$0 @ classes.js:428337",
+   "inclMs": 16816.915
+  },
+  {
+   "key": "otpp_AsyncCallbackWrapper_complete @ classes.js:175250",
+   "inclMs": 16790.935
+  },
+  {
+   "key": "(anonymous) @ classes.js:180151",
+   "inclMs": 16789.441
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351410",
+   "inclMs": 16787.242
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351403",
+   "inclMs": 16787.242
+  },
+  {
+   "key": "nlevit_ClientMain__main @ classes.js:119820",
+   "inclMs": 16779.683
+  },
+  {
+   "key": "nlevit_MainClass_main @ classes.js:1215",
+   "inclMs": 16779.683
+  },
+  {
+   "key": "nmcm_Main_appMain @ classes.js:138955",
+   "inclMs": 16774.904
+  },
+  {
+   "key": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+   "inclMs": 16760.194
+  },
+  {
+   "key": "nmc_Minecraft_runTick @ classes.js:152776",
+   "inclMs": 16607.92
+  },
+  {
+   "key": "(anonymous) @ classes.js:171325",
+   "inclMs": 11979.832
+  },
+  {
+   "key": "nmc_Minecraft_runTick @ classes.js:152776",
+   "inclMs": 10652.062
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351410",
+   "inclMs": 9795.59
+  },
+  {
+   "key": "nmcm_Main_appMain @ classes.js:138955",
+   "inclMs": 9788.275
+  },
+  {
+   "key": "nlevit_ClientMain__main @ classes.js:119820",
+   "inclMs": 9788.275
+  },
+  {
+   "key": "nlevit_MainClass_main @ classes.js:1215",
+   "inclMs": 9788.275
+  },
+  {
+   "key": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+   "inclMs": 9787.788
+  },
+  {
+   "key": "nmcr_EntityRenderer_func_181560_a @ classes.js:701026",
+   "inclMs": 6817.212
+  },
+  {
+   "key": "nmw_World_updateEntities @ classes.js:613796",
+   "inclMs": 6635.182
+  },
+  {
+   "key": "$java.nmcr_EntityRenderer_renderWorld @ classes.js:701986",
+   "inclMs": 6413.672
+  },
+  {
+   "key": "$java.nmcr_EntityRenderer_renderWorldPass @ classes.js:702766",
+   "inclMs": 6391.014
+  },
+  {
+   "key": "nmc_Minecraft_checkGLError @ classes.js:148979",
+   "inclMs": 5893.42
+  },
+  {
+   "key": "getError @ :0",
+   "inclMs": 5892.728
+  },
+  {
+   "key": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+   "inclMs": 5892.728
+  },
+  {
+   "key": "$java.nmw_World_updateEntityWithOptionalForce @ classes.js:614825",
+   "inclMs": 5729.25
+  },
+  {
+   "key": "(anonymous) @ classes.js:565",
+   "inclMs": 5365.387
+  },
+  {
+   "key": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+   "inclMs": 5357.822
+  },
+  {
+   "key": "nmc_Minecraft_checkGLError @ classes.js:148979",
+   "inclMs": 5357.822
+  },
+  {
+   "key": "getError @ :0",
+   "inclMs": 5357.584
+  },
+  {
+   "key": "nmcm_WorldClient_doVoidFogParticles @ classes.js:857224",
+   "inclMs": 4746.544
+  },
+  {
+   "key": "nmw_World_updateEntities @ classes.js:613796",
+   "inclMs": 4349.725
+  },
+  {
+   "key": "$java.nmw_World_updateEntityWithOptionalForce @ classes.js:614825",
+   "inclMs": 3722.896
+  },
+  {
+   "key": "nlev_EaglercraftRandom_nextInt @ classes.js:208776",
+   "inclMs": 3516.817
+  },
+  {
+   "key": "(anonymous) @ classes.js:565",
+   "inclMs": 3453.096
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351410",
+   "inclMs": 3440.418
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351403",
+   "inclMs": 3440.418
+  },
+  {
+   "key": "nmcm_Main_appMain @ classes.js:138955",
+   "inclMs": 3437.245
+  },
+  {
+   "key": "nlevit_ClientMain__main @ classes.js:119820",
+   "inclMs": 3437.245
+  },
+  {
+   "key": "nlevit_MainClass_main @ classes.js:1215",
+   "inclMs": 3437.245
+  },
+  {
+   "key": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+   "inclMs": 3436.453
+  },
+  {
+   "key": "$java.nmcr_RenderGlobal_updateChunks @ classes.js:720626",
+   "inclMs": 3108.113
+  },
+  {
+   "key": "$java.nlevm_ChunkUpdateManager_updateChunks @ classes.js:816408",
+   "inclMs": 3095.267
+  },
+  {
+   "key": "$java.nlevm_ChunkUpdateManager_runGenerator @ classes.js:815903",
+   "inclMs": 3087.373
+  },
+  {
+   "key": "nmc_Minecraft_runTick @ classes.js:152776",
+   "inclMs": 3016.306
+  },
+  {
+   "key": "$java.nmcrc_RenderChunk_rebuildChunk @ classes.js:663611",
+   "inclMs": 2948.699
+  },
+  {
+   "key": "nmcm_WorldClient_doVoidFogParticles @ classes.js:857224",
+   "inclMs": 2945.198
+  },
+  {
+   "key": "$java.nmcr_BlockRendererDispatcher_renderBlock @ classes.js:711300",
+   "inclMs": 2328.148
+  },
+  {
+   "key": "nlev_EaglercraftRandom_nextInt @ classes.js:208776",
+   "inclMs": 2203.621
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351410",
+   "inclMs": 2184.242
+  },
+  {
+   "key": "(anonymous) @ classes.js:1351403",
+   "inclMs": 2184.242
+  },
+  {
+   "key": "nmcm_Main_appMain @ classes.js:138955",
+   "inclMs": 2183.177
+  },
+  {
+   "key": "nlevit_ClientMain__main @ classes.js:119820",
+   "inclMs": 2183.177
+  },
+  {
+   "key": "nlevit_MainClass_main @ classes.js:1215",
+   "inclMs": 2183.177
+  },
+  {
+   "key": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+   "inclMs": 2182.939
+  },
+  {
+   "key": "(garbage collector) @ :0",
+   "inclMs": 2110.368
+  },
+  {
+   "key": "$java.nmcr_RenderGlobal_setupTerrain @ classes.js:714689",
+   "inclMs": 2095.532
+  },
+  {
+   "key": "nmcm_WorldClient_tick @ classes.js:856451",
+   "inclMs": 2090.359
+  },
+  {
+   "key": "nmc_Minecraft_checkGLError @ classes.js:148979",
+   "inclMs": 1509.022
+  },
+  {
+   "key": "getError @ :0",
+   "inclMs": 1507.484
+  },
+  {
+   "key": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+   "inclMs": 1507.484
+  },
+  {
+   "key": "$java.nlevm_ChunkUpdateManager_updateChunkNow @ classes.js:816850",
+   "inclMs": 1506.816
+  },
+  {
+   "key": "$java.nlevm_ChunkUpdateManager_runGenerator @ classes.js:815903",
+   "inclMs": 1504.986
+  }
+ ],
+ "startTime": 3953999893,
+ "endTime": 4076484334
+}

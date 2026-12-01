@@ -1,0 +1,144 @@
+{
+ "totalMiB": 3.2383041381835938,
+ "top": [
+  {
+   "key": "(anonymous) @ classes.js:457",
+   "fn": "(anonymous)",
+   "selfMiB": 1.8755912780761719,
+   "samples": 0
+  },
+  {
+   "key": "$rt_ustr @ classes.js:906",
+   "fn": "$rt_ustr",
+   "selfMiB": 0.3438568115234375,
+   "samples": 0
+  },
+  {
+   "key": "fn @ classes.js:114087",
+   "fn": "fn",
+   "selfMiB": 0.17648696899414062,
+   "samples": 0
+  },
+  {
+   "key": "Int8Array @ :0",
+   "fn": "Int8Array",
+   "selfMiB": 0.093841552734375,
+   "samples": 0
+  },
+  {
+   "key": "subarray @ :0",
+   "fn": "subarray",
+   "selfMiB": 0.06605911254882812,
+   "samples": 0
+  },
+  {
+   "key": "ju_ArrayList__init_3 @ classes.js:194380",
+   "fn": "ju_ArrayList__init_3",
+   "selfMiB": 0.06268692016601562,
+   "samples": 0
+  },
+  {
+   "key": "jl_String__init_3 @ classes.js:116259",
+   "fn": "jl_String__init_3",
+   "selfMiB": 0.06258010864257812,
+   "samples": 0
+  },
+  {
+   "key": "ju_HashMap_putImpl @ classes.js:168102",
+   "fn": "ju_HashMap_putImpl",
+   "selfMiB": 0.062530517578125,
+   "samples": 0
+  },
+  {
+   "key": "nlevi_PlatformOpenGL__wglBindFramebuffer @ classes.js:179195",
+   "fn": "nlevi_PlatformOpenGL__wglBindFramebuffer",
+   "selfMiB": 0.042331695556640625,
+   "samples": 0
+  },
+  {
+   "key": "Long_fromInt @ classes.js:825",
+   "fn": "Long_fromInt",
+   "selfMiB": 0.036865234375,
+   "samples": 0
+  },
+  {
+   "key": "nmb_Block_isOpaqueCube @ classes.js:213099",
+   "fn": "nmb_Block_isOpaqueCube",
+   "selfMiB": 0.03515625,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmw_World_isAreaLoaded3 @ classes.js:609607",
+   "fn": "$java.nmw_World_isAreaLoaded3",
+   "selfMiB": 0.033203125,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmwc_Chunk_getLightSubtracted @ classes.js:1001821",
+   "fn": "$java.nmwc_Chunk_getLightSubtracted",
+   "selfMiB": 0.03240966796875,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmwc_Chunk_getBiome @ classes.js:1003643",
+   "fn": "$java.nmwc_Chunk_getBiome",
+   "selfMiB": 0.0322265625,
+   "samples": 0
+  },
+  {
+   "key": "nme_Entity_handleWaterMovement @ classes.js:234351",
+   "fn": "nme_Entity_handleWaterMovement",
+   "selfMiB": 0.03173828125,
+   "samples": 0
+  },
+  {
+   "key": "max @ :0",
+   "fn": "max",
+   "selfMiB": 0.0315093994140625,
+   "samples": 0
+  },
+  {
+   "key": "nlev_FramePerformanceDebug_endSection @ classes.js:649033",
+   "fn": "nlev_FramePerformanceDebug_endSection",
+   "selfMiB": 0.03145599365234375,
+   "samples": 0
+  },
+  {
+   "key": "$java.nlevsi_ClientPlatformSingleplayer$WorkerBinaryPacketHandlerImpl_onMessage$exported$0 @ classes.js:1181706",
+   "fn": "$java.nlevsi_ClientPlatformSingleplayer$WorkerBinaryPacketHandlerImpl_onMessage$exported$0",
+   "selfMiB": 0.03133392333984375,
+   "samples": 0
+  },
+  {
+   "key": "nmb_BlockLiquid_func_176364_g @ classes.js:290098",
+   "fn": "nmb_BlockLiquid_func_176364_g",
+   "selfMiB": 0.03131103515625,
+   "samples": 0
+  },
+  {
+   "key": "ju_EnumSet_noneOf @ classes.js:602955",
+   "fn": "ju_EnumSet_noneOf",
+   "selfMiB": 0.031299591064453125,
+   "samples": 0
+  },
+  {
+   "key": "$java.nmcr_RenderGlobal_setupTerrain @ classes.js:714689",
+   "fn": "$java.nmcr_RenderGlobal_setupTerrain",
+   "selfMiB": 0.031291961669921875,
+   "samples": 0
+  },
+  {
+   "key": "nmcrc_SetVisibility__init_ @ classes.js:1118915",
+   "fn": "nmcrc_SetVisibility__init_",
+   "selfMiB": 0.031269073486328125,
+   "samples": 0
+  },
+  {
+   "key": "nlevi_PlatformApplication_addLogMessage @ classes.js:186274",
+   "fn": "nlevi_PlatformApplication_addLogMessage",
+   "selfMiB": 0.031269073486328125,
+   "samples": 0
+  }
+ ],
+ "distinct": 23
+}

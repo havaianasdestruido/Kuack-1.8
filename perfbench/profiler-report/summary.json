@@ -1,0 +1,2154 @@
+{
+ "static": {
+  "partition": {
+   "frame_ms": 239.3983333333333,
+   "p95_ms": 396.43333333333334,
+   "sections": {
+    "preRenderErrors": 68.04666666666667,
+    "tick": 66.13333333333334,
+    "display_update": 24.576666666666668,
+    "gameRenderer": 22.941666666666666,
+    "render": 0.09833333333333333,
+    "network": 0.04666666666666667,
+    "sound": 0.021666666666666667,
+    "fpslimit_wait": 0.018333333333333333,
+    "scheduledExecutables": 0.011666666666666667
+   },
+   "unattributed_ms": 57.50333333333333
+  },
+  "split": {
+   "frame_ms": 239.3983333333333,
+   "tick": {
+    "total_ms": 66.13333333333334,
+    "parts": {
+     "level": 71.45,
+     "animateTick": 41.74,
+     "particles": 6.779999999999999,
+     "textures": 4.9350000000000005,
+     "gameMode": 1.6083333333333334,
+     "pick": 1.1099999999999999,
+     "gameRenderer": 0.46499999999999997,
+     "mouse": 0.44,
+     "keyboard": 0.37,
+     "eaglerVoice": 0.08833333333333333,
+     "gui": 0.07333333333333333,
+     "levelRenderer": 0.07
+    },
+    "overhead_ms": -62.996666666666655
+   },
+   "render": {
+    "total_ms": 22.941666666666666,
+    "parts": {
+     "level": 62.925,
+     "gui": 2.895,
+     "mouse": 0.006666666666666667
+    },
+    "overhead_ms": -42.885000000000005
+   }
+  },
+  "tick_scaled": {
+   "level": 36.59278763003692,
+   "animateTick": 21.376948294999877,
+   "particles": 3.4723456981336644,
+   "textures": 2.5274374661194154,
+   "gameMode": 0.8237004913222681,
+   "pick": 0.5684813753581662,
+   "gameRenderer": 0.23814760319058317,
+   "mouse": 0.2253439686104443,
+   "keyboard": 0.18949379178605544,
+   "eaglerVoice": 0.04523950884982405,
+   "gui": 0.03755732810174072,
+   "levelRenderer": 0.035850176824388874
+  },
+  "render_scaled": {
+   "level": 21.93038852035649,
+   "gui": 1.0089547042738505,
+   "mouse": 0.002323442036324354
+  },
+  "cpu": {
+   "sampled_ms": 122480.542,
+   "self": [
+    {
+     "fn": "getError",
+     "pct": 39.198079316141495,
+     "ms": 48010.02
+    },
+    {
+     "fn": "(program)",
+     "pct": 23.307172334361486,
+     "ms": 28546.751
+    },
+    {
+     "fn": "$rt_arraycls",
+     "pct": 6.399366684709804,
+     "ms": 7837.978999999999
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 1.723023074146749,
+     "ms": 2110.368
+    },
+    {
+     "fn": "Long_create",
+     "pct": 1.4034310854045686,
+     "ms": 1718.9299999999985
+    },
+    {
+     "fn": "Long_lo",
+     "pct": 1.3683936833003243,
+     "ms": 1676.0160000000005
+    },
+    {
+     "fn": "jlr_Array_getLength",
+     "pct": 1.366447251678557,
+     "ms": 1673.6320000000007
+    },
+    {
+     "fn": "nlev_EaglercraftRandom_nextInt",
+     "pct": 1.2539069267018752,
+     "ms": 1535.7919999999995
+    },
+    {
+     "fn": "$rt_exception",
+     "pct": 1.2378790747023312,
+     "ms": 1516.161
+    },
+    {
+     "fn": "Long_shr",
+     "pct": 1.0291291820050892,
+     "ms": 1260.4829999999997
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.9247313748823875,
+     "ms": 1132.6160000000002
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_insert",
+     "pct": 0.7121523025265516,
+     "ms": 872.248
+    },
+    {
+     "fn": "postMessage",
+     "pct": 0.7020053846593852,
+     "ms": 859.8199999999998
+    },
+    {
+     "fn": "jl_System_nanoTime",
+     "pct": 0.6280899704052582,
+     "ms": 769.2879999999997
+    },
+    {
+     "fn": "nmwc_Chunk_getBlockState",
+     "pct": 0.5981227614097265,
+     "ms": 732.584
+    },
+    {
+     "fn": "nmcm_WorldClient_doVoidFogParticles",
+     "pct": 0.48057102817196873,
+     "ms": 588.606
+    },
+    {
+     "fn": "$java.nmcrc_RenderChunk_rebuildChunk",
+     "pct": 0.44151502856674163,
+     "ms": 540.77
+    },
+    {
+     "fn": "Long_shru",
+     "pct": 0.43263116846755956,
+     "ms": 529.889
+    },
+    {
+     "fn": "jl_String_equals",
+     "pct": 0.41181071847314304,
+     "ms": 504.38799999999975
+    },
+    {
+     "fn": "jl_String_hashCode",
+     "pct": 0.4054276637671967,
+     "ms": 496.57000000000016
+    },
+    {
+     "fn": "Long_hi",
+     "pct": 0.3932975737484899,
+     "ms": 481.7130000000002
+    },
+    {
+     "fn": "Long_fromInt",
+     "pct": 0.3918385664883814,
+     "ms": 479.92599999999993
+    },
+    {
+     "fn": "$java.nmcm_ChunkProviderClient_provideChunk",
+     "pct": 0.379892179118541,
+     "ms": 465.29399999999987
+    },
+    {
+     "fn": "(idle)",
+     "pct": 0.37540085346781044,
+     "ms": 459.793
+    },
+    {
+     "fn": "uniform4f",
+     "pct": 0.3354541001296354,
+     "ms": 410.8660000000001
+    },
+    {
+     "fn": "nmp_Profiler_startSection",
+     "pct": 0.3073892341201428,
+     "ms": 376.4919999999998
+    },
+    {
+     "fn": "$java.nmcrc_VisGraph_func_178604_a",
+     "pct": 0.2952771061382141,
+     "ms": 361.6569999999999
+    },
+    {
+     "fn": "now",
+     "pct": 0.2871027464917651,
+     "ms": 351.64499999999987
+    },
+    {
+     "fn": "nmp_Profiler_endSection",
+     "pct": 0.2638002695971089,
+     "ms": 323.10400000000016
+    },
+    {
+     "fn": "cgcc_AbstractIterator_hasNext",
+     "pct": 0.26252333207343254,
+     "ms": 321.54
+    },
+    {
+     "fn": "jl_System_doArrayCopy",
+     "pct": 0.2466873472849263,
+     "ms": 302.144
+    },
+    {
+     "fn": "nmcr_RegionRenderCache_getBlockState",
+     "pct": 0.23905511456668763,
+     "ms": 292.79599999999994
+    },
+    {
+     "fn": "$java.nmcr_BlockModelRenderer_renderModelStandard",
+     "pct": 0.2330639588449894,
+     "ms": 285.45799999999997
+    },
+    {
+     "fn": "bindFramebuffer",
+     "pct": 0.23293495876267437,
+     "ms": 285.30000000000007
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 0.22961443132738585,
+     "ms": 281.233
+    },
+    {
+     "fn": "bindTexture",
+     "pct": 0.22549867553655992,
+     "ms": 276.192
+    },
+    {
+     "fn": "viewport",
+     "pct": 0.20938917791529696,
+     "ms": 256.461
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.20287140793351485,
+     "ms": 248.478
+    },
+    {
+     "fn": "nmc_Minecraft_runTick",
+     "pct": 0.1997729565893005,
+     "ms": 244.68299999999996
+    },
+    {
+     "fn": "uniform1f",
+     "pct": 0.1941818644140226,
+     "ms": 237.835
+    },
+    {
+     "fn": "Long_mul",
+     "pct": 0.191418976575071,
+     "ms": 234.45100000000002
+    },
+    {
+     "fn": "nmw_World_getBlockState",
+     "pct": 0.17983346285322616,
+     "ms": 220.26100000000005
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.17539194103174366,
+     "ms": 214.82100000000003
+    },
+    {
+     "fn": "nmb_Block_shouldSideBeRendered",
+     "pct": 0.17533642200897512,
+     "ms": 214.75300000000001
+    },
+    {
+     "fn": "$java.nmcr_BlockRendererDispatcher_getModelFromBlockState",
+     "pct": 0.1642914023029062,
+     "ms": 201.225
+    },
+    {
+     "fn": "drawArrays",
+     "pct": 0.16274258485890764,
+     "ms": 199.328
+    },
+    {
+     "fn": "nlev_FramePerformanceDebug_endSection",
+     "pct": 0.16155137523803578,
+     "ms": 197.86900000000003
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_toString",
+     "pct": 0.15693268241742428,
+     "ms": 192.212
+    },
+    {
+     "fn": "$java.nmcr_BlockModelRenderer_renderModel0",
+     "pct": 0.15029081109063022,
+     "ms": 184.077
+    },
+    {
+     "fn": "Long_fromNumber",
+     "pct": 0.1451046811990757,
+     "ms": 177.72500000000002
+    },
+    {
+     "fn": "Long_shl",
+     "pct": 0.13759736628206629,
+     "ms": 168.53000000000003
+    },
+    {
+     "fn": "drawElements",
+     "pct": 0.1271050874350311,
+     "ms": 155.67899999999997
+    },
+    {
+     "fn": "$java.nlevm_ChunkUpdateManager_runGenerator",
+     "pct": 0.12626821981241726,
+     "ms": 154.65400000000002
+    },
+    {
+     "fn": "ju_HashMap_entryByKey",
+     "pct": 0.12546809271957673,
+     "ms": 153.67400000000012
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.11878049984462027,
+     "ms": 145.48300000000006
+    },
+    {
+     "fn": "$java.nmcr_BlockRendererDispatcher_renderBlock",
+     "pct": 0.11673690993300795,
+     "ms": 142.98
+    },
+    {
+     "fn": "nme_EntityLivingBase_onEntityUpdate",
+     "pct": 0.11634419449254232,
+     "ms": 142.499
+    },
+    {
+     "fn": "ju_AbstractCollection_isEmpty",
+     "pct": 0.11366785101261223,
+     "ms": 139.22099999999995
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.1045112945368906,
+     "ms": 128.006
+    },
+    {
+     "fn": "ju_HashMap_putImpl",
+     "pct": 0.1044092375097425,
+     "ms": 127.88099999999991
+    }
+   ],
+   "inclusive": [
+    {
+     "fn": "(root) @ :0",
+     "pct": 99.99999999999999,
+     "ms": 122480.542
+    },
+    {
+     "fn": "(anonymous) @ classes.js:115846",
+     "pct": 60.10284964284368,
+     "ms": 73614.296
+    },
+    {
+     "fn": "otp_Platform_launchThread @ classes.js:115822",
+     "pct": 60.101312255786716,
+     "ms": 73612.413
+    },
+    {
+     "fn": "(anonymous) @ classes.js:565",
+     "pct": 60.10014390693993,
+     "ms": 73610.982
+    },
+    {
+     "fn": "jl_Thread$SleepHandler_run @ classes.js:280504",
+     "pct": 60.0948116313855,
+     "ms": 73604.451
+    },
+    {
+     "fn": "otpp_AsyncCallbackWrapper_complete @ classes.js:175250",
+     "pct": 50.30680220209999,
+     "ms": 61616.044
+    },
+    {
+     "fn": "(anonymous) @ classes.js:171325",
+     "pct": 50.3058477647821,
+     "ms": 61614.875
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351410",
+     "pct": 47.49461265447372,
+     "ms": 58171.659
+    },
+    {
+     "fn": "nlevit_MainClass_main @ classes.js:1215",
+     "pct": 47.46253000741947,
+     "ms": 58132.364
+    },
+    {
+     "fn": "nlevit_ClientMain__main @ classes.js:119820",
+     "pct": 47.462174848964985,
+     "ms": 58131.929
+    },
+    {
+     "fn": "nmcm_Main_appMain @ classes.js:138955",
+     "pct": 47.461787848718046,
+     "ms": 58131.455
+    },
+    {
+     "fn": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+     "pct": 47.456527421310724,
+     "ms": 58125.012
+    },
+    {
+     "fn": "nmc_Minecraft_checkGLError @ classes.js:148979",
+     "pct": 27.557933242979935,
+     "ms": 33753.106
+    },
+    {
+     "fn": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+     "pct": 27.557417242650676,
+     "ms": 33752.474
+    },
+    {
+     "fn": "getError @ :0",
+     "pct": 27.556453007858178,
+     "ms": 33751.293
+    },
+    {
+     "fn": "(program) @ :0",
+     "pct": 23.307172334361486,
+     "ms": 28546.751
+    },
+    {
+     "fn": "fn @ classes.js:114087",
+     "pct": 14.318996073678381,
+     "ms": 17537.984
+    },
+    {
+     "fn": "(anonymous) @ classes.js:570",
+     "pct": 13.839590944984552,
+     "ms": 16950.806
+    },
+    {
+     "fn": "nlevi_PlatformInput$asyncRequestAnimationFrame$lambda$_19_0_onAnimationFrame$exported$0 @ classes.js:428337",
+     "pct": 13.73027480560953,
+     "ms": 16816.915
+    },
+    {
+     "fn": "otpp_AsyncCallbackWrapper_complete @ classes.js:175250",
+     "pct": 13.709063273087086,
+     "ms": 16790.935
+    },
+    {
+     "fn": "(anonymous) @ classes.js:180151",
+     "pct": 13.707843487498609,
+     "ms": 16789.441
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351410",
+     "pct": 13.70604810027702,
+     "ms": 16787.242
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351403",
+     "pct": 13.70604810027702,
+     "ms": 16787.242
+    },
+    {
+     "fn": "nlevit_ClientMain__main @ classes.js:119820",
+     "pct": 13.699876507731327,
+     "ms": 16779.683
+    },
+    {
+     "fn": "nlevit_MainClass_main @ classes.js:1215",
+     "pct": 13.699876507731327,
+     "ms": 16779.683
+    },
+    {
+     "fn": "nmcm_Main_appMain @ classes.js:138955",
+     "pct": 13.695974663469402,
+     "ms": 16774.904
+    },
+    {
+     "fn": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+     "pct": 13.68396459251462,
+     "ms": 16760.194
+    },
+    {
+     "fn": "nmc_Minecraft_runTick @ classes.js:152776",
+     "pct": 13.5596395384991,
+     "ms": 16607.92
+    },
+    {
+     "fn": "(anonymous) @ classes.js:171325",
+     "pct": 9.781008317223154,
+     "ms": 11979.832
+    },
+    {
+     "fn": "nmc_Minecraft_runTick @ classes.js:152776",
+     "pct": 8.696942245732387,
+     "ms": 10652.062
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351410",
+     "pct": 7.997670356488135,
+     "ms": 9795.59
+    },
+    {
+     "fn": "nmcm_Main_appMain @ classes.js:138955",
+     "pct": 7.991697979259432,
+     "ms": 9788.275
+    },
+    {
+     "fn": "nlevit_ClientMain__main @ classes.js:119820",
+     "pct": 7.991697979259432,
+     "ms": 9788.275
+    },
+    {
+     "fn": "nlevit_MainClass_main @ classes.js:1215",
+     "pct": 7.991697979259432,
+     "ms": 9788.275
+    },
+    {
+     "fn": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+     "pct": 7.991300365081663,
+     "ms": 9787.788
+    },
+    {
+     "fn": "nmcr_EntityRenderer_func_181560_a @ classes.js:701026",
+     "pct": 5.565955121263262,
+     "ms": 6817.212
+    },
+    {
+     "fn": "nmw_World_updateEntities @ classes.js:613796",
+     "pct": 5.417335596049207,
+     "ms": 6635.182
+    },
+    {
+     "fn": "$java.nmcr_EntityRenderer_renderWorld @ classes.js:701986",
+     "pct": 5.236482379380718,
+     "ms": 6413.672
+    },
+    {
+     "fn": "$java.nmcr_EntityRenderer_renderWorldPass @ classes.js:702766",
+     "pct": 5.217983114411757,
+     "ms": 6391.014
+    },
+    {
+     "fn": "nmc_Minecraft_checkGLError @ classes.js:148979",
+     "pct": 4.8117193994781635,
+     "ms": 5893.42
+    },
+    {
+     "fn": "getError @ :0",
+     "pct": 4.811154411775872,
+     "ms": 5892.728
+    },
+    {
+     "fn": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+     "pct": 4.811154411775872,
+     "ms": 5892.728
+    },
+    {
+     "fn": "$java.nmw_World_updateEntityWithOptionalForce @ classes.js:614825",
+     "pct": 4.67768178230302,
+     "ms": 5729.25
+    },
+    {
+     "fn": "(anonymous) @ classes.js:565",
+     "pct": 4.380603573749697,
+     "ms": 5365.387
+    },
+    {
+     "fn": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+     "pct": 4.374427082466699,
+     "ms": 5357.822
+    },
+    {
+     "fn": "nmc_Minecraft_checkGLError @ classes.js:148979",
+     "pct": 4.374427082466699,
+     "ms": 5357.822
+    },
+    {
+     "fn": "getError @ :0",
+     "pct": 4.374232765887009,
+     "ms": 5357.584
+    },
+    {
+     "fn": "nmcm_WorldClient_doVoidFogParticles @ classes.js:857224",
+     "pct": 3.875345358938728,
+     "ms": 4746.544
+    },
+    {
+     "fn": "nmw_World_updateEntities @ classes.js:613796",
+     "pct": 3.5513600192918813,
+     "ms": 4349.725
+    },
+    {
+     "fn": "$java.nmw_World_updateEntityWithOptionalForce @ classes.js:614825",
+     "pct": 3.0395815851304775,
+     "ms": 3722.896
+    },
+    {
+     "fn": "nlev_EaglercraftRandom_nextInt @ classes.js:208776",
+     "pct": 2.871327104349359,
+     "ms": 3516.817
+    },
+    {
+     "fn": "(anonymous) @ classes.js:565",
+     "pct": 2.819301697734159,
+     "ms": 3453.096
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351410",
+     "pct": 2.808950665812697,
+     "ms": 3440.418
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351403",
+     "pct": 2.808950665812697,
+     "ms": 3440.418
+    },
+    {
+     "fn": "nmcm_Main_appMain @ classes.js:138955",
+     "pct": 2.8063600502355714,
+     "ms": 3437.245
+    },
+    {
+     "fn": "nlevit_ClientMain__main @ classes.js:119820",
+     "pct": 2.8063600502355714,
+     "ms": 3437.245
+    },
+    {
+     "fn": "nlevit_MainClass_main @ classes.js:1215",
+     "pct": 2.8063600502355714,
+     "ms": 3437.245
+    },
+    {
+     "fn": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+     "pct": 2.805713416911561,
+     "ms": 3436.453
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_updateChunks @ classes.js:720626",
+     "pct": 2.5376381825612757,
+     "ms": 3108.113
+    },
+    {
+     "fn": "$java.nlevm_ChunkUpdateManager_updateChunks @ classes.js:816408",
+     "pct": 2.527149985995326,
+     "ms": 3095.267
+    },
+    {
+     "fn": "$java.nlevm_ChunkUpdateManager_runGenerator @ classes.js:815903",
+     "pct": 2.520704880616874,
+     "ms": 3087.373
+    },
+    {
+     "fn": "nmc_Minecraft_runTick @ classes.js:152776",
+     "pct": 2.4626817866302386,
+     "ms": 3016.306
+    },
+    {
+     "fn": "$java.nmcrc_RenderChunk_rebuildChunk @ classes.js:663611",
+     "pct": 2.4074836311550616,
+     "ms": 2948.699
+    },
+    {
+     "fn": "nmcm_WorldClient_doVoidFogParticles @ classes.js:857224",
+     "pct": 2.404625217938699,
+     "ms": 2945.198
+    },
+    {
+     "fn": "$java.nmcr_BlockRendererDispatcher_renderBlock @ classes.js:711300",
+     "pct": 1.900830909125141,
+     "ms": 2328.148
+    },
+    {
+     "fn": "nlev_EaglercraftRandom_nextInt @ classes.js:208776",
+     "pct": 1.7991600657678344,
+     "ms": 2203.621
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351410",
+     "pct": 1.7833379607350204,
+     "ms": 2184.242
+    },
+    {
+     "fn": "(anonymous) @ classes.js:1351403",
+     "pct": 1.7833379607350204,
+     "ms": 2184.242
+    },
+    {
+     "fn": "nmcm_Main_appMain @ classes.js:138955",
+     "pct": 1.782468434863719,
+     "ms": 2183.177
+    },
+    {
+     "fn": "nlevit_ClientMain__main @ classes.js:119820",
+     "pct": 1.782468434863719,
+     "ms": 2183.177
+    },
+    {
+     "fn": "nlevit_MainClass_main @ classes.js:1215",
+     "pct": 1.782468434863719,
+     "ms": 2183.177
+    },
+    {
+     "fn": "nmc_Minecraft_runGameLoop @ classes.js:149382",
+     "pct": 1.7822741182840292,
+     "ms": 2182.939
+    },
+    {
+     "fn": "(garbage collector) @ :0",
+     "pct": 1.723023074146749,
+     "ms": 2110.368
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_setupTerrain @ classes.js:714689",
+     "pct": 1.7109101297086031,
+     "ms": 2095.532
+    },
+    {
+     "fn": "nmcm_WorldClient_tick @ classes.js:856451",
+     "pct": 1.7066866016971087,
+     "ms": 2090.359
+    },
+    {
+     "fn": "nmc_Minecraft_checkGLError @ classes.js:148979",
+     "pct": 1.2320503937678524,
+     "ms": 1509.022
+    },
+    {
+     "fn": "getError @ :0",
+     "pct": 1.230794684105823,
+     "ms": 1507.484
+    },
+    {
+     "fn": "nlevo_EaglercraftGPU_glGetError @ classes.js:143284",
+     "pct": 1.230794684105823,
+     "ms": 1507.484
+    },
+    {
+     "fn": "$java.nlevm_ChunkUpdateManager_updateChunkNow @ classes.js:816850",
+     "pct": 1.230249291352744,
+     "ms": 1506.816
+    },
+    {
+     "fn": "$java.nlevm_ChunkUpdateManager_runGenerator @ classes.js:815903",
+     "pct": 1.2287551764752969,
+     "ms": 1504.986
+    }
+   ]
+  },
+  "heap": {
+   "total_sampled_mib": 3.2383041381835938,
+   "sites": [
+    {
+     "fn": "(anonymous)",
+     "pct": 57.91893528346028,
+     "mib": 1.8755912780761719
+    },
+    {
+     "fn": "$rt_ustr",
+     "pct": 10.61842238562284,
+     "mib": 0.3438568115234375
+    },
+    {
+     "fn": "fn",
+     "pct": 5.4499812699227945,
+     "mib": 0.17648696899414062
+    },
+    {
+     "fn": "Int8Array",
+     "pct": 2.8978610016232733,
+     "mib": 0.093841552734375
+    },
+    {
+     "fn": "subarray",
+     "pct": 2.0399292262239928,
+     "mib": 0.06605911254882812
+    },
+    {
+     "fn": "ju_ArrayList__init_3",
+     "pct": 1.9357947089298884,
+     "mib": 0.06268692016601562
+    },
+    {
+     "fn": "jl_String__init_3",
+     "pct": 1.9324963305540568,
+     "mib": 0.06258010864257812
+    },
+    {
+     "fn": "ju_HashMap_putImpl",
+     "pct": 1.9309649405938494,
+     "mib": 0.062530517578125
+    },
+    {
+     "fn": "nlevi_PlatformOpenGL__wglBindFramebuffer",
+     "pct": 1.307218029878596,
+     "mib": 0.042331695556640625
+    },
+    {
+     "fn": "Long_fromInt",
+     "pct": 1.138411736572655,
+     "mib": 0.036865234375
+    },
+    {
+     "fn": "nmb_Block_isOpaqueCube",
+     "pct": 1.0856376825593532,
+     "mib": 0.03515625
+    },
+    {
+     "fn": "$java.nmw_World_isAreaLoaded3",
+     "pct": 1.0253244779727224,
+     "mib": 0.033203125
+    },
+    {
+     "fn": "$java.nmwc_Chunk_getLightSubtracted",
+     "pct": 1.0008222386094037,
+     "mib": 0.03240966796875
+    },
+    {
+     "fn": "$java.nmwc_Chunk_getBiome",
+     "pct": 0.995167875679407,
+     "mib": 0.0322265625
+    },
+    {
+     "fn": "nme_Entity_handleWaterMovement",
+     "pct": 0.9800895745327494,
+     "mib": 0.03173828125
+    },
+    {
+     "fn": "max",
+     "pct": 0.9730216208702536,
+     "mib": 0.0315093994140625
+    },
+    {
+     "fn": "nlev_FramePerformanceDebug_endSection",
+     "pct": 0.9713724316823379,
+     "mib": 0.03145599365234375
+    },
+    {
+     "fn": "$java.nlevsi_ClientPlatformSingleplayer$WorkerBinaryPacketHandlerImpl_onMessage$exported$0",
+     "pct": 0.9676028563956734,
+     "mib": 0.03133392333984375
+    },
+    {
+     "fn": "nmb_BlockLiquid_func_176364_g",
+     "pct": 0.9668960610294239,
+     "mib": 0.03131103515625
+    },
+    {
+     "fn": "ju_EnumSet_noneOf",
+     "pct": 0.9665426633462991,
+     "mib": 0.031299591064453125
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_setupTerrain",
+     "pct": 0.9663070648908826,
+     "mib": 0.031291961669921875
+    },
+    {
+     "fn": "nmcrc_SetVisibility__init_",
+     "pct": 0.965600269524633,
+     "mib": 0.031269073486328125
+    },
+    {
+     "fn": "nlevi_PlatformApplication_addLogMessage",
+     "pct": 0.965600269524633,
+     "mib": 0.031269073486328125
+    }
+   ]
+  },
+  "heap_usage": {
+   "js_heap_mib": 113.1256332397461,
+   "backing_mib": 170.13435745239258,
+   "heap_total_mib": 182.921875
+  }
+ },
+ "stream": {
+  "partition": {
+   "frame_ms": 481.6716666666667,
+   "p95_ms": 757.2333333333333,
+   "sections": {
+    "tick": 279.2583333333333,
+    "preRenderErrors": 47.968333333333334,
+    "display_update": 30.578333333333333,
+    "gameRenderer": 17.978333333333335,
+    "network": 0.11166666666666668,
+    "render": 0.105,
+    "sound": 0.04,
+    "scheduledExecutables": 0.015,
+    "fpslimit_wait": 0.0
+   },
+   "unattributed_ms": 105.61666666666667
+  },
+  "split": {
+   "frame_ms": 481.6716666666667,
+   "tick": {
+    "total_ms": 279.2583333333333,
+    "parts": {
+     "level": 116.85833333333333,
+     "animateTick": 42.788333333333334,
+     "particles": 13.92,
+     "textures": 11.495000000000001,
+     "gameMode": 3.5433333333333334,
+     "pick": 1.0666666666666667,
+     "mouse": 0.5433333333333333,
+     "gameRenderer": 0.5316666666666666,
+     "eaglerVoice": 0.235,
+     "keyboard": 0.16166666666666668,
+     "gui": 0.11166666666666666,
+     "levelRenderer": 0.07333333333333333
+    },
+    "overhead_ms": 87.93
+   },
+   "render": {
+    "total_ms": 17.978333333333335,
+    "parts": {
+     "level": 16.16,
+     "gui": 1.52,
+     "mouse": 0.01
+    },
+    "overhead_ms": 0.288333333333334
+   }
+  },
+  "tick_scaled": {
+   "level": 116.85833333333333,
+   "animateTick": 42.788333333333334,
+   "particles": 13.92,
+   "textures": 11.495000000000001,
+   "gameMode": 3.5433333333333334,
+   "pick": 1.0666666666666667,
+   "mouse": 0.5433333333333333,
+   "gameRenderer": 0.5316666666666666,
+   "eaglerVoice": 0.235,
+   "keyboard": 0.16166666666666668,
+   "gui": 0.11166666666666666,
+   "levelRenderer": 0.07333333333333333
+  },
+  "render_scaled": {
+   "level": 16.16,
+   "gui": 1.52,
+   "mouse": 0.01
+  },
+  "cpu": {
+   "sampled_ms": 247151.363,
+   "self": [
+    {
+     "fn": "(program)",
+     "pct": 23.775789575556576,
+     "ms": 58762.188
+    },
+    {
+     "fn": "getError",
+     "pct": 19.36359056211234,
+     "ms": 47857.378000000004
+    },
+    {
+     "fn": "$rt_arraycls",
+     "pct": 11.607959451148165,
+     "ms": 28689.23000000001
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 3.3569942319112354,
+     "ms": 8296.857
+    },
+    {
+     "fn": "jlr_Array_getLength",
+     "pct": 1.937041714797259,
+     "ms": 4787.424999999998
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_insert",
+     "pct": 1.6279574391827254,
+     "ms": 4023.519000000002
+    },
+    {
+     "fn": "Long_lo",
+     "pct": 1.6220646940150603,
+     "ms": 4008.9550000000013
+    },
+    {
+     "fn": "nlev_EaglercraftRandom_nextInt",
+     "pct": 1.488344209536081,
+     "ms": 3678.463
+    },
+    {
+     "fn": "jl_System_nanoTime",
+     "pct": 1.3324943710708965,
+     "ms": 3293.277999999999
+    },
+    {
+     "fn": "Long_create",
+     "pct": 1.2676547529296849,
+     "ms": 3133.0259999999985
+    },
+    {
+     "fn": "$rt_exception",
+     "pct": 1.2533485401009097,
+     "ms": 3097.668
+    },
+    {
+     "fn": "nmwc_Chunk_getBlockState",
+     "pct": 0.9734710627511294,
+     "ms": 2405.9470000000015
+    },
+    {
+     "fn": "ji_PrintStream_write0",
+     "pct": 0.9465782310899091,
+     "ms": 2339.481
+    },
+    {
+     "fn": "postMessage",
+     "pct": 0.9247709469439583,
+     "ms": 2285.584
+    },
+    {
+     "fn": "Long_shr",
+     "pct": 0.917651827799145,
+     "ms": 2267.989
+    },
+    {
+     "fn": "jl_String_hashCode",
+     "pct": 0.9096385197762378,
+     "ms": 2248.1839999999966
+    },
+    {
+     "fn": "jl_String_equals",
+     "pct": 0.8567276240349927,
+     "ms": 2117.414
+    },
+    {
+     "fn": "Long_hi",
+     "pct": 0.7311883608750326,
+     "ms": 1807.1420000000019
+    },
+    {
+     "fn": "$java.nmcm_ChunkProviderClient_provideChunk",
+     "pct": 0.6957631061091903,
+     "ms": 1719.5880000000002
+    },
+    {
+     "fn": "nmcm_WorldClient_doVoidFogParticles",
+     "pct": 0.6860823988253708,
+     "ms": 1695.662
+    },
+    {
+     "fn": "now",
+     "pct": 0.664172343649992,
+     "ms": 1641.5109999999993
+    },
+    {
+     "fn": "nmp_Profiler_startSection",
+     "pct": 0.6090308310377393,
+     "ms": 1505.2279999999996
+    },
+    {
+     "fn": "Long_shru",
+     "pct": 0.6043850949751791,
+     "ms": 1493.7459999999999
+    },
+    {
+     "fn": "(idle)",
+     "pct": 0.5595045008916257,
+     "ms": 1382.823
+    },
+    {
+     "fn": "jl_System_doArrayCopy",
+     "pct": 0.5533046564667337,
+     "ms": 1367.5
+    },
+    {
+     "fn": "nmp_Profiler_endSection",
+     "pct": 0.5459375111760961,
+     "ms": 1349.291999999999
+    },
+    {
+     "fn": "uniform4f",
+     "pct": 0.521844583151257,
+     "ms": 1289.746
+    },
+    {
+     "fn": "ju_HashMap_findNonNullKeyEntry",
+     "pct": 0.5217677071843622,
+     "ms": 1289.5560000000003
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.4272458736147046,
+     "ms": 1055.944
+    },
+    {
+     "fn": "nlev_EaglercraftRandom_next",
+     "pct": 0.41228459662591455,
+     "ms": 1018.9669999999999
+    },
+    {
+     "fn": "Long_shl",
+     "pct": 0.3887168528380721,
+     "ms": 960.7189999999995
+    },
+    {
+     "fn": "bindFramebuffer",
+     "pct": 0.37165807578410964,
+     "ms": 918.558
+    },
+    {
+     "fn": "nmc_Minecraft_runTick",
+     "pct": 0.3623475869724416,
+     "ms": 895.547
+    },
+    {
+     "fn": "Long_fromNumber",
+     "pct": 0.3552899686011438,
+     "ms": 878.1039999999991
+    },
+    {
+     "fn": "viewport",
+     "pct": 0.3318998487578642,
+     "ms": 820.295
+    },
+    {
+     "fn": "nlev_FramePerformanceDebug_endSection",
+     "pct": 0.3254608796148941,
+     "ms": 804.3810000000001
+    },
+    {
+     "fn": "nme_Entity_moveEntity",
+     "pct": 0.3120541155987878,
+     "ms": 771.2459999999998
+    },
+    {
+     "fn": "nmw_World_getBlockState",
+     "pct": 0.3107245659818595,
+     "ms": 767.9600000000002
+    },
+    {
+     "fn": "jl_String__init_3",
+     "pct": 0.28182163009151595,
+     "ms": 696.526
+    },
+    {
+     "fn": "bindTexture",
+     "pct": 0.27710751487945445,
+     "ms": 684.8749999999995
+    },
+    {
+     "fn": "drawArrays",
+     "pct": 0.2751710497344091,
+     "ms": 680.0889999999999
+    },
+    {
+     "fn": "uniform1f",
+     "pct": 0.27001226774541404,
+     "ms": 667.3390000000003
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.2543065077088004,
+     "ms": 628.5220000000004
+    },
+    {
+     "fn": "JavaError",
+     "pct": 0.23460967115928877,
+     "ms": 579.8410000000001
+    },
+    {
+     "fn": "$java.nmcr_BlockModelRenderer_renderModelStandard",
+     "pct": 0.2336608598836657,
+     "ms": 577.496
+    },
+    {
+     "fn": "$java.nmcp_EntitySuspendFX_onUpdate",
+     "pct": 0.23186479453079126,
+     "ms": 573.057
+    },
+    {
+     "fn": "nlev_FramePerformanceDebug_beginSection",
+     "pct": 0.21438077199679442,
+     "ms": 529.8449999999998
+    },
+    {
+     "fn": "ju_HashMap_putImpl",
+     "pct": 0.21017727504905576,
+     "ms": 519.4560000000002
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 0.20346276625632037,
+     "ms": 502.86099999999993
+    },
+    {
+     "fn": "$java.nmcrc_RenderChunk_rebuildChunk",
+     "pct": 0.20236505837113267,
+     "ms": 500.148
+    },
+    {
+     "fn": "nme_EntityLivingBase_onEntityUpdate",
+     "pct": 0.1890590423326939,
+     "ms": 467.26200000000006
+    },
+    {
+     "fn": "cgcc_AbstractIterator_hasNext",
+     "pct": 0.1799710892146688,
+     "ms": 444.801
+    },
+    {
+     "fn": "$rt_createCharArray",
+     "pct": 0.16293901644394335,
+     "ms": 402.70600000000013
+    },
+    {
+     "fn": "$java.nmcrc_VisGraph_func_178604_a",
+     "pct": 0.15862465625973504,
+     "ms": 392.043
+    },
+    {
+     "fn": "drawElements",
+     "pct": 0.15505639756475867,
+     "ms": 383.2239999999999
+    },
+    {
+     "fn": "uniformMatrix4fv",
+     "pct": 0.151579176199,
+     "ms": 374.63000000000005
+    },
+    {
+     "fn": "nmw_World_getCollidingBoundingBoxes",
+     "pct": 0.14646975667295833,
+     "ms": 362.00199999999995
+    },
+    {
+     "fn": "nmu_Vec3i",
+     "pct": 0.13952178770707402,
+     "ms": 344.8299999999999
+    },
+    {
+     "fn": "$java.nmwc_Chunk_getEntitiesWithinAABBForEntity",
+     "pct": 0.13238324726536105,
+     "ms": 327.18700000000007
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_getVisibleFacings",
+     "pct": 0.12420040750493454,
+     "ms": 306.963
+    }
+   ],
+   "inclusive": []
+  },
+  "heap": {
+   "total_sampled_mib": 6.268947601318359,
+   "sites": [
+    {
+     "fn": "ji_PrintStream_write0",
+     "pct": 29.41978267788023,
+     "mib": 1.8443107604980469
+    },
+    {
+     "fn": "$rt_ustr",
+     "pct": 6.981094302124845,
+     "mib": 0.4376411437988281
+    },
+    {
+     "fn": "fn",
+     "pct": 6.768238622291917,
+     "mib": 0.4242973327636719
+    },
+    {
+     "fn": "$rt_suspending",
+     "pct": 4.181050246232278,
+     "mib": 0.26210784912109375
+    },
+    {
+     "fn": "cgcc_Lists_newArrayList",
+     "pct": 3.497149449879424,
+     "mib": 0.21923446655273438
+    },
+    {
+     "fn": "nmu_Vec3i",
+     "pct": 3.0533654381522815,
+     "mib": 0.19141387939453125
+    },
+    {
+     "fn": "ju_HashMap__init_2",
+     "pct": 2.994948785024891,
+     "mib": 0.18775177001953125
+    },
+    {
+     "fn": "jl_String__init_3",
+     "pct": 2.6897217724342766,
+     "mib": 0.16861724853515625
+    },
+    {
+     "fn": "nlev_EaglercraftRandom_nextInt",
+     "pct": 2.1919632072446387,
+     "mib": 0.13741302490234375
+    },
+    {
+     "fn": "$rt_createCharArray",
+     "pct": 2.1132224268833437,
+     "mib": 0.132476806640625
+    },
+    {
+     "fn": "$rt_createArray",
+     "pct": 2.0683146247916624,
+     "mib": 0.12966156005859375
+    },
+    {
+     "fn": "$java.nmw_ChunkCache_getLightForExt",
+     "pct": 1.598669073919581,
+     "mib": 0.1002197265625
+    },
+    {
+     "fn": "subarray",
+     "pct": 1.5491366201219812,
+     "mib": 0.09711456298828125
+    },
+    {
+     "fn": "nmu_BlockPos_offset0",
+     "pct": 1.5193197867548758,
+     "mib": 0.095245361328125
+    },
+    {
+     "fn": "$java.ju_IdentityHashMap__init_",
+     "pct": 1.4980220486355147,
+     "mib": 0.09391021728515625
+    },
+    {
+     "fn": "$rt_createIntArray",
+     "pct": 1.4975352431927864,
+     "mib": 0.09387969970703125
+    },
+    {
+     "fn": "cgcc_Sets_newIdentityHashSet",
+     "pct": 1.4961965282252838,
+     "mib": 0.0937957763671875
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 1.1003020019265326,
+     "mib": 0.06897735595703125
+    },
+    {
+     "fn": "nmp_Profiler_endSection",
+     "pct": 1.0558201545972385,
+     "mib": 0.06618881225585938
+    },
+    {
+     "fn": "ju_ArrayList__init_3",
+     "pct": 1.000993691609969,
+     "mib": 0.06275177001953125
+    },
+    {
+     "fn": "Int32Array",
+     "pct": 0.9985596643963278,
+     "mib": 0.06259918212890625
+    },
+    {
+     "fn": "ju_LinkedHashMap_putImpl",
+     "pct": 0.9984379630356457,
+     "mib": 0.062591552734375
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_setupTerrain",
+     "pct": 0.9975252028305303,
+     "mib": 0.06253433227539062
+    },
+    {
+     "fn": "jl_String__init_4",
+     "pct": 0.9975252028305303,
+     "mib": 0.06253433227539062
+    },
+    {
+     "fn": "$java.nmcrc_RenderChunk_setPosition",
+     "pct": 0.9972209494288251,
+     "mib": 0.0625152587890625
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_func_181562_a",
+     "pct": 0.997099248068143,
+     "mib": 0.06250762939453125
+    },
+    {
+     "fn": "var$1.onmessage",
+     "pct": 0.5666415353356858,
+     "mib": 0.0355224609375
+    },
+    {
+     "fn": "nme_Entity_getBrightnessForRender",
+     "pct": 0.5461957067410992,
+     "mib": 0.03424072265625
+    },
+    {
+     "fn": "get length",
+     "pct": 0.5446135890522324,
+     "mib": 0.03414154052734375
+    },
+    {
+     "fn": "nmp_Profiler_endStartSection",
+     "pct": 0.5315915434592516,
+     "mib": 0.0333251953125
+    },
+    {
+     "fn": "nmb_Block_isOpaqueCube",
+     "pct": 0.5255064754251485,
+     "mib": 0.0329437255859375
+    },
+    {
+     "fn": "ju_HashSet_iterator",
+     "pct": 0.5127278325535318,
+     "mib": 0.03214263916015625
+    },
+    {
+     "fn": "nlevo_GlStateManager_pushMatrix",
+     "pct": 0.5082248822082955,
+     "mib": 0.0318603515625
+    },
+    {
+     "fn": "nmu_IntegerCache_func_181756_a",
+     "pct": 0.5043304386664695,
+     "mib": 0.0316162109375
+    },
+    {
+     "fn": "nme_DataWatcher_addObject",
+     "pct": 0.5038436332237413,
+     "mib": 0.031585693359375
+    },
+    {
+     "fn": "$java.nmcp_EntitySmokeFX__init_",
+     "pct": 0.5031134250596488,
+     "mib": 0.0315399169921875
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_insert",
+     "pct": 0.5023832168955565,
+     "mib": 0.031494140625
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.5020789634938514,
+     "mib": 0.031475067138671875
+    },
+    {
+     "fn": "nmem_EntityZombie_getEyeHeight",
+     "pct": 0.5020181128135103,
+     "mib": 0.03147125244140625
+    },
+    {
+     "fn": "$java.nmep_EntitySquid_isInWater",
+     "pct": 0.5017747100921461,
+     "mib": 0.03145599365234375
+    },
+    {
+     "fn": "$java.nmn_PacketBuffer_readShort",
+     "pct": 0.499462384239187,
+     "mib": 0.03131103515625
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.499462384239187,
+     "mib": 0.03131103515625
+    },
+    {
+     "fn": "nlevo_FixedFunctionPipeline_update",
+     "pct": 0.499462384239187,
+     "mib": 0.03131103515625
+    },
+    {
+     "fn": "ju_HashMap__init_0",
+     "pct": 0.4993406828785049,
+     "mib": 0.03130340576171875
+    },
+    {
+     "fn": "$rt_createBooleanArray",
+     "pct": 0.4992798321981639,
+     "mib": 0.031299591064453125
+    },
+    {
+     "fn": "nmeaa_ServersideAttributeMap_registerAttribute",
+     "pct": 0.49915813083748184,
+     "mib": 0.031291961669921875
+    },
+    {
+     "fn": "nmwc_Chunk__init_",
+     "pct": 0.4989755787964587,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "$rt_createByteArray",
+     "pct": 0.4989755787964587,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "nme_EntityLivingBase_onEntityUpdate",
+     "pct": 0.4989755787964587,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "nlevo_GlStateManager_bindTexture",
+     "pct": 0.4989755787964587,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "nme_EntityLivingBase_onLivingUpdate",
+     "pct": 0.4989755787964587,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "nmcrc_SetVisibility__init_",
+     "pct": 0.4989755787964587,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "$java.nmcr_ViewFrustum_updateChunkPositions",
+     "pct": 0.4989755787964587,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "nlevi_PlatformOpenGL__wglGenVertexArrays",
+     "pct": 0.4987321760750946,
+     "mib": 0.0312652587890625
+    },
+    {
+     "fn": "cgcc_Maps_newHashMap",
+     "pct": 0.4987321760750946,
+     "mib": 0.0312652587890625
+    },
+    {
+     "fn": "$java.nmnpc_C0BPacketEntityAction__init_1",
+     "pct": 0.49867132539475356,
+     "mib": 0.031261444091796875
+    },
+    {
+     "fn": "$java.nmcp_EntitySplashFX$Factory_getEntityFX",
+     "pct": 0.49861047471441255,
+     "mib": 0.03125762939453125
+    }
+   ]
+  },
+  "heap_usage": {
+   "js_heap_mib": 124.05994415283203,
+   "backing_mib": 172.0812816619873,
+   "heap_total_mib": 188.00390625
+  }
+ },
+ "named": {
+  "cpu": {
+   "sampled_ms": 305889.403,
+   "self": [
+    {
+     "fn": "getError",
+     "pct": 70.1023434930827,
+     "ms": 214435.64
+    },
+    {
+     "fn": "(program)",
+     "pct": 4.7707399657777625,
+     "ms": 14593.188
+    },
+    {
+     "fn": "$rt_arraycls",
+     "pct": 4.062035780951855,
+     "ms": 12425.337000000016
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 0.9033944860129725,
+     "ms": 2763.388
+    },
+    {
+     "fn": "$java.nmcr_BlockModelRenderer_renderModelStandard",
+     "pct": 0.709977520862336,
+     "ms": 2171.746
+    },
+    {
+     "fn": "$java.nmcrc_RenderChunk_rebuildChunk",
+     "pct": 0.5822215423396018,
+     "ms": 1780.954
+    },
+    {
+     "fn": "Long_lo",
+     "pct": 0.5334506471935546,
+     "ms": 1631.7690000000005
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_insert",
+     "pct": 0.4915234020055282,
+     "ms": 1503.5180000000003
+    },
+    {
+     "fn": "jlr_Array_getLength",
+     "pct": 0.46071291982612445,
+     "ms": 1409.2720000000008
+    },
+    {
+     "fn": "cgcc_AbstractIterator_hasNext",
+     "pct": 0.40661362825962305,
+     "ms": 1243.7880000000002
+    },
+    {
+     "fn": "nmwc_Chunk_getBlockState",
+     "pct": 0.4054171173755896,
+     "ms": 1240.1280000000004
+    },
+    {
+     "fn": "(idle)",
+     "pct": 0.40322874473686815,
+     "ms": 1233.434
+    },
+    {
+     "fn": "jl_System_nanoTime",
+     "pct": 0.39713471211684986,
+     "ms": 1214.7930000000006
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.3803332147468999,
+     "ms": 1163.3990000000001
+    },
+    {
+     "fn": "Long_create",
+     "pct": 0.3762088482679475,
+     "ms": 1150.7830000000004
+    },
+    {
+     "fn": "nlev_EaglercraftRandom_nextInt",
+     "pct": 0.37540953976754804,
+     "ms": 1148.3380000000002
+    },
+    {
+     "fn": "$java.nmcrc_VisGraph_func_178604_a",
+     "pct": 0.367817580133693,
+     "ms": 1125.115
+    },
+    {
+     "fn": "$rt_exception",
+     "pct": 0.35934360236729085,
+     "ms": 1099.1939999999997
+    },
+    {
+     "fn": "nmcr_RegionRenderCache_getBlockState",
+     "pct": 0.3461744635854548,
+     "ms": 1058.911
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.3156797818197058,
+     "ms": 965.6310000000004
+    },
+    {
+     "fn": "$java.nmcr_BlockModelRenderer_renderModel0",
+     "pct": 0.28789849905326725,
+     "ms": 880.651
+    },
+    {
+     "fn": "$java.nmcr_BlockRendererDispatcher_getModelFromBlockState",
+     "pct": 0.28424685244817066,
+     "ms": 869.481
+    },
+    {
+     "fn": "Long_shr",
+     "pct": 0.2705608601942971,
+     "ms": 827.617
+    },
+    {
+     "fn": "$java.nmcm_ChunkProviderClient_provideChunk",
+     "pct": 0.26985929944098136,
+     "ms": 825.4710000000002
+    },
+    {
+     "fn": "jl_String_hashCode",
+     "pct": 0.2677441558836869,
+     "ms": 819.0009999999992
+    },
+    {
+     "fn": "jl_String_equals",
+     "pct": 0.2646054397641226,
+     "ms": 809.3999999999993
+    },
+    {
+     "fn": "Long_hi",
+     "pct": 0.25642503215451373,
+     "ms": 784.3770000000001
+    },
+    {
+     "fn": "$java.nlevo_WorldRenderer_putPosition",
+     "pct": 0.2228664979283378,
+     "ms": 681.7249999999999
+    },
+    {
+     "fn": "nmb_Block_shouldSideBeRendered",
+     "pct": 0.21806083945967883,
+     "ms": 667.025
+    },
+    {
+     "fn": "nmp_Profiler_endSection",
+     "pct": 0.212820710235588,
+     "ms": 650.996
+    },
+    {
+     "fn": "$java.nmcr_BlockRendererDispatcher_renderBlock",
+     "pct": 0.19358205749938975,
+     "ms": 592.147
+    },
+    {
+     "fn": "nmp_Profiler_startSection",
+     "pct": 0.1865994684359824,
+     "ms": 570.788
+    },
+    {
+     "fn": "ju_HashMap_findNonNullKeyEntry",
+     "pct": 0.1853414974300367,
+     "ms": 566.9399999999996
+    },
+    {
+     "fn": "$java.nlevm_ChunkUpdateManager_runGenerator",
+     "pct": 0.184681781866108,
+     "ms": 564.922
+    },
+    {
+     "fn": "$java.nmcr_BlockModelRenderer_renderModelStandardQuads",
+     "pct": 0.18260096444073282,
+     "ms": 558.5569999999999
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.1766337750510435,
+     "ms": 540.3039999999999
+    },
+    {
+     "fn": "now",
+     "pct": 0.1688286664837486,
+     "ms": 516.4289999999997
+    },
+    {
+     "fn": "nmwb_BiomeColorHelper_func_180285_a",
+     "pct": 0.16740691079121825,
+     "ms": 512.08
+    },
+    {
+     "fn": "jl_System_doArrayCopy",
+     "pct": 0.16198272811693318,
+     "ms": 495.488
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.16059987537391093,
+     "ms": 491.2580000000002
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 0.1516165631929394,
+     "ms": 463.779
+    },
+    {
+     "fn": "postMessage",
+     "pct": 0.14814308555827937,
+     "ms": 453.15399999999994
+    },
+    {
+     "fn": "$java.nmu_BlockPos$2$1_computeNext",
+     "pct": 0.1443940181216412,
+     "ms": 441.6860000000001
+    },
+    {
+     "fn": "nmcm_WorldClient_doVoidFogParticles",
+     "pct": 0.14413346643459893,
+     "ms": 440.889
+    },
+    {
+     "fn": "$java.nmcr_BlockModelRenderer_fillQuadBounds",
+     "pct": 0.13733787306126455,
+     "ms": 420.102
+    },
+    {
+     "fn": "nmwg_NoiseGeneratorSimplex_func_151605_a",
+     "pct": 0.13394743197429432,
+     "ms": 409.731
+    },
+    {
+     "fn": "uniform4f",
+     "pct": 0.13113236224139482,
+     "ms": 401.12
+    },
+    {
+     "fn": "cgcc_AbstractIterator_next",
+     "pct": 0.12480425809324297,
+     "ms": 381.7630000000001
+    },
+    {
+     "fn": "Long_shl",
+     "pct": 0.11294833904396485,
+     "ms": 345.49699999999996
+    },
+    {
+     "fn": "nlev_FramePerformanceDebug_endSection",
+     "pct": 0.10589284781467241,
+     "ms": 323.91499999999996
+    },
+    {
+     "fn": "nmwb_BiomeGenBase_getFloatTemperature",
+     "pct": 0.10516088391594265,
+     "ms": 321.676
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.10445540017612184,
+     "ms": 319.51800000000003
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_setupTerrain",
+     "pct": 0.1031555839807893,
+     "ms": 315.54200000000003
+    },
+    {
+     "fn": "bufferSubData",
+     "pct": 0.10117087972478732,
+     "ms": 309.47099999999995
+    },
+    {
+     "fn": "Long_fromNumber",
+     "pct": 0.0963286067154148,
+     "ms": 294.6590000000002
+    },
+    {
+     "fn": "requestAnimationFrame",
+     "pct": 0.09525959289279466,
+     "ms": 291.389
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_toString",
+     "pct": 0.09509123138862048,
+     "ms": 290.8739999999998
+    },
+    {
+     "fn": "Long_fromInt",
+     "pct": 0.09336511732640833,
+     "ms": 285.594
+    },
+    {
+     "fn": "Long_shru",
+     "pct": 0.09144056553015013,
+     "ms": 279.707
+    },
+    {
+     "fn": "uniformMatrix4fv",
+     "pct": 0.08921819367505189,
+     "ms": 272.909
+    }
+   ],
+   "inclusive": []
+  },
+  "heap": {
+   "total_sampled_mib": 6.10601806640625,
+   "sites": [
+    {
+     "fn": "(anonymous)",
+     "pct": 30.205178376865486,
+     "mib": 1.8443336486816406
+    },
+    {
+     "fn": "$rt_ustr",
+     "pct": 17.918278505812616,
+     "mib": 1.0940933227539062
+    },
+    {
+     "fn": "$rt_suspending",
+     "pct": 11.285310522685698,
+     "mib": 0.6890830993652344
+    },
+    {
+     "fn": "fn",
+     "pct": 3.3044576723543346,
+     "mib": 0.20177078247070312
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_toString",
+     "pct": 2.6365440169530494,
+     "mib": 0.16098785400390625
+    },
+    {
+     "fn": "Int8Array",
+     "pct": 2.5633865115302727,
+     "mib": 0.15652084350585938
+    },
+    {
+     "fn": "subarray",
+     "pct": 2.136499035395488,
+     "mib": 0.13045501708984375
+    },
+    {
+     "fn": "nmbp_PropertyHelper_equals",
+     "pct": 1.5028838176347696,
+     "mib": 0.091766357421875
+    },
+    {
+     "fn": "nmb_Block_addCollisionBoxesToList",
+     "pct": 1.1680211113443488,
+     "mib": 0.071319580078125
+    },
+    {
+     "fn": "$java.nmu_BlockPos$2$1_computeNext",
+     "pct": 1.1530897332093841,
+     "mib": 0.07040786743164062
+    },
+    {
+     "fn": "$java.ju_BitSet_set1",
+     "pct": 1.1082331244189882,
+     "mib": 0.06766891479492188
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 1.07936995831709,
+     "mib": 0.06590652465820312
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 1.0297652962285464,
+     "mib": 0.06287765502929688
+    },
+    {
+     "fn": "ju_ArrayList__init_3",
+     "pct": 1.0277036415069822,
+     "mib": 0.06275177001953125
+    },
+    {
+     "fn": "cgcc_Lists_newArrayList",
+     "pct": 1.0266415769534492,
+     "mib": 0.06268692016601562
+    },
+    {
+     "fn": "nmcrc_CompiledChunk__init_",
+     "pct": 1.024579922231885,
+     "mib": 0.06256103515625
+    },
+    {
+     "fn": "ju_EnumSet_noneOf",
+     "pct": 1.0242675503043752,
+     "mib": 0.06254196166992188
+    },
+    {
+     "fn": "Int32Array",
+     "pct": 1.0242675503043752,
+     "mib": 0.06254196166992188
+    },
+    {
+     "fn": "$java.nmcrc_RenderChunk_rebuildChunk",
+     "pct": 1.0240801271478694,
+     "mib": 0.062530517578125
+    },
+    {
+     "fn": "$java.nmcr_ViewFrustum_updateChunkPositions",
+     "pct": 1.0237052808348577,
+     "mib": 0.06250762939453125
+    },
+    {
+     "fn": "nmcr_RegionRenderCache_getBlockState",
+     "pct": 0.63817584790236,
+     "mib": 0.038967132568359375
+    },
+    {
+     "fn": "cgcc_AbstractIterator_hasNext",
+     "pct": 0.5837606581301666,
+     "mib": 0.03564453125
+    },
+    {
+     "fn": "$java.nmcre_RenderManager_getEntityRenderObject",
+     "pct": 0.539778690736798,
+     "mib": 0.032958984375
+    },
+    {
+     "fn": "$java.nmwc_Chunk_getLightSubtracted",
+     "pct": 0.539778690736798,
+     "mib": 0.032958984375
+    },
+    {
+     "fn": "$java.nmcr_RenderGlobal_playAuxSFX",
+     "pct": 0.538529203026759,
+     "mib": 0.0328826904296875
+    },
+    {
+     "fn": "jl_AbstractStringBuilder_insert",
+     "pct": 0.5325941364040744,
+     "mib": 0.032520294189453125
+    },
+    {
+     "fn": "nlevo_InstancedFontRenderer_render",
+     "pct": 0.5277836087204246,
+     "mib": 0.0322265625
+    },
+    {
+     "fn": "$java.nmcgi_GuiInventory_drawGuiContainerBackgroundLayer",
+     "pct": 0.5230355554222769,
+     "mib": 0.0319366455078125
+    },
+    {
+     "fn": "nme_Entity_getVectorForRotation",
+     "pct": 0.521786067712238,
+     "mib": 0.0318603515625
+    },
+    {
+     "fn": "(anonymous)",
+     "pct": 0.5211613238572186,
+     "mib": 0.03182220458984375
+    },
+    {
+     "fn": "$java.nlevoed_DynamicLightsStateManager_isInDynamicLightsPass",
+     "pct": 0.5197868873761757,
+     "mib": 0.03173828125
+    },
+    {
+     "fn": "nlevo_GlStateManager_shadeModel",
+     "pct": 0.5185373996661369,
+     "mib": 0.0316619873046875
+    },
+    {
+     "fn": "nmu_ChatComponentTranslation_initializeFromFormat",
+     "pct": 0.5148514109215222,
+     "mib": 0.031436920166015625
+    },
+    {
+     "fn": "nmb_Block_getPlayerRelativeBlockHardness",
+     "pct": 0.5145390389940124,
+     "mib": 0.0314178466796875
+    },
+    {
+     "fn": "nlevib_EaglerArrayBufferAllocator_getDataView8",
+     "pct": 0.5132895512839736,
+     "mib": 0.031341552734375
+    },
+    {
+     "fn": "ji_PrintStream_write0",
+     "pct": 0.5132270768984716,
+     "mib": 0.031337738037109375
+    },
+    {
+     "fn": "$java.nmcg_GuiIngameMenu_keyTyped",
+     "pct": 0.5129771793564638,
+     "mib": 0.031322479248046875
+    },
+    {
+     "fn": "nmc_Minecraft_runGameLoop",
+     "pct": 0.512789756199958,
+     "mib": 0.03131103515625
+    },
+    {
+     "fn": "$java.nmcrc_VisGraph_func_178604_a",
+     "pct": 0.512789756199958,
+     "mib": 0.03131103515625
+    },
+    {
+     "fn": "$rt_createIntArray",
+     "pct": 0.5126023330434522,
+     "mib": 0.031299591064453125
+    },
+    {
+     "fn": "$java.ji_OutputStreamWriter_flush",
+     "pct": 0.5125398586579503,
+     "mib": 0.0312957763671875
+    },
+    {
+     "fn": "jl_String__init_3",
+     "pct": 0.5124773842724483,
+     "mib": 0.031291961669921875
+    },
+    {
+     "fn": "$java.nmcrc_RenderChunk_makeCompileTaskChunk",
+     "pct": 0.5122899611159425,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "nme_EntityLivingBase_onEntityUpdate",
+     "pct": 0.5122899611159425,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "$java.nmcg_GuiNewChat_calculateChatboxWidth",
+     "pct": 0.5122899611159425,
+     "mib": 0.031280517578125
+    },
+    {
+     "fn": "ju_HashSet_iterator",
+     "pct": 0.5120400635739347,
+     "mib": 0.0312652587890625
+    },
+    {
+     "fn": "$java.nmce_EntityPlayerSP_onUpdateWalkingPlayer",
+     "pct": 0.5120400635739347,
+     "mib": 0.0312652587890625
+    },
+    {
+     "fn": "ju_HashMap_putImpl",
+     "pct": 0.5120400635739347,
+     "mib": 0.0312652587890625
+    },
+    {
+     "fn": "nme_Entity_setPosition",
+     "pct": 0.5119775891884327,
+     "mib": 0.031261444091796875
+    },
+    {
+     "fn": "(BYTECODE_COMPILER)",
+     "pct": 0.5119775891884327,
+     "mib": 0.031261444091796875
+    }
+   ]
+  }
+ },
+ "process": {
+  "procs": [
+   {
+    "pid": 4716,
+    "Rss": 1299.1,
+    "Pss": 1295.7,
+    "Shared_Clean": 3,
+    "Private_Clean": 134.3,
+    "Private_Dirty": 1159.2,
+    "Anonymous": 1159.2,
+    "Swap": 0,
+    "kind": "browser",
+    "cmd": "/tmp/chromium --allow-pre-commit-input --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-"
+   }
+  ],
+  "total": {
+   "Rss": 1299.1,
+   "Pss": 1295.7,
+   "Swap": 0
+  }
+ },
+ "blank_page_mib": 163.9
+}
