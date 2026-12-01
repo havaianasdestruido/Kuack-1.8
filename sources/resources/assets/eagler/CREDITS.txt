@@ -766,4 +766,7 @@ Xray (1.8):
  1994 Retro (0.1.2.1V):
   - Created by WindarteArg
 
+ Nitro [8x]:
+  - Made by FryneMC
+
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

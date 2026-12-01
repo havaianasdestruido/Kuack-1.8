@@ -2595,9 +2595,12 @@ public class Minecraft implements IThreadListener {
 		if (!EaglerFolderResourcePack.isSupported()) {
 			return;
 		}
+		// Import bundles into storage for the Resource Packs menu only; they stay
+		// disabled until selected.
 		String[] bundledPacks = new String[] {
 			"Xray_1.8.zip",
-			"1994 Retro 0.1.2.1V.zip"
+			"1994 Retro 0.1.2.1V.zip",
+			"Nitro 8x [v1.01] by Fryne.zip"
 		};
 		List<EaglerFolderResourcePack> existing = EaglerFolderResourcePack
 				.getFolderResourcePacks(EaglerFolderResourcePack.RESOURCE_PACKS);
