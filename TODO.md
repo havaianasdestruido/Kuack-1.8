@@ -29,5 +29,5 @@ everything that is **bold** is a prority.
 
 ## stuff i may add later
 
-- [ ] include the full game source code + assets + whatever needed to make a build of it and apply our patches on it, so the repo is not just a bunch of "patch" gibberish and actually turns into real patched Java code
+- [x] include the full game source code + assets + whatever needed to make a build of it and apply our patches on it, so the repo is not just a bunch of "patch" gibberish and actually turns into real patched Java code
 - [ ] rewrite some stuff into Kotlin (only important logic or stuff that needs some kind of revamp)
