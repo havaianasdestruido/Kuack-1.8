@@ -893,6 +893,7 @@ options.framerateLimit.max=Gyn Çheorey
 options.fullscreen=Lane Scaailan
 options.gamepad.deadzone=Cryss marroo y gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Neamh-mann y D-pad
 options.gamepad.look=Reayrt y gamepad
 options.gamepad.lookInvert=Jyndaa reayrt y gamepad
 options.gamepad.preset.legacy=Preset conssole legacy

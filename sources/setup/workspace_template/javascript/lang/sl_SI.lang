@@ -926,6 +926,7 @@ options.framerateLimit.max=Neomejeno
 options.fullscreen=Celoten zaslon
 options.gamepad.deadzone=Mrtva cona igralnega ploščka
 options.gamepad.enable=Igralni plošček
+options.gamepad.ignoreDpad=Prezri D-pad
 options.gamepad.look=Pogled igralnega ploščka
 options.gamepad.lookInvert=Obrni pogled igralnega ploščka
 options.gamepad.preset.legacy=Prednastavitev stare konzole

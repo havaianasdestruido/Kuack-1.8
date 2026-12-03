@@ -856,6 +856,7 @@ options.framerateLimit.max=कोई सीमा नहीं
 options.fullscreen=पूर्णस्क्रीन
 options.gamepad.deadzone=गेमपैड डेडज़ोन
 options.gamepad.enable=गेमपैड
+options.gamepad.ignoreDpad=डी-पैड अनदेखा करें
 options.gamepad.look=गेमपैड लुक
 options.gamepad.lookInvert=गेमपैड लुक उलटें
 options.gamepad.preset.legacy=लिगेसी कंसोल प्रीसेट

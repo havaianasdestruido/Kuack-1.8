@@ -1787,6 +1787,7 @@ options.framerateLimit.max=Illimitat
 options.fullscreen=Plen Fenestron
 options.gamepad.deadzone=Zona mòrta de la maneta
 options.gamepad.enable=Maneta
+options.gamepad.ignoreDpad=Ignorar la crotz direccionala
 options.gamepad.look=Vista de la maneta
 options.gamepad.lookInvert=Inversar la vista de la maneta
 options.gamepad.preset.legacy=Preconfiguracion de consola classica

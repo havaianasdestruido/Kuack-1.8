@@ -15,6 +15,7 @@ everything that is **bold** is a prority.
 - [ ] (better) mobile support
 - - [x] Joysticks, better fullscreen support, etc.
     - [x] full gamepad support with Legacy Console / Xbox / PlayStation / Nintendo Switch presets and look/deadzone toggles (browser runtime; see README "Gamepad Support")
+    - [x] "Ignore D-Pad" toggle so the d-pad can be left unused without remapping the presets (browser runtime; see README "Gamepad Support")
     - [ ] better fullscreen support
 - [x] performance optimizations
   - [x] fixing some hotloops and removed barely used code

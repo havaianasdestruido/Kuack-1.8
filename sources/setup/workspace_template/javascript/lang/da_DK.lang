@@ -1115,6 +1115,7 @@ options.framerateLimit.max=Ubegrænset
 options.fullscreen=Fuld skærm
 options.gamepad.deadzone=Gamepad-dødzone
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Ignorér D-pad
 options.gamepad.look=Gamepad-kig
 options.gamepad.lookInvert=Vend Gamepad-kig
 options.gamepad.preset.legacy=Legacy-konsol-forudindstilling

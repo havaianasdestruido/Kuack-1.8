@@ -1810,6 +1810,7 @@ options.framerateLimit.max=neribotas
 options.fullscreen=Visas ekranas
 options.gamepad.deadzone=Žaidimo pultelio negyva zona
 options.gamepad.enable=Žaidimo pultelis
+options.gamepad.ignoreDpad=Nepaisyti D-pad
 options.gamepad.look=Žaidimo pultelio vaizdas
 options.gamepad.lookInvert=Apversti žaidimo pultelio vaizdą
 options.gamepad.preset.legacy=Senos konsolės išankstinis nustatymas

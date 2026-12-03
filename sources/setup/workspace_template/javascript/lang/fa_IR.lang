@@ -863,6 +863,7 @@ options.framerateLimit.max=نامحدود
 options.fullscreen=تمام صفحه
 options.gamepad.deadzone=ناحیه مرده دسته بازی
 options.gamepad.enable=دسته بازی
+options.gamepad.ignoreDpad=نادیده گرفتن دکمه‌های جهت
 options.gamepad.look=نگاه دسته بازی
 options.gamepad.lookInvert=وارونه کردن نگاه دسته بازی
 options.gamepad.preset.legacy=پیش‌فرض کنسول قدیمی

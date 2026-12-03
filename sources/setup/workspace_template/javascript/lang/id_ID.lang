@@ -1132,6 +1132,7 @@ options.framerateLimit.max=Tidak terbatas
 options.fullscreen=Layar Penuh
 options.gamepad.deadzone=Zona Mati Gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Abaikan D-pad
 options.gamepad.look=Tampilan Gamepad
 options.gamepad.lookInvert=Balik Tampilan Gamepad
 options.gamepad.preset.legacy=Preset Konsol Legacy

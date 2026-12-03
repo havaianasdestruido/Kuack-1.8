@@ -1159,6 +1159,7 @@ options.framerateLimit.max=Mugagabea
 options.fullscreen=Pantaila osoa
 options.gamepad.deadzone=Kontrolagailuaren eremu hila
 options.gamepad.enable=Joko-kontrolagailua
+options.gamepad.ignoreDpad=Ezikusi D-pada
 options.gamepad.look=Kontrolagailuaren ikuspegia
 options.gamepad.lookInvert=Alderantzikatu kontrolagailuaren ikuspegia
 options.gamepad.preset.legacy=Kontsola klasikoaren aurrezarpena

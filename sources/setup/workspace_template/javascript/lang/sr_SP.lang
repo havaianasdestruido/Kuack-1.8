@@ -1117,6 +1117,7 @@ options.framerateLimit.max=Неограничено
 options.fullscreen=Пун екран.
 options.gamepad.deadzone=Мртва зона гејмпада
 options.gamepad.enable=Гејмпад
+options.gamepad.ignoreDpad=Занемари D-pad
 options.gamepad.look=Поглед гејмпада
 options.gamepad.lookInvert=Обрни поглед гејмпада
 options.gamepad.preset.legacy=Подешавање старе конзоле

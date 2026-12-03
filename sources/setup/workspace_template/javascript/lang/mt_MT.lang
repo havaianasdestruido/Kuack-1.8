@@ -1203,6 +1203,7 @@ options.framerateLimit.max=Mingħajr Limitu
 options.fullscreen=Fullscreen
 options.gamepad.deadzone=Żona meqjuta tal-gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Injora d-D-pad
 options.gamepad.look=Dehra tal-gamepad
 options.gamepad.lookInvert=Aqleb id-dehra tal-gamepad
 options.gamepad.preset.legacy=Preset tal-konsola legacy

@@ -1004,6 +1004,7 @@ options.framerateLimit.max=Απεριόριστο
 options.fullscreen=Πλήρης οθόνη
 options.gamepad.deadzone=Νεκρή ζώνη χειριστηρίου
 options.gamepad.enable=Χειριστήριο
+options.gamepad.ignoreDpad=Αγνόηση πλήκτρων κατεύθυνσης
 options.gamepad.look=Θέα χειριστηρίου
 options.gamepad.lookInvert=Αντιστροφή θέας χειριστηρίου
 options.gamepad.preset.legacy=Προεπιλογή παλιάς κονσόλας

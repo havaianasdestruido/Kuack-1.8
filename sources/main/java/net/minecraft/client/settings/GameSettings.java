@@ -236,6 +236,10 @@ public class GameSettings {
 	 */
 	public boolean gamepadLookInvert = false;
 	/**+
+	 * Whether the gamepad d-pad is ignored, so its buttons trigger no actions.
+	 */
+	public boolean gamepadIgnoreDpad = false;
+	/**+
 	 * Analog stick deadzone, in the range [0, 0.5].
 	 */
 	public float gamepadDeadzone = 0.15F;
@@ -623,6 +627,10 @@ public class GameSettings {
 			this.gamepadLookInvert = !this.gamepadLookInvert;
 		}
 
+		if (parOptions == GameSettings.Options.GAMEPAD_IGNORE_DPAD) {
+			this.gamepadIgnoreDpad = !this.gamepadIgnoreDpad;
+		}
+
 		if (parOptions == GameSettings.Options.PERFORMANCE_PRESET) {
 			int nextPreset = this.performancePreset < 0 ? 0
 					: (this.performancePreset + parInt1) % PerformancePresets.PRESET_COUNT;
@@ -734,6 +742,8 @@ public class GameSettings {
 			return this.gamepadLookEnabled;
 		case GAMEPAD_LOOK_INVERT:
 			return this.gamepadLookInvert;
+		case GAMEPAD_IGNORE_DPAD:
+			return this.gamepadIgnoreDpad;
 		default:
 			return false;
 		}
@@ -1224,6 +1234,10 @@ public class GameSettings {
 						this.gamepadLookInvert = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("gamepadIgnoreDpad")) {
+						this.gamepadIgnoreDpad = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("gamepadDeadzone")) {
 						this.gamepadDeadzone = this.parseFloat(astring[1]);
 					}
@@ -1382,6 +1396,7 @@ public class GameSettings {
 			printwriter.println("gamepadPreset:" + this.gamepadPreset);
 			printwriter.println("gamepadLookEnabled:" + this.gamepadLookEnabled);
 			printwriter.println("gamepadLookInvert:" + this.gamepadLookInvert);
+			printwriter.println("gamepadIgnoreDpad:" + this.gamepadIgnoreDpad);
 			printwriter.println("gamepadDeadzone:" + this.gamepadDeadzone);
 			printwriter.println("performancePreset:" + PerformancePresets.getKey(this.performancePreset));
 
@@ -1527,6 +1542,7 @@ public class GameSettings {
 		GAMEPAD_PRESET_SWITCH("options.gamepad.preset.switch", false, true),
 		GAMEPAD_LOOK("options.gamepad.look", false, true),
 		GAMEPAD_LOOK_INVERT("options.gamepad.lookInvert", false, true),
+		GAMEPAD_IGNORE_DPAD("options.gamepad.ignoreDpad", false, true),
 		GAMEPAD_DEADZONE("options.gamepad.deadzone", true, false, 0.0F, 0.5F, 0.05F),
 		PERFORMANCE_PRESET("options.performancePreset", false, false);
 

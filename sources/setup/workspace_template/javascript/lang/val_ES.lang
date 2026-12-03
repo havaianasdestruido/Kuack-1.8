@@ -1810,6 +1810,7 @@ options.framerateLimit.max=Il·limitat
 options.fullscreen=Pantalla completa
 options.gamepad.deadzone=Zona morta del comandament
 options.gamepad.enable=Comandament
+options.gamepad.ignoreDpad=Ignorar la creueta
 options.gamepad.look=Vista del comandament
 options.gamepad.lookInvert=Invertix la vista del comandament
 options.gamepad.preset.legacy=Preconfiguració de consola clàssica

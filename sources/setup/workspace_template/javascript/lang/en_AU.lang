@@ -1074,6 +1074,7 @@ options.framerateLimit.max=Unlimited
 options.fullscreen=Fullscreen
 options.gamepad.deadzone=Gamepad Deadzone
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Ignore D-Pad
 options.gamepad.look=Gamepad Look
 options.gamepad.lookInvert=Invert Gamepad Look
 options.gamepad.preset.legacy=Legacy Console Preset

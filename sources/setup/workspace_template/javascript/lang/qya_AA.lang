@@ -612,6 +612,7 @@ options.framerateLimit.max=uno
 options.fullscreen=Quanta Telta
 options.gamepad.deadzone=Lúthul nár zona
 options.gamepad.enable=Lúthul
+options.gamepad.ignoreDpad=Lá-cen D-pad
 options.gamepad.look=Lúthul cen
 options.gamepad.lookInvert=Lúthul cen inverti
 options.gamepad.preset.legacy=Yára lúthul preset

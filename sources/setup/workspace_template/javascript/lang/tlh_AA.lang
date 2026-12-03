@@ -763,6 +763,7 @@ joq ja'meH DataHvIS
 options.fullscreen=jIH naQ
 options.gamepad.deadzone=QIDwI' mI'Q
 options.gamepad.enable=QIDwI'
+options.gamepad.ignoreDpad=QIDwI' D-pad qIl
 options.gamepad.look=QIDwI' tal
 options.gamepad.lookInvert=QIDwI' tal pe'Q
 options.gamepad.preset.legacy=QIDwI' retlh preset

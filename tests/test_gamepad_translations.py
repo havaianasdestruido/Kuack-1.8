@@ -32,6 +32,7 @@ GAMEPAD_KEYS = (
     "options.gamepad.preset.switch",
     "options.gamepad.look",
     "options.gamepad.lookInvert",
+    "options.gamepad.ignoreDpad",
     "options.gamepad.deadzone",
 )
 

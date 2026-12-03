@@ -1812,6 +1812,7 @@ options.framerateLimit.max=Unbegrenzt
 options.fullscreen=Vollbild
 options.gamepad.deadzone=Gamepad-Totzone
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=D-Pad ignorieren
 options.gamepad.look=Gamepad-Blick
 options.gamepad.lookInvert=Gamepad-Blick umkehren
 options.gamepad.preset.legacy=Legacy-Konsolen-Voreinstellung

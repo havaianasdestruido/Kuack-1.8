@@ -916,6 +916,7 @@ options.framerateLimit.max=Limitsiz
 options.fullscreen=Tam Ekran
 options.gamepad.deadzone=Oyun pultu ölü zonası
 options.gamepad.enable=Oyun pultu
+options.gamepad.ignoreDpad=D-pad-ı nəzərə alma
 options.gamepad.look=Oyun pultu baxışı
 options.gamepad.lookInvert=Oyun pultu baxışını çevir
 options.gamepad.preset.legacy=Köhnə konsol təyinatı

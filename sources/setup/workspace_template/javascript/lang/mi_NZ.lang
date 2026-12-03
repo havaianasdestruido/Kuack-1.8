@@ -211,6 +211,7 @@ options.framerateLimit=Mokatere tāpare Max
 options.framerateLimit.max=Unlimited
 options.gamepad.deadzone=Rohe mate o te Gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Kaua e aro ki te D-pad
 options.gamepad.look=Tirohanga Gamepad
 options.gamepad.lookInvert=Whakakēru tirohanga Gamepad
 options.gamepad.preset.legacy=Tautuhinga Papatohu Tawhito

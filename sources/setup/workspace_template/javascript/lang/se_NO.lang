@@ -277,6 +277,7 @@ options.fov.max=Quake Pro
 options.fov.min=Normála
 options.gamepad.deadzone=Spællastivrra jápmolana
 options.gamepad.enable=Spællastivrra
+options.gamepad.ignoreDpad=Badjelgeahča D-pad
 options.gamepad.look=Spællastivrra oainnu
 options.gamepad.lookInvert=Jorggala spællastivrra oainnu
 options.gamepad.preset.legacy=Boazu konsola ovddit preset

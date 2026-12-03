@@ -1274,6 +1274,7 @@ options.framerateLimit.max=Nieograniczona
 options.fullscreen=Pełny ekran
 options.gamepad.deadzone=Martwa strefa gamepada
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Ignoruj D-pad
 options.gamepad.look=Widok gamepada
 options.gamepad.lookInvert=Odwróć widok gamepada
 options.gamepad.preset.legacy=Preset starszej konsoli

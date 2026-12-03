@@ -1672,6 +1672,7 @@ options.framerateLimit.max=Rajaton
 options.fullscreen=Koko näyttö
 options.gamepad.deadzone=Ohjaimen kuollut alue
 options.gamepad.enable=Ohjain
+options.gamepad.ignoreDpad=Ohita ristiohjain
 options.gamepad.look=Ohjaimen näkymä
 options.gamepad.lookInvert=Käänteinen ohjaimen näkymä
 options.gamepad.preset.legacy=Vanha konsolin esiasetus
