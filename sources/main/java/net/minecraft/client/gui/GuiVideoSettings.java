@@ -64,6 +64,10 @@ public class GuiVideoSettings extends GuiScreen {
 		this.buttonList.clear();
 		this.buttonList.add(new GuiButton(201, this.width / 2 - 155, this.height - 27, 150, 20,
 				I18n.format("options.performancePresetsButton", new Object[0])));
+		if (this.guiGameSettings.distantHorizons.showDhOptionsButtonInMinecraftUi) {
+			this.buttonList.add(new GuiButton(202, this.width / 2 - 155, this.height - 52, 150, 20,
+					I18n.format("options.distantHorizonsButton", new Object[0])));
+		}
 		this.buttonList.add(new GuiButton(200, this.width / 2 + 5, this.height - 27, 150, 20,
 				I18n.format("gui.done", new Object[0])));
 		this.optionsRowList = new GuiOptionsRowList(this.mc, this.width, this.height, 32, this.height - 32, 25,
@@ -91,6 +95,10 @@ public class GuiVideoSettings extends GuiScreen {
 				GoogleAnalytics.logEvent("open_performance_presets");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiPerformancePresets(this, this.guiGameSettings));
+			} else if (parGuiButton.id == 202) {
+				GoogleAnalytics.logEvent("open_distant_horizons");
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(new GuiDistantHorizonsScreen(this, this.guiGameSettings));
 			}
 
 		}

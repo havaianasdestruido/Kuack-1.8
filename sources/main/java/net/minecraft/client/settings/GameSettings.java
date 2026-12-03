@@ -220,6 +220,15 @@ public class GameSettings {
 	public int performancePreset = PerformancePresets.DEFAULT_PRESET;
 
 	/**+
+	 * Distant Horizons (DH) baked-in LOD terrain configuration.
+	 *
+	 * <p>
+	 * Persisted through {@link #writeOptions()} / {@link #loadOptions(byte[])}
+	 * and exposed via the Distant Horizons menus in the video settings.
+	 */
+	public DistantHorizonsSettings distantHorizons = new DistantHorizonsSettings();
+
+	/**+
 	 * Whether gamepad (controller) input is enabled.
 	 */
 	public boolean gamepadEnabled = false;
@@ -1228,12 +1237,16 @@ public class GameSettings {
 						this.gamepadDeadzone = this.parseFloat(astring[1]);
 					}
 
-					if (astring[0].equals("performancePreset") && astring.length >= 2) {
-						this.performancePreset = PerformancePresets.fromKey(astring[1]);
-						presetFound = true;
-					}
+		if (astring[0].equals("performancePreset") && astring.length >= 2) {
+			this.performancePreset = PerformancePresets.fromKey(astring[1]);
+			presetFound = true;
+		}
 
-					deferredShaderConf.readOption(astring[0], astring[1]);
+		if (astring[0].startsWith("distantHorizons.")) {
+			this.distantHorizons.readOption(astring[0], astring[1]);
+		}
+
+		deferredShaderConf.readOption(astring[0], astring[1]);
 				} catch (Exception var8) {
 					logger.warn("Skipping bad option: " + s);
 				}
@@ -1382,8 +1395,9 @@ public class GameSettings {
 			printwriter.println("gamepadPreset:" + this.gamepadPreset);
 			printwriter.println("gamepadLookEnabled:" + this.gamepadLookEnabled);
 			printwriter.println("gamepadLookInvert:" + this.gamepadLookInvert);
-			printwriter.println("gamepadDeadzone:" + this.gamepadDeadzone);
-			printwriter.println("performancePreset:" + PerformancePresets.getKey(this.performancePreset));
+		printwriter.println("gamepadDeadzone:" + this.gamepadDeadzone);
+		printwriter.println("performancePreset:" + PerformancePresets.getKey(this.performancePreset));
+		this.distantHorizons.writeOptions(printwriter);
 
 			for (KeyBinding keybinding : this.keyBindings) {
 				printwriter.println("key_" + keybinding.getKeyDescription() + ":" + keybinding.getKeyCode());

@@ -4,7 +4,10 @@ everything that is **bold** is a prority.
 
 
 - [x] **add [SodiumMC](https://github.com/CaffeineMC/sodium) baked-in with the game**
-- [ ] **add [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) baked-in with the game**
+- [x] **add [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) baked-in with the game**
+  - DH settings (quality/thread presets, fog, world generator) persisted via GameSettings
+  - DH menus + submenus opened from Video Settings (`options.distantHorizonsButton`)
+  - Lang keys in `en_US.lang` and `pt_BR.lang` (translation tests green)
 - [ ] compile to WASM instead of JS, since it's way faster and TeaVM supports it natively.
 - [ ] **add [in-game music](https://bafybeiayojww5jfyzvlmtuk7l5ufkt7nlfto7mhwmzf2vs4bvsjd5ouiuq.ipfs.nftstorage.link/?filename=Music_For_Eaglercraft.zip)**
 - [x] **add new config "performance presets" where the user can change between presets made for ultra low-end devices up to high-end devices**

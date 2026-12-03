@@ -129,6 +129,19 @@ Eaglercraft uses its own Minecraft 1.8 renderer for the browser's WebGL/TeaVM ru
 
 This is an ongoing renderer port, not the upstream Sodium mod or a claim of feature-for-feature parity. No Sodium binaries or source files are bundled. See [Sodium](https://github.com/CaffeineMC/sodium) for the upstream project.
 
+## Distant Horizons
+
+EaglercraftX 1.8 ships with a baked-in Distant Horizons-style LOD terrain system, opened from the Video Settings screen via the **Distant Horizons...** button. Because the browser client always builds its world with seed `0L`, LOD geometry is sourced from chunks the client has already loaded rather than from a client-side world generator.
+
+The DH settings menu mirrors the actual mod and is split into categories:
+
+* **Quality** — quality preset (Custom / Minimum / Low / Medium / High / Extreme) plus toggles for SSAO, anti-aliasing, cave culling, dither fade, cloud rendering and multi-layer clouds.
+* **Performance** — thread/performance preset (Custom / Minimal Impact / Low Impact / Balanced / Aggressive / I Paid For The Whole CPU) and the LOD draw distance.
+* **Fog** — DH fog and vanilla fog toggles, fade mode (None / Single Pass / Double Pass), far-fog start/end, and height fog.
+* **World Generator** — generator plan (Overworld / Nether / End), chunk generator mode, and world-gen progress display.
+
+All values are persisted through the options file and are translated in `en_US.lang` and `pt_BR.lang`. This is a native TeaVM implementation of the Distant Horizons configuration model, not the upstream mod; no Distant Horizons binaries or source files are bundled. See [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) for the upstream project.
+
 ## Frame pacing
 
 The browser client drives its render loop from the browser's `requestAnimationFrame` callback, so every frame is presented on a display refresh and the camera advances by an even amount while it is being turned. The loop used to fall back to a `setTimeout` timer whenever the VSync option was off, which produced frames faster than the display could show them and then presented them unevenly; that is what made the view appear to move in steps while walking and looking around. The measured refresh interval is also used to keep the **Max Framerate** limiter from sleeping on top of an already completed vsync wait, which would cost a whole frame every time it overshot. The **VSync** option now only controls whether that limiter waits at all in the browser, since a WebGL canvas cannot present faster than the display anyway. The desktop debug runtime still paces frames with the GL swap and behaves as before.
