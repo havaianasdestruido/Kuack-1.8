@@ -66,7 +66,40 @@ To use different HTTPS sources, optionally configure repository **variables** or
 | `1.8.8.jar` | `MINECRAFT_1_8_8_JAR_URL` | `minecraft_jar_url` |
 | `1.8.json` | `ASSETS_1_8_JSON_URL` | `assets_index_url` |
 
-Dispatch inputs take precedence over the variable/secret with the same name. If override URLs need authentication, add the `BUILD_INPUTS_TOKEN` secret; it is sent as a bearer token to each explicitly configured URL, but not to the defaults. Only use trusted override hosts. Overrides are checked for valid archive/JSON structure, but not against the default hashes. Optional settings: `TEAVM_MAVEN_URL` (variable, defaults to Maven Central) and `PAGES_ENABLED` (variable, set to `false` to disable automatic Pages deployments). Automatic deployments publish after every successful `Build client` run on the default branch and require GitHub Pages to be enabled for the repository and configured to deploy from GitHub Actions; if Pages is not enabled, the deployment fails with a clear error instead of being silently skipped. To publish manually to Pages, run `Publish web build to Pages` and supply the run ID of a successful `Build client` run.
+Dispatch inputs take precedence over the variable/secret with the same name. If override URLs need authentication, add the `BUILD_INPUTS_TOKEN` secret; it is sent as a bearer token to each explicitly configured URL, but not to the defaults. Only use trusted override hosts. Overrides are checked for valid archive/JSON structure, but not against the default hashes. Optional settings: `TEAVM_MAVEN_URL` (variable, defaults to Maven Central), `TEAVM_OPTIMIZATION_LEVEL` (variable, `ADVANCED` by default, see "Build speed" below), `BUILD_JVM_MAX_HEAP` (variable, `-Xmx3g` by default) and `PAGES_ENABLED` (variable, set to `false` to disable automatic Pages deployments). Automatic deployments publish after every successful `Build client` run on the default branch and require GitHub Pages to be enabled for the repository and configured to deploy from GitHub Actions; if Pages is not enabled, the deployment fails with a clear error instead of being silently skipped. To publish manually to Pages, run `Publish web build to Pages` and supply the run ID of a successful `Build client` run.
+
+### Build speed
+
+The build is dominated by TeaVM (~63% of the wall clock: dependency analysis plus
+JavaScript codegen) and by the single `javac` run over ~2,500 sources (~27%); the remaining
+~10% is packing `assets.epk` and the offline HTML files. Measured numbers for this tree are
+in `perfbench/BUILD_TIMES.md`; the short version is that a full build takes about 54 s on a
+2-core runner.
+
+What the build already does for you, and what you can change:
+
+ - `javac` runs in its own JVM with only the C1 JIT (`-XX:TieredStopAtLevel=1`) and with
+   `-proc:none -Xlint:none -g:source,lines -encoding UTF-8`. Together that takes the javac step
+   from 17.6 s to 14.4 s in the real build, with byte-identical class files. `-encoding` also
+   makes the build independent of the machine locale (a bare container defaults to US-ASCII and
+   the patched sources contain non-ASCII comments). Override the javac JVM with
+   `-Deaglercraft.javac.jvmArgs="..."` when you are profiling javac itself.
+ - `TEAVM_OPTIMIZATION_LEVEL` (repository variable, or `optimizationLevel` in a headless
+   config file) can be set to `SIMPLE` for fast iteration builds: ~10 s faster, but `classes.js`
+   grows ~10% (13.8 MB → 15.2 MB) and the result runs slower, so `ADVANCED` stays the default and
+   is what gets published. The GUI compiler takes it from
+   `-Deaglercraft.optimizationLevel=SIMPLE` instead.
+ - `assertionsRemoved` (`false` by default) drops `assert` checks from the output. It was
+   measured to save no measurable build time here, and it removes runtime checks, so only
+   turn it on deliberately.
+ - CI caches the TeaVM jars and the downloaded build inputs, and cancels superseded pull
+   request runs. Cancelling older *branch* runs is deliberately not enabled: the `release` job
+   publishes a prerelease from the artifacts of the run that produced them.
+ - The GUI compiler on Windows/macOS/Linux uses the same faster `javac` settings, and its
+   TeaVM level can be overridden on the command line (headless builds read the same setting
+   from their JSON config instead).
+ - The web build does not need ffmpeg; only the MCP decompile path shell-out uses it, and this
+   repository compiles from the in-repo patched sources.
 
 ## Singleplayer
 

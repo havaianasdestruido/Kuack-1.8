@@ -1159,3 +1159,33 @@ Allocation counts include work in `setPosition`, not only position objects. Alte
 (R=8), 1,041.8 → 1,113.4 (R=12), and 1,858.1 → 2,036.3 (R=16), with identical allocated
 bytes per call. This synthetic worst case can regress; timings vary across runs. Test on actual
 browsers before drawing conclusions about the effect on frame time.
+
+## #22 Build times — javac/TeaVM flags and CI scheduling (compile speed, not game speed)
+
+**Files:** `buildtools/.../gui/JavaC.java`,
+`buildtools/.../gui/headless/CompileLatestClientHeadless.java`,
+`buildtools/teavm-bridge/.../TeaVMBridgeImpl.java`, `scripts/rebuild-buildtools.sh`,
+`.github/workflows/build.yml`
+
+**Bottleneck.** A full headless build takes **64.0 s** on 2 vCPU / 3 GB (JDK 17, TeaVM 0.9.2,
+2460 sources → 4417 classes): javac 17.6 s, TeaVM dependency analysis + codegen 40.7 s,
+EPK/offline packaging 5.4 s. javac also depends on the ambient locale: its default charset is
+US-ASCII on a bare container, and the patched sources contain non-ASCII comments.
+
+**Fix.** `javac` now runs C1-only (`-J-XX:TieredStopAtLevel=1`, overridable via
+`-Deaglercraft.javac.jvmArgs`) with `-proc:none -Xlint:none -g:source,lines -encoding UTF-8`.
+TeaVM's optimization level and `assertionsRemoved` became config keys (defaults unchanged:
+`ADVANCED`, assertions kept). `scripts/rebuild-buildtools.sh` rebuilds the two committed JARs,
+deterministically; `tests/test_build_flags.py` fails if they drift from their sources.
+
+**Verification.** `javap -v` diff of the full class tree before/after the javac flags: empty.
+Old and new full builds emit the same `classes.js` md5 (`1349b678…`); repeated TeaVM runs of
+identical inputs are reproducible. The CI-generated config was executed locally for
+`ADVANCED`, `SIMPLE` and `assertionsRemoved: true`, each producing a passing full build.
+
+**Measured:** alternating A/B, medians of three runs, javac 17.6 s → 14.4 s (−18%), total
+64.0 s → 61.5 s; TeaVM unchanged. `SIMPLE` TeaVM is another 9.7 s but +10% `classes.js`, so it
+stays opt-in. Rejected after measurement: `setFastDependencyAnalysis` (2 hard errors, empty
+output), TeaVM disk cache (42.7 s vs 37.4 s warm), parallel javac (34.8 s vs 17.5 s), C1-only
+TeaVM JVM (43.2 s vs 40.0 s), `setAssertionsRemoved` (no win, removes runtime checks).
+Table, reproduce steps and the rejected list: `perfbench/BUILD_TIMES.md`.

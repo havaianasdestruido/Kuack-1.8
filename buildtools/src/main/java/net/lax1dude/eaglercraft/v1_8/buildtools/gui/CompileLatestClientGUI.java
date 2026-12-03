@@ -295,7 +295,7 @@ public class CompileLatestClientGUI {
 		teavmArgs.put("entryPointName", "main");
 		teavmArgs.put("mainClass", "net.lax1dude.eaglercraft.v1_8.internal.teavm.MainClass");
 		teavmArgs.put("minifying", true);
-		teavmArgs.put("optimizationLevel", "ADVANCED");
+		teavmArgs.put("optimizationLevel", System.getProperty("eaglercraft.optimizationLevel", "ADVANCED"));
 		teavmArgs.put("targetDirectory", outputDirectory.getAbsolutePath());
 		teavmArgs.put("generateSourceMaps", true);
 		teavmArgs.put("targetFileName", "classes.js");
