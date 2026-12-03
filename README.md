@@ -183,6 +183,10 @@ EaglercraftX 1.8 allows you to use any vanilla Minecraft 1.8 resource pack in yo
 
 If you are creating a resource pack and want to disable the blur filter on the main menu panorama, create a file called `assets/minecraft/textures/gui/title/background/enable_blur.txt` in your pack and set it's contents to `enable_blur=0`
 
+### Bundled resource packs
+
+The client ships three resource packs in `sources/resources/assets/eagler/resourcepacks/` (`1994 Retro 0.1.2.1V.zip`, `Nitro 8x [v1.01] by Fryne.zip` and `Xray_1.8.zip`), which are imported into the Resource Packs menu on first launch and stay disabled until selected. These packs are lossy-compressed to keep the download small: PNG textures are palette-quantized with pngquant (colormap/lightmap lookups without dithering) and OGG sounds are re-encoded with ffmpeg's libvorbis at `-q:a 0` (~64 kb/s, channels and sample rate preserved). File names, pack structure and non-media files are unchanged, so the packs load exactly like the originals. `scripts/compress_resource_packs.py` reproduces the pipeline (it is a one-shot tool for the original packs, do not run it twice on the same files), and `tests/test_resource_packs.py` checks the compressed packs offline against the pre-compression structure recorded in `tests/fixtures/resourcepacks/manifest.json`.
+
 ## Making a Server
 
 To make a server for EaglercraftX 1.8 the recommended software to use is EaglercraftXBungee ("EaglerXBungee") which is included in this repository in the `gateway/EaglercraftXBungee` folder. This is a plugin designed to be used with BungeeCord to allow Eaglercraft players to join your BungeeCord server. It is assumed that the reader already knows what BungeeCord is and has a working server set up that is joinable via java edition. If you don't know what BungeeCord is, please research the topic yourself first before continuing. Waterfall and FlameCord have also been tested, but EaglerXBungee was natively compiled against BungeeCord.
