@@ -129,6 +129,40 @@ jobs:
             net.lax1dude.eaglercraft.v1_8.buildtools.gui.headless.CompileLatestClientHeadless \
             -y "$RUNNER_TEMP/eagler-build-config.json"
 
+      - name: Inject GA4 Measurement ID
+        env:
+          GTAG: ${{ secrets.GTAG }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          measurement_id = os.environ.get("GTAG", "").strip()
+          if not measurement_id:
+              print("::warning::GTAG secret is not set; generated HTML will keep the placeholder")
+              sys.exit(0)
+          if not re.fullmatch(r"G-[A-Z0-9]{10}", measurement_id):
+              sys.exit("GTAG must be a GA4 Measurement ID in the format G-XXXXXXXXXX")
+
+          html_files = sorted(Path("dist").glob("*.html"))
+          if not html_files:
+              sys.exit("No generated HTML files found to configure GTAG")
+
+          replacements = 0
+          for html_file in html_files:
+              html = html_file.read_text(encoding="utf-8")
+              count = html.count("{{GTAG}}")
+              if count:
+                  html_file.write_text(html.replace("{{GTAG}}", measurement_id), encoding="utf-8")
+                  replacements += count
+                  print(f"Configured GA4 Measurement ID in {html_file.name}")
+          if not replacements:
+              sys.exit("No {{GTAG}} placeholders found in generated HTML")
+          PY
+
       - name: Verify build output
         run: |
           set -euo pipefail
