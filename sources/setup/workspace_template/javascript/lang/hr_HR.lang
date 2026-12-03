@@ -1810,6 +1810,7 @@ options.framerateLimit.max=Neograničen
 options.fullscreen=Puni Zaslon
 options.gamepad.deadzone=Mrtva zona gamepada
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Zanemari D-pad
 options.gamepad.look=Pogled gamepada
 options.gamepad.lookInvert=Preokreni pogled gamepada
 options.gamepad.preset.legacy=Unaprijed postavljena postavka stare konzole

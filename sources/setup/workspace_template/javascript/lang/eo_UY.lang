@@ -1064,6 +1064,7 @@ options.framerateLimit.max=Senfina
 options.fullscreen=Tutekrano
 options.gamepad.deadzone=Morta zono de ludilo
 options.gamepad.enable=Ludilo
+options.gamepad.ignoreDpad=Ignori la D-pad
 options.gamepad.look=Vido de ludilo
 options.gamepad.lookInvert=Inversigi vidon de ludilo
 options.gamepad.preset.legacy=Antaŭagordo de malnova konzolo

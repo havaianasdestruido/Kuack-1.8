@@ -1052,6 +1052,7 @@ options.framerateLimit.max=Neierobežoti
 options.fullscreen=Pilnekrāna režīms
 options.gamepad.deadzone=Spēļu kontroliera nedzīvā zona
 options.gamepad.enable=Spēļu kontrolieris
+options.gamepad.ignoreDpad=Ignorēt D-pad
 options.gamepad.look=Spēļu kontroliera skats
 options.gamepad.lookInvert=Apgriezt spēļu kontroliera skatu
 options.gamepad.preset.legacy=Vecās konsoles priekšiestatījums

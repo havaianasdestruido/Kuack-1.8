@@ -819,6 +819,7 @@ options.framerateLimit.max=Անսահմանափակ
 options.fullscreen=Ամբողջ-էկրան ռեժիմ
 options.gamepad.deadzone=Գեյմփադի մեռած գոտի
 options.gamepad.enable=Գեյմփադ
+options.gamepad.ignoreDpad=Անտեսել D-pad-ը
 options.gamepad.look=Գեյմփադի տեսք
 options.gamepad.lookInvert=Շրջել գեյմփադի տեսքը
 options.gamepad.preset.legacy=Հին կոնսոլի նախակարգավորում

@@ -1184,6 +1184,7 @@ options.framerateLimit.max=Ótakmarkað
 options.fullscreen=Fylla skjá
 options.gamepad.deadzone=Dauðasvæði stýripinnu
 options.gamepad.enable=Stýripinnu
+options.gamepad.ignoreDpad=Hunsa stefnukrossinn
 options.gamepad.look=Sýn stýripinnu
 options.gamepad.lookInvert=Snúa sýn stýripinnu við
 options.gamepad.preset.legacy=Forstilling fyrir eldri leikjatölvu

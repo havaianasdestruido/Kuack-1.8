@@ -1809,6 +1809,7 @@ options.framerateLimit.max=無限
 options.fullscreen=全螢幕
 options.gamepad.deadzone=手把死區
 options.gamepad.enable=手把
+options.gamepad.ignoreDpad=忽略方向鍵
 options.gamepad.look=手把視角
 options.gamepad.lookInvert=反轉手把視角
 options.gamepad.preset.legacy=經典主機預設

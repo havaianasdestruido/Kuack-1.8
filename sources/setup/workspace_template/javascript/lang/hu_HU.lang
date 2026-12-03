@@ -1809,6 +1809,7 @@ options.framerateLimit.max=Korlátlan
 options.fullscreen=Teljes képernyő
 options.gamepad.deadzone=Gamepad holtzóna
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=D-pad figyelmen kívül hagyása
 options.gamepad.look=Gamepad-nézet
 options.gamepad.lookInvert=Gamepad-nézet megfordítása
 options.gamepad.preset.legacy=Régi konzol előre beállított értéke

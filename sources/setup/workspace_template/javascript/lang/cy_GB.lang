@@ -924,6 +924,7 @@ options.framerateLimit.max=Diderfyn
 options.fullscreen=Sgrîn Lawn
 options.gamepad.deadzone=Parth marw y pad chwarae
 options.gamepad.enable=Pad chwarae
+options.gamepad.ignoreDpad=Anwybyddu'r D-pad
 options.gamepad.look=Golwg y pad chwarae
 options.gamepad.lookInvert=Gwrthdroi golwg y pad chwarae
 options.gamepad.preset.legacy=Rhag-osodiad consol hen

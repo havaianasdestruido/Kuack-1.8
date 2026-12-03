@@ -978,6 +978,7 @@ options.framerateLimit.max=Unlimited
 options.fullscreen=Fullscreen
 options.gamepad.deadzone=Deadzone ng Gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Huwag pansinin ang D-pad
 options.gamepad.look=Tingin ng Gamepad
 options.gamepad.lookInvert=Baliktarin ang Tingin ng Gamepad
 options.gamepad.preset.legacy=Preset ng Legacy Console

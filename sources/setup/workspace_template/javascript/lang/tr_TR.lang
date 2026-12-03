@@ -1807,6 +1807,7 @@ options.framerateLimit.max=Sınırsız
 options.fullscreen=Tam Ekran
 options.gamepad.deadzone=Gamepad Ölü Bölge
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=D-pad'i yoksay
 options.gamepad.look=Gamepad Görünümü
 options.gamepad.lookInvert=Gamepad Görünümünü Ters Çevir
 options.gamepad.preset.legacy=Eski Konsol Ön Ayarı

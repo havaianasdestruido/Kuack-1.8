@@ -933,6 +933,7 @@ options.framerateLimit.max=בלתי מוגבל
 options.fullscreen=מסך מלא
 options.gamepad.deadzone=אזור מת של הג'יימפד
 options.gamepad.enable=ג'יימפד
+options.gamepad.ignoreDpad=התעלם מכפתורי הכיוון
 options.gamepad.look=מבט הג'יימפד
 options.gamepad.lookInvert=היפוך מבט הג'יימפד
 options.gamepad.preset.legacy=קביעה מוגדרת מראש לקונסולה ישנה

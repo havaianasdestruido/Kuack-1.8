@@ -1808,6 +1808,7 @@ options.framerateLimit.max=Nelimitat
 options.fullscreen=Ecran complet
 options.gamepad.deadzone=Zonă moartă gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Ignoră D-pad-ul
 options.gamepad.look=Vedere gamepad
 options.gamepad.lookInvert=Inversează vederea gamepad
 options.gamepad.preset.legacy=Preset consolă clasică

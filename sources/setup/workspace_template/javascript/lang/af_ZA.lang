@@ -1017,6 +1017,7 @@ options.framerateLimit.max=Onbeperk
 options.fullscreen=Vul Skerm
 options.gamepad.deadzone=Gamepad-doodsone
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Ignoreer D-pad
 options.gamepad.look=Gamepad-uitsig
 options.gamepad.lookInvert=Keer Gamepad-uitsig om
 options.gamepad.preset.legacy=Legacy-konsole-voorinstelling

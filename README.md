@@ -158,8 +158,11 @@ Alongside the presets, the following toggles are available:
 - **Gamepad Look** — whether the right analog stick rotates the camera.
 - **Invert Gamepad Look** — flips the vertical look axis.
 - **Gamepad Deadzone** — how far a stick must be moved before it registers, as a percentage.
+- **Ignore D-Pad** — makes the four d-pad buttons do nothing at all.
 
-Gamepad settings are saved with your other options and persist between sessions. The desktop debug runtime does not read gamepads, so the option has no effect there.
+By default the d-pad up/down buttons step through the hotbar (next/previous slot) in every preset, and d-pad left/right are unmapped. Turn on **Ignore D-Pad** if you rest your thumb on the d-pad, if your controller reports phantom d-pad presses, or if you would rather keep hotbar switching on the keyboard: while it is on, the d-pad is not read at all and cannot trigger any action. Nothing else changes — the face buttons, bumpers, triggers, both analog sticks and camera look keep working, and the preset button maps are left untouched, so turning the toggle back off restores the d-pad exactly as it was. Switching it on while a d-pad button is held releases that action immediately instead of leaving it stuck.
+
+Gamepad settings are saved with your other options (as the `gamepadIgnoreDpad` entry) and persist between sessions. The desktop debug runtime does not read gamepads, so the option has no effect there.
 
 ## Performance Presets
 

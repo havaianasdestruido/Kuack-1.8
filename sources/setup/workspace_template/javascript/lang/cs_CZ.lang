@@ -1672,6 +1672,7 @@ options.framerateLimit.max=Neomezené
 options.fullscreen=Celá obrazovka
 options.gamepad.deadzone=Mrtvá zóna gamepadu
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Ignorovat D-pad
 options.gamepad.look=Pohled gamepadem
 options.gamepad.lookInvert=Invertovat pohled gamepadem
 options.gamepad.preset.legacy=Předvolba staré konzole

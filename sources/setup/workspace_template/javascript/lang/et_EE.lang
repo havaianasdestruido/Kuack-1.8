@@ -1417,6 +1417,7 @@ options.framerateLimit.max=piiramatu
 options.fullscreen=Täisekraan
 options.gamepad.deadzone=Mängupuldi surnud tsoon
 options.gamepad.enable=Mängupult
+options.gamepad.ignoreDpad=Ignoreeri D-padi
 options.gamepad.look=Mängupuldi vaade
 options.gamepad.lookInvert=Pööra mängupuldi vaade ümber
 options.gamepad.preset.legacy=Vana konsooli eelseadistus

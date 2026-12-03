@@ -1026,6 +1026,7 @@ options.framerateLimit.max=Heb Finweth
 options.fullscreen=Skrin leun
 options.gamepad.deadzone=Rann marow an gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Skonya an D-pad
 options.gamepad.look=Golok an gamepad
 options.gamepad.lookInvert=Treyl golok an gamepad
 options.gamepad.preset.legacy=Preset konsol koth

@@ -1272,7 +1272,8 @@ public class Minecraft implements IThreadListener {
 	private void updateGamepad() {
 		Gamepad.update(this.gameSettings.gamepadPreset, this.gameSettings.gamepadEnabled,
 				this.gameSettings.gamepadLookEnabled, this.gameSettings.gamepadLookInvert,
-				this.gameSettings.gamepadDeadzone, this.currentScreen == null);
+				this.gameSettings.gamepadIgnoreDpad, this.gameSettings.gamepadDeadzone,
+				this.currentScreen == null);
 
 		if (!this.isGamepadActive()) {
 			if (this.gamepadWasActive) {

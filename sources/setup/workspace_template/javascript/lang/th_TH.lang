@@ -1036,6 +1036,7 @@ options.framerateLimit.max=ไม่จำกัด
 options.fullscreen=โหมดเต็มหน้าจอ
 options.gamepad.deadzone=โซนตายของเกมแพด
 options.gamepad.enable=เกมแพด
+options.gamepad.ignoreDpad=ไม่สนใจปุ่มทิศทาง
 options.gamepad.look=มุมมองเกมแพด
 options.gamepad.lookInvert=สลับมุมมองเกมแพด
 options.gamepad.preset.legacy=เพรเซ็ตคอนโซลรุ่นเก่า

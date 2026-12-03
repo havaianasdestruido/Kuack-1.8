@@ -1789,6 +1789,7 @@ options.framerateLimit.max=Không giới hạn
 options.fullscreen=Toàn màn hình
 options.gamepad.deadzone=Vùng chết tay cầm
 options.gamepad.enable=Tay cầm
+options.gamepad.ignoreDpad=Bỏ qua nút điều hướng
 options.gamepad.look=Góc nhìn tay cầm
 options.gamepad.lookInvert=Đảo góc nhìn tay cầm
 options.gamepad.preset.legacy=Preset máy chơi game cũ

@@ -155,6 +155,7 @@ public class Gamepad {
 	private static int preset = PRESET_LEGACY_CONSOLE;
 	private static boolean lookEnabled = true;
 	private static boolean invertLookY = false;
+	private static boolean ignoreDpad = false;
 	private static float deadzone = DEFAULT_DEADZONE;
 
 	/**
@@ -166,16 +167,19 @@ public class Gamepad {
 	 * @param enabled      whether gamepad input is enabled in the settings
 	 * @param lookEnabled  whether the right stick drives the camera
 	 * @param invertLookY  whether to invert the vertical look axis
+	 * @param ignoreDpad   whether the four d-pad buttons are ignored entirely,
+	 *                     so they never trigger their mapped actions
 	 * @param deadzone     the analog stick deadzone, clamped to [0, 0.5]
 	 * @param inGame       whether the player is currently in-game (no GUI open). Look
 	 *                     delta is only injected while in-game.
 	 */
 	public static void update(int presetIn, boolean enabledIn, boolean lookEnabledIn, boolean invertLookYIn,
-			float deadzoneIn, boolean inGame) {
+			boolean ignoreDpadIn, float deadzoneIn, boolean inGame) {
 		preset = presetIn < 0 || presetIn >= PRESET_COUNT ? PRESET_LEGACY_CONSOLE : presetIn;
 		enabled = enabledIn;
 		lookEnabled = lookEnabledIn;
 		invertLookY = invertLookYIn;
+		ignoreDpad = ignoreDpadIn;
 		deadzone = deadzoneIn < 0.0F ? 0.0F : (deadzoneIn > 0.5F ? 0.5F : deadzoneIn);
 
 		// Poll the first connected gamepad exposed by the browser.
@@ -211,7 +215,11 @@ public class Gamepad {
 		}
 
 		for (int b = 0; b < BUTTON_COUNT; b++) {
-			buttonRaw[b] = PlatformInput.gamepadGetButton(gamepad, b);
+			// An ignored d-pad button is read as released rather than mapped and
+			// then discarded, so the transition logic below still emits the
+			// release for a button that was held when the toggle was switched on
+			// (and skips the platform read entirely).
+			buttonRaw[b] = (ignoreDpad && isDpadButton(b)) ? false : PlatformInput.gamepadGetButton(gamepad, b);
 		}
 
 		int[] map = PRESET_BUTTONS[preset];
@@ -262,6 +270,14 @@ public class Gamepad {
 			}
 			PlatformInput.mouseAddVirtualDelta((int) dx, (int) dy);
 		}
+	}
+
+	/**
+	 * Whether the standard gamepad button index is one of the four d-pad
+	 * directions. They are contiguous in the W3C standard layout.
+	 */
+	private static boolean isDpadButton(int button) {
+		return button >= BTN_DPAD_UP && button <= BTN_DPAD_RIGHT;
 	}
 
 	private static float applyDeadzone(float value, float dz) {

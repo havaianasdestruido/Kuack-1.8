@@ -1767,6 +1767,7 @@ options.framerateLimit.max=Необмежено
 options.fullscreen=Повноекранний режим
 options.gamepad.deadzone=Мертва зона геймпада
 options.gamepad.enable=Геймпад
+options.gamepad.ignoreDpad=Ігнорувати хрестовину
 options.gamepad.look=Огляд геймпада
 options.gamepad.lookInvert=Інвертувати огляд геймпада
 options.gamepad.preset.legacy=Пресет старої консолі

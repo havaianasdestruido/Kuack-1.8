@@ -1810,6 +1810,7 @@ options.framerateLimit.max=Illimitato
 options.fullscreen=Schermo Intero
 options.gamepad.deadzone=Zona morta del gamepad
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=Ignora la croce direzionale
 options.gamepad.look=Vista del gamepad
 options.gamepad.lookInvert=Inverti la vista del gamepad
 options.gamepad.preset.legacy=Preset console classica

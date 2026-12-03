@@ -1810,6 +1810,7 @@ options.framerateLimit.max=無制限
 options.fullscreen=フルスクリーン
 options.gamepad.deadzone=ゲームパッドデッドゾーン
 options.gamepad.enable=ゲームパッド
+options.gamepad.ignoreDpad=十字キーを無視
 options.gamepad.look=ゲームパッド視点
 options.gamepad.lookInvert=ゲームパッド視点を反転
 options.gamepad.preset.legacy=レガシーコンソール プリセット

@@ -1809,6 +1809,7 @@ options.framerateLimit.max=შეუზღუდავი
 options.fullscreen=მთელს ეკრანზე
 options.gamepad.deadzone=გეიმპადის მკვდარი ზონა
 options.gamepad.enable=გეიმპადი
+options.gamepad.ignoreDpad=D-pad-ის იგნორირება
 options.gamepad.look=გეიმპადის ხედი
 options.gamepad.lookInvert=გეიმპადის ხედის ინვერსია
 options.gamepad.preset.legacy=ძველი კონსოლის პრესეტი

@@ -1038,6 +1038,7 @@ options.framerateLimit.max=Enlaus
 options.fullscreen=Vulbeld
 options.gamepad.deadzone=Gamepad-Doodzone
 options.gamepad.enable=Gamepad
+options.gamepad.ignoreDpad=D-Pad negeren
 options.gamepad.look=Gamepad-Blick
 options.gamepad.lookInvert=Gamepad-Blick ümkehren
 options.gamepad.preset.legacy=Legacy-Konsolen-Voreinstellung

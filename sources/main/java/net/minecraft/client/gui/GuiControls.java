@@ -33,7 +33,8 @@ public class GuiControls extends GuiScreen {
 			GameSettings.Options.GAMEPAD_ENABLE, GameSettings.Options.GAMEPAD_PRESET_LEGACY,
 			GameSettings.Options.GAMEPAD_PRESET_XBOX, GameSettings.Options.GAMEPAD_PRESET_PLAYSTATION,
 			GameSettings.Options.GAMEPAD_PRESET_SWITCH, GameSettings.Options.GAMEPAD_LOOK,
-			GameSettings.Options.GAMEPAD_LOOK_INVERT, GameSettings.Options.GAMEPAD_DEADZONE };
+			GameSettings.Options.GAMEPAD_LOOK_INVERT, GameSettings.Options.GAMEPAD_DEADZONE,
+			GameSettings.Options.GAMEPAD_IGNORE_DPAD };
 	private GuiScreen parentScreen;
 	protected String screenTitle = "Controls";
 	private GameSettings options;
