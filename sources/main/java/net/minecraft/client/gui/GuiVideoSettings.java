@@ -66,7 +66,9 @@ public class GuiVideoSettings extends GuiScreen {
 				I18n.format("options.performancePresetsButton", new Object[0])));
 		this.buttonList.add(new GuiButton(200, this.width / 2 + 5, this.height - 27, 150, 20,
 				I18n.format("gui.done", new Object[0])));
-		this.optionsRowList = new GuiOptionsRowList(this.mc, this.width, this.height, 32, this.height - 32, 25,
+		this.buttonList.add(new GuiButton(202, this.width / 2 - 100, this.height - 51, 200, 20,
+				I18n.format("options.distantHorizons.open")));
+		this.optionsRowList = new GuiOptionsRowList(this.mc, this.width, this.height, 32, this.height - 56, 25,
 				videoOptions);
 	}
 
@@ -91,6 +93,9 @@ public class GuiVideoSettings extends GuiScreen {
 				GoogleAnalytics.logEvent("open_performance_presets");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiPerformancePresets(this, this.guiGameSettings));
+			} else if (parGuiButton.id == 202) {
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(new GuiDistantHorizons(this, this.guiGameSettings));
 			}
 
 		}

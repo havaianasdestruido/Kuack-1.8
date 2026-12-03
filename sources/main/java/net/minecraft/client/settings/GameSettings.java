@@ -27,6 +27,7 @@ import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
+import net.lax1dude.eaglercraft.v1_8.DistantHorizonsSettings;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
@@ -218,6 +219,17 @@ public class GameSettings {
 	 * the default is never applied over it.
 	 */
 	public int performancePreset = PerformancePresets.DEFAULT_PRESET;
+
+	/** Native browser-compatible extended terrain settings. */
+	public boolean distantHorizonsEnabled = false;
+	/** Additional section radius beyond the regular render distance, capped at 16. */
+	public int distantHorizonsExtraDistance = 8;
+	/** Preset key used by the Distant Horizons settings screen. */
+	public int distantHorizonsPreset = DistantHorizonsSettings.PRESET_OFF;
+	/** Maximum extra distant section builds per frame. */
+	public int distantHorizonsBuildBudget = 2;
+	/** Whether extended terrain is also rendered on multiplayer servers. */
+	public boolean distantHorizonsMultiplayer = false;
 
 	/**+
 	 * Whether gamepad (controller) input is enabled.
@@ -1233,6 +1245,22 @@ public class GameSettings {
 						presetFound = true;
 					}
 
+					if (astring[0].equals("distantHorizonsEnabled")) {
+						this.distantHorizonsEnabled = astring[1].equals("true");
+					}
+					if (astring[0].equals("distantHorizonsDistance")) {
+						this.distantHorizonsExtraDistance = Math.max(0, Math.min(16, Integer.parseInt(astring[1])));
+					}
+					if (astring[0].equals("distantHorizonsPreset")) {
+						this.distantHorizonsPreset = DistantHorizonsSettings.fromPresetKey(astring[1]);
+					}
+					if (astring[0].equals("distantHorizonsBuildBudget")) {
+						this.distantHorizonsBuildBudget = Math.max(1, Math.min(8, Integer.parseInt(astring[1])));
+					}
+					if (astring[0].equals("distantHorizonsMultiplayer")) {
+						this.distantHorizonsMultiplayer = astring[1].equals("true");
+					}
+
 					deferredShaderConf.readOption(astring[0], astring[1]);
 				} catch (Exception var8) {
 					logger.warn("Skipping bad option: " + s);
@@ -1384,6 +1412,11 @@ public class GameSettings {
 			printwriter.println("gamepadLookInvert:" + this.gamepadLookInvert);
 			printwriter.println("gamepadDeadzone:" + this.gamepadDeadzone);
 			printwriter.println("performancePreset:" + PerformancePresets.getKey(this.performancePreset));
+			printwriter.println("distantHorizonsEnabled:" + this.distantHorizonsEnabled);
+			printwriter.println("distantHorizonsDistance:" + this.distantHorizonsExtraDistance);
+			printwriter.println("distantHorizonsPreset:" + DistantHorizonsSettings.getPresetKey(this.distantHorizonsPreset));
+			printwriter.println("distantHorizonsBuildBudget:" + this.distantHorizonsBuildBudget);
+			printwriter.println("distantHorizonsMultiplayer:" + this.distantHorizonsMultiplayer);
 
 			for (KeyBinding keybinding : this.keyBindings) {
 				printwriter.println("key_" + keybinding.getKeyDescription() + ":" + keybinding.getKeyCode());

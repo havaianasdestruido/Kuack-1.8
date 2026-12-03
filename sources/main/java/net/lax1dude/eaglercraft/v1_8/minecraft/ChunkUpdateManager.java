@@ -121,6 +121,10 @@ public class ChunkUpdateManager {
 				? PerformancePresets.getMaxChunkUpdatesPerFrame(mc.gameSettings.performancePreset)
 				: Integer.MAX_VALUE;
 		int updatesThisFrame = 0;
+		int distantUpdatesThisFrame = 0;
+		int distantBuildBudget = (mc != null && mc.gameSettings != null && mc.gameSettings.distantHorizonsEnabled
+				&& (mc.isSingleplayer() || mc.gameSettings.distantHorizonsMultiplayer))
+				? net.lax1dude.eaglercraft.v1_8.DistantHorizonsSettings.getBuildBudget(mc.gameSettings) : 0;
 		List<ChunkCompileTaskGenerator> deferred = new ArrayList<>();
 		while (!queue.isEmpty()) {
 			int bestIndex = -1;
@@ -152,6 +156,14 @@ public class ChunkUpdateManager {
 				double dx = (double) pos.getX() + 8.0D - entity.posX;
 				double dy = (double) pos.getY() + 8.0D - entity.posY;
 				double dz = (double) pos.getZ() + 8.0D - entity.posZ;
+				double regularRadius = (double) mc.gameSettings.renderDistanceChunks * 16.0D;
+				boolean distantTask = distantBuildBudget > 0
+						&& (Math.abs(dx) > regularRadius || Math.abs(dz) > regularRadius);
+				if (distantTask && distantUpdatesThisFrame >= distantBuildBudget) {
+					queue.remove(i);
+					deferred.add(task);
+					continue;
+				}
 				double distance = dx * dx + dy * dy + dz * dz;
 				if (distance < bestDistance) {
 					bestDistance = distance;
@@ -166,7 +178,15 @@ public class ChunkUpdateManager {
 
 			ChunkCompileTaskGenerator task = queue.remove(bestIndex);
 			removeQueuedMapping(task);
+			BlockPos taskPos = task.getRenderChunk().getPosition();
+			double taskDx = (double) taskPos.getX() + 8.0D - entity.posX;
+			double taskDz = (double) taskPos.getZ() + 8.0D - entity.posZ;
+			boolean distantTask = distantBuildBudget > 0 && (Math.abs(taskDx) > (double) mc.gameSettings.renderDistanceChunks * 16.0D
+					|| Math.abs(taskDz) > (double) mc.gameSettings.renderDistanceChunks * 16.0D);
 			runGenerator(task, entity);
+			if (distantTask) {
+				++distantUpdatesThisFrame;
+			}
 			didWork = true;
 			++chunkUpdatesTotal;
 			++updatesThisFrame;

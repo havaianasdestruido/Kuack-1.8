@@ -129,6 +129,12 @@ Eaglercraft uses its own Minecraft 1.8 renderer for the browser's WebGL/TeaVM ru
 
 This is an ongoing renderer port, not the upstream Sodium mod or a claim of feature-for-feature parity. No Sodium binaries or source files are bundled. See [Sodium](https://github.com/CaffeineMC/sodium) for the upstream project.
 
+## Distant terrain settings
+
+The **Options → Video Settings → Distant Horizons...** screen provides native **Off, Fast, Balanced, Quality, Extreme, and Custom** profiles, plus General, Graphics, Quality, Advanced, and Multiplayer submenus. Profiles control the extra terrain radius and the per-frame budget for distant chunk rebuilds; distant work is throttled separately from the regular near-camera chunk budget. Multiplayer extension is opt-in. A remote server still controls which chunks it sends, so this setting cannot reveal chunks the server has not provided.
+
+This is an engine-native extended-view-distance integration, not the upstream Distant Horizons Fabric/Forge mod. It uses the existing full-detail chunk meshes and renderer (no upstream binaries, LOD terrain data format, worker pool, or feature-for-feature parity are included). Extra distance is capped at 16 chunks beyond the game's regular view distance to bound the additional renderer allocation. See [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) for the upstream mod.
+
 ## Frame pacing
 
 The browser client drives its render loop from the browser's `requestAnimationFrame` callback, so every frame is presented on a display refresh and the camera advances by an even amount while it is being turned. The loop used to fall back to a `setTimeout` timer whenever the VSync option was off, which produced frames faster than the display could show them and then presented them unevenly; that is what made the view appear to move in steps while walking and looking around. The measured refresh interval is also used to keep the **Max Framerate** limiter from sleeping on top of an already completed vsync wait, which would cost a whole frame every time it overshot. The **VSync** option now only controls whether that limiter waits at all in the browser, since a WebGL canvas cannot present faster than the display anyway. The desktop debug runtime still paces frames with the GL swap and behaves as before.

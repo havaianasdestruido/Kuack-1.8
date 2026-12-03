@@ -586,7 +586,8 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	 * sets up projection, view effects, camera position/rotation
 	 */
 	private void setupCameraTransform(float partialTicks, int pass) {
-		this.farPlaneDistance = (float) (this.mc.gameSettings.renderDistanceChunks * 16);
+		this.farPlaneDistance = (float) ((this.mc.renderGlobal != null
+				? this.mc.renderGlobal.getViewDistanceChunks() : this.mc.gameSettings.renderDistanceChunks) * 16);
 		GlStateManager.matrixMode(GL_PROJECTION);
 		GlStateManager.loadIdentity();
 		float f = 0.07F;

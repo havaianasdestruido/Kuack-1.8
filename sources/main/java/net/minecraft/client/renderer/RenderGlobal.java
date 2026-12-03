@@ -23,6 +23,7 @@ import com.google.common.collect.Sets;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 import net.lax1dude.eaglercraft.v1_8.minecraft.ChunkUpdateManager;
+import net.lax1dude.eaglercraft.v1_8.DistantHorizonsSettings;
 import net.lax1dude.eaglercraft.v1_8.minecraft.EaglerTextureAtlasSprite;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
@@ -167,6 +168,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	private final ChunkUpdateManager renderDispatcher = new ChunkUpdateManager();
 	private ChunkRenderContainer renderContainer;
 	private int renderDistanceChunks = -1;
+	private int viewDistanceChunks = -1;
 	/**+
 	 * Render entities startup counter (init value=2)
 	 */
@@ -392,6 +394,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 			Blocks.leaves.setGraphicsLevel(mc.gameSettings.shaders || mc.gameSettings.fancyGraphics);
 			Blocks.leaves2.setGraphicsLevel(mc.gameSettings.shaders || mc.gameSettings.fancyGraphics);
 			this.renderDistanceChunks = this.mc.gameSettings.renderDistanceChunks;
+			this.viewDistanceChunks = this.getEffectiveViewDistanceChunks();
 
 			if (this.viewFrustum != null) {
 				this.viewFrustum.deleteGlResources();
@@ -402,7 +405,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 				this.field_181024_n.clear();
 			}
 
-			this.viewFrustum = new ViewFrustum(this.theWorld, this.mc.gameSettings.renderDistanceChunks, this,
+			this.viewFrustum = new ViewFrustum(this.theWorld, this.viewDistanceChunks, this,
 					this.renderChunkFactory);
 			if (this.theWorld != null) {
 				Entity entity = this.mc.getRenderViewEntity();
@@ -828,9 +831,22 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 				+ ", I: " + (this.countEntitiesTotal - this.countEntitiesHidden - this.countEntitiesRendered);
 	}
 
+	public int getViewDistanceChunks() {
+		return this.viewDistanceChunks > 0 ? this.viewDistanceChunks : this.mc.gameSettings.renderDistanceChunks;
+	}
+
+	private int getEffectiveViewDistanceChunks() {
+		int extra = DistantHorizonsSettings.getExtraDistance(this.mc.gameSettings);
+		if (extra > 0 && !this.mc.isSingleplayer() && !this.mc.gameSettings.distantHorizonsMultiplayer) {
+			extra = 0;
+		}
+		return Math.min(48, this.mc.gameSettings.renderDistanceChunks + extra);
+	}
+
 	public void setupTerrain(Entity viewEntity, double partialTicks, ICamera camera, int frameCount,
 			boolean playerSpectator) {
-		if (this.mc.gameSettings.renderDistanceChunks != this.renderDistanceChunks) {
+		if (this.mc.gameSettings.renderDistanceChunks != this.renderDistanceChunks
+				|| this.getEffectiveViewDistanceChunks() != this.viewDistanceChunks) {
 			this.loadRenderers();
 		}
 
@@ -915,8 +931,8 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 			} else {
 				int i = blockpos1.getY() > 0 ? 248 : 8;
 
-				for (int j = -this.renderDistanceChunks; j <= this.renderDistanceChunks; ++j) {
-					for (int k = -this.renderDistanceChunks; k <= this.renderDistanceChunks; ++k) {
+				for (int j = -this.viewDistanceChunks; j <= this.viewDistanceChunks; ++j) {
+					for (int k = -this.viewDistanceChunks; k <= this.viewDistanceChunks; ++k) {
 						RenderChunk renderchunk1 = this.viewFrustum
 								.getRenderChunk(new BlockPos((j << 4) + 8, i, (k << 4) + 8));
 						if (renderchunk1 != null
@@ -1023,10 +1039,10 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	private RenderChunk func_181562_a(BlockPos parBlockPos, RenderChunk parRenderChunk, EnumFacing parEnumFacing) {
 		BlockPos blockpos = parRenderChunk.func_181701_a(parEnumFacing);
 		return MathHelper
-				.abs_int(parBlockPos.getX() - blockpos.getX()) > this.renderDistanceChunks * 16
+			.abs_int(parBlockPos.getX() - blockpos.getX()) > this.viewDistanceChunks * 16
 						? null
 						: (blockpos.getY() >= 0 && blockpos.getY() < 256
-								? (MathHelper.abs_int(parBlockPos.getZ() - blockpos.getZ()) > this.renderDistanceChunks
+								? (MathHelper.abs_int(parBlockPos.getZ() - blockpos.getZ()) > this.viewDistanceChunks
 										* 16 ? null : this.viewFrustum.getRenderChunk(blockpos))
 								: null);
 	}
