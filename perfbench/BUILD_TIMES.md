@@ -92,6 +92,22 @@ both flag sets, and the old and new full builds emit the same `classes.js` md5. 
 does the cheap part of this check on every push: the shipped JARs must contain the flags
 and config keys their sources declare.
 
+## End-to-end CI check
+
+The numbers above are local. The same push was also built by the real `Build client`
+workflow (`ubuntu-latest`, 4-core runner, `actions/setup-java` JDK 17):
+
+| | Compile job | `Compile client` step | `classes.js` |
+|---|---:|---:|---:|
+| before (run 47001659459, HEAD) | 91 s | 64 s | 13.79 MB |
+| after (run 47011368734, this change) | 72 s | 43 s | 13.79 MB |
+
+The `Compile client` step accounts for most of the 19 s the job saved (the javac flags);
+the ffmpeg install step that used to run before it (13 s, including `apt-get update`) is
+gone, and the licensed build inputs are restored from the cache instead of being fetched
+from three hosts. The `classes.js` byte count is unchanged, and both artifacts
+(`eaglercraft-web`, `eaglercraft-html`) are within 15 KB of the previous run.
+
 ## Reproduce
 
 ```sh
