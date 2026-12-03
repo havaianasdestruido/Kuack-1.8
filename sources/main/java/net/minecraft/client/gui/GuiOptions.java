@@ -71,6 +71,13 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 				this.buttonList.add(new GuiOptionSlider(gamesettings$options.returnEnumOrdinal(),
 						this.width / 2 - 155 + i % 2 * 160, this.height / 6 - 12 + 24 * (i >> 1),
 						gamesettings$options));
+				// Distant Horizons: the mod places its entry right next to the
+				// FOV slider ("Show The Options Button" config option).
+				if (this.game_settings_1 != null && this.game_settings_1.distantHorizonsConfig != null
+						&& this.game_settings_1.distantHorizonsConfig.showDhOptionsButtonInMinecraftUi) {
+					this.buttonList.add(new GuiButton(120, this.width / 2 - 155 + i % 2 * 160 - 24,
+							this.height / 6 - 12 + 24 * (i >> 1), 20, 20, "DH"));
+				}
 			} else {
 				GuiOptionButton guioptionbutton = new GuiOptionButton(gamesettings$options.returnEnumOrdinal(),
 						this.width / 2 - 155 + i % 2 * 160, this.height / 6 - 12 + 24 * (i >> 1), gamesettings$options,
@@ -245,6 +252,12 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 				GoogleAnalytics.logEvent("open_sound_settings");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiScreenOptionsSounds(this, this.game_settings_1));
+			}
+
+			if (parGuiButton.id == 120) {
+				GoogleAnalytics.logEvent("open_distant_horizons_options");
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(new GuiDistantHorizons(this));
 			}
 
 			if (parGuiButton.id == 107) {

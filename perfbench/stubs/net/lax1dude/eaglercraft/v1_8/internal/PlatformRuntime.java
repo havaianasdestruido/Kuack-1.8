@@ -37,4 +37,15 @@ public class PlatformRuntime {
     public static FloatBuffer allocateFloatBuffer(int length) {
         return ByteBuffer.allocateDirect(length << 2).asFloatBuffer();
     }
+
+    public static boolean isFramePerformanceDebugEnabled() {
+        return false;
+    }
+
+    public static int getFramePerformanceDebugReportInterval() {
+        return 60;
+    }
+
+    public static void logFramePerformanceDebug(String report) {
+    }
 }

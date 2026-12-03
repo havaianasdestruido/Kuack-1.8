@@ -27,6 +27,7 @@ import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
+import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsConfig;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
@@ -155,6 +156,10 @@ public class GameSettings {
 			"key.categories.misc");
 	public KeyBinding keyBindFunction = new KeyBinding("key.function", KeyboardConstants.KEY_F, "key.categories.misc");
 	public KeyBinding keyBindClose = new KeyBinding("key.close", KeyboardConstants.KEY_GRAVE, "key.categories.misc");
+	public KeyBinding keyBindDhToggle = new KeyBinding("key.distantHorizons.toggle", KeyboardConstants.KEY_F6,
+			"key.categories.misc");
+	public KeyBinding keyBindDhDebug = new KeyBinding("key.distantHorizons.debug", KeyboardConstants.KEY_F8,
+			"key.categories.misc");
 	public KeyBinding[] keyBindsHotbar = new KeyBinding[] {
 			new KeyBinding("key.hotbar.1", 2, "key.categories.inventory"),
 			new KeyBinding("key.hotbar.2", 3, "key.categories.inventory"),
@@ -219,6 +224,12 @@ public class GameSettings {
 	 */
 	public int performancePreset = PerformancePresets.DEFAULT_PRESET;
 
+	/**
+	 * Distant Horizons port settings (menus mirror the upstream mod's config
+	 * screen), persisted with the rest of the options as dh_* lines.
+	 */
+	public final DistantHorizonsConfig distantHorizonsConfig = new DistantHorizonsConfig();
+
 	/**+
 	 * Whether gamepad (controller) input is enabled.
 	 */
@@ -251,7 +262,7 @@ public class GameSettings {
 				this.keyBindSneak, this.keyBindSprint, this.keyBindDrop, this.keyBindInventory, this.keyBindChat,
 				this.keyBindPlayerList, this.keyBindPickBlock, this.keyBindCommand, this.keyBindScreenshot,
 				this.keyBindTogglePerspective, this.keyBindSmoothCamera, this.keyBindZoomCamera, this.keyBindFunction,
-				this.keyBindClose }, this.keyBindsHotbar);
+				this.keyBindClose, this.keyBindDhToggle, this.keyBindDhDebug }, this.keyBindsHotbar);
 		this.difficulty = EnumDifficulty.NORMAL;
 		this.relayTimeout = 4;
 		this.hideJoinCode = false;
@@ -1233,6 +1244,8 @@ public class GameSettings {
 						presetFound = true;
 					}
 
+					distantHorizonsConfig.readOption(astring[0], astring[1]);
+
 					deferredShaderConf.readOption(astring[0], astring[1]);
 				} catch (Exception var8) {
 					logger.warn("Skipping bad option: " + s);
@@ -1400,6 +1413,8 @@ public class GameSettings {
 				printwriter.println("modelPart_" + enumplayermodelparts.getPartName() + ":"
 						+ this.setModelParts.contains(enumplayermodelparts));
 			}
+
+			distantHorizonsConfig.writeOptions(printwriter);
 
 			deferredShaderConf.writeOptions(printwriter);
 

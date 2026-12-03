@@ -27,6 +27,7 @@ import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.EaglerXBungeeVersion;
 import net.lax1dude.eaglercraft.v1_8.Gamepad;
+import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.IOUtils;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
@@ -1826,6 +1827,8 @@ public class Minecraft implements IThreadListener {
 						if (this.gameSettings.keyBindSmoothCamera.isPressed()) {
 							this.gameSettings.smoothCamera = !this.gameSettings.smoothCamera;
 						}
+
+						DistantHorizonsAPI.handleDebugKeys(this);
 					}
 
 					if (this.gameSettings.showDebugInfo && this.gameSettings.showDebugProfilerChart) {
@@ -2104,6 +2107,7 @@ public class Minecraft implements IThreadListener {
 		}
 
 		this.mcSoundHandler.stopSounds();
+		DistantHorizonsAPI.resetWorld();
 		this.theWorld = worldClientIn;
 		if (worldClientIn != null) {
 			if (this.renderGlobal != null) {
