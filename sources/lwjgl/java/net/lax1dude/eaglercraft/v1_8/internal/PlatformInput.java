@@ -86,13 +86,19 @@ public class PlatformInput {
 		protected final int posX;
 		protected final int posY;
 		protected final float wheel;
+		protected final boolean synthetic;
 		
 		protected MouseEvent(int button, boolean pressed, int posX, int posY, float wheel) {
+			this(button, pressed, posX, posY, wheel, false);
+		}
+
+		protected MouseEvent(int button, boolean pressed, int posX, int posY, float wheel, boolean synthetic) {
 			this.button = button;
 			this.pressed = pressed;
 			this.posX = posX;
 			this.posY = posY;
 			this.wheel = wheel;
+			this.synthetic = synthetic;
 		}
 		
 	}
@@ -374,10 +380,14 @@ public class PlatformInput {
 	}
 
 	public static void mouseQueueSyntheticEvent(int button, boolean pressed) {
-		mouseEventList.add(new MouseEvent(button, pressed, cursorX, cursorY, 0.0f));
+		mouseEventList.add(new MouseEvent(button, pressed, cursorX, cursorY, 0.0f, true));
 		if(mouseEventList.size() > 64) {
 			mouseEventList.remove(0);
 		}
+	}
+
+	public static boolean mouseIsSyntheticEvent() {
+		return currentMouseEvent != null && currentMouseEvent.synthetic;
 	}
 
 	public static void mouseAddVirtualDelta(int dx, int dy) {
@@ -403,6 +413,14 @@ public class PlatformInput {
 
 	public static float gamepadGetAxis(int index, int axis) {
 		return 0.0F;
+	}
+
+	public static int gamepadGetAxisCount(int index) {
+		return 0;
+	}
+
+	public static boolean gamepadIsStandardMapping(int index) {
+		return false;
 	}
 
 	public static void mouseSetGrabbed(boolean grab) {

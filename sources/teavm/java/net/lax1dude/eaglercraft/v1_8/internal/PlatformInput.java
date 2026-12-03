@@ -326,11 +326,17 @@ public class PlatformInput {
 	@JSBody(params = { "i" }, script = "var gps = window.navigator.getGamepads(); return gps ? (gps[i] != null && gps[i].connected) : false;")
 	private static native boolean getGamepadConnected(int i);
 
-	@JSBody(params = { "i", "b" }, script = "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; var btn = g ? g.buttons[b] : null; return (btn && btn.pressed) ? 1 : 0;")
+	@JSBody(params = { "i", "b" }, script = "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; var btn = g ? g.buttons[b] : null; return (btn && (btn.pressed || btn.value > 0.5)) ? 1 : 0;")
 	private static native int getGamepadButton(int i, int b);
 
-	@JSBody(params = { "i", "a" }, script = "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; return g ? (g.axes[a] || 0) : 0;")
-	private static native float getGamepadAxis(int i, int a);
+	@JSBody(params = { "i", "a" }, script = "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; var axes = g ? g.axes : null; return (axes && a >= 0 && a < axes.length) ? (+axes[a] || 0) : 0;")
+	private static native double getGamepadAxis(int i, int a);
+
+	@JSBody(params = { "i" }, script = "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; return (g && g.axes) ? g.axes.length : 0;")
+	private static native int getGamepadAxisCount(int i);
+
+	@JSBody(params = { "i" }, script = "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; return g ? (g.mapping === 'standard') : false;")
+	private static native boolean getGamepadStandardMapping(int i);
 	
 	public static int getWindowWidth() {
 		return windowWidth;
@@ -650,6 +656,10 @@ public class PlatformInput {
 		}
 	}
 
+	public static boolean mouseIsSyntheticEvent() {
+		return syntheticMouseActive;
+	}
+
 	public static void mouseAddVirtualDelta(int dx, int dy) {
 		mouseDX += dx;
 		mouseDY += dy;
@@ -689,9 +699,31 @@ public class PlatformInput {
 			return 0.0F;
 		}
 		try {
-			return getGamepadAxis(index, axis);
+			return (float) getGamepadAxis(index, axis);
 		}catch(Throwable t) {
 			return 0.0F;
+		}
+	}
+
+	public static int gamepadGetAxisCount(int index) {
+		if(!gamepadSupported) {
+			return 0;
+		}
+		try {
+			return getGamepadAxisCount(index);
+		}catch(Throwable t) {
+			return 0;
+		}
+	}
+
+	public static boolean gamepadIsStandardMapping(int index) {
+		if(!gamepadSupported) {
+			return false;
+		}
+		try {
+			return getGamepadStandardMapping(index);
+		}catch(Throwable t) {
+			return false;
 		}
 	}
 

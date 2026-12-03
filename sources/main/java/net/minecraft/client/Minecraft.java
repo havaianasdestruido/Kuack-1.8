@@ -1388,7 +1388,7 @@ public class Minecraft implements IThreadListener {
 		}
 	}
 
-	private boolean isGamepadActive() {
+	public boolean isGamepadActive() {
 		return this.gameSettings.gamepadEnabled && Gamepad.isConnected();
 	}
 
@@ -1679,7 +1679,8 @@ public class Minecraft implements IThreadListener {
 					}
 
 					if (this.currentScreen == null) {
-						if ((!this.inGameHasFocus || !Mouse.isActuallyGrabbed()) && Mouse.getEventButtonState()) {
+						if ((!this.inGameHasFocus || !Mouse.isActuallyGrabbed()) && Mouse.getEventButtonState()
+								&& !Mouse.isSyntheticEvent()) {
 							this.inGameHasFocus = false;
 							this.setIngameFocus();
 						}

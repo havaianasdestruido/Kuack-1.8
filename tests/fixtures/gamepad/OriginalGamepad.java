@@ -3,54 +3,14 @@ package net.lax1dude.eaglercraft.v1_8;
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformInput;
 
 /**
- * Copyright (c) 2022-2024 lax1dude, ayunami2000. All Rights Reserved.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
- * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
- * INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
- * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
- * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
- * POSSIBILITY OF SUCH DAMAGE.
- *
- */
-
-/**
- * Gamepad (controller) input for the browser client.
- *
- * <p>
- * This class is intentionally platform agnostic and only deals in <em>logical
- * actions</em>. The platform specific {@link PlatformInput} implementation is
- * responsible for reading the raw controller state (browser Gamepad API on the
- * web runtime), and this class translates that raw state into a small set of
- * logical actions using the selected preset. The game (which owns the
- * {@code KeyBinding} configuration) is then responsible for mapping those logical
- * actions onto the actual key/mouse bindings, so rebinding keys in the controls
- * screen keeps working with a gamepad attached.
- *
- * <p>
- * The right analog stick is turned into virtual mouse delta and injected
- * directly, so the existing camera look code picks it up without any further
- * changes.
- *
- * <p>
- * No threads or JVM-only APIs are used here, so this stays TeaVM compatible.
- */
-/**
- * Snapshot of net.lax1dude.eaglercraft.v1_8.Gamepad as it was before the
- * "Ignore D-Pad" toggle existed (only the class name differs). Kept so
- * tests/fixtures/gamepad/GamepadDpadCheck.java can prove the new code is
- * behaviourally identical while the toggle is off.
+ * Snapshot of {@code Gamepad} with {@code ignoreDpad} removed, kept as a
+ * behavioural baseline so the differential check in {@code GamepadDpadCheck}
+ * can verify that {@code Gamepad} with {@code ignoreDpad = false} produces
+ * identical outputs for every button, stick, preset, deadzone and connection
+ * combination.
  */
 public class OriginalGamepad {
 
-	/**
-	 * Logical action identifiers. These are stable and are what the game maps to
-	 * key bindings.
-	 */
 	public static final int ACT_FORWARD = 0;
 	public static final int ACT_BACK = 1;
 	public static final int ACT_LEFT = 2;
@@ -70,10 +30,6 @@ public class OriginalGamepad {
 
 	public static final int ACTION_COUNT = 16;
 
-	/**
-	 * Preset identifiers, inspired by the control schemes of the legacy Minecraft
-	 * console edition and the various console families.
-	 */
 	public static final int PRESET_LEGACY_CONSOLE = 0;
 	public static final int PRESET_XBOX = 1;
 	public static final int PRESET_PLAYSTATION = 2;
@@ -81,122 +37,69 @@ public class OriginalGamepad {
 
 	public static final int PRESET_COUNT = 4;
 
-	/*
-	 * Standard gamepad button indices, as defined by the W3C Gamepad API. The same
-	 * physical buttons are exposed by Xbox, PlayStation and Switch controllers, just
-	 * with different names, which is why the presets below only differ in which
-	 * logical action each button is mapped to.
-	 */
-	private static final int BTN_A = 0;
-	private static final int BTN_B = 1;
-	private static final int BTN_X = 2;
-	private static final int BTN_Y = 3;
-	private static final int BTN_LB = 4;
-	private static final int BTN_RB = 5;
 	private static final int BTN_LT = 6;
 	private static final int BTN_RT = 7;
-	private static final int BTN_BACK = 8;
-	private static final int BTN_START = 9;
-	private static final int BTN_L3 = 10;
-	private static final int BTN_R3 = 11;
-	private static final int BTN_DPAD_UP = 12;
-	private static final int BTN_DPAD_DOWN = 13;
-	private static final int BTN_DPAD_LEFT = 14;
-	private static final int BTN_DPAD_RIGHT = 15;
-
 	private static final int BUTTON_COUNT = 16;
-
-	/**
-	 * Browsers expose at most four gamepads through the standard Gamepad API.
-	 */
 	private static final int MAX_GAMEPADS = 4;
+	private static final int MAX_CANDIDATE_AXES = 6;
 
-	/**
-	 * Per preset button map: gamepad button index -> logical action, or {@code -1}
-	 * when the button is unmapped.
-	 */
 	private static final int[][] PRESET_BUTTONS = new int[PRESET_COUNT][BUTTON_COUNT];
+	private static final boolean[] PRESET_CAMERA_LOOK = new boolean[PRESET_COUNT];
 
 	static {
-		// Legacy Minecraft console edition style: A jumps, B attacks, X picks the
-		// block and Y uses the item.
 		PRESET_BUTTONS[PRESET_LEGACY_CONSOLE] = new int[] {
 				ACT_JUMP, ACT_ATTACK, ACT_PICK, ACT_USE, ACT_SNEAK, ACT_SPRINT, -1, -1,
 				ACT_INVENTORY, ACT_PAUSE, ACT_DROP, ACT_CHAT, ACT_HOTBAR_NEXT, ACT_HOTBAR_PREV, -1, -1 };
 
-		// Xbox style: A jumps, X attacks, B uses, Y picks the block.
 		PRESET_BUTTONS[PRESET_XBOX] = new int[] {
 				ACT_JUMP, ACT_USE, ACT_ATTACK, ACT_PICK, ACT_SNEAK, ACT_SPRINT, -1, -1,
 				ACT_INVENTORY, ACT_PAUSE, ACT_DROP, ACT_CHAT, ACT_HOTBAR_NEXT, ACT_HOTBAR_PREV, -1, -1 };
 
-		// PlayStation style: Cross jumps, Square attacks, Circle uses, Triangle picks
-		// the block. Drop and chat live on the L2/R2 triggers instead of the stick
-		// clicks to match the PlayStation layout.
 		PRESET_BUTTONS[PRESET_PLAYSTATION] = new int[] {
 				ACT_JUMP, ACT_USE, ACT_ATTACK, ACT_PICK, ACT_SNEAK, ACT_SPRINT, ACT_DROP, ACT_CHAT,
 				ACT_INVENTORY, ACT_PAUSE, -1, -1, ACT_HOTBAR_NEXT, ACT_HOTBAR_PREV, -1, -1 };
 
-		// Nintendo Switch style: A jumps, B attacks, X uses, Y picks the block.
 		PRESET_BUTTONS[PRESET_NINTENDO_SWITCH] = new int[] {
 				ACT_JUMP, ACT_ATTACK, ACT_USE, ACT_PICK, ACT_SNEAK, ACT_SPRINT, -1, -1,
 				ACT_INVENTORY, ACT_PAUSE, ACT_DROP, ACT_CHAT, ACT_HOTBAR_NEXT, ACT_HOTBAR_PREV, -1, -1 };
+
+		PRESET_CAMERA_LOOK[PRESET_LEGACY_CONSOLE] = true;
+		PRESET_CAMERA_LOOK[PRESET_XBOX] = true;
+		PRESET_CAMERA_LOOK[PRESET_PLAYSTATION] = true;
+		PRESET_CAMERA_LOOK[PRESET_NINTENDO_SWITCH] = true;
 	}
 
-	/**
-	 * How strongly the right stick rotates the camera. The value is in the same
-	 * "mouse delta" units the existing look code consumes, so the configured mouse
-	 * sensitivity still applies on top of it.
-	 */
-	private static final float LOOK_SCALE = 20.0F;
-
-	private static final float DEFAULT_DEADZONE = 0.15F;
+	public static final float LOOK_SPEED = 1000.0F;
+	private static final float DEFAULT_TICK_DT = 0.05F;
+	private static final float MAX_LOOK_DT = 0.1F;
+	private static final float MAX_DEADZONE = 0.5F;
 
 	private static final boolean[] actionDown = new boolean[ACTION_COUNT];
 	private static final boolean[] actionPressed = new boolean[ACTION_COUNT];
 	private static final boolean[] actionReleased = new boolean[ACTION_COUNT];
 	private static final boolean[] prevActionDown = new boolean[ACTION_COUNT];
 	private static final boolean[] buttonRaw = new boolean[BUTTON_COUNT];
+	private static final float[] stickDeadzoneOut = new float[2];
 
 	private static boolean enabled = false;
 	private static int preset = PRESET_LEGACY_CONSOLE;
 	private static boolean lookEnabled = true;
 	private static boolean invertLookY = false;
-	private static float deadzone = DEFAULT_DEADZONE;
+	private static float deadzone = 0.15F;
 
-	/**
-	 * Called once per tick by the game. Polls the raw controller state from the
-	 * platform layer and (when enabled and a controller is connected) refreshes the
-	 * logical action state and injects any right-stick camera delta.
-	 *
-	 * @param preset       the selected preset id
-	 * @param enabled      whether gamepad input is enabled in the settings
-	 * @param lookEnabled  whether the right stick drives the camera
-	 * @param invertLookY  whether to invert the vertical look axis
-	 * @param deadzone     the analog stick deadzone, clamped to [0, 0.5]
-	 * @param inGame       whether the player is currently in-game (no GUI open). Look
-	 *                     delta is only injected while in-game.
-	 */
+	private static float cameraLookDX = 0.0F;
+	private static float cameraLookDY = 0.0F;
+
 	public static void update(int presetIn, boolean enabledIn, boolean lookEnabledIn, boolean invertLookYIn,
 			float deadzoneIn, boolean inGame) {
-		preset = presetIn < 0 || presetIn >= PRESET_COUNT ? PRESET_LEGACY_CONSOLE : presetIn;
+		preset = (presetIn < 0 || presetIn >= PRESET_COUNT) ? PRESET_LEGACY_CONSOLE : presetIn;
 		enabled = enabledIn;
 		lookEnabled = lookEnabledIn;
 		invertLookY = invertLookYIn;
-		deadzone = deadzoneIn < 0.0F ? 0.0F : (deadzoneIn > 0.5F ? 0.5F : deadzoneIn);
+		deadzone = clampDeadzone(deadzoneIn);
 
-		// Poll the first connected gamepad exposed by the browser.
-		int gamepad = -1;
-		if (enabled) {
-			for (int i = 0; i < MAX_GAMEPADS; i++) {
-				if (PlatformInput.gamepadIsConnected(i)) {
-					gamepad = i;
-					break;
-				}
-			}
-		}
+		int gamepad = enabled ? findActiveGamepad() : -1;
 
-		// Action state is recomputed from scratch every tick so released buttons
-		// and centered sticks do not leave actions stuck "down".
 		for (int i = 0; i < ACTION_COUNT; i++) {
 			actionDown[i] = false;
 			actionPressed[i] = false;
@@ -204,9 +107,8 @@ public class OriginalGamepad {
 		}
 
 		if (gamepad < 0) {
-			// The controller went away (or was disabled); report a release for
-			// everything that was held on the previous tick so the game sees the
-			// matching key-up events and does not stay stuck.
+			cameraLookDX = 0.0F;
+			cameraLookDY = 0.0F;
 			for (int i = 0; i < ACTION_COUNT; i++) {
 				if (prevActionDown[i]) {
 					actionReleased[i] = true;
@@ -228,11 +130,8 @@ public class OriginalGamepad {
 			}
 		}
 
-		// Left stick drives movement. The Gamepad API reports the left stick's
-		// vertical axis as positive when pushed down, so forward is the negative
-		// direction.
-		float lx = PlatformInput.gamepadGetAxis(gamepad, 0);
-		float ly = PlatformInput.gamepadGetAxis(gamepad, 1);
+		float lx = sanitizeAxis(PlatformInput.gamepadGetAxis(gamepad, 0));
+		float ly = sanitizeAxis(PlatformInput.gamepadGetAxis(gamepad, 1));
 		if (ly < -deadzone) {
 			actionDown[ACT_FORWARD] = true;
 		}
@@ -246,9 +145,6 @@ public class OriginalGamepad {
 			actionDown[ACT_RIGHT] = true;
 		}
 
-		// Derive one-shot press/release transitions from the held state. The game
-		// only updates its key binding state from input events, so the caller uses
-		// these to queue synthetic key/mouse press and release events.
 		for (int i = 0; i < ACTION_COUNT; i++) {
 			if (actionDown[i] && !prevActionDown[i]) {
 				actionPressed[i] = true;
@@ -258,42 +154,105 @@ public class OriginalGamepad {
 			prevActionDown[i] = actionDown[i];
 		}
 
-		if (lookEnabled && inGame) {
-			float rx = applyDeadzone(PlatformInput.gamepadGetAxis(gamepad, 2), deadzone);
-			float ry = applyDeadzone(PlatformInput.gamepadGetAxis(gamepad, 3), deadzone);
-			float dx = rx * LOOK_SCALE;
-			float dy = ry * LOOK_SCALE;
-			if (invertLookY) {
-				dy = -dy;
+		if (lookEnabled && inGame && PRESET_CAMERA_LOOK[preset] && DEFAULT_TICK_DT <= MAX_LOOK_DT) {
+			int axisCount = PlatformInput.gamepadGetAxisCount(gamepad);
+			if (axisCount > 2) {
+				float rawRX = sanitizeAxis(PlatformInput.gamepadGetAxis(gamepad, 2));
+				float rawRY = axisCount > 3 ? sanitizeAxis(PlatformInput.gamepadGetAxis(gamepad, 3)) : 0.0F;
+				applyRadialDeadzone(rawRX, rawRY, deadzone, stickDeadzoneOut);
+				float rx = stickDeadzoneOut[0];
+				float ry = stickDeadzoneOut[1];
+				if (rx == 0.0F && ry == 0.0F) {
+					cameraLookDX = 0.0F;
+					cameraLookDY = 0.0F;
+				} else {
+					float step = LOOK_SPEED * DEFAULT_TICK_DT;
+					float dx = rx == 0.0F ? 0.0F : rx * step;
+					float dy = ry == 0.0F ? 0.0F : -ry * step;
+					if (invertLookY && dy != 0.0F) {
+						dy = -dy;
+					}
+					cameraLookDX = dx;
+					cameraLookDY = dy;
+				}
+			} else {
+				cameraLookDX = 0.0F;
+				cameraLookDY = 0.0F;
 			}
-			PlatformInput.mouseAddVirtualDelta((int) dx, (int) dy);
+		} else {
+			cameraLookDX = 0.0F;
+			cameraLookDY = 0.0F;
 		}
 	}
 
-	private static float applyDeadzone(float value, float dz) {
-		if (value < 0.0F) {
-			return -applyDeadzoneMagnitude(-value, dz);
+	private static int findActiveGamepad() {
+		if (!PlatformInput.gamepadIsSupported()) {
+			return -1;
 		}
-		return applyDeadzoneMagnitude(value, dz);
+		int fallback = -1;
+		for (int i = 0; i < MAX_GAMEPADS; i++) {
+			if (PlatformInput.gamepadIsConnected(i)) {
+				if (PlatformInput.gamepadIsStandardMapping(i) || PlatformInput.gamepadGetAxisCount(i) >= MAX_CANDIDATE_AXES - 2) {
+					return i;
+				}
+				if (fallback < 0) {
+					fallback = i;
+				}
+			}
+		}
+		return fallback;
 	}
 
-	private static float applyDeadzoneMagnitude(float magnitude, float dz) {
-		if (magnitude <= dz) {
+	private static float clampDeadzone(float deadzoneIn) {
+		if (Float.isNaN(deadzoneIn) || deadzoneIn < 0.0F) {
 			return 0.0F;
 		}
-		return (magnitude - dz) / (1.0F - dz);
+		return deadzoneIn > MAX_DEADZONE ? MAX_DEADZONE : deadzoneIn;
 	}
 
-	/**
-	 * Whether the current platform can read gamepads at all.
-	 */
+	private static float sanitizeAxis(float value) {
+		if (Float.isNaN(value) || Float.isInfinite(value)) {
+			return 0.0F;
+		}
+		if (value < -1.0F) {
+			return -1.0F;
+		}
+		if (value > 1.0F) {
+			return 1.0F;
+		}
+		return value;
+	}
+
+	private static void applyRadialDeadzone(float rawX, float rawY, float dz, float[] outXY) {
+		float clampedDz = clampDeadzone(dz);
+		float x = sanitizeAxis(rawX);
+		float y = sanitizeAxis(rawY);
+		float magSq = x * x + y * y;
+		if (magSq <= clampedDz * clampedDz || magSq == 0.0F) {
+			outXY[0] = 0.0F;
+			outXY[1] = 0.0F;
+			return;
+		}
+		float mag = (float) Math.sqrt((double) magSq);
+		float clampedMag = mag > 1.0F ? 1.0F : mag;
+		float rescaled = (clampedMag - clampedDz) / (1.0F - clampedDz);
+		float scale = rescaled / mag;
+		outXY[0] = x == 0.0F ? 0.0F : x * scale;
+		outXY[1] = y == 0.0F ? 0.0F : y * scale;
+	}
+
+	public static float getCameraLookDX() {
+		return cameraLookDX;
+	}
+
+	public static float getCameraLookDY() {
+		return cameraLookDY;
+	}
+
 	public static boolean isSupported() {
 		return PlatformInput.gamepadIsSupported();
 	}
 
-	/**
-	 * Whether a gamepad is currently connected.
-	 */
 	public static boolean isConnected() {
 		if (!isSupported()) {
 			return false;
@@ -306,9 +265,6 @@ public class OriginalGamepad {
 		return false;
 	}
 
-	/**
-	 * Whether the logical action is currently held down.
-	 */
 	public static boolean isActionDown(int action) {
 		if (action < 0 || action >= ACTION_COUNT) {
 			return false;
@@ -316,10 +272,6 @@ public class OriginalGamepad {
 		return actionDown[action];
 	}
 
-	/**
-	 * Consumes a logical action press. Returns {@code true} exactly once per
-	 * press, on the tick the button transitioned from up to down.
-	 */
 	public static boolean isActionPressed(int action) {
 		if (action < 0 || action >= ACTION_COUNT) {
 			return false;
@@ -329,11 +281,6 @@ public class OriginalGamepad {
 		return pressed;
 	}
 
-	/**
-	 * Consumes a logical action release. Returns {@code true} exactly once per
-	 * release, on the tick the button transitioned from down to up (or the tick
-	 * the controller is disconnected).
-	 */
 	public static boolean isActionReleased(int action) {
 		if (action < 0 || action >= ACTION_COUNT) {
 			return false;

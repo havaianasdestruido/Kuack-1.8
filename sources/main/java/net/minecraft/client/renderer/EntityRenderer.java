@@ -15,6 +15,7 @@ import com.google.common.base.Predicates;
 
 import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
+import net.lax1dude.eaglercraft.v1_8.Gamepad;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
@@ -147,6 +148,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	 * Previous frame time in milliseconds
 	 */
 	private long prevFrameTime = Minecraft.getSystemTime();
+	private long lastGamepadLookNano = 0L;
 	private long renderEndNanoTime;
 	private final DynamicTexture lightmapTexture;
 	private final int[] lightmapColors;
@@ -885,7 +887,11 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	public void func_181560_a(float parFloat1, long parLong1) {
-		boolean flag = Display.isActive();
+		boolean gamepadActive = this.mc.isGamepadActive();
+		if (gamepadActive && this.mc.currentScreen == null && this.mc.theWorld != null && this.mc.thePlayer != null) {
+			this.mc.inGameHasFocus = true;
+		}
+		boolean flag = Display.isActive() || gamepadActive;
 		if (!flag && this.mc.gameSettings.pauseOnLostFocus
 				&& (!this.mc.gameSettings.touchscreen || !Mouse.isButtonDown(1))) {
 			if (Minecraft.getSystemTime() - this.prevFrameTime > 500L) {
@@ -898,6 +904,27 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		this.mc.mcProfiler.startSection("mouse");
 
 		if (this.mc.inGameHasFocus && flag) {
+			float padDX = 0.0F;
+			float padDY = 0.0F;
+			if (this.mc.currentScreen == null && this.mc.thePlayer != null) {
+				long nowNano = System.nanoTime();
+				float dtSeconds = this.lastGamepadLookNano == 0L ? (1.0F / 60.0F)
+						: (float) ((double) (nowNano - this.lastGamepadLookNano) * 1.0E-9D);
+				this.lastGamepadLookNano = nowNano;
+				if (dtSeconds < 0.0F) {
+					dtSeconds = 0.0F;
+				} else if (dtSeconds > 0.1F) {
+					dtSeconds = 0.1F;
+				}
+				Gamepad.pollCameraLook(this.mc.gameSettings.gamepadPreset, this.mc.gameSettings.gamepadEnabled,
+						this.mc.gameSettings.gamepadLookEnabled, this.mc.gameSettings.gamepadLookInvert,
+						this.mc.gameSettings.gamepadDeadzone, true, dtSeconds);
+				padDX = Gamepad.consumeCameraLookDX();
+				padDY = Gamepad.consumeCameraLookDY();
+			} else {
+				this.lastGamepadLookNano = 0L;
+			}
+
 			this.mc.mouseHelper.mouseXYChange();
 			float f = this.mc.gameSettings.mouseSensitivity * 0.6F + 0.2F;
 			if (this.mc.gameSettings.keyBindZoomCamera.isKeyDown()) {
@@ -912,8 +939,8 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			}
 
 			if (this.mc.gameSettings.smoothCamera) {
-				this.smoothCamYaw += f2;
-				this.smoothCamPitch += f3;
+				this.smoothCamYaw += f2 + padDX * f1;
+				this.smoothCamPitch += f3 + padDY * f1 * (float) b0;
 				float f4 = parFloat1 - this.smoothCamPartialTicks;
 				this.smoothCamPartialTicks = parFloat1;
 				f2 = this.smoothCamFilterX * f4;
@@ -922,8 +949,10 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			} else {
 				this.smoothCamYaw = 0.0F;
 				this.smoothCamPitch = 0.0F;
-				this.mc.thePlayer.setAngles(f2, f3 * (float) b0);
+				this.mc.thePlayer.setAngles(f2 + padDX * f1, f3 * (float) b0 + padDY * f1);
 			}
+		} else {
+			this.lastGamepadLookNano = 0L;
 		}
 
 		this.mc.mcProfiler.endSection();

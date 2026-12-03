@@ -199,4 +199,8 @@ public class GuiControls extends GuiScreen {
 		this.buttonReset.enabled = !flag;
 		super.drawScreen(i, j, f);
 	}
+
+	public void onGuiClosed() {
+		this.options.saveOptions();
+	}
 }
