@@ -519,9 +519,15 @@ public class CompileLatestClientHeadless {
 						}
 					}
 					if(trim.startsWith("<script")) {
+						// Inline <script> blocks (analytics snippets, etc.) have no src attribute, so
+						// they must be written through untouched instead of parsed for "classes.js"
 						int idx = line.indexOf("src=\"");
-						int idx2 = line.indexOf('"', idx + 5);
-						String srcSubStr = line.substring(idx + 5, idx2);
+						int idx2 = idx == -1 ? -1 : line.indexOf('"', idx + 5);
+						String srcSubStr = idx2 == -1 ? null : line.substring(idx + 5, idx2);
+						if(srcSubStr == null) {
+							indexWriter.println(line);
+							continue;
+						}
 						if(addScripts != null && srcSubStr.equals("classes.js")) {
 							for(int i = 0, l = addScripts.size(); i < l; ++i) {
 								String addSrc = addScripts.get(i);
