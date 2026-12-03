@@ -1,6 +1,7 @@
 package net.lax1dude.eaglercraft.v1_8.sp.gui;
 
 import net.lax1dude.eaglercraft.v1_8.Mouse;
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumCursorType;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.sp.lan.LANServerController;
@@ -58,6 +59,7 @@ public class GuiNetworkSettingsButton extends Gui {
 	public void mouseClicked(int xx, int yy, int btn) {
 		int w = mc.fontRendererObj.getStringWidth(text);
 		if(xx > 2 && yy > 2 && xx < (w * 3 / 4) + 5 && yy < 12) {
+			GoogleAnalytics.logEvent("open_relay_settings");
 			if(LANServerController.supported()) {
 				mc.displayGuiScreen(GuiScreenLANInfo.showLANInfoScreen(new GuiScreenRelay(screen)));
 			}else {

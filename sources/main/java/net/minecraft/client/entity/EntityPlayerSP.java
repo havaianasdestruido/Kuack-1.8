@@ -1,5 +1,6 @@
 package net.minecraft.client.entity;
 
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.sp.lan.LANClientNetworkManager;
 import net.lax1dude.eaglercraft.v1_8.sp.socket.ClientIntegratedServerNetworkManager;
 import net.minecraft.client.Minecraft;
@@ -267,6 +268,7 @@ public class EntityPlayerSP extends AbstractClientPlayer {
 	}
 
 	public void respawnPlayer() {
+		GoogleAnalytics.logEvent("respawn", "dimension", this.dimension);
 		this.sendQueue.addToSendQueue(new C16PacketClientStatus(C16PacketClientStatus.EnumState.PERFORM_RESPAWN));
 	}
 

@@ -1,6 +1,7 @@
 package net.lax1dude.eaglercraft.v1_8.sp.gui;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.profile.EaglerProfile;
 import net.lax1dude.eaglercraft.v1_8.sp.SingleplayerServerController;
 import net.lax1dude.eaglercraft.v1_8.sp.ipc.IPCPacket05RequestData;
@@ -91,6 +92,7 @@ public class GuiScreenBackupWorldSelection extends GuiScreen {
 		if(par1GuiButton.id == 0) {
 			this.mc.displayGuiScreen(selectWorld);
 		}else if(par1GuiButton.id == 1) {
+			GoogleAnalytics.logEvent("recreate_world", "world_name", worldName);
 			GuiCreateWorld cw = new GuiCreateWorld(selectWorld);
 			WorldInfo inf = new WorldInfo(this.levelDat.getCompoundTag("Data"));
 			cw.func_146318_a(inf);
@@ -102,6 +104,7 @@ public class GuiScreenBackupWorldSelection extends GuiScreen {
 		}else if(par1GuiButton.id == 2) {
 			this.mc.displayGuiScreen(new GuiRenameWorld(this.selectWorld, this.worldName, true));
 		}else if(par1GuiButton.id == 3) {
+			GoogleAnalytics.logEvent("export_world", "world_name", worldName, "format", "epk");
 			SingleplayerServerController.exportWorld(worldName, IPCPacket05RequestData.REQUEST_LEVEL_EAG);
 			this.mc.displayGuiScreen(new GuiScreenIntegratedServerBusy(selectWorld, "singleplayer.busy.exporting.1", "singleplayer.failed.exporting.1", () -> {
 				byte[] b = SingleplayerServerController.getExportResponse();
@@ -112,6 +115,7 @@ public class GuiScreenBackupWorldSelection extends GuiScreen {
 				return false;
 			}));
 		}else if(par1GuiButton.id == 4) {
+			GoogleAnalytics.logEvent("export_world", "world_name", worldName, "format", "vanilla_zip");
 			SingleplayerServerController.exportWorld(worldName, IPCPacket05RequestData.REQUEST_LEVEL_MCA);
 			this.mc.displayGuiScreen(new GuiScreenIntegratedServerBusy(selectWorld, "singleplayer.busy.exporting.2", "singleplayer.failed.exporting.2", () -> {
 				byte[] b = SingleplayerServerController.getExportResponse();
@@ -122,6 +126,7 @@ public class GuiScreenBackupWorldSelection extends GuiScreen {
 				return false;
 			}));
 		}else if(par1GuiButton.id == 5) {
+			GoogleAnalytics.logEvent("open_clear_player_data", "world_name", worldName);
 			this.mc.displayGuiScreen(new GuiYesNo(this, I18n.format("singleplayer.backup.clearPlayerData.warning1"),
 					I18n.format("singleplayer.backup.clearPlayerData.warning2", worldName, EaglerProfile.getName()), 0));
 		}
@@ -129,6 +134,7 @@ public class GuiScreenBackupWorldSelection extends GuiScreen {
 	
 	public void confirmClicked(boolean par1, int par2) {
 		if(par1) {
+			GoogleAnalytics.logEvent("clear_player_data", "world_name", worldName);
 			SingleplayerServerController.clearPlayerData(worldName);
 			this.mc.displayGuiScreen(new GuiScreenIntegratedServerBusy(this, "singleplayer.busy.clearplayers", "singleplayer.failed.clearplayers", SingleplayerServerController::isReady));
 		}else {

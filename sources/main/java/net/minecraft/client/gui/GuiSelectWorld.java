@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.sp.gui.GuiScreenLANConnect;
 import net.lax1dude.eaglercraft.v1_8.sp.gui.GuiScreenLANNotSupported;
@@ -176,14 +177,20 @@ public class GuiSelectWorld extends GuiScreen implements GuiYesNoCallback {
 			} else if (parGuiButton.id == 1) {
 				this.func_146615_e(this.field_146640_r);
 			} else if (parGuiButton.id == 3) {
+				GoogleAnalytics.logEvent("open_create_world_menu");
 				hasRequestedWorlds = false; // force refresh
 				this.mc.displayGuiScreen(new GuiScreenCreateWorldSelection(this));
 			} else if (parGuiButton.id == 6) {
+				GoogleAnalytics.logEvent("open_rename_world", "world_name",
+						this.func_146621_a(this.field_146640_r));
 				hasRequestedWorlds = false; // force refresh
 				this.mc.displayGuiScreen(new GuiRenameWorld(this, this.func_146621_a(this.field_146640_r)));
 			} else if (parGuiButton.id == 0) {
+				GoogleAnalytics.logEvent("close_singleplayer_menu");
 				this.mc.displayGuiScreen(this.parentScreen);
 			} else if (parGuiButton.id == 7) {
+				GoogleAnalytics.logEvent("open_world_options", "world_name",
+						this.func_146621_a(this.field_146640_r));
 				hasRequestedWorlds = false; // force refresh
 				this.mc.displayGuiScreen(
 						new GuiScreenBackupWorldSelection(this, this.func_146621_a(this.field_146640_r),
@@ -222,7 +229,9 @@ public class GuiSelectWorld extends GuiScreen implements GuiYesNoCallback {
 			if (flag) {
 				hasRequestedWorlds = false; // force refresh
 				ISaveFormat isaveformat = this.mc.getSaveLoader();
-				isaveformat.deleteWorldDirectory(this.func_146621_a(i));
+				String deletedWorld = this.func_146621_a(i);
+				GoogleAnalytics.logEvent("delete_world", "world_name", deletedWorld);
+				isaveformat.deleteWorldDirectory(deletedWorld);
 				this.mc.displayGuiScreen(new GuiScreenIntegratedServerBusy(this, "singleplayer.busy.deleting",
 						"singleplayer.failed.deleting", SingleplayerServerController::isReady));
 			} else {
@@ -262,6 +271,7 @@ public class GuiSelectWorld extends GuiScreen implements GuiYesNoCallback {
 		String text = I18n.format("directConnect.lanWorld");
 		int w = mc.fontRendererObj.getStringWidth(text);
 		if (xx > 2 && yy > 2 && xx < (w * 3 / 4) + 5 && yy < 12) {
+			GoogleAnalytics.logEvent("open_lan_connect", "source", "singleplayer_menu");
 			if (LANServerController.supported()) {
 				mc.displayGuiScreen(GuiScreenLANInfo.showLANInfoScreen(new GuiScreenLANConnect(this)));
 			} else {
