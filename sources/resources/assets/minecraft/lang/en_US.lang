@@ -1145,7 +1145,6 @@ distanthorizons.tooltip.caveCullingHeight=The Y level at which cave culling take
 distanthorizons.tooltip.disableFrustumCulling=Draws distant terrain even when it is outside the camera view. Slower; only useful when debugging.
 distanthorizons.tooltip.enableDistantGeneration=Enables generating distant terrain where real chunks are not loaded yet.
 distanthorizons.tooltip.distantGeneratorMode=What the distant generator computes: Pre-Existing Only, Surface, Features or Internal Server.
-distanthorizons.tooltip.showGenerationProgress=Shows distant generation progress as Disabled, Overlay, Chat or Log.
 distanthorizons.tooltip.generationProgressInterval=How often the generation progress is displayed, in seconds.
 distanthorizons.tooltip.generationProgressCps=Also shows the distant generation speed in chunks per second.
 distanthorizons.tooltip.generationMaxChunkRadius=How far the distant generator will generate before giving up. 0 disables the limit.
