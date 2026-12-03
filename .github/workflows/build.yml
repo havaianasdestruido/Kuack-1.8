@@ -25,6 +25,20 @@ on:
 permissions:
   contents: read
 
+# A newer pull request run makes the older one pointless, so cancel it. Branch
+# pushes are deliberately NOT cancelled: the `release` job publishes a
+# prerelease from the artifacts of that exact run, and killing a run halfway
+# through leaves a half-published prerelease behind.
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Nothing user-facing here needs a non-UTF-8 locale, and javac reads its default
+  # charset from the environment (see the compile step's -encoding note).
+  LC_ALL: C.UTF-8
+  LANG: C.UTF-8
+
 jobs:
   test:
     name: Run unit tests
@@ -38,7 +52,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
 
       - name: Check shell script syntax
-        run: bash -n scripts/download-build-inputs.sh perfbench/run_bench.sh CompileLatestClient.sh
+        run: bash -n scripts/download-build-inputs.sh scripts/rebuild-buildtools.sh perfbench/run_bench.sh CompileLatestClient.sh
 
   build:
     name: Compile web client
@@ -55,13 +69,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Ensure ffmpeg is available
-        run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
-          fi
-          ffmpeg -version | head -n 1
+      - name: Cache license-restricted build inputs
+        id: inputs-cache
+        # The downloader verifies pinned hashes/structures, so a cache hit is only
+        # trusted when no override URLs were configured for this run.
+        if: ${{ !inputs.mcp918_url && !inputs.minecraft_jar_url && !inputs.assets_index_url }}
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/eagler-inputs
+          key: eagler-inputs-${{ runner.os }}-${{ hashFiles('.github/workflows/build.yml', 'scripts/download-build-inputs.sh') }}
 
       - name: Download license-restricted build inputs
         env:
@@ -69,19 +85,33 @@ jobs:
           MINECRAFT_JAR_URL: ${{ inputs.minecraft_jar_url || vars.MINECRAFT_1_8_8_JAR_URL || secrets.MINECRAFT_1_8_8_JAR_URL }}
           ASSETS_INDEX_URL: ${{ inputs.assets_index_url || vars.ASSETS_1_8_JSON_URL || secrets.ASSETS_1_8_JSON_URL }}
           BUILD_INPUTS_TOKEN: ${{ secrets.BUILD_INPUTS_TOKEN }}
-        run: scripts/download-build-inputs.sh "$RUNNER_TEMP/eagler-inputs"
+        run: |
+          set -euo pipefail
+          # actions/cache restores all-or-nothing, but a cache saved by an older
+          # revision of the download script may be incomplete, so every input is
+          # checked before the (slower, network-bound) downloader is skipped.
+          if [ -s "$RUNNER_TEMP/eagler-inputs/mcp918.zip" ] && \
+             [ -s "$RUNNER_TEMP/eagler-inputs/1.8.8.jar" ] && \
+             [ -s "$RUNNER_TEMP/eagler-inputs/1.8.json" ]; then
+            echo "Using cached build inputs"
+          else
+            scripts/download-build-inputs.sh "$RUNNER_TEMP/eagler-inputs"
+          fi
 
       - name: Cache TeaVM jars
         id: teavm-cache
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/eagler-maven
-          key: ${{ runner.os }}-teavm-${{ hashFiles('buildtools/BuildTools.jar') }}
+          key: ${{ runner.os }}-teavm-0.9.2-${{ hashFiles('buildtools/BuildTools.jar') }}
 
       - name: Write headless compiler config
         env:
           TEAVM_MAVEN_URL: ${{ vars.TEAVM_MAVEN_URL || 'https://repo1.maven.org/maven2/' }}
           TEAVM_CACHE_HIT: ${{ steps.teavm-cache.outputs.cache-hit }}
+          # ADVANCED is the shipping setting; SIMPLE builds ~22% faster but emits a
+          # bigger, slower classes.js. Prefer the variable over a one-off edit here.
+          OPTIMIZATION_LEVEL: ${{ vars.TEAVM_OPTIMIZATION_LEVEL || 'ADVANCED' }}
         run: |
           set -euo pipefail
 
@@ -98,6 +128,7 @@ jobs:
             --arg index "$GITHUB_WORKSPACE/buildtools/production-index.html" \
             --arg favicon "$GITHUB_WORKSPACE/buildtools/production-favicon.png" \
             --arg offline "$GITHUB_WORKSPACE/sources/setup/workspace_template/javascript/OfflineDownloadTemplate.txt" \
+            --arg optimizationLevel "$OPTIMIZATION_LEVEL" \
             '{
               repositoryFolder: $repo,
               modCoderPack: $mcp,
@@ -111,6 +142,8 @@ jobs:
               generateOfflineDownload: true,
               offlineDownloadTemplate: $offline,
               minifying: true,
+              optimizationLevel: $optimizationLevel,
+              assertionsRemoved: false,
               writeSourceMap: false,
               keepTemporaryFiles: false
             }' > "$RUNNER_TEMP/eagler-build-config.json"
@@ -122,9 +155,19 @@ jobs:
           fi
 
       - name: Compile client
+        env:
+          # The transpile is one in-process TeaVM build over ~4400 classes of the
+          # client plus its libraries; 3g covers it with headroom. Raise this with a
+          # repository variable if the source tree grows a lot of new classes.
+          BUILD_JVM_MAX_HEAP: ${{ vars.BUILD_JVM_MAX_HEAP || '-Xmx3g' }}
         run: |
           set -euo pipefail
-          java -Deaglercraft.TeaVMBridge="$GITHUB_WORKSPACE/buildtools/TeaVMBridge.jar" \
+          # -Xss8m: the TeaVM dependency analysis walks deep call/class hierarchies;
+          #         the JVM default compile stack is shallow, and a StackOverflowError
+          #         there surfaces as an unhelpful "Failed to run TeaVM".
+          # (javac runs in its own JVM with -XX:TieredStopAtLevel=1, see JavaC.java.)
+          java "$BUILD_JVM_MAX_HEAP" -Xss8m \
+            -Deaglercraft.TeaVMBridge="$GITHUB_WORKSPACE/buildtools/TeaVMBridge.jar" \
             -cp "$GITHUB_WORKSPACE/buildtools/BuildTools.jar:$GITHUB_WORKSPACE/buildtools/deps/*" \
             net.lax1dude.eaglercraft.v1_8.buildtools.gui.headless.CompileLatestClientHeadless \
             -y "$RUNNER_TEMP/eagler-build-config.json"

@@ -124,6 +124,8 @@ public class CompileLatestClientHeadless {
 		boolean keepTemporaryFiles;
 		boolean writeSourceMap = false;
 		boolean minifying = true;
+		String optimizationLevel = "ADVANCED";
+		boolean assertionsRemoved = false;
 		try {
 			repositoryFolder = new File(configJSON.optString("repositoryFolder", "."));
 			String mcpStr = configJSON.optString("modCoderPack", null);
@@ -193,6 +195,13 @@ public class CompileLatestClientHeadless {
 			keepTemporaryFiles = configJSON.optBoolean("keepTemporaryFiles", false);
 			writeSourceMap = configJSON.optBoolean("writeSourceMap", false);
 			minifying = configJSON.optBoolean("minifying", true);
+			optimizationLevel = configJSON.optString("optimizationLevel", "ADVANCED");
+			if(!"ADVANCED".equalsIgnoreCase(optimizationLevel) && !"SIMPLE".equalsIgnoreCase(optimizationLevel)
+					&& !"NONE".equalsIgnoreCase(optimizationLevel)) {
+				throw new JSONException("optimizationLevel must be one of: NONE, SIMPLE, ADVANCED");
+			}
+			optimizationLevel = optimizationLevel.toUpperCase();
+			assertionsRemoved = configJSON.optBoolean("assertionsRemoved", false);
 		}catch(JSONException ex) {
 			System.err.println("CONFIG ERROR: " + ex.toString());
 			System.err.println();
@@ -217,6 +226,8 @@ public class CompileLatestClientHeadless {
 		System.out.println(" - Offline Template: " + (offlineTemplate == null ? "null" : offlineTemplate.getAbsolutePath().replace('\\', '/')));
 		System.out.println(" - Inject in Offline: " + (injectInOfflineScripts == null ? "[ ]" : "[ " + String.join(", ", injectInOfflineScripts).replace('\\', '/') + " ]"));
 		System.out.println(" - Minifying: " + minifying);
+		System.out.println(" - Optimization Level: " + optimizationLevel);
+		System.out.println(" - Remove Assertions: " + assertionsRemoved);
 		System.out.println(" - Write Source Map: " + writeSourceMap);
 		System.out.println(" - Keep Temp Files: " + keepTemporaryFiles);
 		System.out.println(" - Add Scripts: " + (addScripts == null ? "[ ]" : "[ " + String.join(", ", addScripts).replace('\\', '/') + " ]"));
@@ -423,7 +434,8 @@ public class CompileLatestClientHeadless {
 			teavmArgs.put("entryPointName", "main");
 			teavmArgs.put("mainClass", "net.lax1dude.eaglercraft.v1_8.internal.teavm.MainClass");
 			teavmArgs.put("minifying", minifying);
-			teavmArgs.put("optimizationLevel", "ADVANCED");
+			teavmArgs.put("optimizationLevel", optimizationLevel);
+			teavmArgs.put("assertionsRemoved", assertionsRemoved);
 			teavmArgs.put("targetDirectory", outputDirectory.getAbsolutePath());
 			teavmArgs.put("generateSourceMaps", writeSourceMap);
 			teavmArgs.put("targetFileName", "classes.js");

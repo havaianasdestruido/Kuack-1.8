@@ -49,6 +49,7 @@ public class TeaVMBridgeImpl {
 	 * <tr><td><b>generateSourceMaps</b></td><td>-&gt; BuildStrategy.setSourceMapsFileGenerated(boolean)</td></tr>
 	 * <tr><td><b>targetDirectory</b></td><td>-&gt; BuildStrategy.setTargetDirectory(String)</td></tr>
 	 * <tr><td><b>targetFileName</b></td><td>-&gt; BuildStrategy.setTargetFileName(String)</td></tr>
+	 * <tr><td><b>assertionsRemoved</b></td><td>-&gt; BuildStrategy.setAssertionsRemoved(boolean) (optional, defaults to false)</td></tr>
 	 * </table>
 	 * <br>
 	 */
@@ -75,6 +76,12 @@ public class TeaVMBridgeImpl {
 		buildStrategy.setMaxTopLevelNames(16000); // TODO: what does this do? sounds important
 		buildStrategy.setObfuscated(((Boolean)options.get("minifying")).booleanValue());
 		buildStrategy.setOptimizationLevel(TeaVMOptimizationLevel.valueOf((String)options.get("optimizationLevel")));
+		Object assertionsRemoved = options.get("assertionsRemoved");
+		if(assertionsRemoved != null) {
+			// drops java `assert` checks (and the AssertionError paths they pull in) from the
+			// output; off by default because it removes runtime checks from the shipped client
+			buildStrategy.setAssertionsRemoved(((Boolean)assertionsRemoved).booleanValue());
+		}
 		buildStrategy.setSourceFilesCopied(false);
 		buildStrategy.setSourceMapsFileGenerated(((Boolean)options.get("generateSourceMaps")).booleanValue());
 		buildStrategy.setTargetDirectory((String)options.get("targetDirectory"));
