@@ -144,8 +144,9 @@ jobs:
           if not measurement_id:
               print("::warning::GTAG secret is not set; generated HTML will keep the placeholder")
               sys.exit(0)
-          if not re.fullmatch(r"G-[A-Z0-9]{10}", measurement_id):
-              sys.exit("GTAG must be a GA4 Measurement ID in the format G-XXXXXXXXXX")
+          if not re.fullmatch(r"G-[A-Za-z0-9]+", measurement_id):
+              print("::warning::GTAG is not a safe GA4 Measurement ID; generated HTML will keep the placeholder")
+              sys.exit(0)
 
           html_files = sorted(Path("dist").glob("*.html"))
           if not html_files:
