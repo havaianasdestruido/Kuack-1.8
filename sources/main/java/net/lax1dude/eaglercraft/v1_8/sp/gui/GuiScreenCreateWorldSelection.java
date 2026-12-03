@@ -1,6 +1,7 @@
 package net.lax1dude.eaglercraft.v1_8.sp.gui;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.internal.FileChooserResult;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiCreateWorld;
@@ -73,11 +74,14 @@ public class GuiScreenCreateWorldSelection extends GuiScreen {
 		if(par1GuiButton.id == 0) {
 			this.mc.displayGuiScreen(mainmenu);
 		}else if(par1GuiButton.id == 1) {
+			GoogleAnalytics.logEvent("open_create_world");
 			this.mc.displayGuiScreen(new GuiCreateWorld(mainmenu));
 		}else if(par1GuiButton.id == 2) {
+			GoogleAnalytics.logEvent("open_import_world", "type", "epk");
 			isImportingEPK = true;
 			EagRuntime.displayFileChooser(null, "epk");
 		}else if(par1GuiButton.id == 3) {
+			GoogleAnalytics.logEvent("open_import_world", "type", "vanilla_zip");
 			isImportingMCA = true;
 			EagRuntime.displayFileChooser(null, "zip");
 		}

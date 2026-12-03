@@ -2,6 +2,7 @@ package net.minecraft.client.gui;
 
 import java.io.IOException;
 
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 
@@ -87,6 +88,7 @@ public class GuiVideoSettings extends GuiScreen {
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(this.parentGuiScreen);
 			} else if (parGuiButton.id == 201) {
+				GoogleAnalytics.logEvent("open_performance_presets");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiPerformancePresets(this, this.guiGameSettings));
 			}

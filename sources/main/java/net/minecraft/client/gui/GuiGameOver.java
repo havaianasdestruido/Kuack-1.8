@@ -1,5 +1,6 @@
 package net.minecraft.client.gui;
 
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.resources.I18n;
@@ -85,6 +86,7 @@ public class GuiGameOver extends GuiScreen implements GuiYesNoCallback {
 					this.mc.thePlayer.respawnPlayer();
 					this.mc.displayGuiScreen((GuiScreen) null);
 				} else {
+					GoogleAnalytics.logEvent("leave_game", "game_mode", "multiplayer", "source", "death_screen");
 					this.mc.theWorld.sendQuittingDisconnectingPacket();
 					this.mc.loadWorld((WorldClient) null);
 					this.mc.shutdownIntegratedServer(new GuiMainMenu());
@@ -102,6 +104,9 @@ public class GuiGameOver extends GuiScreen implements GuiYesNoCallback {
 
 	public void confirmClicked(boolean flag, int var2) {
 		if (flag) {
+			GoogleAnalytics.logEvent("leave_game", "game_mode",
+					this.mc.isIntegratedServerRunning() ? "singleplayer" : "multiplayer", "source",
+					"death_screen");
 			this.mc.theWorld.sendQuittingDisconnectingPacket();
 			this.mc.loadWorld((WorldClient) null);
 			this.mc.shutdownIntegratedServer(new GuiMainMenu());

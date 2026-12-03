@@ -2,6 +2,7 @@ package net.minecraft.client.gui;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumCursorType;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.minecraft.EaglerFolderResourcePack;
@@ -141,6 +142,7 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 	public void confirmClicked(boolean flag, int i) {
 		this.mc.displayGuiScreen(this);
 		if (i == 109 && flag && this.mc.theWorld != null) {
+			GoogleAnalytics.logEvent("lock_difficulty");
 			this.mc.theWorld.getWorldInfo().setDifficultyLocked(true);
 			SingleplayerServerController.setDifficulty(-1);
 			this.field_175356_r.func_175229_b(true);
@@ -184,15 +186,18 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 			}
 
 			if (parGuiButton.id == 111) {
+				GoogleAnalytics.logEvent("open_network_identity");
 				this.mc.displayGuiScreen(new GuiNetworkIdentity(this, this.game_settings_1));
 			}
 
 			if (parGuiButton.id == 110) {
+				GoogleAnalytics.logEvent("open_skin_customization");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiCustomizeSkin(this));
 			}
 
 			if (parGuiButton.id == 8675309) {
+				GoogleAnalytics.logEvent("open_shader_settings", "supported", EaglerDeferredPipeline.isSupported());
 				if (EaglerDeferredPipeline.isSupported()) {
 					this.mc.displayGuiScreen(new GuiShaderConfig(this));
 				} else {
@@ -202,21 +207,25 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 			}
 
 			if (parGuiButton.id == 101) {
+				GoogleAnalytics.logEvent("open_video_settings");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiVideoSettings(this, this.game_settings_1));
 			}
 
 			if (parGuiButton.id == 100) {
+				GoogleAnalytics.logEvent("open_controls");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiControls(this, this.game_settings_1));
 			}
 
 			if (parGuiButton.id == 102) {
+				GoogleAnalytics.logEvent("open_language", "source", "options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiLanguage(this, this.game_settings_1, this.mc.getLanguageManager()));
 			}
 
 			if (parGuiButton.id == 103) {
+				GoogleAnalytics.logEvent("open_chat_options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new ScreenChatOptions(this, this.game_settings_1));
 			}
@@ -227,21 +236,25 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 			}
 
 			if (parGuiButton.id == 105) {
+				GoogleAnalytics.logEvent("open_resource_packs");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiScreenResourcePacks(this));
 			}
 
 			if (parGuiButton.id == 106) {
+				GoogleAnalytics.logEvent("open_sound_settings");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiScreenOptionsSounds(this, this.game_settings_1));
 			}
 
 			if (parGuiButton.id == 107) {
 				EagRuntime.toggleRec();
+				GoogleAnalytics.logEvent("toggle_recording", "state", EagRuntime.getRecText());
 				broadcastSettings.displayString = I18n.format(EagRuntime.getRecText(), new Object[0]);
 			}
 
 			if (parGuiButton.id == 104) {
+				GoogleAnalytics.logEvent("open_debug_console");
 				EagRuntime.showDebugConsole();
 			}
 		}

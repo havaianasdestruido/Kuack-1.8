@@ -1,5 +1,6 @@
 package net.lax1dude.eaglercraft.v1_8.sp.gui;
 
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.sp.lan.LANServerController;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
@@ -56,10 +57,12 @@ public class GuiScreenDemoPlayWorldSelection extends GuiScreen {
 		if(par1GuiButton.id == 0) {
 			this.mc.displayGuiScreen(mainmenu);
 		}else if(par1GuiButton.id == 1) {
+			GoogleAnalytics.logEvent("join_demo_world");
 			this.mc.gameSettings.hasCreatedDemoWorld = true;
 			this.mc.gameSettings.saveOptions();
 			this.mc.launchIntegratedServer("Demo World", "Demo World", DemoWorldServer.demoWorldSettings);
 		}else if(par1GuiButton.id == 2) {
+			GoogleAnalytics.logEvent("open_lan_connect", "source", "demo_menu");
 			if(LANServerController.supported()) {
 				this.mc.displayGuiScreen(GuiScreenLANInfo.showLANInfoScreen(new GuiScreenLANConnect(mainmenu)));
 			}else {

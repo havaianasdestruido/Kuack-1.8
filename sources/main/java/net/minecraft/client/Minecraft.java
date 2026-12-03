@@ -22,6 +22,8 @@ import com.google.common.collect.Lists;
 import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EagUtils;
+import net.lax1dude.eaglercraft.v1_8.EaglercraftVersion;
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.EaglerXBungeeVersion;
 import net.lax1dude.eaglercraft.v1_8.Gamepad;
@@ -497,12 +499,17 @@ public class Minecraft implements IThreadListener {
 		ServerList.initServerList(this);
 		EaglerProfile.read();
 
+		GoogleAnalytics.logEvent("game_start", "client", EaglercraftVersion.projectForkName, "version",
+				EaglercraftVersion.projectForkVersion, "platform", EagRuntime.getPlatformType().getName());
+
 		GuiScreen mainMenu = new GuiMainMenu();
 		if (isDemo()) {
 			mainMenu = new GuiScreenDemoIntegratedServerStartup(mainMenu);
 		}
 		if (this.serverName != null) {
 			mainMenu = new GuiConnecting(mainMenu, this, this.serverName, this.serverPort);
+			GoogleAnalytics.logEvent("join_multiplayer", "join_type", "auto", "server_address",
+					this.serverName + ":" + this.serverPort);
 		}
 
 		this.displayGuiScreen(new GuiScreenEditProfile(mainMenu));
@@ -776,6 +783,7 @@ public class Minecraft implements IThreadListener {
 		if (guiScreenIn == null && this.theWorld == null) {
 			guiScreenIn = new GuiMainMenu();
 		} else if (guiScreenIn == null && this.thePlayer.getHealth() <= 0.0F) {
+			GoogleAnalytics.logEvent("player_death");
 			guiScreenIn = new GuiGameOver();
 		}
 
@@ -1388,6 +1396,7 @@ public class Minecraft implements IThreadListener {
 	 */
 	public void displayInGameMenu() {
 		if (this.currentScreen == null) {
+			GoogleAnalytics.logEvent("open_pause_menu");
 			this.displayGuiScreen(new GuiIngameMenu());
 		}
 	}
@@ -1868,10 +1877,14 @@ public class Minecraft implements IThreadListener {
 			}
 
 			while (this.gameSettings.keyBindChat.isPressed() && flag) {
+				if (this.currentScreen == null) {
+					GoogleAnalytics.logEvent("open_chat", "command", false);
+				}
 				this.displayGuiScreen(new GuiChat());
 			}
 
 			if (this.currentScreen == null && this.gameSettings.keyBindCommand.isPressed() && flag) {
+				GoogleAnalytics.logEvent("open_chat", "command", true);
 				this.displayGuiScreen(new GuiChat("/"));
 			}
 
@@ -2037,6 +2050,9 @@ public class Minecraft implements IThreadListener {
 	 * Arguments: World foldername, World ingame name, WorldSettings
 	 */
 	public void launchIntegratedServer(String folderName, String worldName, WorldSettings worldSettingsIn) {
+		GoogleAnalytics.logEvent("join_singleplayer", "world_name", folderName, "world_display_name", worldName,
+				"new_world", worldSettingsIn != null, "game_mode",
+				worldSettingsIn != null ? worldSettingsIn.getGameType().getName() : "saved");
 		this.loadWorld((WorldClient) null);
 		Minecraft.getMinecraft().getRenderManager().setEnableFNAWSkins(this.gameSettings.enableFNAWSkins);
 		session.reset();

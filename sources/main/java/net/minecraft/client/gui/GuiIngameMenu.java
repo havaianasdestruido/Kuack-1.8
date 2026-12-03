@@ -2,6 +2,7 @@ package net.minecraft.client.gui;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.sp.SingleplayerServerController;
 import net.lax1dude.eaglercraft.v1_8.sp.gui.GuiScreenLANInfo;
@@ -96,10 +97,12 @@ public class GuiIngameMenu extends GuiScreen {
 	protected void actionPerformed(GuiButton parGuiButton) {
 		switch (parGuiButton.id) {
 		case 0:
+			GoogleAnalytics.logEvent("open_options", "source", "pause_menu");
 			this.mc.displayGuiScreen(new GuiOptions(this, this.mc.gameSettings));
 			break;
 		case 1:
 			boolean flag = this.mc.isIntegratedServerRunning() || this.mc.isDemo();
+			GoogleAnalytics.logEvent("leave_game", "game_mode", flag ? "singleplayer" : "multiplayer");
 			parGuiButton.enabled = false;
 			this.mc.theWorld.sendQuittingDisconnectingPacket();
 			this.mc.loadWorld((WorldClient) null);
@@ -117,15 +120,19 @@ public class GuiIngameMenu extends GuiScreen {
 			this.mc.setIngameFocus();
 			break;
 		case 5:
+			GoogleAnalytics.logEvent("open_achievements");
 			this.mc.displayGuiScreen(new GuiAchievements(this, this.mc.thePlayer.getStatFileWriter()));
 			break;
 		case 6:
+			GoogleAnalytics.logEvent("open_stats");
 			this.mc.displayGuiScreen(new GuiStats(this, this.mc.thePlayer.getStatFileWriter()));
 			break;
 		case 7:
 			if (!LANServerController.supported()) {
+				GoogleAnalytics.logEvent("lan_not_supported");
 				mc.displayGuiScreen(new GuiScreenLANNotSupported(this));
 			} else if (LANServerController.isLANOpen()) {
+				GoogleAnalytics.logEvent("open_close_lan");
 				if (LANServerController.hasPeers()) {
 					mc.displayGuiScreen(new GuiYesNo(this, I18n.format("networkSettings.delete"),
 							I18n.format("lanServer.wouldYouLikeToKick"), 0));
@@ -133,6 +140,7 @@ public class GuiIngameMenu extends GuiScreen {
 					confirmClicked(false, 0);
 				}
 			} else {
+				GoogleAnalytics.logEvent("open_to_lan");
 				this.mc.displayGuiScreen(GuiScreenLANInfo.showLANInfoScreen(
 						new GuiShareToLan(this, this.mc.playerController.getCurrentGameType().getName())));
 			}
@@ -231,6 +239,7 @@ public class GuiIngameMenu extends GuiScreen {
 	}
 
 	public void confirmClicked(boolean par1, int par2) {
+		GoogleAnalytics.logEvent("close_lan", "kick_players", par1);
 		mc.displayGuiScreen(this);
 		LANServerController.closeLANNoKick();
 		if (par1) {

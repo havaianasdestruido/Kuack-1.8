@@ -1,6 +1,7 @@
 package net.minecraft.client.gui;
 
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
+import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.sp.SingleplayerServerController;
 import net.lax1dude.eaglercraft.v1_8.sp.gui.GuiScreenIntegratedServerBusy;
 import net.minecraft.client.resources.I18n;
@@ -93,11 +94,15 @@ public class GuiRenameWorld extends GuiScreen {
 				this.mc.displayGuiScreen(this.parentScreen);
 			} else if (parGuiButton.id == 0) {
 				if (duplicate) {
+					GoogleAnalytics.logEvent("duplicate_world", "world_name", this.saveName, "new_name",
+							this.field_146583_f.getText().trim());
 					SingleplayerServerController.duplicateWorld(this.saveName, this.field_146583_f.getText().trim());
 					this.mc.displayGuiScreen(
 							new GuiScreenIntegratedServerBusy(this.parentScreen, "singleplayer.busy.duplicating",
 									"singleplayer.failed.duplicating", SingleplayerServerController::isReady));
 				} else {
+					GoogleAnalytics.logEvent("rename_world", "world_name", this.saveName, "new_name",
+							this.field_146583_f.getText().trim());
 					ISaveFormat isaveformat = this.mc.getSaveLoader();
 					isaveformat.renameWorld(this.saveName, this.field_146583_f.getText().trim());
 					this.mc.displayGuiScreen(

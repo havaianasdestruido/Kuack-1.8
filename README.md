@@ -274,6 +274,19 @@ Be aware that the client will still save the key to the browser's local storage 
 
 On a normal client you will only ever need to handle local storage keys called `p` (profile), `g` (game settings), `s` (server list), `r` (shared world relays), in your hooks functions. Feel free to just ignore any other keys. It is guaranteed that the data the client stores will always be valid base64, so it is best practice to decode it to raw binary first if possible to reduce it's size before saving it to something like a MySQL database in your backend if you are trying to implement some kind of profile syncing system for your website. The keys already have GZIP compression applied to them by default so don't bother trying to compress them yourself a second time because it won't reduce their size.
 
+## Analytics
+
+The browser client sends custom gameplay events to the Google Tag Manager container (`GTM-NQGGWVMZ`) already loaded by the client HTML. The events are emitted by `net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics`, which pushes them to `window.dataLayer` as `{ event: <event_name>, ... }`, and cover the main game flow, including:
+
+- `game_start`, `open_options`, `open_singleplayer_menu`, `open_multiplayer_menu`
+- `join_singleplayer`, `create_world`, `delete_world`, `rename_world`, `duplicate_world`
+- `join_multiplayer` (with `join_type` = `server_list`, `direct` or `auto`), `join_lan`
+- `server_add`, `server_edit`, `server_delete`, `open_direct_connect`
+- `open_pause_menu`, `open_inventory`, `open_chat`, `leave_game`, `respawn`, `player_death`
+- Options screens (`open_video_settings`, `open_controls`, `open_language`, `open_resource_packs`, etc.), LAN/shared world events, and more.
+
+The GTM snippet is already present in `sources/setup/workspace_template/javascript/index.html`, `buildtools/production-index.html`, `buildtools/production-index-ext.html`, `sources/setup/workspace_template/javascript/OfflineDownloadTemplate.txt`, `sources/setup/workspace_template/javascript/SignedClientTemplate.txt`, and `sources/resources/SignedClientTemplate.txt`, so no tag changes are required to use it. To have the events appear in Google Analytics, configure the GTM container with a GA4 event tag (or Google tag) and triggers matching these event names. If you use a different GTM container, replace `GTM-NQGGWVMZ` in those templates. The desktop runtime does not send analytics events.
+
 ## Developing a Client
 
 There is currently no system in place to make forks of 1.8 and merge commits made to the patch files in this repository with the patch files or workspace of the fork, you're on your own if you try to keep a fork of this repo for reasons other than to contribute to it
