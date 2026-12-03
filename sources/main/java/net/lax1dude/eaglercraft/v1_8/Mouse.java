@@ -68,6 +68,14 @@ public class Mouse {
 		PlatformInput.mouseQueueSyntheticEvent(button, pressed);
 	}
 
+	/**
+	 * Whether the mouse event currently being handled came from a synthetic source
+	 * (such as a gamepad button) rather than a real pointer click.
+	 */
+	public static boolean isSyntheticEvent() {
+		return PlatformInput.mouseIsSyntheticEvent();
+	}
+
 	public static int getDWheel() {
 		return PlatformInput.mouseGetDWheel();
 	}

@@ -133,23 +133,19 @@ public class GamepadDpadCheck {
 		check(Gamepad.isActionDown(Gamepad.ACT_FORWARD), "left stick still moves with d-pad ignored");
 		check(!Gamepad.isActionDown(Gamepad.ACT_HOTBAR_NEXT), "d-pad up still ignored");
 		check(!Gamepad.isActionDown(Gamepad.ACT_HOTBAR_PREV), "d-pad down still ignored");
-		check(PlatformInput.lookDX > 0 && PlatformInput.lookDY > 0, "right stick still drives the camera");
-		int dx = PlatformInput.lookDX;
-		int dy = PlatformInput.lookDY;
+		float dx = Gamepad.getCameraLookDX();
+		float dy = Gamepad.getCameraLookDY();
+		check(dx > 0.0F && dy < 0.0F, "right stick still drives the camera");
 		drain();
 
 		// Inverted look flips only the vertical axis, exactly as before.
-		PlatformInput.lookDX = 0;
-		PlatformInput.lookDY = 0;
 		tick(Gamepad.PRESET_XBOX, true, true, true, true);
-		check(PlatformInput.lookDX == dx && PlatformInput.lookDY == -dy, "invert look unchanged");
+		check(Gamepad.getCameraLookDX() == dx && Gamepad.getCameraLookDY() == -dy, "invert look unchanged");
 		drain();
 
 		// Look is still suppressed while a GUI is open.
-		PlatformInput.lookDX = 0;
-		PlatformInput.lookDY = 0;
 		tick(Gamepad.PRESET_XBOX, true, true, false, false);
-		check(PlatformInput.lookDX == 0 && PlatformInput.lookDY == 0, "no look delta while a GUI is open");
+		check(Gamepad.getCameraLookDX() == 0.0F && Gamepad.getCameraLookDY() == 0.0F, "no look delta while a GUI is open");
 		drain();
 	}
 
@@ -216,11 +212,9 @@ public class GamepadDpadCheck {
 				PlatformInput.axes[a] = (rnd.nextFloat() * 2.0F) - 1.0F;
 			}
 			float deadzone = rnd.nextFloat() * 0.6F;
-			PlatformInput.lookDX = 0;
-			PlatformInput.lookDY = 0;
 			Gamepad.update(preset, enabled, look, invertY, false, deadzone, inGame);
-			int newDX = PlatformInput.lookDX;
-			int newDY = PlatformInput.lookDY;
+			float newDX = Gamepad.getCameraLookDX();
+			float newDY = Gamepad.getCameraLookDY();
 			boolean[] down = new boolean[Gamepad.ACTION_COUNT];
 			boolean[] pressed = new boolean[Gamepad.ACTION_COUNT];
 			boolean[] released = new boolean[Gamepad.ACTION_COUNT];
@@ -230,11 +224,10 @@ public class GamepadDpadCheck {
 				released[i] = Gamepad.isActionReleased(i);
 			}
 
-			PlatformInput.lookDX = 0;
-			PlatformInput.lookDY = 0;
 			OriginalGamepad.update(preset, enabled, look, invertY, deadzone, inGame);
 			String where = "iteration " + iter + " (preset " + preset + ")";
-			check(PlatformInput.lookDX == newDX && PlatformInput.lookDY == newDY, "look delta differs at " + where);
+			check(Float.compare(OriginalGamepad.getCameraLookDX(), newDX) == 0
+					&& Float.compare(OriginalGamepad.getCameraLookDY(), newDY) == 0, "look delta differs at " + where);
 			check(Gamepad.isSupported() == OriginalGamepad.isSupported(), "isSupported differs at " + where);
 			check(Gamepad.isConnected() == OriginalGamepad.isConnected(), "isConnected differs at " + where);
 			for (int i = 0; i < Gamepad.ACTION_COUNT; i++) {

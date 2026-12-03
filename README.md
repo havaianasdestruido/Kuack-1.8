@@ -155,9 +155,9 @@ Four control presets are included, each inspired by a different console layout, 
 Alongside the presets, the following toggles are available:
 
 - **Gamepad** — master switch that enables controller input.
-- **Gamepad Look** — whether the right analog stick rotates the camera.
+- **Gamepad Look** — whether the right analog stick rotates the camera (enabled across all four presets, polled per render frame with floating-point precision, and supporting both standard W3C and non-standard HID/DirectInput right-stick axis layouts).
 - **Invert Gamepad Look** — flips the vertical look axis.
-- **Gamepad Deadzone** — how far a stick must be moved before it registers, as a percentage.
+- **Gamepad Deadzone** — how far a stick must be moved before it registers, as a percentage (applied radially to right-stick camera rotation and persisted when leaving the Controls screen).
 - **Ignore D-Pad** — makes the four d-pad buttons do nothing at all.
 
 By default the d-pad up/down buttons step through the hotbar (next/previous slot) in every preset, and d-pad left/right are unmapped. Turn on **Ignore D-Pad** if you rest your thumb on the d-pad, if your controller reports phantom d-pad presses, or if you would rather keep hotbar switching on the keyboard: while it is on, the d-pad is not read at all and cannot trigger any action. Nothing else changes — the face buttons, bumpers, triggers, both analog sticks and camera look keep working, and the preset button maps are left untouched, so turning the toggle back off restores the d-pad exactly as it was. Switching it on while a d-pad button is held releases that action immediately instead of leaving it stuck.

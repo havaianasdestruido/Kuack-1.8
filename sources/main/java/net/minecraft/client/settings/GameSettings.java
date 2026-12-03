@@ -23,6 +23,7 @@ import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EaglerInputStream;
 import net.lax1dude.eaglercraft.v1_8.EaglerOutputStream;
 import net.lax1dude.eaglercraft.v1_8.EaglerZLIB;
+import net.lax1dude.eaglercraft.v1_8.Gamepad;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
@@ -305,7 +306,7 @@ public class GameSettings {
 	 */
 	public void setOptionFloatValue(GameSettings.Options parOptions, float parFloat1) {
 		if (parOptions == GameSettings.Options.GAMEPAD_DEADZONE) {
-			this.gamepadDeadzone = parFloat1;
+			this.gamepadDeadzone = Gamepad.clampDeadzone(parFloat1);
 		}
 
 		if (parOptions == GameSettings.Options.SENSITIVITY) {
@@ -769,7 +770,7 @@ public class GameSettings {
 	public String getKeyBinding(GameSettings.Options parOptions) {
 		String s = I18n.format(parOptions.getEnumString(), new Object[0]) + ": ";
 		if (parOptions == GameSettings.Options.GAMEPAD_DEADZONE) {
-			return s + (int) (this.gamepadDeadzone * 100.0F) + "%";
+			return s + Math.round(Gamepad.clampDeadzone(this.gamepadDeadzone) * 100.0F) + "%";
 		}
 		if (parOptions.getEnumFloat()) {
 			float f1 = this.getOptionFloatValue(parOptions);
@@ -1239,7 +1240,7 @@ public class GameSettings {
 					}
 
 					if (astring[0].equals("gamepadDeadzone")) {
-						this.gamepadDeadzone = this.parseFloat(astring[1]);
+						this.gamepadDeadzone = Gamepad.clampDeadzone(this.parseFloat(astring[1]));
 					}
 
 					if (astring[0].equals("performancePreset") && astring.length >= 2) {
