@@ -247,7 +247,7 @@ public class ClientMain {
 			HTMLElement el = configRootElement;
 
 			StringBuilder str = new StringBuilder();
-			str.append("Game Crashed! I have fallen and I can't get up!\n\n");
+			str.append("Game Crashed! Fui de arrasta!\n\n"); //str.append("Game Crashed! I have fallen and I can't get up!\n\n");
 			str.append(t);
 			str.append('\n').append('\n');
 			str.append("eaglercraft.version = \"").append(EaglercraftVersion.projectForkVersion).append("\"\n");
