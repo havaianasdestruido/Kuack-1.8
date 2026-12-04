@@ -4,7 +4,7 @@ everything that is **bold** is a prority.
 
 
 - [x] **add [SodiumMC](https://github.com/CaffeineMC/sodium) baked-in with the game**
-- [x] **add [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) baked-in with the game** (native renderer port with the mod's config menus, submenus and presets; see README "Distant Horizons port")
+- [x] **add [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) baked-in with the game** (native renderer port with the mod's config menus, submenus and presets; see README "Distant Horizons port"; the config screen also has an "About..." page explaining how the renderer works, translated into every shipped language)
 - [ ] port those mods:
 - - [ ] **Entity Culling** — não desenhar mobs e outras entidades que estejam totalmente escondidos atrás de blocos. É uma boa próxima etapa: potencial de ganho em áreas cheias de entidades, sem exigir mudar a aparência do jogo.
 - - [ ] **ImmediatelyFast** — reduzir custo de renderização de coisas como HUD, partículas e elementos da interface. Combina bem com os limites de CPU e WebGL do navegador.

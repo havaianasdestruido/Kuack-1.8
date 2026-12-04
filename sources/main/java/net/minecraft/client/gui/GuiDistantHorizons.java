@@ -13,8 +13,9 @@ import net.minecraft.util.EnumChatFormatting;
  * The main "Distant Horizons" config screen, ported from the upstream mod's
  * config screen: Enable Rendering, LOD Chunk Render Distance Radius, Quality
  * Preset, CPU Load, Distant Generator Plan, Show Generation Progress and
- * Enable Cloud Rendering, with the Advanced Options submenu behind its own
- * button. Hovering a row shows its tooltip like the mod's config UI.
+ * Enable Cloud Rendering, with the Advanced Options submenu and the "About
+ * Distant Horizons" explanation screen behind their own buttons. Hovering a
+ * row shows its tooltip like the mod's config UI.
  */
 public class GuiDistantHorizons extends GuiScreen {
 
@@ -31,6 +32,7 @@ public class GuiDistantHorizons extends GuiScreen {
 
 	private static final int ID_ADVANCED = 50;
 	private static final int ID_RESET = 51;
+	private static final int ID_ABOUT = 52;
 	private static final int ID_DONE = 200;
 
 	private String hoveredTooltip = null;
@@ -43,8 +45,10 @@ public class GuiDistantHorizons extends GuiScreen {
 	public void initGui() {
 		this.buttonList.clear();
 		int x = this.width / 2 - 155;
-		int y = 30;
-		int step = 22;
+		// the option rows have to leave room for the two button rows at the
+		// bottom, so they tighten up a little on short screens
+		int y = this.height < 260 ? 28 : 30;
+		int step = this.height < 260 ? 20 : 22;
 
 		this.buttonList.add(new GuiButton(ID_ENABLE_RENDERING, x, y, 310, 20, ""));
 		y += step;
@@ -63,14 +67,41 @@ public class GuiDistantHorizons extends GuiScreen {
 		y += step;
 		this.buttonList.add(new GuiButton(ID_CLOUDS, x, y, 310, 20, ""));
 
+		// "Advanced Options..." is a long label in most languages, so it keeps
+		// its own full-width row; Reset, About and Done share the row below
+		this.buttonList.add(new GuiButton(ID_ADVANCED, this.width / 2 - 155, this.height - 52, 310, 20,
+				I18n.format("distanthorizons.gui.advanced")));
 		this.buttonList.add(new GuiButton(ID_RESET, this.width / 2 - 155, this.height - 27, 100, 20,
 				I18n.format("distanthorizons.gui.reset")));
-		this.buttonList.add(new GuiButton(ID_ADVANCED, this.width / 2 - 50, this.height - 27, 100, 20,
-				I18n.format("distanthorizons.gui.advanced")));
+		this.buttonList.add(new GuiButton(ID_ABOUT, this.width / 2 - 50, this.height - 27, 100, 20,
+				I18n.format("distanthorizons.gui.about")));
 		this.buttonList.add(new GuiButton(ID_DONE, this.width / 2 + 55, this.height - 27, 100, 20,
 				I18n.format("gui.done")));
 
 		updateButtons();
+		fitButtonLabels();
+	}
+
+	/**
+	 * Long option values ("Distant Generator Plan: Surface Then Chunks") and
+	 * long button labels in some languages overflow the button, where the font
+	 * renderer would just clip them. Shrink those few labels instead.
+	 */
+	private void fitButtonLabels() {
+		for (int i = 0, l = this.buttonList.size(); i < l; ++i) {
+			GuiButton btn = (GuiButton) this.buttonList.get(i);
+			if (btn instanceof GuiDistantHorizonsSlider || btn.displayString == null
+					|| btn.displayString.length() == 0) {
+				continue;
+			}
+			int textWidth = this.fontRendererObj.getStringWidth(btn.displayString);
+			if (textWidth > btn.width - 6) {
+				float scale = (float) (btn.width - 6) / (float) textWidth;
+				btn.fontScale = scale < 0.6F ? 0.6F : scale;
+			} else {
+				btn.fontScale = 1.0F;
+			}
+		}
 	}
 
 	private void updateButtons() {
@@ -105,6 +136,7 @@ public class GuiDistantHorizons extends GuiScreen {
 				break;
 			}
 		}
+		fitButtonLabels();
 	}
 
 	public static String valueBool(boolean value) {
@@ -161,6 +193,11 @@ public class GuiDistantHorizons extends GuiScreen {
 		case ID_CLOUDS:
 			cfg.enableCloudRendering = !cfg.enableCloudRendering;
 			break;
+		case ID_ABOUT:
+			GoogleAnalytics.logEvent("open_distant_horizons_about");
+			this.mc.gameSettings.saveOptions();
+			this.mc.displayGuiScreen(new GuiDistantHorizonsAbout(this));
+			return;
 		case ID_ADVANCED:
 			GoogleAnalytics.logEvent("open_distant_horizons_advanced");
 			this.mc.gameSettings.saveOptions();
@@ -227,6 +264,8 @@ public class GuiDistantHorizons extends GuiScreen {
 			return I18n.format("distanthorizons.tooltip.showGenerationProgress");
 		case ID_CLOUDS:
 			return I18n.format("distanthorizons.tooltip.enableCloudRendering");
+		case ID_ABOUT:
+			return I18n.format("distanthorizons.about.openLink.tooltip");
 		case ID_ADVANCED:
 			return I18n.format("distanthorizons.tooltip.advancedOptions");
 		case ID_RESET:
