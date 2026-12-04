@@ -19,6 +19,8 @@ import org.teavm.jso.webgl.WebGLRenderingContext;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftVersion;
+import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformAgent;
+import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformOS;
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformApplication;
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformRuntime;
 import net.lax1dude.eaglercraft.v1_8.internal.teavm.opts.JSEaglercraftXOptsAssetsURI;
@@ -143,7 +145,7 @@ public class ClientMain {
 					}
 					
 					str.append("----------------------------------\n\n");
-					str.append(error.getStack() == null ? "No stack trace is available" : error.getStack()).append('\n');
+					str.append(error == null || error.getStack() == null ? "No stack trace is available" : error.getStack()).append('\n');
 					
 					showCrashScreen(str.toString());
 				}
@@ -254,6 +256,8 @@ public class ClientMain {
 			str.append("eaglercraft.minecraft = \"1.8.8\"\n");
 			str.append("eaglercraft.brand = \"" + EaglercraftVersion.projectForkVendor + "\"\n");
 			str.append("eaglercraft.username = \"").append(EaglerProfile.getName()).append("\"\n");
+			str.append("eaglercraft.browser = \"").append(getDetectedBrowserName()).append("\"\n");
+			str.append("eaglercraft.os = \"").append(getDetectedOSName()).append("\"\n");
 			str.append('\n');
 			str.append(addWebGLToCrash());
 			str.append('\n');
@@ -262,30 +266,20 @@ public class ClientMain {
 			str.append('\n');
 			str.append("currentTime = ");
 			str.append(EagRuntime.fixDateFormat(new SimpleDateFormat("EEE, d MMM yyyy HH:mm:ss Z")).format(new Date())).append('\n');
+			str.append("timezone = ").append(getTimeZone()).append('\n');
+			str.append("timezoneOffsetMinutes = ").append(getTimezoneOffsetMinutes()).append('\n');
+			str.append("locale = ").append(getIntlLocale()).append('\n');
+			str.append("uptimeSeconds = ").append(getUptimeSeconds()).append('\n');
 			str.append('\n');
-			addDebugNav(str, "userAgent");
-			addDebugNav(str, "vendor");
-			addDebugNav(str, "language");
-			addDebugNav(str, "hardwareConcurrency");
-			addDebugNav(str, "deviceMemory");
-			addDebugNav(str, "platform");
-			addDebugNav(str, "product");
+			addNavigatorInfoToCrash(str);
 			str.append('\n');
-			str.append("rootElement.clientWidth = ").append(el == null ? "undefined" : el.getClientWidth()).append('\n');
-			str.append("rootElement.clientHeight = ").append(el == null ? "undefined" : el.getClientHeight()).append('\n');
-			addDebug(str, "innerWidth");
-			addDebug(str, "innerHeight");
-			addDebug(str, "outerWidth");
-			addDebug(str, "outerHeight");
-			addDebug(str, "devicePixelRatio");
-			addDebugScreen(str, "availWidth");
-			addDebugScreen(str, "availHeight");
-			addDebugScreen(str, "colorDepth");
-			addDebugScreen(str, "pixelDepth");
+			addDisplayAndDeviceInfoToCrash(str, el);
 			str.append('\n');
-			addDebug(str, "currentContext");
+			addRuntimeEnvToCrash(str);
 			str.append('\n');
 			addDebugLocation(str, "href");
+			addDebugLocation(str, "protocol");
+			addDebugLocation(str, "origin");
 			str.append('\n');
 			
 			if(el == null) {
@@ -321,6 +315,7 @@ public class ClientMain {
 		StringBuilder ret = new StringBuilder();
 		
 		WebGLRenderingContext ctx = PlatformRuntime.webgl;
+		String contextSource = "active_runtime";
 		
 		if(ctx == null) {
 			HTMLCanvasElement cvs = (HTMLCanvasElement) Window.current().getDocument().createElement("canvas");
@@ -328,23 +323,57 @@ public class ClientMain {
 			cvs.setWidth(64);
 			cvs.setHeight(64);
 			
-			ctx = (WebGLRenderingContext)cvs.getContext("webgl");
+			ctx = (WebGLRenderingContext)cvs.getContext("webgl2");
+			if(ctx != null) {
+				contextSource = "fallback_webgl2";
+			}else {
+				ctx = (WebGLRenderingContext)cvs.getContext("webgl");
+				if(ctx != null) {
+					contextSource = "fallback_webgl";
+				}
+			}
 		}
 		
 		if(ctx != null) {
-			if(PlatformRuntime.webgl != null) {
-				ret.append("webgl.version = ").append(ctx.getParameterString(WebGLRenderingContext.VERSION)).append('\n');
-			}
-			if(ctx.getExtension("WEBGL_debug_renderer_info") != null) {
-				ret.append("webgl.renderer = ").append(ctx.getParameterString(/* UNMASKED_RENDERER_WEBGL */ 0x9246)).append('\n');
-				ret.append("webgl.vendor = ").append(ctx.getParameterString(/* UNMASKED_VENDOR_WEBGL */ 0x9245)).append('\n');
+			ret.append("webgl.contextSource = ").append(contextSource).append('\n');
+			ret.append("webgl.isWebGL2 = ").append(isWebGL2Context(ctx)).append('\n');
+			ret.append("webgl.isContextLost = ").append(isWebGLContextLost(ctx)).append('\n');
+			ret.append("webgl.version = ").append(getWebGLParamString(ctx, WebGLRenderingContext.VERSION)).append('\n');
+			ret.append("webgl.shadingLanguageVersion = ").append(getWebGLParamString(ctx, /* SHADING_LANGUAGE_VERSION */ 0x8B8C)).append('\n');
+			if(hasWebGLExtension(ctx, "WEBGL_debug_renderer_info")) {
+				ret.append("webgl.renderer = ").append(getWebGLParamString(ctx, /* UNMASKED_RENDERER_WEBGL */ 0x9246)).append('\n');
+				ret.append("webgl.vendor = ").append(getWebGLParamString(ctx, /* UNMASKED_VENDOR_WEBGL */ 0x9245)).append('\n');
 			}else {
-				ret.append("webgl.renderer = ").append(ctx.getParameterString(WebGLRenderingContext.RENDERER) + " [masked]").append('\n');
-				ret.append("webgl.vendor = ").append(ctx.getParameterString(WebGLRenderingContext.VENDOR) + " [masked]").append('\n');
+				ret.append("webgl.renderer = ").append(getWebGLParamString(ctx, WebGLRenderingContext.RENDERER)).append(" [masked]\n");
+				ret.append("webgl.vendor = ").append(getWebGLParamString(ctx, WebGLRenderingContext.VENDOR)).append(" [masked]\n");
+			}
+			ret.append("webgl.contextAttributes = ").append(getWebGLContextAttributes(ctx)).append('\n');
+			ret.append("webgl.maxTextureSize = ").append(getWebGLParamString(ctx, /* MAX_TEXTURE_SIZE */ 0x0D33)).append('\n');
+			ret.append("webgl.maxCubeMapTextureSize = ").append(getWebGLParamString(ctx, /* MAX_CUBE_MAP_TEXTURE_SIZE */ 0x851C)).append('\n');
+			ret.append("webgl.maxRenderbufferSize = ").append(getWebGLParamString(ctx, /* MAX_RENDERBUFFER_SIZE */ 0x84E8)).append('\n');
+			ret.append("webgl.maxViewportDims = ").append(getWebGLParamString(ctx, /* MAX_VIEWPORT_DIMS */ 0x0D3A)).append('\n');
+			ret.append("webgl.maxTextureImageUnits = ").append(getWebGLParamString(ctx, /* MAX_TEXTURE_IMAGE_UNITS */ 0x8872)).append('\n');
+			ret.append("webgl.maxCombinedTextureImageUnits = ").append(getWebGLParamString(ctx, /* MAX_COMBINED_TEXTURE_IMAGE_UNITS */ 0x8B4D)).append('\n');
+			ret.append("webgl.maxVertexAttribs = ").append(getWebGLParamString(ctx, /* MAX_VERTEX_ATTRIBS */ 0x8869)).append('\n');
+			if(isWebGL2Context(ctx)) {
+				ret.append("webgl.max3DTextureSize = ").append(getWebGLParamString(ctx, /* MAX_3D_TEXTURE_SIZE */ 0x8073)).append('\n');
+				ret.append("webgl.maxArrayTextureLayers = ").append(getWebGLParamString(ctx, /* MAX_ARRAY_TEXTURE_LAYERS */ 0x88FF)).append('\n');
+				ret.append("webgl.maxSamples = ").append(getWebGLParamString(ctx, /* MAX_SAMPLES */ 0x8D57)).append('\n');
 			}
 			//ret.append('\n').append("\nwebgl.anisotropicGlitch = ").append(DetectAnisotropicGlitch.hasGlitch()).append('\n'); //TODO
-			ret.append('\n').append("webgl.ext.HDR16f = ").append(ctx.getExtension("EXT_color_buffer_half_float") != null).append('\n');
-			ret.append("webgl.ext.HDR32f = ").append(ctx.getExtension("EXT_color_buffer_float") != null).append('\n');
+			ret.append('\n').append("webgl.ext.HDR16f = ").append(hasWebGLExtension(ctx, "EXT_color_buffer_half_float")).append('\n');
+			ret.append("webgl.ext.HDR32f = ").append(hasWebGLExtension(ctx, "EXT_color_buffer_float")).append('\n');
+			ret.append("webgl.ext.floatLinear = ").append(hasWebGLExtension(ctx, "OES_texture_float_linear")).append('\n');
+			boolean hasAniso = hasWebGLExtension(ctx, "EXT_texture_filter_anisotropic");
+			ret.append("webgl.ext.anisotropic = ").append(hasAniso);
+			if(hasAniso) {
+				ret.append(" (max=").append(getWebGLParamString(ctx, /* MAX_TEXTURE_MAX_ANISOTROPY_EXT */ 0x84FF)).append(')');
+			}
+			ret.append('\n');
+			ret.append("webgl.ext.loseContext = ").append(hasWebGLExtension(ctx, "WEBGL_lose_context")).append('\n');
+			ret.append("webgl.ext.s3tc = ").append(hasWebGLExtension(ctx, "WEBGL_compressed_texture_s3tc")).append('\n');
+			ret.append("webgl.ext.etc = ").append(hasWebGLExtension(ctx, "WEBGL_compressed_texture_etc")).append('\n');
+			ret.append("webgl.ext.bptc = ").append(hasWebGLExtension(ctx, "EXT_texture_compression_bptc")).append('\n');
 			
 		}else {
 			ret.append("Failed to query GPU info!\n");
@@ -383,6 +412,7 @@ public class ClientMain {
 					+ "<p style=\"font-size:1.2em;\"><b style=\"font-size:1.1em;\">Issue:</b> <span style=\"color:#BB0000;\" id=\"crashReason\"></span><br /></p>"
 					+ "<p style=\"margin-left:10px;font:0.9em monospace;\" id=\"crashUserAgent\"></p>"
 					+ "<p style=\"margin-left:10px;font:0.9em monospace;\" id=\"crashWebGL\"></p>"
+					+ "<p style=\"margin-left:10px;font:0.9em monospace;\" id=\"crashDevice\"></p>"
 					+ "<p style=\"margin-left:10px;font:0.9em monospace;\">Current Date: " + EagRuntime.fixDateFormat(new SimpleDateFormat("EEE, d MMM yyyy HH:mm:ss Z")).format(new Date()) + "</p>"
 					+ "<p><br /><span style=\"font-size:1.1em;border-bottom:1px dashed #AAAAAA;padding-bottom:5px;\">Things you can try:</span></p>"
 					+ "<ol>"
@@ -398,6 +428,7 @@ public class ClientMain {
 			
 			div.querySelector("#crashReason").appendChild(doc.createTextNode(t));
 			div.querySelector("#crashUserAgent").appendChild(doc.createTextNode(getStringNav("userAgent")));
+			div.querySelector("#crashDevice").appendChild(doc.createTextNode(getCompactDeviceBrowserSummary()));
 			
 			PlatformRuntime.removeEventHandlers();
 			
@@ -409,14 +440,17 @@ public class ClientMain {
 				cvs.setWidth(64);
 				cvs.setHeight(64);
 				
-				WebGLRenderingContext ctx = (WebGLRenderingContext)cvs.getContext("webgl");
+				WebGLRenderingContext ctx = (WebGLRenderingContext)cvs.getContext("webgl2");
+				if(ctx == null) {
+					ctx = (WebGLRenderingContext)cvs.getContext("webgl");
+				}
 				
 				if(ctx != null) {
 					String r;
-					if(ctx.getExtension("WEBGL_debug_renderer_info") != null) {
-						r = ctx.getParameterString(/* UNMASKED_RENDERER_WEBGL */ 0x9246);
+					if(hasWebGLExtension(ctx, "WEBGL_debug_renderer_info")) {
+						r = getWebGLParamString(ctx, /* UNMASKED_RENDERER_WEBGL */ 0x9246);
 					}else {
-						r = ctx.getParameterString(WebGLRenderingContext.RENDERER);
+						r = getWebGLParamString(ctx, WebGLRenderingContext.RENDERER);
 						if(r != null) {
 							r += " [masked]";
 						}
@@ -449,10 +483,11 @@ public class ClientMain {
 		String sourceURL = ClientPlatformSingleplayer.getLoadedWorkerSourceURLTeaVM();
 		String workerURL = ClientPlatformSingleplayer.getLoadedWorkerURLTeaVM();
 		String currentDate = EagRuntime.fixDateFormat(new SimpleDateFormat("EEE, d MMM yyyy HH:mm:ss Z")).format(new Date());
+		String deviceSummary = getCompactDeviceBrowserSummary();
 		if(workerURL != null) {
-			report = "WORKER SRC: " + sourceURL +"\nWORKER URL: " + workerURL + "\n\nCURRENT DATE: " + currentDate + "\n\n" + report.replaceAll(workerURL, "<worker_url>");
+			report = "WORKER SRC: " + sourceURL +"\nWORKER URL: " + workerURL + "\n\nCURRENT DATE: " + currentDate + "\nBROWSER / DEVICE: " + deviceSummary + "\n\n" + report.replaceAll(workerURL, "<worker_url>");
 		}else {
-			report = "CURRENT DATE: " + currentDate + "\n\n" + report;
+			report = "CURRENT DATE: " + currentDate + "\nBROWSER / DEVICE: " + deviceSummary + "\n\n" + report;
 		}
 		setInnerText(integratedServerCrashPanel, "");
 		setInnerText(integratedServerCrashPanel, report);
@@ -471,6 +506,113 @@ public class ClientMain {
 		}
 	}
 
+	private static String getDetectedBrowserName() {
+		try {
+			String ua = getStringNav("userAgent");
+			if(ua != null && !"undefined".equals(ua) && !"<error>".equals(ua)) {
+				return EnumPlatformAgent.getFromUA(ua).getName();
+			}
+		}catch(Throwable t) {
+		}
+		return "Unknown";
+	}
+
+	private static String getDetectedOSName() {
+		try {
+			String ua = getStringNav("userAgent");
+			if(ua != null && !"undefined".equals(ua) && !"<error>".equals(ua)) {
+				return EnumPlatformOS.getFromUA(ua).getName();
+			}
+		}catch(Throwable t) {
+		}
+		return "Unknown";
+	}
+
+	private static String getCompactDeviceBrowserSummary() {
+		return getDetectedBrowserName() + " on " + getDetectedOSName() + " | " + getCompactDeviceDetailsJS();
+	}
+
+	private static void addNavigatorInfoToCrash(StringBuilder str) {
+		addDebugNav(str, "userAgent");
+		addDebugNav(str, "vendor");
+		addDebugNav(str, "language");
+		str.append("window.navigator.languages = ").append(getArrayNav("languages")).append('\n');
+		addDebugNav(str, "hardwareConcurrency");
+		addDebugNav(str, "deviceMemory");
+		addDebugNav(str, "platform");
+		addDebugNav(str, "product");
+		addDebugNav(str, "appName");
+		addDebugNav(str, "appVersion");
+		addDebugNav(str, "oscpu");
+		addDebugNav(str, "maxTouchPoints");
+		addDebugNav(str, "onLine");
+		addDebugNav(str, "cookieEnabled");
+		addDebugNav(str, "doNotTrack");
+		addDebugNav(str, "webdriver");
+		addDebugNav(str, "pdfViewerEnabled");
+		str.append("window.navigator.userAgentData.platform = ").append(getUserAgentDataField("platform")).append('\n');
+		str.append("window.navigator.userAgentData.mobile = ").append(getUserAgentDataField("mobile")).append('\n');
+		str.append("window.navigator.userAgentData.brands = ").append(getUserAgentDataBrands()).append('\n');
+		str.append("window.navigator.connection.effectiveType = ").append(getConnectionField("effectiveType")).append('\n');
+		str.append("window.navigator.connection.type = ").append(getConnectionField("type")).append('\n');
+		str.append("window.navigator.connection.downlink = ").append(getConnectionField("downlink")).append('\n');
+		str.append("window.navigator.connection.rtt = ").append(getConnectionField("rtt")).append('\n');
+		str.append("window.navigator.connection.saveData = ").append(getConnectionField("saveData")).append('\n');
+	}
+
+	private static void addDisplayAndDeviceInfoToCrash(StringBuilder str, HTMLElement el) {
+		str.append("rootElement.clientWidth = ").append(el == null ? "undefined" : el.getClientWidth()).append('\n');
+		str.append("rootElement.clientHeight = ").append(el == null ? "undefined" : el.getClientHeight()).append('\n');
+		HTMLCanvasElement canvas = PlatformRuntime.canvas;
+		if(canvas != null) {
+			str.append("canvas.width = ").append(canvas.getWidth()).append('\n');
+			str.append("canvas.height = ").append(canvas.getHeight()).append('\n');
+			str.append("canvas.clientWidth = ").append(canvas.getClientWidth()).append('\n');
+			str.append("canvas.clientHeight = ").append(canvas.getClientHeight()).append('\n');
+		}else {
+			str.append("canvas = null\n");
+		}
+		addDebug(str, "innerWidth");
+		addDebug(str, "innerHeight");
+		addDebug(str, "outerWidth");
+		addDebug(str, "outerHeight");
+		addDebug(str, "devicePixelRatio");
+		addDebug(str, "screenX");
+		addDebug(str, "screenY");
+		str.append("window.visualViewport = ").append(getVisualViewportSummary()).append('\n');
+		addDebugScreen(str, "width");
+		addDebugScreen(str, "height");
+		addDebugScreen(str, "availWidth");
+		addDebugScreen(str, "availHeight");
+		addDebugScreen(str, "availLeft");
+		addDebugScreen(str, "availTop");
+		addDebugScreen(str, "colorDepth");
+		addDebugScreen(str, "pixelDepth");
+		str.append("window.screen.orientation = ").append(getScreenOrientationSummary()).append('\n');
+		str.append("device.touchSupport = ").append(getTouchSupport()).append('\n');
+		str.append("device.pointer = ").append(getPointerCapability()).append('\n');
+		str.append("device.hover = ").append(getHoverCapability()).append('\n');
+		str.append("device.colorGamut = ").append(getColorGamut()).append('\n');
+		str.append("device.dynamicRange = ").append(getDynamicRange()).append('\n');
+		str.append("device.prefersColorScheme = ").append(getPrefersColorScheme()).append('\n');
+		str.append("device.prefersReducedMotion = ").append(getPrefersReducedMotion()).append('\n');
+	}
+
+	private static void addRuntimeEnvToCrash(StringBuilder str) {
+		addDebug(str, "currentContext");
+		addDebug(str, "isSecureContext");
+		addDebug(str, "crossOriginIsolated");
+		str.append("window.inIframe = ").append(getInIframeStatus()).append('\n');
+		str.append("document.visibilityState = ").append(getDocumentVisibilityState()).append('\n');
+		str.append("document.hasFocus = ").append(getDocumentHasFocus()).append('\n');
+		str.append("document.fullscreen = ").append(getDocumentFullscreen()).append('\n');
+		str.append("document.pointerLocked = ").append(getDocumentPointerLocked()).append('\n');
+		str.append("performance.memory.usedJSHeapSize = ").append(getPerformanceMemoryField("usedJSHeapSize")).append('\n');
+		str.append("performance.memory.totalJSHeapSize = ").append(getPerformanceMemoryField("totalJSHeapSize")).append('\n');
+		str.append("performance.memory.jsHeapSizeLimit = ").append(getPerformanceMemoryField("jsHeapSizeLimit")).append('\n');
+		str.append("browser.features = ").append(getBrowserFeaturesSummary()).append('\n');
+	}
+
 	@JSBody(params = { "el", "str" }, script = "el.innerText = str;")
 	private static native void setInnerText(HTMLElement el, String str);
 
@@ -485,6 +627,96 @@ public class ClientMain {
 
 	@JSBody(params = { "v" }, script = "try { return \"\"+window.location[v]; } catch(e) { return \"<error>\"; }")
 	private static native String getStringLocation(String var);
+
+	@JSBody(params = { "v" }, script = "try { return (window.navigator && typeof window.navigator[v] !== 'undefined') ? JSON.stringify(window.navigator[v]) : 'undefined'; } catch(e) { return '<error>'; }")
+	private static native String getArrayNav(String var);
+
+	@JSBody(params = {}, script = "try { if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) { var opts = Intl.DateTimeFormat().resolvedOptions(); return (opts && opts.timeZone) ? ('' + opts.timeZone) : 'undefined'; } return 'undefined'; } catch(e) { return '<error>'; }")
+	private static native String getTimeZone();
+
+	@JSBody(params = {}, script = "try { return '' + (new Date()).getTimezoneOffset(); } catch(e) { return '<error>'; }")
+	private static native String getTimezoneOffsetMinutes();
+
+	@JSBody(params = {}, script = "try { if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) { var opts = Intl.DateTimeFormat().resolvedOptions(); return (opts && opts.locale) ? ('' + opts.locale) : 'undefined'; } return 'undefined'; } catch(e) { return '<error>'; }")
+	private static native String getIntlLocale();
+
+	@JSBody(params = {}, script = "try { if (window.performance && typeof window.performance.now === 'function') { return (window.performance.now() / 1000).toFixed(2); } return 'undefined'; } catch(e) { return '<error>'; }")
+	private static native String getUptimeSeconds();
+
+	@JSBody(params = { "f" }, script = "try { var uad = window.navigator && window.navigator.userAgentData; if (!uad) return 'undefined'; return '' + uad[f]; } catch(e) { return '<error>'; }")
+	private static native String getUserAgentDataField(String field);
+
+	@JSBody(params = {}, script = "try { var uad = window.navigator && window.navigator.userAgentData; if (!uad || !uad.brands) return 'undefined'; return JSON.stringify(uad.brands); } catch(e) { return '<error>'; }")
+	private static native String getUserAgentDataBrands();
+
+	@JSBody(params = { "f" }, script = "try { var c = window.navigator && (window.navigator.connection || window.navigator.mozConnection || window.navigator.webkitConnection); if (!c) return 'undefined'; return '' + c[f]; } catch(e) { return '<error>'; }")
+	private static native String getConnectionField(String field);
+
+	@JSBody(params = {}, script = "try { var vv = window.visualViewport; if (!vv) return 'undefined'; return vv.width + 'x' + vv.height + ' (scale=' + vv.scale + ', offset=' + vv.offsetLeft + ',' + vv.offsetTop + ')'; } catch(e) { return '<error>'; }")
+	private static native String getVisualViewportSummary();
+
+	@JSBody(params = {}, script = "try { var o = window.screen && window.screen.orientation; if (!o) return 'undefined'; return (o.type || 'unknown') + ' (' + o.angle + 'deg)'; } catch(e) { return '<error>'; }")
+	private static native String getScreenOrientationSummary();
+
+	@JSBody(params = {}, script = "try { return '' + (('ontouchstart' in window) || (window.navigator && (window.navigator.maxTouchPoints || 0) > 0)); } catch(e) { return '<error>'; }")
+	private static native String getTouchSupport();
+
+	@JSBody(params = {}, script = "try { if (!window.matchMedia) return 'undefined'; var p = window.matchMedia('(pointer: fine)').matches ? 'fine' : (window.matchMedia('(pointer: coarse)').matches ? 'coarse' : (window.matchMedia('(pointer: none)').matches ? 'none' : 'unknown')); var ap = window.matchMedia('(any-pointer: fine)').matches ? 'fine' : (window.matchMedia('(any-pointer: coarse)').matches ? 'coarse' : (window.matchMedia('(any-pointer: none)').matches ? 'none' : 'unknown')); return p + ' (any=' + ap + ')'; } catch(e) { return '<error>'; }")
+	private static native String getPointerCapability();
+
+	@JSBody(params = {}, script = "try { if (!window.matchMedia) return 'undefined'; var h = window.matchMedia('(hover: hover)').matches ? 'hover' : (window.matchMedia('(hover: none)').matches ? 'none' : 'unknown'); var ah = window.matchMedia('(any-hover: hover)').matches ? 'hover' : (window.matchMedia('(any-hover: none)').matches ? 'none' : 'unknown'); return h + ' (any=' + ah + ')'; } catch(e) { return '<error>'; }")
+	private static native String getHoverCapability();
+
+	@JSBody(params = {}, script = "try { if (!window.matchMedia) return 'undefined'; if (window.matchMedia('(color-gamut: rec2020)').matches) return 'rec2020'; if (window.matchMedia('(color-gamut: p3)').matches) return 'p3'; if (window.matchMedia('(color-gamut: srgb)').matches) return 'srgb'; return 'unknown'; } catch(e) { return '<error>'; }")
+	private static native String getColorGamut();
+
+	@JSBody(params = {}, script = "try { if (!window.matchMedia) return 'undefined'; if (window.matchMedia('(dynamic-range: high)').matches) return 'high'; if (window.matchMedia('(dynamic-range: standard)').matches) return 'standard'; return 'unknown'; } catch(e) { return '<error>'; }")
+	private static native String getDynamicRange();
+
+	@JSBody(params = {}, script = "try { if (!window.matchMedia) return 'undefined'; if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'; if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'; return 'no-preference'; } catch(e) { return '<error>'; }")
+	private static native String getPrefersColorScheme();
+
+	@JSBody(params = {}, script = "try { if (!window.matchMedia) return 'undefined'; return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'no-preference'; } catch(e) { return '<error>'; }")
+	private static native String getPrefersReducedMotion();
+
+	@JSBody(params = {}, script = "try { return '' + (window.top !== window.self); } catch(e) { return 'true (cross-origin)'; }")
+	private static native String getInIframeStatus();
+
+	@JSBody(params = {}, script = "try { return '' + (document ? document.visibilityState : 'undefined'); } catch(e) { return '<error>'; }")
+	private static native String getDocumentVisibilityState();
+
+	@JSBody(params = {}, script = "try { return (document && typeof document.hasFocus === 'function') ? ('' + document.hasFocus()) : 'undefined'; } catch(e) { return '<error>'; }")
+	private static native String getDocumentHasFocus();
+
+	@JSBody(params = {}, script = "try { return '' + !!(document && (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement)); } catch(e) { return '<error>'; }")
+	private static native String getDocumentFullscreen();
+
+	@JSBody(params = {}, script = "try { return '' + !!(document && (document.pointerLockElement || document.mozPointerLockElement || document.webkitPointerLockElement)); } catch(e) { return '<error>'; }")
+	private static native String getDocumentPointerLocked();
+
+	@JSBody(params = { "f" }, script = "try { var mem = window.performance && window.performance.memory; if (!mem || typeof mem[f] !== 'number') return 'Not exposed by this browser'; return (mem[f] / 1048576).toFixed(1) + ' MiB (' + mem[f] + ' bytes)'; } catch(e) { return '<error>'; }")
+	private static native String getPerformanceMemoryField(String field);
+
+	@JSBody(params = {}, script = "try { var ls = false; try { ls = !!window.localStorage; } catch(e) { ls = false; } return 'WebGL2=' + (typeof WebGL2RenderingContext !== 'undefined') + ', WebAssembly=' + (typeof WebAssembly === 'object') + ', SharedArrayBuffer=' + (typeof SharedArrayBuffer !== 'undefined') + ', IndexedDB=' + (typeof window.indexedDB !== 'undefined' && !!window.indexedDB) + ', LocalStorage=' + ls + ', WebRTC=' + (typeof window.RTCPeerConnection !== 'undefined') + ', AudioContext=' + (!!(window.AudioContext || window.webkitAudioContext)) + ', GamepadAPI=' + (!!(window.navigator && window.navigator.getGamepads)) + ', PointerLock=' + (!!(document && document.documentElement && document.documentElement.requestPointerLock)) + ', Worker=' + (typeof Worker !== 'undefined'); } catch(e) { return '<error>'; }")
+	private static native String getBrowserFeaturesSummary();
+
+	@JSBody(params = {}, script = "try { var nav = window.navigator || {}; var scr = window.screen || {}; var mem = window.performance && window.performance.memory; var heap = (mem && typeof mem.usedJSHeapSize === 'number') ? ((mem.usedJSHeapSize / 1048576).toFixed(1) + '/' + (mem.jsHeapSizeLimit / 1048576).toFixed(1) + ' MiB') : 'n/a'; var devMem = (typeof nav.deviceMemory !== 'undefined') ? (nav.deviceMemory + 'GiB') : 'undefined'; return 'cores=' + nav.hardwareConcurrency + ', deviceMemory=' + devMem + ', touchPoints=' + nav.maxTouchPoints + ', screen=' + scr.width + 'x' + scr.height + ', viewport=' + window.innerWidth + 'x' + window.innerHeight + '@' + window.devicePixelRatio + 'x, online=' + nav.onLine + ', secure=' + window.isSecureContext + ', webgl2=' + (typeof WebGL2RenderingContext !== 'undefined') + ', jsHeap=' + heap; } catch(e) { return '<error>'; }")
+	private static native String getCompactDeviceDetailsJS();
+
+	@JSBody(params = { "ctx" }, script = "try { return typeof WebGL2RenderingContext !== 'undefined' && ctx instanceof WebGL2RenderingContext; } catch(e) { return false; }")
+	private static native boolean isWebGL2Context(WebGLRenderingContext ctx);
+
+	@JSBody(params = { "ctx" }, script = "try { return !!(ctx && typeof ctx.isContextLost === 'function' && ctx.isContextLost()); } catch(e) { return false; }")
+	private static native boolean isWebGLContextLost(WebGLRenderingContext ctx);
+
+	@JSBody(params = { "ctx", "ext" }, script = "try { return !!(ctx && ctx.getExtension(ext)); } catch(e) { return false; }")
+	private static native boolean hasWebGLExtension(WebGLRenderingContext ctx, String ext);
+
+	@JSBody(params = { "ctx", "pname" }, script = "try { if (!ctx) return 'null'; var v = ctx.getParameter(pname); if (v === null || typeof v === 'undefined') return '' + v; if (typeof v.length === 'number' && typeof v !== 'string') { var a = []; for (var i = 0; i < v.length; i++) a.push(v[i]); return '[' + a.join(', ') + ']'; } return '' + v; } catch(e) { return '<error>'; }")
+	private static native String getWebGLParamString(WebGLRenderingContext ctx, int pname);
+
+	@JSBody(params = { "ctx" }, script = "try { if (!ctx || typeof ctx.getContextAttributes !== 'function') return 'undefined'; return JSON.stringify(ctx.getContextAttributes()); } catch(e) { return '<error>'; }")
+	private static native String getWebGLContextAttributes(WebGLRenderingContext ctx);
 
 	private static void addDebug(StringBuilder str, String var) {
 		str.append("window.").append(var).append(" = ").append(getString(var)).append('\n');
