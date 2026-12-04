@@ -763,9 +763,6 @@ Xray (1.8):
  - Original xray-for-eaglercraft concept: Kasen499 (github.com/Kasen499/eaglercraftxray)
  - Pack textures generated for Kuack 1.8
 
- 1994 Retro (0.1.2.1V):
-  - Created by WindarteArg
-
  Nitro [8x]:
   - Made by FryneMC
 

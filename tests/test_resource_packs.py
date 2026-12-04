@@ -1,6 +1,6 @@
 """Offline integrity checks for the bundled, lossy-compressed resource packs.
 
-The three packs in sources/resources/assets/eagler/resourcepacks/ were extracted,
+The packs in sources/resources/assets/eagler/resourcepacks/ were extracted,
 lossy-compressed (pngquant palette quantization for PNG textures, ffmpeg libvorbis
 -q:a 0 for OGG sounds) and re-zipped by scripts/compress_resource_packs.py. These
 tests pin the properties that keep the packs loadable and reviewable, without
@@ -209,14 +209,7 @@ class BundledResourcePackTests(unittest.TestCase):
                     if not path.endswith(".mcmeta"):
                         continue
                     with self.subTest(pack=name, mcmeta=path):
-                        text = z.read(path).decode("utf-8")
-                        if path != "pack.mcmeta":
-                            # The original Retro pack ships animation mcmeta with
-                            # trailing commas; Minecraft parses mcmeta with Gson in
-                            # lenient mode, which accepts them. The files are pinned
-                            # byte-identical above, so tolerate the same syntax here.
-                            text = re.sub(r",\s*([}\]])", r"\1", text)
-                        meta = json.loads(text)
+                        meta = json.loads(z.read(path).decode("utf-8"))
                         self.assertIsInstance(meta, dict)
                 pack_meta = json.loads(z.read("pack.mcmeta").decode("utf-8"))
                 self.assertIsInstance(pack_meta["pack"]["pack_format"], int)
