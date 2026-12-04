@@ -12,7 +12,6 @@ import java.util.Map;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
-import net.lax1dude.eaglercraft.v1_8.opengl.WorldVertexBufferUploader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GLAllocation;
 import net.minecraft.client.renderer.Tessellator;
@@ -88,7 +87,6 @@ public class LodRenderer {
 	};
 
 	private final List<LodTile> buildQueue = new ArrayList<>();
-	private final WorldVertexBufferUploader uploader = new WorldVertexBufferUploader();
 	private final LodTerrainManager.LodAggregateQuery query = new LodTerrainManager.LodAggregateQuery();
 
 	/** Bumped when a mesh-affecting setting changes; rebuilds all tiles. */
@@ -781,7 +779,8 @@ public class LodRenderer {
 		int fillList = tile.fillList >= 0 ? tile.fillList : GLAllocation.generateDisplayLists();
 		tile.fillList = fillList;
 		EaglercraftGPU.glNewList(fillList, GL_COMPILE);
-		uploader.func_181679_a(wr);
+		// draw() finishes the shared WorldRenderer before uploading (even for an empty tile).
+		Tessellator.getInstance().draw();
 		EaglercraftGPU.glEndList();
 
 		// ---- water list ----
@@ -811,7 +810,7 @@ public class LodRenderer {
 			int waterList = tile.waterList >= 0 ? tile.waterList : GLAllocation.generateDisplayLists();
 			tile.waterList = waterList;
 			EaglercraftGPU.glNewList(waterList, GL_COMPILE);
-			uploader.func_181679_a(wr);
+			Tessellator.getInstance().draw();
 			EaglercraftGPU.glEndList();
 		} else if (tile.waterList >= 0) {
 			GLAllocation.deleteDisplayLists(tile.waterList);
@@ -839,7 +838,7 @@ public class LodRenderer {
 			int wireList = tile.wireList >= 0 ? tile.wireList : GLAllocation.generateDisplayLists();
 			tile.wireList = wireList;
 			EaglercraftGPU.glNewList(wireList, GL_COMPILE);
-			uploader.func_181679_a(wr);
+			Tessellator.getInstance().draw();
 			EaglercraftGPU.glEndList();
 		} else if (tile.wireList >= 0) {
 			GLAllocation.deleteDisplayLists(tile.wireList);
