@@ -5,6 +5,14 @@ everything that is **bold** is a prority.
 
 - [x] **add [SodiumMC](https://github.com/CaffeineMC/sodium) baked-in with the game**
 - [x] **add [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) baked-in with the game** (native renderer port with the mod's config menus, submenus and presets; see README "Distant Horizons port")
+- [ ] port those mods:
+- - [ ] **Entity Culling** — não desenhar mobs e outras entidades que estejam totalmente escondidos atrás de blocos. É uma boa próxima etapa: potencial de ganho em áreas cheias de entidades, sem exigir mudar a aparência do jogo.
+- - [ ] **ImmediatelyFast** — reduzir custo de renderização de coisas como HUD, partículas e elementos da interface. Combina bem com os limites de CPU e WebGL do navegador.
+- - [ ] **FerriteCore** — diminuir o uso de memória, especialmente com muitos blocos, entidades e dados de chunks. A ideia é mais útil que um port literal, porque o cliente tem uma arquitetura própria.
+- - [ ] **More Culling** — ampliar o culling para folhas, blocos e elementos visuais que não precisam ser desenhados. Pode complementar o trabalho do Sodium.
+- - [ ] **Lithium** — otimizar lógica de jogo, como ticks de entidades e blocos. Tem valor, mas eu deixaria depois das otimizações de renderização, porque é mais fácil introduzir diferenças de comportamento.
+- - [ ] **Xaero’s Minimap** — recurso bem visível para jogadores, mas é um projeto maior: mapa, marcadores, interface e persistência.
+- - [ ] **ReplayMod** — interessante, porém provavelmente o mais trabalhoso: gravação/reprodução de pacotes, câmera e armazenamento.
 - [ ] compile to WASM instead of JS, since it's way faster and TeaVM supports it natively.
 - [ ] **add [in-game music](https://bafybeiayojww5jfyzvlmtuk7l5ufkt7nlfto7mhwmzf2vs4bvsjd5ouiuq.ipfs.nftstorage.link/?filename=Music_For_Eaglercraft.zip)**
 - [x] **add new config "performance presets" where the user can change between presets made for ultra low-end devices up to high-end devices**
