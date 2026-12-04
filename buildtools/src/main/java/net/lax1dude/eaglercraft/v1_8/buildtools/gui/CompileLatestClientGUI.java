@@ -331,9 +331,11 @@ public class CompileLatestClientGUI {
 		System.out.println();
 		System.out.println("Running EPKCompiler on assets...");
 		
+		File splashOverlay = SplashLines.createOverlay(repositoryFolder, temporaryDirectory, JavaC.getGameSourceLines());
 		EPKCompiler.compilerMain(epkCompiler, new String[] {
 				((new File(minecraftSrcTmp, "minecraft_res_patch.jar")).getAbsolutePath() + System.getProperty("path.separator") +
-				(new File(repositoryFolder, "sources/resources")).getAbsolutePath()), (new File(outputDirectory, "assets.epk")).getAbsolutePath() });
+				(new File(repositoryFolder, "sources/resources")).getAbsolutePath() + System.getProperty("path.separator") +
+				splashOverlay.getAbsolutePath()), (new File(outputDirectory, "assets.epk")).getAbsolutePath() });
 		
 		System.out.println();
 		System.out.println("Running EPKCompiler on languages.zip...");
