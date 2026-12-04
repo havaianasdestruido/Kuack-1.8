@@ -31,6 +31,7 @@ import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.DebugFramebufferView;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.DeferredStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.DynamicLightManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredConfig;
+import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredPipeline;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.NameTagRenderer;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.ShadersRenderPassFuture;
@@ -1257,6 +1258,34 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			GlStateManager.matrixMode(GL_MODELVIEW);
 		}
 
+		// Distant Horizons: LOD terrain beyond the vanilla render distance,
+		// drawn against the sky first so the native terrain layers cover it.
+		// The projection is extended past the far plane for this pass only; the
+		// reload above/below restores the terrain projection.
+		if (!this.debugView && DistantHorizonsAPI.shouldRender(this.mc)) {
+			this.mc.mcProfiler.endStartSection("distanthorizons");
+			FramePerformanceDebug.beginSection("world.distant_horizons_lods");
+			GlStateManager.matrixMode(GL_PROJECTION);
+			GlStateManager.loadIdentity();
+			float lodFar = Math.max(this.farPlaneDistance * 2.0F,
+					this.mc.gameSettings.distantHorizonsConfig.getLodRadiusBlocks() * 1.5F);
+			GlStateManager.gluPerspective(this.getFOVModifier(partialTicks, true),
+					(float) this.mc.displayWidth / (float) this.mc.displayHeight, 0.05F, lodFar);
+			GlStateManager.matrixMode(GL_MODELVIEW);
+			DistantHorizonsAPI.tick(this.mc);
+			net.lax1dude.eaglercraft.v1_8.distanthorizons.LodRenderer lodRenderer = DistantHorizonsAPI.renderer;
+			lodRenderer.render(partialTicks, this.mc, DistantHorizonsAPI.terrain,
+					this.mc.gameSettings.distantHorizonsConfig, d0, d1, d2);
+			GlStateManager.matrixMode(GL_PROJECTION);
+			GlStateManager.loadIdentity();
+			GlStateManager.gluPerspective(this.getFOVModifier(partialTicks, true),
+					(float) this.mc.displayWidth / (float) this.mc.displayHeight, 0.05F,
+					this.mc.gameSettings.renderDistanceChunks >= 4 ? this.farPlaneDistance * MathHelper.SQRT_2
+							: this.farPlaneDistance * 2.0F * MathHelper.SQRT_2);
+			GlStateManager.matrixMode(GL_MODELVIEW);
+			FramePerformanceDebug.endSection();
+		}
+
 		this.setupFog(0, partialTicks);
 		GlStateManager.shadeModel(GL_SMOOTH);
 		if (entity.posY + (double) entity.getEyeHeight() < 128.0D) {
@@ -1281,15 +1310,22 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 
 		this.mc.mcProfiler.endStartSection("terrain");
 		FramePerformanceDebug.beginSection("world.opaque_and_cutout_block_layers");
+		boolean dhLodOnly = DistantHorizonsAPI.isLodOnlyMode(this.mc);
 		GlStateManager.matrixMode(GL_MODELVIEW);
 		GlStateManager.pushMatrix();
 		GlStateManager.disableAlpha();
 		GlStateManager.disableBlend();
-		renderglobal.renderBlockLayer(EnumWorldBlockLayer.SOLID, (double) partialTicks, pass, entity);
+		if (!dhLodOnly) {
+			renderglobal.renderBlockLayer(EnumWorldBlockLayer.SOLID, (double) partialTicks, pass, entity);
+		}
 		GlStateManager.enableAlpha();
-		renderglobal.renderBlockLayer(EnumWorldBlockLayer.CUTOUT_MIPPED, (double) partialTicks, pass, entity);
+		if (!dhLodOnly) {
+			renderglobal.renderBlockLayer(EnumWorldBlockLayer.CUTOUT_MIPPED, (double) partialTicks, pass, entity);
+		}
 		this.mc.getTextureManager().getTexture(TextureMap.locationBlocksTexture).setBlurMipmap(false, false);
-		renderglobal.renderBlockLayer(EnumWorldBlockLayer.CUTOUT, (double) partialTicks, pass, entity);
+		if (!dhLodOnly) {
+			renderglobal.renderBlockLayer(EnumWorldBlockLayer.CUTOUT, (double) partialTicks, pass, entity);
+		}
 		this.mc.getTextureManager().getTexture(TextureMap.locationBlocksTexture).restoreLastBlurMipmap();
 		FramePerformanceDebug.endSection();
 		GlStateManager.alphaFunc(GL_GREATER, 0.1F);
@@ -1390,7 +1426,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		GlStateManager.shadeModel(GL_SMOOTH);
 		this.mc.mcProfiler.endStartSection("translucent");
 		FramePerformanceDebug.beginSection("world.translucent_block_layer");
-		renderglobal.renderBlockLayer(EnumWorldBlockLayer.TRANSLUCENT, (double) partialTicks, pass, entity);
+		if (!dhLodOnly) {
+			renderglobal.renderBlockLayer(EnumWorldBlockLayer.TRANSLUCENT, (double) partialTicks, pass, entity);
+		}
 		FramePerformanceDebug.endSection();
 		GlStateManager.shadeModel(GL_FLAT);
 		GlStateManager.depthMask(true);
@@ -1932,7 +1970,13 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			GlStateManager.setFogDensity(0.001F);
 			float f = this.farPlaneDistance;
 			GlStateManager.setFog(GL_LINEAR);
-			if (partialTicks == -1) {
+			if (DistantHorizonsAPI.isVanillaFogSuppressed(this.mc)) {
+				// Distant Horizons: the render-distance fog wall is suppressed so
+				// the LOD terrain shows past it; the boundary is hidden by the
+				// DH fade band instead (enableVanillaFog restores the wall).
+				GlStateManager.setFogStart(f * 0.95F);
+				GlStateManager.setFogEnd(f * 1.25F);
+			} else if (partialTicks == -1) {
 				GlStateManager.setFogStart(0.0F);
 				GlStateManager.setFogEnd(f);
 			} else {

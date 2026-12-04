@@ -17,6 +17,7 @@ import com.google.common.collect.Lists;
 import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.HString;
+import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
@@ -473,6 +474,8 @@ public class GuiOverlayDebug extends Gui {
 					arraylist.add(((IProperty) entry.getKey()).getName() + ": " + s);
 				}
 			}
+
+			DistantHorizonsAPI.appendF3Info(arraylist, this.mc);
 
 			return arraylist;
 		}
