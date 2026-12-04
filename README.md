@@ -45,6 +45,10 @@ of the worlds most popular game -->
 5. Type `./CompileLatestClient.sh` and hit enter, a GUI resembling a classic windows installer should open
 6. Follow the steps shown to you in the new window to finish compiling
 
+## Lines-of-code splash
+
+Each client build calculates the splash from the Java sources passed to the client compiler: the game under `sources/main/java/net`, the platform sources under `sources/teavm/java` (web) or `sources/lwjgl/java` (desktop), and any decompiled Minecraft Java source used by that build. Bundled libraries outside `net` are excluded. The count is physical lines, including comments and blank lines; an unterminated last line counts once. The generated splash is applied to the build's assets without changing the source checkout.
+
 ## CI builds and published artifacts
 
 The `Build client` workflow (`.github/workflows/build.yml`) compiles the client with the same headless compiler as the GUI scripts on every push, pull request, and manual run. It publishes two Actions artifacts:

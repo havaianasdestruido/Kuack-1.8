@@ -59,6 +59,12 @@ public class JavaC {
 			"eaglercraft.javac.jvmArgs", "-XX:TieredStopAtLevel=1").trim().split("\\s+"));
 
 	private static int debugSourceFileCount = 0;
+	private static long gameSourceLines = 0;
+
+	/** Lines in the game Java sources from the most recent compilation. */
+	public static long getGameSourceLines() {
+		return gameSourceLines;
+	}
 
 	public static int runJavaC(File mcSourceJar, File outputDirectory, File tmpDirectory, String[] teavmClasspath,
 			File... eaglerSourceDirs) throws IOException {
@@ -78,6 +84,8 @@ public class JavaC {
 		}
 		
 		debugSourceFileCount = 0;
+		gameSourceLines = 0;
+		GameSourceLines counter = new GameSourceLines();
 		
 		File argFile = new File(tmpDirectory, "sourceFiles.txt");
 		try(PrintWriter writer = new PrintWriter(new FileWriter(argFile))) {
@@ -89,7 +97,8 @@ public class JavaC {
 				int copyBufferLen;
 				try(ZipInputStream zis = new ZipInputStream(new FileInputStream(mcSourceJar))) {
 					ZipEntry etr;
-					while((etr = zis.getNextEntry()) != null && !etr.isDirectory()) {
+					while((etr = zis.getNextEntry()) != null) {
+						if(etr.isDirectory()) continue;
 						String n = etr.getName();
 						if(n.endsWith(".java")) {
 							File writeTo = new File(minecraftSrcTmp, n);
@@ -97,11 +106,14 @@ public class JavaC {
 							if(!parent.exists() && !parent.mkdirs()) {
 								throw new IOException("Could not create temporary directory: " + parent.getAbsolutePath());
 							}
+							counter.startFile();
 							try(OutputStream os = new FileOutputStream(writeTo)) {
 								while((copyBufferLen = zis.read(copyBuffer)) != -1) {
 									os.write(copyBuffer, 0, copyBufferLen);
+									counter.accept(copyBuffer, copyBufferLen);
 								}
 							}
+							counter.endFile();
 							writer.println("\"" + writeTo.getAbsolutePath().replace('\\', '/') + "\"");
 							++debugSourceFileCount;
 						}
@@ -114,8 +126,11 @@ public class JavaC {
 			System.out.println("Scanning source folder paths...");
 			
 			for(int i = 0; i < eaglerSourceDirs.length; ++i) {
-				discoverSourceFiles(eaglerSourceDirs[i], writer);
+				// The first root contains bundled libraries alongside the game under net/.
+				// The second is the game's TeaVM platform implementation.
+				discoverSourceFiles(eaglerSourceDirs[i], writer, counter, i != 0, i == 0);
 			}
+			gameSourceLines = counter.getTotal();
 			
 		}
 		
@@ -224,17 +239,22 @@ public class JavaC {
 		}
 	}
 
-	private static void discoverSourceFiles(File folder, PrintWriter printWriter) throws IOException {
+	private static void discoverSourceFiles(File folder, PrintWriter printWriter, GameSourceLines counter,
+			boolean gameSource, boolean checkNet) throws IOException {
 		File[] files = folder.listFiles();
+		if(files == null) throw new IOException("Could not list source directory: " + folder);
 		for(int i = 0; i < files.length; ++i) {
 			File f = files[i];
 			String name = f.getAbsolutePath();
 			if(f.isDirectory()) {
-				discoverSourceFiles(f, printWriter);
+				discoverSourceFiles(f, printWriter, counter, gameSource || (checkNet && f.getName().equals("net")), false);
 			}else {
 				if(name.endsWith(".java")) {
 					printWriter.println("\"" + name.replace('\\', '/') + "\"");
 					++debugSourceFileCount;
+					if(gameSource) {
+						counter.countFile(f);
+					}
 				}
 			}
 		}
