@@ -1,0 +1,5862 @@
+{
+ "1994 Retro 0.1.2.1V.zip": {
+  "directories": 47,
+  "entries": 751,
+  "ogg": {
+   "assets/minecraft/sounds/damage/fallbig.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/damage/fallsmall.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/damage/hit1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/damage/hit2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/damage/hit3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/dig/cloth1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/cloth2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/cloth3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/cloth4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/grass1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/grass2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/grass3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/grass4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/gravel1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/gravel2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/gravel3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/gravel4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/sand1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/sand2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/sand3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/sand4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/snow1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/snow2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/snow3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/snow4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/stone1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/stone2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/stone3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/stone4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/wood1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/wood2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/wood3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/dig/wood4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/fire/fire.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/fire/ignite.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/liquid/lava.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/liquid/lavapop.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/liquid/splash.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/liquid/splash2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/liquid/swim1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/liquid/swim2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/liquid/swim3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/liquid/swim4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/liquid/water.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/minecart/base.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/minecart/inside.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/death.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/hurt1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/hurt2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/hurt3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/hurt4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/idle1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/idle2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/idle3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/idle4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/loop.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/bat/takeoff.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/blaze/breathe1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/breathe2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/breathe3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/breathe4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/hit1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/hit2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/hit3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/blaze/hit4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/hiss1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/hiss2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/hiss3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/hitt1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/hitt2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/hitt3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/meow1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/meow2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/meow3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/meow4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/purr1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/purr2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/purr3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/purreow1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cat/purreow2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/chicken/hurt1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/chicken/hurt2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/chicken/plop.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/chicken/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/chicken/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/chicken/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/chicken/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/chicken/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/cow/hurt1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cow/hurt2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cow/hurt3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cow/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cow/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cow/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cow/say4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/cow/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/cow/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/cow/step3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/cow/step4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/creeper/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/creeper/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/creeper/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/creeper/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/creeper/say4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/end.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/growl1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/growl2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/growl3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/growl4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/hit1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/hit2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/hit3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/hit4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/wings1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/wings2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/wings3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/wings4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/wings5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/enderdragon/wings6.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/endermen/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/hit1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/hit2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/hit3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/hit4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/idle1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/idle2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/idle3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/idle4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/idle5.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/portal.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/portal2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/scream1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/scream2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/scream3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/scream4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/endermen/stare.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/affectionate scream.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/charge.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/fireball4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/moan1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/moan2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/moan3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/moan4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/moan5.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/moan6.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/moan7.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/scream1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/scream2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/scream3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/scream4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/ghast/scream5.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/hit1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/hit2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/hit3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/hit4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/throw.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/walk1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/walk2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/walk3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/irongolem/walk4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/big1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/big2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/big3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/big4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/jump1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/jump2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/jump3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/jump4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/small1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/small2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/small3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/small4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/magmacube/small5.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/pig/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/pig/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/pig/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/pig/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/pig/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/pig/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/pig/step3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/pig/step4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/pig/step5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/sheep/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/sheep/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/sheep/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/sheep/shear.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/sheep/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/sheep/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/sheep/step3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/sheep/step4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/sheep/step5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/silverfish/hit1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/hit2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/hit3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/kill.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/say4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/step1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/step2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/step3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/silverfish/step4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/hurt1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/hurt2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/hurt3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/hurt4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/skeleton/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/skeleton/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/skeleton/step3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/skeleton/step4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/slime/attack1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/slime/attack2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/slime/big1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/slime/big2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/slime/big3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/slime/big4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/slime/small1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/slime/small2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/slime/small3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/slime/small4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/slime/small5.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/spider/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/spider/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/spider/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/spider/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/spider/say4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/spider/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/spider/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/spider/step3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/spider/step4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/death.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/hurt1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/hurt2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/hurt3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/hurt4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/idle1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/idle2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/idle3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/idle4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/shoot.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wither/spawn.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wolf/bark1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/bark2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/bark3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/growl1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/growl2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/growl3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/howl1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/howl2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/hurt1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/hurt2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/hurt3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/panting.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/shake.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/wolf/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wolf/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wolf/step3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wolf/step4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wolf/step5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/wolf/whine.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/death.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/hurt1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/hurt2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/infect.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/metal1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/metal2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/metal3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/remedy.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/say1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/say2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/say3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/step1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/step2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/step3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/step4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/step5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/unfect.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/mob/zombie/wood1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/wood2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/wood3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/wood4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombie/woodbreak.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpig1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpig2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpig3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpig4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpigangry1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpigangry2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpigangry3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpigangry4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpigdeath.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpighurt1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/mob/zombiepig/zpighurt2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/portal/portal.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/portal/travel.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/portal/trigger.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/anvil_break.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/random/anvil_land.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/random/anvil_use.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/random/bow.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/bowhit1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/bowhit2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/bowhit3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/bowhit4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/break.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/breath.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/burp.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/chestclosed.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/chestopen.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/classic_hurt.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/click.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/door_close.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/door_open.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/drink.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/drr.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/eat1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/eat2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/eat3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/explode1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/explode2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/explode3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/explode4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/fizz.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/fuse.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/fuse_old.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/glass1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/glass2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/glass3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/hurt.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/levelup.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/orb.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/pop.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/splash.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/random/wood click.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/cloth1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/cloth2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/cloth3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/cloth4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/grass1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/grass2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/grass3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/grass4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/grass5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/grass6.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/gravel1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/gravel2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/gravel3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/gravel4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/ladder1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/ladder2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/ladder3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/ladder4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/ladder5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/sand1.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/sand2.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/sand3.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/sand4.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/sand5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/snow1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/snow2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/snow3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/snow4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/stone1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/stone2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/stone3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/stone4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/stone5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/stone6.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/wood1.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/wood2.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/wood3.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/wood4.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/step/wood5.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/step/wood6.ogg": [
+    1,
+    48000
+   ],
+   "assets/minecraft/sounds/tile/piston/in.ogg": [
+    2,
+    44100
+   ],
+   "assets/minecraft/sounds/tile/piston/out.ogg": [
+    2,
+    44100
+   ]
+  },
+  "original_size": 6526376,
+  "other": {
+   "assets/minecraft/textures/blocks/fire_layer_0.png.mcmeta": "51d83e4eee95ad09cd0128878d1c25935fbce57de29a97da94d627916a4dfad3",
+   "assets/minecraft/textures/blocks/fire_layer_1.png.mcmeta": "20a0d900f22443cd6816b07e2f6ab56a33e00759fb121420c0694020fca61e0c",
+   "assets/minecraft/textures/blocks/lava_flow.png.mcmeta": "77259cdf09fe827c6d23896cd8b2d6cdf5da1d2ab8d3efcdccd7641cca9a4898",
+   "assets/minecraft/textures/blocks/lava_still.png.mcmeta": "f9977d6ea85a0dd9fe4a0ec263ac6fa24bf0efcff7f0e00b8dfcac8e8ff813c2",
+   "assets/minecraft/textures/blocks/prismarine_rough.png.mcmeta": "11e0ad9703123cf6b408f8b04fd6e6d59e968857394a0668786cb643daa12a37",
+   "assets/minecraft/textures/blocks/water_flow.png.mcmeta": "1e2a5d1c6b3806186d24e8371d1ae410eb5ec5cd4eb0e08159e9b9b625df8ac4",
+   "assets/minecraft/textures/blocks/water_still.png.mcmeta": "1e2a5d1c6b3806186d24e8371d1ae410eb5ec5cd4eb0e08159e9b9b625df8ac4",
+   "pack.mcmeta": "823388e7980a0995d4eaea1c40b7e59e24c0a848900c9fa5fdf24fae32a599f2"
+  },
+  "png": {
+   "assets/minecraft/textures/blocks/anvil_base.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/anvil_top_damaged_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/anvil_top_damaged_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/anvil_top_damaged_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_feet_end.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_feet_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_feet_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_head_end.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_head_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_head_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bedrock.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/brick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/clay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/coal_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/coal_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cobblestone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cobblestone_mossy.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/command_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/crafting_table_front.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/crafting_table_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/crafting_table_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/daylight_detector_inverted_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/daylight_detector_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/daylight_detector_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/deadbush.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_3.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_4.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_5.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_6.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_7.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_8.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_9.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/diamond_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/diamond_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dirt.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dirt_podzol_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dirt_podzol_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dispenser_front_horizontal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dispenser_front_vertical.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_dark_oak_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_dark_oak_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_wood_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_wood_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dropper_front_horizontal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dropper_front_vertical.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/emerald_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/emerald_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/end_stone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/fire_layer_0.png": [
+    8,
+    40
+   ],
+   "assets/minecraft/textures/blocks/fire_layer_1.png": [
+    8,
+    40
+   ],
+   "assets/minecraft/textures/blocks/furnace_front_off.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/furnace_front_on.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/furnace_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/furnace_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_black.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_brown.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_cyan.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_gray.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_green.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_light_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_lime.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_magenta.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_orange.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/gold_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/grass_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/grass_side_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/grass_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/gravel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_black.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hay_block_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hay_block_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/iron_bars.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/iron_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/iron_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/iron_trapdoor.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/jukebox_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/jukebox_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/ladder.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lapis_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lapis_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lava_flow.png": [
+    16,
+    104
+   ],
+   "assets/minecraft/textures/blocks/lava_still.png": [
+    8,
+    104
+   ],
+   "assets/minecraft/textures/blocks/leaves_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_spruce.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lever.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/log_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_acacia_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_birch_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_oak_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_spruce.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_spruce_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/netherrack.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/noteblock.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/obsidian.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_inner.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_top_normal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_top_sticky.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_spruce.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/prismarine_bricks.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/prismarine_dark.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/prismarine_rough.png": [
+    8,
+    32
+   ],
+   "assets/minecraft/textures/blocks/quartz_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_activator.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_activator_powered.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_detector.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_detector_powered.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_golden.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_golden_powered.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_normal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_normal_turned.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/red_sand.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_dust_cross.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_dust_line.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_torch_off.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/redstone_torch_on.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/repeater_off.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/repeater_on.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sand.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_normal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sapling_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/slime.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/soul_sand.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sponge.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sponge_wet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_diorite.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_diorite_smooth.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_granite.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_granite_smooth.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stonebrick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stonebrick_cracked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stonebrick_mossy.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tallgrass.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tnt_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tnt_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tnt_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/torch_on.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/trapdoor.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/water_flow.png": [
+    16,
+    64
+   ],
+   "assets/minecraft/textures/blocks/water_still.png": [
+    8,
+    64
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_black.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_brown.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_cyan.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_gray.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_green.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_light_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_lime.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_magenta.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_orange.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_pink.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_purple.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_red.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_silver.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_white.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_yellow.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/entity/arrow.png": [
+    32,
+    32
+   ],
+   "assets/minecraft/textures/entity/cow/cow.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/enderman/enderman.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/enderman/enderman_eyes.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/explosion.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/entity/minecart.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/pig/pig.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/pig/pig_saddle.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/wolf/wolf.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/wolf/wolf_angry.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/wolf/wolf_collar.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/wolf/wolf_tame.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/gui/container/anvil.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/crafting_table.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/furnace.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/generic_54.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/inventory.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/icons.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/options_background.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/gui/widgets.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/items/apple.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/apple_golden.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/arrow.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/barrier.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bed.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/beef_cooked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/beef_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bow_pulling_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bow_pulling_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bow_pulling_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bow_standby.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bowl.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bread.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/brick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bucket_empty.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bucket_lava.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bucket_milk.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bucket_water.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/charcoal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/coal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/cookie.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_chestplate.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_helmet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_leggings.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_dark_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_wood.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/egg.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/emerald.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_chestplate.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_helmet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_leggings.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/ender_eye.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/ender_pearl.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fireball.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/flint.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/flint_and_steel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/ghast_tear.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/glowstone_dust.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_chestplate.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_helmet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_ingot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_leggings.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_chestplate.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_helmet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_ingot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_leggings.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_boots_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_chestplate.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_helmet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_helmet_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_leggings.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_leggings_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/paper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_11.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_13.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_blocks.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_cat.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_chirp.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_far.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_mall.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_mellohi.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_stal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_strad.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_wait.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_ward.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/redstone_dust.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/reeds.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/sign.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/slimeball.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/snowball.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/spawn_egg.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/spawn_egg_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/spider_eye.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/spider_eye_fermented.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/string.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/sugar.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/models/armor/diamond_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/diamond_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/iron_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/iron_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_1_overlay.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_2_overlay.png": [
+    64,
+    32
+   ],
+   "pack.png": [
+    128,
+    128
+   ]
+  }
+ },
+ "Nitro 8x [v1.01] by Fryne.zip": {
+  "directories": 30,
+  "entries": 790,
+  "ogg": {},
+  "original_size": 2046717,
+  "other": {
+   "assets/minecraft/mcpatcher/color.properties": "e8e33d1860d9f3d076d4b93300e515c87248ee02980913635c1c030b00ebc4c6",
+   "assets/minecraft/mcpatcher/ctm/glass/.DS_Store": "ab2c82111ad7679ecba843c7f03121f9af973f78b16a575cca03484db2cada77",
+   "assets/minecraft/mcpatcher/ctm/glass/glass.properties": "3a38ad65de76badcc591e4a5bc8567474848e232a7ee274d43941d16edc016f3",
+   "assets/minecraft/mcpatcher/lightmap/Thumbs.db": "5061cc217ce44fabf9292a17f1754004d110848909b6d49d6bb9cdce3f1d6b3e",
+   "assets/minecraft/mcpatcher/sky/world0/sky1.properties": "7f87333d5bbdf2f917c8f34a0db3f98521fb638b9fda915f2ff645fca99b6e3d",
+   "assets/minecraft/mcpatcher/sky/world0/sky2.properties": "fb337e25045f7482b07e0916cece459e4a2712a2e97160f6046e5ba9ef56ff79",
+   "assets/minecraft/mcpatcher/sky/world0/sky3.properties": "50dce145f5c50e1c32a690bba16e50e38e98b7ef889c0f4a03e93308662d04d4",
+   "assets/minecraft/mcpatcher/sky/world0/sky4.properties": "81793832987904df9f8c021e4bcab8d6a98b6766000e413cfa3da9bc361afa22",
+   "assets/minecraft/textures/blocks/command_block.png.mcmeta": "a1d4171d971c3a7b3202d9aa67062f643f579443a71cc92efe38f1acd8990f03",
+   "assets/minecraft/textures/blocks/fire_layer_0.png.mcmeta": "802acdb8f55f30146d5ed18414b21ba35650d4e550f81825ea104131c12dc4fc",
+   "assets/minecraft/textures/blocks/fire_layer_1.png.mcmeta": "802acdb8f55f30146d5ed18414b21ba35650d4e550f81825ea104131c12dc4fc",
+   "assets/minecraft/textures/blocks/lava_flow.png.mcmeta": "2054ec23771561d5c388c5aa16ec87c9690c220c85ffdb28608868ce8c27d14e",
+   "assets/minecraft/textures/blocks/lava_still.png.mcmeta": "84a0ef2a3eef33b8d2cde7a87b5156909a302b2acc30ded568dcc7a92c6fb9bd",
+   "assets/minecraft/textures/blocks/portal.png.mcmeta": "4a5dad045d1c6172b28dca8eda5ee036ecf966137cda30c64770bf48689c92d4",
+   "assets/minecraft/textures/blocks/prismarine_rough.png.mcmeta": "11e0ad9703123cf6b408f8b04fd6e6d59e968857394a0668786cb643daa12a37",
+   "assets/minecraft/textures/blocks/sea_lantern.png.mcmeta": "3a0c1ed86e7eb2fb17a736a52409a669bf6991f7dad4c1fc8e69f6cda7cf143f",
+   "assets/minecraft/textures/blocks/water_flow.png.mcmeta": "4a5dad045d1c6172b28dca8eda5ee036ecf966137cda30c64770bf48689c92d4",
+   "assets/minecraft/textures/blocks/water_still.png.mcmeta": "90fb44a3511d279e0f59d80d82799e72ee6295ef29420184f76f218d4d3d653a",
+   "assets/minecraft/textures/blocks/wool_colored_orange.pdn": "202b58eeeb33b82787c5f201e147b163217f7f5dad25f03757db54c62ebbc97e",
+   "assets/minecraft/textures/blocks/wool_colored_purple.pdn": "324c64d6bd9c2c2e9fb6c00be92399c3862d095cfa1b400301758fa13b1f4907",
+   "assets/minecraft/textures/blocks/wool_colored_silver.pdn": "e7671e34965cb6a88597db068345a78c37aee491143244fee0b9101ba415f0d7",
+   "assets/minecraft/textures/colormap/._foliage.png": "11cdd2bfc0c3a02437aaa73586c86558df66f1644b00248a5b101ec69bfb64a1",
+   "assets/minecraft/textures/colormap/._grass.png": "11cdd2bfc0c3a02437aaa73586c86558df66f1644b00248a5b101ec69bfb64a1",
+   "assets/minecraft/textures/items/clock.png.mcmeta": "3d2071b6f3d4725ce71318a9c4be28320140e8034383e6b672fc4ced0d8e36de",
+   "assets/minecraft/textures/items/compass.png.mcmeta": "3d2071b6f3d4725ce71318a9c4be28320140e8034383e6b672fc4ced0d8e36de",
+   "assets/minecraft/textures/items/flint_and_steel.png.mcmeta": "4a5dad045d1c6172b28dca8eda5ee036ecf966137cda30c64770bf48689c92d4",
+   "assets/minecraft/textures/misc/enchanted_item_glint.png.mcmeta": "906e1e8734d7e6b3d69de0ae106c62067ccd574e13f6648f9c0c6a8dd1e9ce59",
+   "assets/minecraft/textures/misc/pumpkinblur.png.mcmeta": "3a6ff34246a85cde1c0c18dab595318cc54d6fb603311292ebd22e8017f2d556",
+   "assets/minecraft/textures/misc/shadow.png.mcmeta": "b794abf14985fe6ff9ec1607d0c75de4a247032b8f042d2e72dcff6903bc472d",
+   "assets/minecraft/textures/misc/vignette.png.mcmeta": "3a6ff34246a85cde1c0c18dab595318cc54d6fb603311292ebd22e8017f2d556",
+   "changelog.txt": "534f20b20d3da6a11a1a60a63dd6d4a03cc0067a709d6702b2c4d27478a2373f",
+   "pack.mcmeta": "f1f8bd64d408e062e319b605ffcc3e4fd950144079e7e217189ac6fd0b8eb1e0"
+  },
+  "png": {
+   "assets/minecraft/mcpatcher/colormap/birchcolor.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/mcpatcher/colormap/swampfoliage.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/mcpatcher/colormap/swampgrass.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/mcpatcher/colormap/water.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/10.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/11.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/12.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/13.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/14.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/15.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/16.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/17.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/18.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/19.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/20.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/21.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/22.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/23.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/24.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/25.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/26.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/27.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/28.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/29.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/3.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/30.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/31.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/32.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/33.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/34.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/35.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/36.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/37.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/38.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/39.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/4.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/40.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/41.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/42.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/43.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/44.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/45.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/46.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/5.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/6.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/7.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/8.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/ctm/glass/9.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/mcpatcher/font/ascii.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/mcpatcher/font/ascii_sga.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/mcpatcher/lightmap/world-1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/mcpatcher/lightmap/world0.png": [
+    16,
+    32
+   ],
+   "assets/minecraft/mcpatcher/lightmap/world1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/mcpatcher/sky/world0/sky1.png": [
+    576,
+    384
+   ],
+   "assets/minecraft/mcpatcher/sky/world0/sky2.png": [
+    576,
+    384
+   ],
+   "assets/minecraft/mcpatcher/sky/world0/sky3.png": [
+    576,
+    384
+   ],
+   "assets/minecraft/mcpatcher/sky/world0/sky4.png": [
+    576,
+    384
+   ],
+   "assets/minecraft/textures/blocks/anvil_base.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/anvil_top_damaged_0.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/anvil_top_damaged_1.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/anvil_top_damaged_2.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/beacon.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_feet_end.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/bed_feet_side.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/bed_feet_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bed_head_end.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/bed_head_side.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/bed_head_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bedrock.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/bookshelf.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/brewing_stand.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/brewing_stand_base.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/brick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cactus_bottom.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cactus_side.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cactus_top.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cake_bottom.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cake_inner.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cake_side.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cake_top.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/carrots_stage_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/carrots_stage_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/carrots_stage_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/carrots_stage_3.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cauldron_bottom.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cauldron_inner.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cauldron_side.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cauldron_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/clay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/coal_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/coal_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/coarse_dirt.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cobblestone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cobblestone_mossy.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/cocoa_stage_0.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cocoa_stage_1.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/cocoa_stage_2.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/command_block.png": [
+    8,
+    32
+   ],
+   "assets/minecraft/textures/blocks/crafting_table_front.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/crafting_table_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/crafting_table_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/daylight_detector_inverted_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/daylight_detector_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/daylight_detector_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/deadbush.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_3.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_4.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_5.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_6.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_7.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_8.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/destroy_stage_9.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/diamond_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/diamond_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dirt.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dirt_podzol_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dirt_podzol_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dispenser_front_horizontal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dispenser_front_vertical.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_acacia_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_acacia_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_birch_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_birch_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_dark_oak_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_dark_oak_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_iron_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_iron_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_jungle_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_jungle_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_spruce_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_spruce_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_wood_lower.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/door_wood_upper.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_fern_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_fern_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_grass_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_grass_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_paeonia_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_paeonia_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_rose_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_rose_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_sunflower_back.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_sunflower_bottom.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/double_plant_sunflower_front.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_sunflower_top.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/double_plant_syringa_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/double_plant_syringa_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dragon_egg.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dropper_front_horizontal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dropper_front_vertical.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/dropper_top_vertical.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/emerald_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/emerald_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/enchanting_table_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/enchanting_table_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/enchanting_table_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/end_stone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/endframe_eye.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/endframe_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/endframe_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/farmland_dry.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/farmland_wet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/fern.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/fire_layer_0.png": [
+    8,
+    128
+   ],
+   "assets/minecraft/textures/blocks/fire_layer_1.png": [
+    8,
+    128
+   ],
+   "assets/minecraft/textures/blocks/flower_allium.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/flower_blue_orchid.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/flower_dandelion.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/flower_houstonia.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/flower_oxeye_daisy.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/flower_paeonia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/flower_pot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/flower_rose.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/flower_tulip_orange.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/flower_tulip_pink.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/flower_tulip_red.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/flower_tulip_white.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/furnace_front_off.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/furnace_front_on.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/furnace_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/furnace_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_black.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_brown.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_cyan.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_gray.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_green.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_light_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_lime.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_magenta.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_orange.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_black.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_blue.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_brown.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_cyan.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_gray.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_green.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_light_blue.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_lime.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_magenta.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_orange.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_pink.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_purple.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_red.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_silver.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_white.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pane_top_yellow.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/glass_pink.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_purple.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_red.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_silver.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_white.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glass_yellow.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/glowstone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/gold_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/gold_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/grass_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/grass_side_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/grass_side_snowed.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/grass_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/gravel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_black.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_brown.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_cyan.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_gray.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_green.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_light_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_lime.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_magenta.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_orange.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_pink.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_red.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_silver.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_white.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hardened_clay_stained_yellow.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hay_block_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hay_block_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hopper_inside.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hopper_outside.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/hopper_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/ice.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/ice_packed.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/iron_bars.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/iron_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/iron_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/iron_trapdoor.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/itemframe_background.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/jukebox_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/jukebox_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/ladder.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lapis_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lapis_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lava_flow.png": [
+    16,
+    256
+   ],
+   "assets/minecraft/textures/blocks/lava_still.png": [
+    8,
+    160
+   ],
+   "assets/minecraft/textures/blocks/leaves_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_big_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_jungle.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/leaves_spruce.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/lever.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/log_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_acacia_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_big_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_big_oak_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_birch_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_jungle.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_jungle_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_oak_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_spruce.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/log_spruce_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/melon_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/melon_stem_connected.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/melon_stem_disconnected.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/melon_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/mob_spawner.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/mushroom_block_inside.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/mushroom_block_skin_brown.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/mushroom_block_skin_red.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/mushroom_block_skin_stem.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/mushroom_brown.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/mushroom_red.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/mycelium_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/mycelium_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/nether_brick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/nether_wart_stage_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/nether_wart_stage_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/nether_wart_stage_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/netherrack.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/noteblock.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/obsidian.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_inner.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_top_normal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/piston_top_sticky.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_big_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_jungle.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/planks_spruce.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/portal.png": [
+    8,
+    256
+   ],
+   "assets/minecraft/textures/blocks/potatoes_stage_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/potatoes_stage_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/potatoes_stage_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/potatoes_stage_3.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/prismarine_bricks.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/prismarine_dark.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/prismarine_rough.png": [
+    8,
+    32
+   ],
+   "assets/minecraft/textures/blocks/pumpkin_face_off.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/pumpkin_face_on.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/pumpkin_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/pumpkin_stem_connected.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/pumpkin_stem_disconnected.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/pumpkin_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_block_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_block_chiseled.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_block_chiseled_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_block_lines.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_block_lines_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_block_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_block_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/quartz_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_activator.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_activator_powered.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_detector.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_detector_powered.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_golden.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_golden_powered.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_normal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/rail_normal_turned.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/red_sand.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/red_sandstone_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/red_sandstone_carved.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/red_sandstone_normal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/red_sandstone_smooth.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/red_sandstone_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_block.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_lamp_off.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_lamp_on.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_ore.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/redstone_torch_off.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/redstone_torch_on.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/reeds.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sand.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_carved.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_normal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_smooth.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sandstone_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sapling_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sapling_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sapling_jungle.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sapling_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sapling_roofed_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sapling_spruce.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/sea_lantern.png": [
+    8,
+    40
+   ],
+   "assets/minecraft/textures/blocks/snow.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/soul_sand.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sponge.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/sponge_wet.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_andesite.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_andesite_smooth.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_diorite.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_diorite_smooth.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_granite.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_granite_smooth.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_slab_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stone_slab_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stonebrick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stonebrick_carved.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stonebrick_cracked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/stonebrick_mossy.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tallgrass.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tnt_bottom.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tnt_side.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/tnt_top.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/torch_on.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/trapdoor.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/trip_wire_source.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/vine.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/water_flow.png": [
+    16,
+    512
+   ],
+   "assets/minecraft/textures/blocks/water_still.png": [
+    8,
+    256
+   ],
+   "assets/minecraft/textures/blocks/waterlily.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/blocks/web.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_3.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_4.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_5.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_6.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wheat_stage_7.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_black.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_brown.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_cyan.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_gray.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_green.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_light_blue.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_lime.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_magenta.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_orange.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_pink.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_purple.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_red.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_silver.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_white.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/blocks/wool_colored_yellow.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/colormap/foliage.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/colormap/grass.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/effect/dither.png": [
+    2,
+    2
+   ],
+   "assets/minecraft/textures/entity/arrow.png": [
+    64,
+    64
+   ],
+   "assets/minecraft/textures/entity/beacon_beam.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/entity/chest/ender.png": [
+    64,
+    64
+   ],
+   "assets/minecraft/textures/entity/chest/normal.png": [
+    64,
+    64
+   ],
+   "assets/minecraft/textures/entity/chest/normal_double.png": [
+    128,
+    64
+   ],
+   "assets/minecraft/textures/entity/chest/trapped.png": [
+    64,
+    64
+   ],
+   "assets/minecraft/textures/entity/chest/trapped_double.png": [
+    128,
+    64
+   ],
+   "assets/minecraft/textures/entity/enchanting_table_book.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/end_portal.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/entity/endercrystal/endercrystal.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/entity/endercrystal/endercrystal_beam.png": [
+    8,
+    128
+   ],
+   "assets/minecraft/textures/entity/experience_orb.png": [
+    32,
+    32
+   ],
+   "assets/minecraft/textures/entity/minecart.png": [
+    32,
+    16
+   ],
+   "assets/minecraft/textures/entity/sign.png": [
+    32,
+    16
+   ],
+   "assets/minecraft/textures/environment/end_sky.png": [
+    64,
+    64
+   ],
+   "assets/minecraft/textures/environment/moon_phases.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/environment/rain.png": [
+    32,
+    128
+   ],
+   "assets/minecraft/textures/environment/snow.png": [
+    32,
+    128
+   ],
+   "assets/minecraft/textures/environment/sun.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/gui/achievement/achievement_background.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/achievement/achievement_icons.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/gui/book.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/anvil.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/beacon.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/brewing_stand.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/crafting_table.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/creative_inventory/tab_inventory.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/creative_inventory/tab_item_search.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/creative_inventory/tab_items.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/creative_inventory/tabs.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/dispenser.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/enchanting_table.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/furnace.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/generic_54.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/hopper.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/horse.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/inventory.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/container/stats_icons.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/gui/container/villager.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/icons.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/options_background.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/gui/resource_packs.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/gui/server_selection.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/gui/title/background/panorama_0.png": [
+    192,
+    192
+   ],
+   "assets/minecraft/textures/gui/title/background/panorama_1.png": [
+    192,
+    192
+   ],
+   "assets/minecraft/textures/gui/title/background/panorama_2.png": [
+    192,
+    192
+   ],
+   "assets/minecraft/textures/gui/title/background/panorama_3.png": [
+    192,
+    192
+   ],
+   "assets/minecraft/textures/gui/title/background/panorama_4.png": [
+    192,
+    192
+   ],
+   "assets/minecraft/textures/gui/title/background/panorama_5.png": [
+    192,
+    192
+   ],
+   "assets/minecraft/textures/gui/title/minecraft.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/gui/title/mojang.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/gui/widgets.png": [
+    256,
+    256
+   ],
+   "assets/minecraft/textures/items/apple.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/apple_golden.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/arrow.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/barrier.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/bed.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/beef_cooked.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/beef_raw.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/blaze_powder.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/blaze_rod.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/boat.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/bone.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/book_enchanted.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/book_normal.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/book_writable.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/book_written.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/bow_pulling_0.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bow_pulling_1.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bow_pulling_2.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bow_standby.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bowl.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bread.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/brewing_stand.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/brick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/bucket_empty.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/bucket_lava.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/bucket_milk.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/bucket_water.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/cake.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/carrot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/carrot_golden.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/carrot_on_a_stick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/cauldron.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/chainmail_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/chainmail_chestplate.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/chainmail_helmet.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/chainmail_leggings.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/charcoal.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/chicken_cooked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/chicken_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/clay_ball.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/clock.png": [
+    8,
+    512
+   ],
+   "assets/minecraft/textures/items/coal.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/comparator.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/compass.png": [
+    8,
+    256
+   ],
+   "assets/minecraft/textures/items/cookie.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/diamond_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_chestplate.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/diamond_helmet.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/diamond_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_horse_armor.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_leggings.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/diamond_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/diamond_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_acacia.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_birch.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_dark_oak.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_iron.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_jungle.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_spruce.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/door_wood.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/dye_powder_black.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/dye_powder_blue.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_brown.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/dye_powder_cyan.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_gray.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_green.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_light_blue.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_lime.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_magenta.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_orange.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_pink.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_purple.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_red.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_silver.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/dye_powder_white.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/dye_powder_yellow.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/egg.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/emerald.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_chestplate.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_helmet.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/empty_armor_slot_leggings.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/ender_eye.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/ender_pearl.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/experience_bottle.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/feather.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/fireball.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fireworks.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fireworks_charge.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fireworks_charge_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fish_clownfish_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fish_cod_cooked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fish_cod_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fish_pufferfish_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fish_salmon_cooked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fish_salmon_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fishing_rod_cast.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/fishing_rod_uncast.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/flint.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/flint_and_steel.png": [
+    8,
+    56
+   ],
+   "assets/minecraft/textures/items/flower_pot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/ghast_tear.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/glowstone_dust.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/gold_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_chestplate.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/gold_helmet.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/gold_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_horse_armor.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_ingot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_leggings.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/gold_nugget.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/gold_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gold_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/gunpowder.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/hopper.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/iron_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_chestplate.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/iron_helmet.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/iron_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_horse_armor.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_ingot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_leggings.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/iron_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/iron_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/item_frame.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/lead.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/leather.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/leather_boots.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_boots_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/leather_chestplate.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/leather_chestplate_overlay.png": [
+    32,
+    32
+   ],
+   "assets/minecraft/textures/items/leather_helmet.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/leather_helmet_overlay.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/leather_leggings.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/leather_leggings_overlay.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/magma_cream.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/map_empty.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/map_filled.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/melon.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/melon_speckled.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/minecart_chest.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/minecart_command_block.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/minecart_furnace.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/minecart_hopper.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/minecart_normal.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/minecart_tnt.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/mushroom_stew.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/mutton_cooked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/mutton_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/name_tag.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/nether_star.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/nether_wart.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/netherbrick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/painting.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/paper.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/porkchop_cooked.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/porkchop_raw.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/potato.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/potato_baked.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/potato_poisonous.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/potion_bottle_drinkable.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/potion_bottle_empty.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/potion_bottle_splash.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/potion_overlay.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/prismarine_crystals.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/prismarine_shard.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/pumpkin_pie.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/quartz.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/rabbit_cooked.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/rabbit_foot.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/rabbit_hide.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/rabbit_raw.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/rabbit_stew.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_11.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_13.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_blocks.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_cat.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_chirp.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_far.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_mall.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_mellohi.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_stal.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_strad.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_wait.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/record_ward.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/redstone_dust.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/reeds.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/repeater.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/rotten_flesh.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/ruby.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/saddle.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/seeds_melon.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/seeds_pumpkin.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/seeds_wheat.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/shears.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/sign.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/slimeball.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/snowball.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/spawn_egg.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/spawn_egg_overlay.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/spider_eye.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/spider_eye_fermented.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/stick.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/stone_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/string.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/sugar.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/items/wheat.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_axe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_hoe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_pickaxe.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_shovel.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wood_sword.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/items/wooden_armorstand.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/map/map_background.png": [
+    32,
+    32
+   ],
+   "assets/minecraft/textures/misc/enchanted_item_glint.png": [
+    32,
+    32
+   ],
+   "assets/minecraft/textures/misc/forcefield.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/misc/pumpkinblur.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/misc/shadow.png": [
+    32,
+    32
+   ],
+   "assets/minecraft/textures/misc/underwater.png": [
+    8,
+    8
+   ],
+   "assets/minecraft/textures/misc/unknown_pack.png": [
+    10,
+    10
+   ],
+   "assets/minecraft/textures/misc/unknown_server.png": [
+    10,
+    10
+   ],
+   "assets/minecraft/textures/misc/vignette.png": [
+    128,
+    128
+   ],
+   "assets/minecraft/textures/models/armor/chainmail_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/chainmail_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/diamond_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/diamond_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/elytra.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/gold_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/gold_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/iron_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/iron_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_1_overlay.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_2.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/leather_layer_2_overlay.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/models/armor/turtle_1.png": [
+    64,
+    32
+   ],
+   "assets/minecraft/textures/particle/footprint.png": [
+    4,
+    4
+   ],
+   "assets/minecraft/textures/particle/particles.png": [
+    128,
+    128
+   ],
+   "pack.png": [
+    8,
+    8
+   ]
+  }
+ },
+ "Xray_1.8.zip": {
+  "directories": 0,
+  "entries": 24,
+  "ogg": {},
+  "original_size": 8969,
+  "other": {
+   "pack.mcmeta": "5481d0d512bf7740c0856e9530b7a90f716e18786203fd8710714b3d4d8e6b00"
+  },
+  "png": {
+   "assets/minecraft/textures/block/bedrock.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/clay.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/coarse_dirt.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/dirt.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/end_stone.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/grass_side.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/grass_top.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/gravel.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/lava_flow.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/lava_still.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/mycelium_side.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/mycelium_top.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/netherrack.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/obsidian.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/red_sand.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/red_sandstone.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/sand.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/sandstone.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/soul_sand.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/stone.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/water_flow.png": [
+    16,
+    16
+   ],
+   "assets/minecraft/textures/block/water_still.png": [
+    16,
+    16
+   ],
+   "pack.png": [
+    128,
+    128
+   ]
+  }
+ }
+}
