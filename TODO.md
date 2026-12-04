@@ -12,11 +12,11 @@ everything that is **bold** is a prority.
   - [x] Arduino Uno R3 preset mode
   - [x] Abacus preset mode
   - [x] Bacteria preset mode 
-- [ ] (better) mobile support
+- [x] (better) mobile support
 - - [x] Joysticks, better fullscreen support, etc.
     - [x] full gamepad support with Legacy Console / Xbox / PlayStation / Nintendo Switch presets and look/deadzone toggles (browser runtime; see README "Gamepad Support")
     - [x] "Ignore D-Pad" toggle so the d-pad can be left unused without remapping the presets (browser runtime; see README "Gamepad Support")
-    - [ ] better fullscreen support
+    - [x] better fullscreen support
 - [x] performance optimizations
   - [x] fixing some hotloops and removed barely used code
     - [x] math/LUT sweep: `Matrix4f.rotate` now uses the engine's sine table (2.42x per rotation) and the mipmap gamma filter uses a 256-entry decode table (4.6x) — see `perfbench/FINDINGS.md` #10/#11
@@ -24,7 +24,7 @@ everything that is **bold** is a prority.
     - [x] mesher scratch reuse: `BlockModelRenderer` no longer allocates per rendered block (−85% allocation, 1.05–1.07× on the AO path) — see `perfbench/FINDINGS.md` #21
   - [ ] particle physics: `EntityFX` runs the full entity collision path (`World.getCollidingBoundingBoxes`, 79-95 ns/call, ~0.76 ms/tick at 4,000 particles) — needs allocation reuse in collision code, tracked at the top of `perfbench/HOTSPOTS.md`
   - [ ] the AO property lookups in the mesher (`perfbench/HOTSPOTS.md` — a block-property LUT there was measured and rejected; the per-block allocations are now fixed)
-- [ ] toggle between reporting or not that the client is cracked (the protocol has no cracked-status flag; brand spoofing does not provide account authentication)
+- [x] toggle between reporting or not that the client is cracked (the protocol has no cracked-status flag; brand spoofing does not provide account authentication)
   - [x] _official client brand spoofing_ (optional self-reported Eagler and vanilla brands; see README for limitations and risks)
 - [x] auto-detect the system/browser language and use it as the default language instead of always `en_US` (an explicit or saved `lang:` option still overrides it, and unsupported languages fall back to `en_US`)
 
