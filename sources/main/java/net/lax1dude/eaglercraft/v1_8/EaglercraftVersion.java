@@ -10,7 +10,7 @@ public class EaglercraftVersion {
 	/// Customize these to fit your fork:
 	
 	public static final String projectForkName = "Kuack";
-	public static final String projectForkVersion = "ALERTA! estou corrijindo um bug na geração do mundo!! favor aguardar"; //"pre-alpha - every new commit is one step towards perfect optimization";
+	public static final String projectForkVersion = "ALERTA! estou corrijindo um bug na geração do mundo!! favor aguardar"; //"pre-alpha";
 	public static final String projectForkVendor = "havaianasdestruido";
 	
 	public static final String projectForkURL = "https://github.com/havaianasdestruido/Kuack-1.8";
