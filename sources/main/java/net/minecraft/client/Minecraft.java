@@ -28,6 +28,7 @@ import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.EaglerXBungeeVersion;
 import net.lax1dude.eaglercraft.v1_8.Gamepad;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.IOUtils;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
@@ -1831,6 +1832,8 @@ public class Minecraft implements IThreadListener {
 						}
 
 						DistantHorizonsAPI.handleDebugKeys(this);
+
+						XaeroMinimapAPI.handleKeys(this);
 					}
 
 					if (this.gameSettings.showDebugInfo && this.gameSettings.showDebugProfilerChart) {
@@ -1998,6 +2001,12 @@ public class Minecraft implements IThreadListener {
 			if (!this.isGamePaused) {
 				this.effectRenderer.updateEffects();
 			}
+
+			// Xaero's Minimap: budgeted, nearest-first map tile sampling
+			this.mcProfiler.endStartSection("xaerominimap");
+			FramePerformanceDebug.beginSection("game.xaero_minimap_map_update");
+			XaeroMinimapAPI.tick(this);
+			FramePerformanceDebug.endSection();
 		} else if (this.myNetworkManager != null) {
 			this.mcProfiler.endStartSection("pendingConnection");
 			this.myNetworkManager.processReceivedPackets();
@@ -2110,6 +2119,7 @@ public class Minecraft implements IThreadListener {
 
 		this.mcSoundHandler.stopSounds();
 		DistantHorizonsAPI.resetWorld();
+		XaeroMinimapAPI.resetWorld();
 		this.theWorld = worldClientIn;
 		if (worldClientIn != null) {
 			if (this.renderGlobal != null) {

@@ -18,6 +18,7 @@ import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
@@ -476,6 +477,8 @@ public class GuiOverlayDebug extends Gui {
 			}
 
 			DistantHorizonsAPI.appendF3Info(arraylist, this.mc);
+
+			XaeroMinimapAPI.appendF3Info(arraylist, this.mc);
 
 			return arraylist;
 		}
