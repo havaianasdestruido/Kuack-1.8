@@ -18,6 +18,7 @@ import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
@@ -66,6 +67,11 @@ public class GuiOverlayDebug extends Gui {
 	private final Minecraft mc;
 	private final FontRenderer fontRenderer;
 	public int playerOffset = 0;
+	/** Bounds of the last rendered F3 columns, used by minimap pushbox placement. */
+	public int lastLeftWidth = 0;
+	public int lastLeftHeight = 0;
+	public int lastRightWidth = 0;
+	public int lastRightHeight = 0;
 
 	public GuiOverlayDebug(Minecraft mc) {
 		this.mc = mc;
@@ -86,6 +92,7 @@ public class GuiOverlayDebug extends Gui {
 				this.func_181554_e();
 			}
 		} else {
+			lastLeftWidth = lastLeftHeight = lastRightWidth = lastRightHeight = 0;
 			int i = 2;
 
 			if (this.mc.gameSettings.hudFps) {
@@ -305,35 +312,51 @@ public class GuiOverlayDebug extends Gui {
 
 	protected void renderDebugInfoLeft() {
 		List list = this.call();
+		int maxW = 0;
+		int count = 0;
 
 		for (int i = 0; i < list.size(); ++i) {
 			String s = (String) list.get(i);
 			if (!Strings.isNullOrEmpty(s)) {
 				int j = this.fontRenderer.FONT_HEIGHT;
 				int k = this.fontRenderer.getStringWidth(s);
+				if (k > maxW) {
+					maxW = k;
+				}
+				++count;
 				boolean flag = true;
 				int l = 2 + j * i;
 				drawRect(1, l - 1, 2 + k + 1, l + j - 1, -1873784752);
 				this.fontRenderer.drawString(s, 2, l, 14737632);
 			}
 		}
+		this.lastLeftWidth = maxW + 4;
+		this.lastLeftHeight = count * this.fontRenderer.FONT_HEIGHT + 3;
 
 	}
 
 	protected void renderDebugInfoRight(ScaledResolution parScaledResolution) {
 		List list = this.getDebugInfoRight();
+		int maxW = 0;
+		int count = 0;
 
 		for (int i = 0; i < list.size(); ++i) {
 			String s = (String) list.get(i);
 			if (!Strings.isNullOrEmpty(s)) {
 				int j = this.fontRenderer.FONT_HEIGHT;
 				int k = this.fontRenderer.getStringWidth(s);
+				if (k > maxW) {
+					maxW = k;
+				}
+				++count;
 				int l = parScaledResolution.getScaledWidth() - 2 - k;
 				int i1 = 2 + j * i;
 				drawRect(l - 1, i1 - 1, l + k + 1, i1 + j - 1, -1873784752);
 				this.fontRenderer.drawString(s, l, i1, 14737632);
 			}
 		}
+		this.lastRightWidth = maxW + 4;
+		this.lastRightHeight = count * this.fontRenderer.FONT_HEIGHT + 3;
 
 	}
 
@@ -476,6 +499,7 @@ public class GuiOverlayDebug extends Gui {
 			}
 
 			DistantHorizonsAPI.appendF3Info(arraylist, this.mc);
+			MinimapAPI.appendF3Info(arraylist, this.mc);
 
 			return arraylist;
 		}

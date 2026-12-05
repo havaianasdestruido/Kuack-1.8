@@ -78,6 +78,7 @@ public class ChunkProviderClient implements IChunkProvider {
 			chunk.onChunkUnload();
 		}
 
+		net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI.onChunkUnloaded(parInt1, parInt2);
 		this.chunkMapping.remove(ChunkCoordIntPair.chunkXZ2Int(parInt1, parInt2));
 		if (chunk != this.blankChunk) {
 			this.chunkListing.remove(chunk);

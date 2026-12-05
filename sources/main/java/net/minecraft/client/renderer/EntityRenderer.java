@@ -32,6 +32,7 @@ import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.DeferredStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.DynamicLightManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredConfig;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredPipeline;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.NameTagRenderer;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.ShadersRenderPassFuture;
@@ -1071,6 +1072,12 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 				this.mc.voiceOverlay.drawOverlay();
 			}
 
+			if (this.mc.theWorld != null && MinimapAPI.isInitialized()) {
+				this.mc.mcProfiler.startSection("xaerominimap");
+				this.setupOverlayRendering();
+				MinimapAPI.renderMinimapOverlay(this.mc, l, i1, scaledresolution.getScaleFactor(), j1, k1, parFloat1);
+				this.mc.mcProfiler.endSection();
+			}
 		}
 	}
 
@@ -1438,6 +1445,11 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		if (entity.posY + (double) entity.getEyeHeight() >= 128.0D) {
 			this.mc.mcProfiler.endStartSection("aboveClouds");
 			this.renderCloudsCheck(renderglobal, partialTicks, pass);
+		}
+
+		if (pass != 1) {
+			this.mc.mcProfiler.endStartSection("xaerominimap.waypoints");
+			MinimapAPI.renderWorldWaypoints(this.mc, partialTicks);
 		}
 
 		this.mc.mcProfiler.endStartSection("hand");
@@ -2879,6 +2891,8 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			GlStateManager.disableLighting();
 			this.mc.mcProfiler.endStartSection("worldBorder");
 			mc.renderGlobal.renderWorldBorder(entity, partialTicks);
+			this.mc.mcProfiler.endStartSection("xaeroWaypoints");
+			MinimapAPI.renderWorldWaypoints(this.mc, partialTicks);
 		}
 
 		mc.mcProfiler.endSection();
