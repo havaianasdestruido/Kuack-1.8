@@ -513,6 +513,14 @@ public class TextureMap extends AbstractTexture implements ITickableTextureObjec
 		return textureatlassprite;
 	}
 
+	/**+
+	 * Read-only view of uploaded atlas sprites, keyed by icon name. Used by the
+	 * built-in minimap to resolve top-face quad UVs to their exact sprite.
+	 */
+	public java.util.Map<String, EaglerTextureAtlasSprite> getUploadedSprites() {
+		return java.util.Collections.unmodifiableMap(this.mapUploadedSprites);
+	}
+
 	public void updateAnimations() {
 		Minecraft mc = Minecraft.getMinecraft();
 		if (mc != null && mc.gameSettings != null

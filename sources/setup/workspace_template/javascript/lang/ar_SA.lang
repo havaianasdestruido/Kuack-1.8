@@ -289,7 +289,6 @@ commands.testforblock.failed.data=كانت الكتلة في %s، د % % d قي�
 commands.testforblock.failed.nbt=الكتلة في %s، د % % d لم تكن مفاتيح NBT المطلوبة.
 commands.testforblock.failed.tile=الكتلة في %s، د % % d من %s (المتوقع: %s).
 commands.testforblock.failed.tileEntity=عادي
-
 commands.testforblock.outOfWorld=لا يمكن اختبار للكتلة خارج العالم
 commands.testforblock.success=العثور بنجاح كتلة في d%s%s%,
 commands.testforblock.usage=/testforblock <x><y><z><TileName>[dataValue] [داتاتاج]
@@ -894,6 +893,8 @@ key.categories.movement=حركة
 key.categories.multiplayer=اللعب الجماعي
 key.categories.stream=التدفق
 key.categories.ui=واجهة اللعبة
+# Xaero's Minimap (gui.xaero_* translations: CC0 1.0 upstream)
+key.categories.xaerominimap=Xaero's Minimap
 key.chat=فتح الدردشة
 key.command=فتح الأوامر
 key.drop=اسقط الغرض
@@ -952,8 +953,32 @@ menu.shareToLan=فتح للشبكة المحلية
 menu.simulating=يتم الآن فحص العالم للتأكد من خلوه من الأخطاء
 menu.singleplayer=اللعب الفردي
 menu.switchingLevel=تبديل العوالم
-
 merchant.deprecated=اشتر شيأَ لتفتح شياَ آخر!
+minimap.about.fairplay=اللعب النزيه وقواعد الخادم
+minimap.about.fairplay.body=يمكن للخوادم تقييد الميزات عبر رموز fair-play القياسية من Xaero في الدردشة: يعطّل fair-play الرادار وخرائط الكهوف خارج النذر، ويخفي no-minimap الخريطة بالكامل. يطبّق الوضع الآمن القيود نفسها على نفسك طوعاً.
+minimap.about.features=الخريطة والرادار
+minimap.about.features.body=خريطة مصغرة مربعة أو دائرية دوارة مع عمق التضاريس والمنحدرات وألوان المناطق الحيوية وخرائط الكهوف التلقائية وشبكة القطع (Chunks) وقطع السلايم وطبقة الإضاءة ورادار كيانات قابل للتخصيص. تُحفظ مربعات الخريطة في الذاكرة واختيارياً في نظام الملفات الافتراضي للمتصفح.
+minimap.about.footer=المود الأصلي من thexaero. الترجمات الأصلية بترخيص CC0 1.0 (ملك عام).
+minimap.about.intro=Xaero's Minimap من تطوير thexaero، منقولة أصلياً إلى Eaglercraft 1.8.8. تعمل داخل العميل مباشرة دون الحاجة إلى مود Forge أو ملفات خريطة خارجية.
+minimap.about.keys=أزرار التحكم الافتراضية
+minimap.about.keys.body=Y يفتح هذه الإعدادات. استمر بالضغط على Z لتكبير الخريطة. I و O للتقريب والتبعيد. B ينشئ نقطة علام جديدة، و Numpad + ينشئها فوراً (مع الانحناء لنقطة مؤقتة)، و U يفتح القائمة. يمكن تغيير جميع الأزرار من عناصر التحكم ← Xaero's Minimap.
+minimap.about.openLink=صفحة CurseForge
+minimap.about.openLink.tooltip=فتح صفحة Xaero's Minimap الأصلية على CurseForge
+minimap.about.port=حول هذه النسخة
+minimap.about.port.body=نسخة Java أصلية لـ Eaglercraft 1.8.8 (TeaVM و LWJGL لسطح المكتب)، مستوحاة من Xaero's Minimap لـ Minecraft 1.8.8. غير تابعة لـ thexaero. بعض تكاملات المود (مزامنة World Map وإضافات الانتقال وتتبع اللاعبين) غير متوفرة؛ يستخدم الانتقال أوامر الدردشة.
+minimap.about.title=حول Xaero's Minimap
+minimap.about.waypoints=نقاط العلام والعوالم الفرعية
+minimap.about.waypoints.body=تظهر نقاط العلام على الخريطة وكأعمدة ضوئية في العالم، مع نقاط موت تلقائية وتحويل الإحداثيات بنسبة 1:8 بين النذر والعالم العلوي. يستخدم اللعب الفردي عالماً فرعياً واحداً؛ وتبدأ الخوادم بعالم فرعي تلقائي ينقسم عند الانتقال بعيداً. Ctrl+نقر على العالم الفرعي يدير النقاط العامة.
+minimap.gui.about=حول
+minimap.gui.dimension.end=النهاية
+minimap.gui.dimension.nether=النذر
+minimap.gui.dimension.overworld=العالم العلوي
+minimap.gui.dimension.unknown=بُعد غير معروف
+minimap.gui.optionsButton=الخريطة المصغرة...
+minimap.gui.settingsTitle=إعدادات Xaero's Minimap
+minimap.gui.subworld.auto=تلقائي
+minimap.gui.subworld.spawn=نقطة البداية
+minimap.gui.videoSettingsEntry=الخريطة...
 mount.onboard=اضغط %1$s إلى ترجل
 multiplayer.connect=إتصال
 multiplayer.downloadingStats=تحميل الإحصائيات و الانجازات...
@@ -979,7 +1004,6 @@ options.ao.off=إيقاف
 options.blockAlternatives=مكعبات بديلة
 options.chat.color=الألوان
 options.chat.height.focused=الارتفاع المركز 
-
 options.chat.height.unfocused=الارتفاع غير مركزة
 options.chat.links=روابط ويب
 options.chat.links.prompt=المطالبة عند ضغط الروابط
@@ -1254,7 +1278,6 @@ selectWorld.mapFeatures=بناء الهياكل:
 selectWorld.mapFeatures.info=قرى، مغارات، الخ
 selectWorld.mapType=نوع العالم:
 selectWorld.mapType.normal=طبيعي
-
 selectWorld.moreWorldOptions=...خيارات اضافية للعالم
 selectWorld.newWorld=عالم جديد
 selectWorld.newWorld.copyOf=نسخة من %s
@@ -1293,7 +1316,6 @@ stat.diveOneCm=مسافة الغوص
 stat.drop=المواد الملقاة
 stat.entityKilledBy=%s قتلك %s مرة(ات)
 stat.entityKilledBy.none=انت لم تمت أبداً من أحد s%
-
 stat.entityKills=انت قتلت 
 stat.entityKills.none=انت لم تقتل ابداً &s
 stat.fallOneCm=مسافة السقوط
@@ -1464,8 +1486,6 @@ tile.doorWood.name=باب خشبي
 tile.doublePlant.fern.name=السرخس الكبيرة
 tile.doublePlant.grass.name=عشب طويل مزدوج
 tile.doublePlant.name=نبات
-
-
 tile.doublePlant.paeonia.name=عود
 tile.doublePlant.rose.name=ﺩﻭﺭﻭ ﺓﺮﻴﺠﺷ
 tile.doublePlant.sunflower.name=عباد الشمس

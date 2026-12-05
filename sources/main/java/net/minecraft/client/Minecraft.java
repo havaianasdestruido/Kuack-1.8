@@ -28,6 +28,7 @@ import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.EaglerXBungeeVersion;
 import net.lax1dude.eaglercraft.v1_8.Gamepad;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.IOUtils;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
@@ -496,6 +497,8 @@ public class Minecraft implements IThreadListener {
 		this.voiceOverlay = new GuiVoiceOverlay(this);
 		ScaledResolution voiceRes = new ScaledResolution(this);
 		this.voiceOverlay.setResolution(voiceRes.getScaledWidth(), voiceRes.getScaledHeight());
+		MinimapAPI.init(this);
+		this.mcResourceManager.registerReloadListener((resourceManager) -> MinimapAPI.onResourcesReloaded());
 
 		ServerList.initServerList(this);
 		EaglerProfile.read();
@@ -791,6 +794,10 @@ public class Minecraft implements IThreadListener {
 		if (guiScreenIn instanceof GuiMainMenu) {
 			this.gameSettings.showDebugInfo = false;
 			this.ingameGUI.getChatGUI().clearChatMessages();
+		}
+
+		if (guiScreenIn instanceof GuiGameOver) {
+			MinimapAPI.recordDeathpoint(this);
 		}
 
 		this.currentScreen = (GuiScreen) guiScreenIn;
@@ -2047,6 +2054,7 @@ public class Minecraft implements IThreadListener {
 			}
 		}
 
+		MinimapAPI.tick(this);
 		this.mcProfiler.endSection();
 		this.systemTime = getSystemTime();
 	}
@@ -2058,6 +2066,7 @@ public class Minecraft implements IThreadListener {
 		GoogleAnalytics.logEvent("join_singleplayer", "world_name", folderName, "world_display_name", worldName,
 				"new_world", worldSettingsIn != null, "game_mode",
 				worldSettingsIn != null ? worldSettingsIn.getGameType().getName() : "saved");
+		MinimapAPI.onLaunchIntegratedServer(folderName, worldName);
 		this.loadWorld((WorldClient) null);
 		Minecraft.getMinecraft().getRenderManager().setEnableFNAWSkins(this.gameSettings.enableFNAWSkins);
 		session.reset();
@@ -2110,6 +2119,7 @@ public class Minecraft implements IThreadListener {
 
 		this.mcSoundHandler.stopSounds();
 		DistantHorizonsAPI.resetWorld();
+		MinimapAPI.resetWorld(worldClientIn == null);
 		this.theWorld = worldClientIn;
 		if (worldClientIn != null) {
 			if (this.renderGlobal != null) {

@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftUUID;
@@ -309,6 +310,7 @@ public class NetHandlerPlayClient implements INetHandlerPlayClient {
 		this.gameController.thePlayer.setEntityId(packetIn.getEntityId());
 		this.currentServerMaxPlayers = packetIn.getMaxPlayers();
 		this.gameController.thePlayer.setReducedDebug(packetIn.isReducedDebugInfo());
+		MinimapAPI.onJoinWorld(this.gameController, packetIn.getDimension());
 		this.gameController.playerController.setGameType(packetIn.getGameType());
 		this.gameController.gameSettings.sendSettingsToServer();
 		this.netManager.sendPacket(new C17PacketCustomPayload("MC|Brand",
@@ -665,6 +667,7 @@ public class NetHandlerPlayClient implements INetHandlerPlayClient {
 			f += entityplayersp.rotationYaw;
 		}
 
+		MinimapAPI.onServerTeleport(d0, d1, d2);
 		entityplayersp.setPositionAndRotation(d0, d1, d2, f, f1);
 		this.netManager.sendPacket(new C03PacketPlayer.C06PacketPlayerPosLook(entityplayersp.posX,
 				entityplayersp.getEntityBoundingBox().minY, entityplayersp.posZ, entityplayersp.rotationYaw,
@@ -789,10 +792,13 @@ public class NetHandlerPlayClient implements INetHandlerPlayClient {
 	 * Prints a chatmessage in the chat GUI
 	 */
 	public void handleChat(S02PacketChat packetIn) {
-		if (packetIn.getType() == 2) {
-			this.gameController.ingameGUI.setRecordPlaying(packetIn.getChatComponent(), false);
-		} else {
-			this.gameController.ingameGUI.getChatGUI().printChatMessage(packetIn.getChatComponent());
+		IChatComponent chatComponent = MinimapAPI.processChatPacket(packetIn);
+		if (chatComponent != null) {
+			if (packetIn.getType() == 2) {
+				this.gameController.ingameGUI.setRecordPlaying(chatComponent, false);
+			} else {
+				this.gameController.ingameGUI.getChatGUI().printChatMessage(chatComponent);
+			}
 		}
 
 	}
@@ -962,6 +968,7 @@ public class NetHandlerPlayClient implements INetHandlerPlayClient {
 			this.clientWorldController.setWorldScoreboard(scoreboard);
 			this.gameController.loadWorld(this.clientWorldController);
 			this.gameController.thePlayer.dimension = packetIn.getDimensionID();
+			MinimapAPI.onJoinWorld(this.gameController, packetIn.getDimensionID());
 			this.gameController.displayGuiScreen(new GuiDownloadTerrain(this));
 		}
 

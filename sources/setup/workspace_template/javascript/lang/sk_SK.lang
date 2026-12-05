@@ -251,7 +251,6 @@ commands.playsound.usage=/playsound <sound> <player> [x] [y] [z] [hlasitosť] [v
 commands.publish.failed=Nepodarilo sa spustiť lokálnu hru
 commands.publish.started=Lokálna hra hostovaná na porte %s
 commands.replaceitem.block.usage=/replaceitem block <x> <y> <z> <slot> <item> [množstvo] [dáta] [NBT dáta]
-
 commands.replaceitem.entity.usage=/replaceitem entity <selektor> <slot> <item> [množstvo] [dáta] [NBT dáta]
 commands.replaceitem.failed=Slot %s sa nedá nahradiť %s * %s
 commands.replaceitem.noContainer=Kocka so súradnicami %s,%s,%s nemôže obsahovať veci
@@ -1038,6 +1037,8 @@ key.categories.movement=Pohybovanie
 key.categories.multiplayer=Hra pre viac hráčov
 key.categories.stream=Streamovanie
 key.categories.ui=Herné rozhranie
+# Xaero's Minimap (gui.xaero_* translations: CC0 1.0 upstream)
+key.categories.xaerominimap=Xaero's Minimap
 key.chat=Otvoriť rozhovor
 key.command=Otvoriť príkaz
 key.drop=Vyhodiť položku
@@ -1046,19 +1047,12 @@ key.fullscreen=Celá obrazovka
 key.hotbar.1=Lišta-pozícia 1
 key.hotbar.2=Lišta-pozícia 2
 key.hotbar.3=Lišta- pozícia 3
-
 key.hotbar.4=Lišta- pozícia 4
-
 key.hotbar.5=Lišta- pozícia 5
-
 key.hotbar.6=Lišta- pozícia 6
-
 key.hotbar.7=Lišta- pozícia 7
-
 key.hotbar.8=Lišta- pozícia 8
-
 key.hotbar.9=Lišta- pozícia 9
-
 key.inventory=Inventár
 key.jump=Skok
 key.left=Ísť doľava
@@ -1104,6 +1098,31 @@ menu.simulating=Simulácia sveta
 menu.singleplayer=Hra pre jedného hráča
 menu.switchingLevel=Prepína sa svet
 merchant.deprecated=Vymeňte niečo iné pre odomknutie!
+minimap.about.fairplay=Fair-play a pravidlá servera
+minimap.about.fairplay.body=Servery môžu funkcie obmedziť kódmi fair-play Xaero v chate: fair-play vypne radar a jaskyne mimo Netheru, no-minimap skryje celú minimapu. Bezpečný režim uplatní rovnaké obmedzenia dobrovoľne.
+minimap.about.features=Mapa a radar
+minimap.about.features.body=Štvorcová alebo otáčavá okrúhla minimapa s hĺbkou terénu a svahmi, farbami biómov, automatickými mapami jaskýň, mriežkou chunkov, slime chunkmi, prekryvom osvetlenia a nastaviteľným radarom entít. Dlaždice sa ukladajú do vyrovnávacej pamäte a voliteľne do virtuálneho súborového systému prehliadača.
+minimap.about.footer=Pôvodný mod: thexaero. Pôvodné preklady pod CC0 1.0.
+minimap.about.intro=Xaero's Minimap od thexaero, natívne portovaná do Eaglercraft 1.8.8. Beží priamo v klientovi bez modu Forge a externých súborov mapy.
+minimap.about.keys=Predvolené klávesy
+minimap.about.keys.body=Y otvorí tieto nastavenia. Podržaním Z minimapu zväčšíte. I a O približujú a vzďaľujú. B vytvorí bod, Numpad + ho vytvorí okamžite (pri plížení dočasný) a U otvorí zoznam bodov. Všetky klávesy sa dajú zmeniť v Ovládaní.
+minimap.about.openLink=Stránka CurseForge
+minimap.about.openLink.tooltip=Otvoriť pôvodnú stránku Xaero's Minimap na CurseForge
+minimap.about.port=O tomto porte
+minimap.about.port.body=Natívny port v Jave pre Eaglercraft 1.8.8 (TeaVM a LWJGL pre PC), inšpirovaný Xaero's Minimap pre Minecraft 1.8.8. Nie je spojený s thexaero. Niektoré integrácie modu (World Map, teleportačné pluginy, sledovaní hráči) nie sú k dispozícii; teleport používa príkazy chatu.
+minimap.about.title=O Xaero's Minimap
+minimap.about.waypoints=Body a podsvety
+minimap.about.waypoints.body=Body sa zobrazujú na mape aj ako svetelné lúče vo svete, s automatickými bodmi smrti a prepočtom 1:8 medzi Netherom a Overworldom. Hra jedného hráča má jeden podsvet; servery začínajú v automatickom, ktorý sa po vzdialenom teleporte rozdelí. Ctrl+klik na Podsvet spravuje globálne body.
+minimap.gui.about=O mode
+minimap.gui.dimension.end=End
+minimap.gui.dimension.nether=Nether
+minimap.gui.dimension.overworld=Overworld
+minimap.gui.dimension.unknown=Neznámy rozmer
+minimap.gui.optionsButton=Minimapa...
+minimap.gui.settingsTitle=Nastavenia Xaero's Minimap
+minimap.gui.subworld.auto=Auto
+minimap.gui.subworld.spawn=Spawn
+minimap.gui.videoSettingsEntry=Minimapa...
 mount.onboard=Stlačte %1$s pre zostúpenie
 multiplayer.connect=Pripojiť
 multiplayer.downloadingStats=Sťahovanie štatistík & úspechov...
@@ -1810,14 +1829,12 @@ tile.thinStainedGlass.brown.name=Hnedý sklenený panel
 tile.thinStainedGlass.cyan.name=Tyrkysový sklenený panel
 tile.thinStainedGlass.gray.name=Sivý sklenený panel
 tile.thinStainedGlass.green.name=Zelený sklenený panel
-
 tile.thinStainedGlass.lightBlue.name=Svetlomodrý sklenený panel
 tile.thinStainedGlass.lime.name=Svetlozelený sklenený panel
 tile.thinStainedGlass.magenta.name=Purpurové sklenené panely
 tile.thinStainedGlass.name=Vitrážny sklenený panel
 tile.thinStainedGlass.orange.name=Oranžový sklenený panel
 tile.thinStainedGlass.pink.name=Ružový sklenený panel
-
 tile.thinStainedGlass.purple.name=Fialový sklenený panel
 tile.thinStainedGlass.red.name=Červený sklenený panel
 tile.thinStainedGlass.silver.name=Svetlosivý sklenený panel
