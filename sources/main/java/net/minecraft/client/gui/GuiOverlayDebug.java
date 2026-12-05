@@ -477,6 +477,9 @@ public class GuiOverlayDebug extends Gui {
 
 			DistantHorizonsAPI.appendF3Info(arraylist, this.mc);
 
+			net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapRenderer.appendF3Info(arraylist, this.mc,
+					this.mc.gameSettings.xaeroMinimapConfig);
+
 			return arraylist;
 		}
 	}

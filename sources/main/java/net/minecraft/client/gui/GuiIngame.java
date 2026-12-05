@@ -12,6 +12,7 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.OpenGlHelper;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
@@ -312,6 +313,10 @@ public class GuiIngame extends Gui {
 		}
 
 		DistantHorizonsAPI.renderOverlay(this.mc, scaledresolution);
+
+		// Xaero's Minimap: the map HUD, drawn with the rest of the overlay so it
+		// lands in the same frame buffer pass as the vanilla widgets
+		XaeroMinimapAPI.render(this.mc, scaledresolution);
 
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 		GlStateManager.disableLighting();

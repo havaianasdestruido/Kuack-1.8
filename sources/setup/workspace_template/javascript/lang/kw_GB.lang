@@ -1,3 +1,4 @@
+Pelder Kodha- Cornish
 achievement.acquireIron=Kavos Kalesweyth
 achievement.acquireIron.desc=Teudhi unn torth horn
 achievement.bakeCake=An Gow
@@ -1306,8 +1307,6 @@ stat.entityKilledBy.none=You have never been killed by %s
 stat.entityKills=You killed %s %s
 stat.entityKills.none=You have never killed %s
 stat.fallOneCm=Distance Fallen-English
-
-Pelder Kodha- Cornish
 stat.fishCaught=Pysk Kachys
 stat.flyOneCm=Pelder Kelyon
 stat.generalButton=Ollgemmyn
@@ -1373,25 +1372,20 @@ tile.clay.name=Pri
 tile.clayHardened.name=Pri Kalesek
 tile.clayHardenedStained.black.name=Kālā dāga klē
 tile.clayHardenedStained.blue.name=Blåttmålat Clay
-
 tile.clayHardenedStained.brown.name=Brun målat Clay
 tile.clayHardenedStained.cyan.name=Cyan Målat Clay
 tile.clayHardenedStained.gray.name=Gray Stained Clay
 tile.clayHardenedStained.green.name=Grön Stained Clay
 tile.clayHardenedStained.lightBlue.name=Ljusblå målat Clay
 tile.clayHardenedStained.lime.name=Lime målat Clay
-
 tile.clayHardenedStained.magenta.name=Magenta Stained Clay
 tile.clayHardenedStained.orange.name=Orange Stained Clay
-
 tile.clayHardenedStained.pink.name=Rosa målat Clay
 tile.clayHardenedStained.purple.name=Lila målat Clay
-
 tile.clayHardenedStained.red.name=Lāla dāga klē
 tile.clayHardenedStained.silver.name=Ljusgrå målat Clay
 tile.clayHardenedStained.white.name=Vitlaserad Clay
 tile.clayHardenedStained.yellow.name=Gul målat Clay
-
 tile.cloth.black.name=Gwlan Du
 tile.cloth.blue.name=Gwelen Blou
 tile.cloth.brown.name=Gwelan Gell
@@ -1651,3 +1645,19 @@ title.oldgl2=playing in the future as OpenGL 2.0 will be required.
 translation.test.invalid=Yow %
 translation.test.none=Hou, bys!
 translation.test.world=bys
+xaerominimap.about.data=A by le may teu an liwyow
+xaerominimap.about.data.body=Pub chunk yw samplys unnweyth ha gwithys; ny yllir samplys marnas an chunk a janjydh, liwys gans liw an biom.
+xaerominimap.about.footer=Gwaska an boton a-woles dhe ygeri folen an ragdres gwreydhek. Skrolya an folen gans ros an logos po an arwow.
+xaerominimap.about.intro=Xaero's Minimap a denn mappa a'n tiredh a-dro dhis yn gornel an skrin, gans passys, radar, kesordenansow ha kompass. Nyns yw travyth daskevys: pub piksel a dheu dhyworth an chunks usi gen dha glient seulabrys.
+xaerominimap.about.map=Pandr'a dhiskwedh an mappa
+xaerominimap.about.map.body=Kwadrat po kelgh a bikselow a-dro dhis yw an mappa hag ev a dhiskwedh an enep; an modh fow a drogh an goloven dhe'th ughelder jy.
+xaerominimap.about.openLink=Ygeri folen an ragdres
+xaerominimap.about.port=A-dro dhe'n porth ma
+xaerominimap.about.port.body=Modh Forge gans oll gwiryow gwithys yw an modh gwreydhek, ha ny yll restren Forge resek y'n klient ma. An skrins a with henwyn ha awgrymmow an modh, mes nyns yw koden na restren wreydhek y'n porth ma.
+xaerominimap.about.settings=Pandr'a janj an settyansow
+xaerominimap.about.settings.body=Myns, savla, zoom ha shap a ervir py gemmys mappa a wellydh; opasita, amal ha kompass a janj an fram, ha'n interval a geschanj lymmder rag tooth.
+xaerominimap.about.waypoints=Passys
+xaerominimap.about.waypoints.body=Passys yw gwithys rag pub bys ha devnos gans 16 liw; an pass mernans yw gwrys pan verwydh ha'n rol a yll dashenwel, liwa ha dilea i.
+xaerominimap.gui.about=A-dro dhe
+xaerominimap.gui.aboutTitle=Xaero's Minimap - A-dro dhe
+xaerominimap.tooltip.about=A societyth fatel ober an mappa byghan.

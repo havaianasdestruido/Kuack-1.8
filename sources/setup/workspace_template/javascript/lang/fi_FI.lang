@@ -1,3 +1,4 @@
+/stats entity <valitsin> clear <tilasto>
 achievement.acquireIron=Hanki rautatavaraa
 achievement.acquireIron.desc=Sulata rautaharkko
 achievement.bakeCake=Valhe
@@ -354,7 +355,6 @@ commands.stats.block.set.usage=/stats block <x> <y> <z> set <stat> <selector> <o
 commands.stats.block.usage=/stats block <x> <y> <z> <mode> ...
 commands.stats.cleared=Pyyhitty %s statistiikka
 commands.stats.entity.clear.usage=
-/stats entity <valitsin> clear <tilasto>
 commands.stats.entity.set.usage=/stats entity <valitsin> set <tilasto> <valitsin> <tavoite>
 commands.stats.entity.usage=/stats entitieetti <valitsija> <tila>
 commands.stats.failed=Virheellisiä parametrejä
@@ -2401,3 +2401,19 @@ translation.test.invalid=Hei %
 translation.test.invalid2=Moi %s
 translation.test.none=Hei, maailma!
 translation.test.world=maailma
+xaerominimap.about.data=Mistä värit tulevat
+xaerominimap.about.data.body=Jokainen chunk luetaan kerran ja jää talteen; vain muuttamasi chunk luetaan uudelleen, biomialueen värillä sävytettynä.
+xaerominimap.about.footer=Paina alla olevaa painiketta avataksesi alkuperäisen projektin sivun. Vieritä sivua hiiren rullalla tai nuolinäppäimillä.
+xaerominimap.about.intro=Xaero's Minimap piirtää kartan ympärilläsi olevasta maastosta näytön kulmaan, reittipisteineen, tutkineen, koordinaatteineen ja kompasseineen. Mitään ei ladata: jokainen pikseli tulee chunkeista, jotka asiakasohjelmallasi jo on.
+xaerominimap.about.map=Mitä kartta näyttää
+xaerominimap.about.map.body=Kartta on neliö tai ympyrä pikseleitä ympärilläsi ja näyttää maanpinnan; luolatila leikkaa sarakkeen omalla korkeudellasi.
+xaerominimap.about.openLink=Avaa projektisivu
+xaerominimap.about.port=Tietoja tästä porttauksesta
+xaerominimap.about.port.body=Alkuperäinen modi on kaikki oikeudet pidättävä Forge-modi, eikä Forge-tiedosto toimi tässä asiakasohjelmassa. Näytöt säilyttävät modin asetusnimet ja vihjeet, mutta alkuperäistä koodia tai tiedostoa ei ole mukana.
+xaerominimap.about.settings=Mitä asetukset muuttavat
+xaerominimap.about.settings.body=Koko, sijainti, zoomaus ja muoto päättävät, kuinka paljon karttaa näet; peittävyys, kehys ja kompassi muuttavat kehystä, ja päivitysväli vaihtaa terävyyden nopeuteen.
+xaerominimap.about.waypoints=Reittipisteet
+xaerominimap.about.waypoints.body=Reittipisteet tallennetaan maailmoittain ja ulottuvuuksittain 16 värillä; kuolemapiste syntyy kuollessasi ja lista voi nimetä, värjätä ja poistaa niitä.
+xaerominimap.gui.about=Tietoja
+xaerominimap.gui.aboutTitle=Xaero's Minimap - Tietoja
+xaerominimap.tooltip.about=Kertoo, miten minikartta toimii.

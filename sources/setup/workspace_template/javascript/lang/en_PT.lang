@@ -2,7 +2,6 @@ achievement.acquireIron=Upgradin' ye hardware
 achievement.acquireIron.desc=Smelt yerself an iron ingot
 achievement.bakeCake=Pirates Don' Get Portal References
 achievement.bakeCake.desc=Wheat, sugar, milk and eggs! That's how I lost me teeth
-
 achievement.blazeRod=Blazing Demons!
 achievement.blazeRod.desc=Plunder treasure from the monsters of fire
 achievement.bookcase=Book Keeper
@@ -45,7 +44,6 @@ achievement.killEnemy.desc=Plunder and Pillage a scurvy hound
 achievement.killWither=the Start o' th' game.
 achievement.killWither.desc=Slay the skull shooter
 achievement.makeBread=Bake some Hard Tack
-
 achievement.makeBread.desc=Turn wheat ta Hard Tack
 achievement.mineWood=tree chopper 
 achievement.mineWood.desc=Hit a tree w' yer fist till timber falls
@@ -756,7 +754,6 @@ gui.done=Plundered
 gui.down=Downwards
 gui.no=Nay
 gui.none=Cookie
-
 gui.stats=Ship's Manifest
 gui.toMenu=Back ta deck
 gui.up=Skywards
@@ -921,9 +918,6 @@ item.dyePowder.pink.name=Dye o' Pink
 item.dyePowder.purple.name=Dye o' the Evening
 item.dyePowder.red.name=Scarlet o' Roses
 item.dyePowder.silver.name=Dye o' Mist
-
-
-
 item.dyePowder.white.name=Mashed Bones
 item.dyePowder.yellow.name=Yellow o' Dandelion
 item.dyed=Colorrred
@@ -1311,7 +1305,6 @@ options.stream.chat.enabled=Set sail
 options.stream.chat.enabled.always=All tha Time
 options.stream.chat.enabled.never=Nev'r
 options.stream.chat.enabled.streaming=Dur'in teh stream
-
 options.stream.chat.title=Twitch Talk Sett'ins
 options.stream.chat.userFilter=Userrrr filterrrr
 options.stream.chat.userFilter.all=All Pirates
@@ -1952,3 +1945,19 @@ translation.test.invalid=Ahoy there %
 translation.test.invalid2=Ahoy there %s
 translation.test.none=Ahoy, world!
 translation.test.world=world
+xaerominimap.about.data=Where The Colours Come From
+xaerominimap.about.data.body=Each chunk is sampled once and kept; only the chunk you edit is sampled again, tinted with the biome's colour.
+xaerominimap.about.footer=Press the button below to open the original project page. Scroll this page with the mouse wheel or the arrow keys.
+xaerominimap.about.intro=Xaero's Minimap draws a map of the terrain around you in the corner of the screen, with waypoints, a radar, coordinates and a compass. Nothing is downloaded: every pixel comes from the chunks your client already has.
+xaerominimap.about.map=What The Map Shows
+xaerominimap.about.map.body=The map is a square or circle of pixels around you and shows the surface above ground; Cave Mode slices the column at your own height instead.
+xaerominimap.about.openLink=Open Project Page
+xaerominimap.about.port=About This Port
+xaerominimap.about.port.body=The original mod is an all-rights-reserved Forge mod and a Forge file cannot run in this client. The screens keep the mod's option names and tooltips, but no upstream code or asset is bundled.
+xaerominimap.about.settings=What The Settings Change
+xaerominimap.about.settings.body=Size, position, zoom and shape decide how much map you see; opacity, border and compass change the frame, and the interval trades sharpness for speed.
+xaerominimap.about.waypoints=Waypoints
+xaerominimap.about.waypoints.body=Waypoints are stored per world and dimension with 16 colours; the death waypoint is made when you die and the list can rename, recolour and delete them.
+xaerominimap.gui.about=About
+xaerominimap.gui.aboutTitle=Xaero's Minimap - About
+xaerominimap.tooltip.about=Explains how the minimap works.

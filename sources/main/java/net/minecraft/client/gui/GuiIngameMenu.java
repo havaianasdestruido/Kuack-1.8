@@ -169,6 +169,9 @@ public class GuiIngameMenu extends GuiScreen {
 	 */
 	public void drawScreen(int i, int j, float f) {
 		this.drawDefaultBackground();
+		// Xaero's Minimap: "Show The Minimap In The Pause Menu Screens" draws the
+		// live map behind the menu widgets
+		net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI.renderOnMenu(this.mc);
 		this.drawCenteredString(this.fontRendererObj, I18n.format("menu.game", new Object[0]), this.width / 2, 20,
 				16777215);
 

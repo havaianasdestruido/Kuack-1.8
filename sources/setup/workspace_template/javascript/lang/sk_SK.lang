@@ -1,3 +1,4 @@
+    
 achievement.acquireIron=Získaj výzbroj
 achievement.acquireIron.desc=Roztav železo
 achievement.bakeCake=Klamstvo
@@ -251,7 +252,6 @@ commands.playsound.usage=/playsound <sound> <player> [x] [y] [z] [hlasitosť] [v
 commands.publish.failed=Nepodarilo sa spustiť lokálnu hru
 commands.publish.started=Lokálna hra hostovaná na porte %s
 commands.replaceitem.block.usage=/replaceitem block <x> <y> <z> <slot> <item> [množstvo] [dáta] [NBT dáta]
-
 commands.replaceitem.entity.usage=/replaceitem entity <selektor> <slot> <item> [množstvo] [dáta] [NBT dáta]
 commands.replaceitem.failed=Slot %s sa nedá nahradiť %s * %s
 commands.replaceitem.noContainer=Kocka so súradnicami %s,%s,%s nemôže obsahovať veci
@@ -305,7 +305,6 @@ commands.scoreboard.teams.add.success=Pridaný nový tím "%s"
 commands.scoreboard.teams.add.tooLong=meno "%s" je príliš dlhé, môže byť maximálne %s znakov dlhé
 commands.scoreboard.teams.add.usage=/scoreboard teams add <meno> [display name ...]
 commands.scoreboard.teams.empty.alreadyEmpty=Tím %s je prázdny, nie je možné odstrániť neexistujúcich hráčov
-    
 commands.scoreboard.teams.empty.success=Bolo odstránených %s hráč(ov) z tímu %s
 commands.scoreboard.teams.empty.usage=/scoreboard teams empty <tím>
 commands.scoreboard.teams.join.failure=Nepodarilo sa pridať %s hráčov do teamu %s: %s
@@ -1046,19 +1045,12 @@ key.fullscreen=Celá obrazovka
 key.hotbar.1=Lišta-pozícia 1
 key.hotbar.2=Lišta-pozícia 2
 key.hotbar.3=Lišta- pozícia 3
-
 key.hotbar.4=Lišta- pozícia 4
-
 key.hotbar.5=Lišta- pozícia 5
-
 key.hotbar.6=Lišta- pozícia 6
-
 key.hotbar.7=Lišta- pozícia 7
-
 key.hotbar.8=Lišta- pozícia 8
-
 key.hotbar.9=Lišta- pozícia 9
-
 key.inventory=Inventár
 key.jump=Skok
 key.left=Ísť doľava
@@ -1810,14 +1802,12 @@ tile.thinStainedGlass.brown.name=Hnedý sklenený panel
 tile.thinStainedGlass.cyan.name=Tyrkysový sklenený panel
 tile.thinStainedGlass.gray.name=Sivý sklenený panel
 tile.thinStainedGlass.green.name=Zelený sklenený panel
-
 tile.thinStainedGlass.lightBlue.name=Svetlomodrý sklenený panel
 tile.thinStainedGlass.lime.name=Svetlozelený sklenený panel
 tile.thinStainedGlass.magenta.name=Purpurové sklenené panely
 tile.thinStainedGlass.name=Vitrážny sklenený panel
 tile.thinStainedGlass.orange.name=Oranžový sklenený panel
 tile.thinStainedGlass.pink.name=Ružový sklenený panel
-
 tile.thinStainedGlass.purple.name=Fialový sklenený panel
 tile.thinStainedGlass.red.name=Červený sklenený panel
 tile.thinStainedGlass.silver.name=Svetlosivý sklenený panel
@@ -1872,3 +1862,19 @@ title.oldgl2= budúce hranie v budúcnosti, bude vyžadovať verziu OpenGL 2.0.
 translation.test.invalid=ahoj %
 translation.test.none=Ahoj, svet!
 translation.test.world=svet
+xaerominimap.about.data=Odkiaľ pochádzajú farby
+xaerominimap.about.data.body=Každý chunk sa vzorkuje raz a zostane uložený; znova sa vzorkuje len chunk, ktorý upravíš, zafarbený farbou biómu.
+xaerominimap.about.footer=Stlač tlačidlo nižšie a otvor stránku pôvodného projektu. Stránku posúvaj kolieskom myši alebo šípkami.
+xaerominimap.about.intro=Xaero's Minimap kreslí mapu terénu okolo teba do rohu obrazovky, s bodmi, radarom, súradnicami a kompasom. Nič sa nesťahuje: každý pixel pochádza z chunkov, ktoré tvoj klient už má.
+xaerominimap.about.map=Čo mapa zobrazuje
+xaerominimap.about.map.body=Mapa je štvorec alebo kruh pixelov okolo teba a zobrazuje povrch; režim jaskýň reže stĺpec v tvojej výške.
+xaerominimap.about.openLink=Otvoriť stránku projektu
+xaerominimap.about.port=O tomto porte
+xaerominimap.about.port.body=Pôvodný mod je Forge mod so všetkými právami vyhradenými a súbor Forge v tomto klientovi nefunguje. Obrazovky zachovávajú názvy a tipy modu, ale nie je priložený žiadny pôvodný kód ani súbor.
+xaerominimap.about.settings=Čo menia nastavenia
+xaerominimap.about.settings.body=Veľkosť, poloha, priblíženie a tvar určujú, koľko mapy vidíš; priehľadnosť, rám a kompas menia rám a interval mení ostrosť za rýchlosť.
+xaerominimap.about.waypoints=Body
+xaerominimap.about.waypoints.body=Body sa ukladajú pre každý svet a dimenziu so 16 farbami; bod smrti vznikne pri tvojej smrti a zoznam ich vie premenovať, prefarbiť a zmazať.
+xaerominimap.gui.about=O aplikácii
+xaerominimap.gui.aboutTitle=Xaero's Minimap - O aplikácii
+xaerominimap.tooltip.about=Vysvetľuje, ako minmapa funguje.

@@ -295,23 +295,6 @@ death.attack.arrow=%1$s द्वारा गोली मार दी गई 
 death.attack.arrow.item=%1$s द्वारा गोली मार दी गई %2$s का उपयोग करते हुए %3$s
 death.attack.cactus=%1$s मौत को चुभ गया था
 death.attack.cactus.player=Test
-test
-test
-test
-test
-test
-test
-test
-test
-test
-test
-test
-test
-test
-test
-test
-
-
 death.attack.drown=%1$s डूब गए
 death.attack.drown.player=%1$s भागने की कोशिश करते समय डूब गए %2$s
 death.attack.explosion=%1$s को विस्फोट से उड़ा दिया
@@ -1167,6 +1150,7 @@ stats.tooltip.type.achievement=कारनामा
 stats.tooltip.type.statistic=आँकड़ा
 stream.user.subscription.turbo=Twitch Turbo
 stream.userinfo.unmod=मॉडरेटर से अवनत करें
+test
 tile.activatorRail.name=उत्प्रेरक रेल
 tile.anvil.intact.name=विचाराधीन
 tile.anvil.name=विचाराधीन
@@ -1435,3 +1419,19 @@ title.oldgl2=अागे से खेल ओपन 2.0 के रूप मे
 translation.test.invalid=Namaste 
 translation.test.none=नमस्ते, दुनिया!
 translation.test.world=दुनिया
+xaerominimap.about.data=रंग कहाँ से आते हैं
+xaerominimap.about.data.body=हर चंक एक बार नमूना लिया जाता है और सहेजा रहता है; केवल वही चंक फिर से देखा जाता है जिसे आप बदलते हैं, बायोम के रंग में रँगा हुआ।
+xaerominimap.about.footer=मूल परियोजना का पृष्ठ खोलने के लिए नीचे का बटन दबाएँ। पृष्ठ को माउस व्हील या तीर कुंजियों से स्क्रॉल करें।
+xaerominimap.about.intro=Xaero's Minimap आपके चारों ओर के भूभाग का नक्शा स्क्रीन के कोने में बनाता है, वेपॉइंट, रडार, निर्देशांक और कम्पास के साथ। कुछ भी डाउनलोड नहीं होता: हर पिक्सेल उन चंक्स से आता है जो आपके क्लाइंट के पास पहले से हैं।
+xaerominimap.about.map=नक्शा क्या दिखाता है
+xaerominimap.about.map.body=नक्शा आपके चारों ओर पिक्सेल का वर्ग या वृत्त है और सतह दिखाता है; गुफा मोड स्तंभ को आपकी ऊँचाई पर काटता है।
+xaerominimap.about.openLink=परियोजना पृष्ठ खोलें
+xaerominimap.about.port=इस पोर्ट के बारे में
+xaerominimap.about.port.body=मूल मॉड सर्वाधिकार सुरक्षित Forge मॉड है और Forge फ़ाइल इस क्लाइंट में नहीं चल सकती। स्क्रीन मॉड के विकल्प नाम और संकेत रखती हैं, पर कोई मूल कोड या फ़ाइल शामिल नहीं है।
+xaerominimap.about.settings=सेटिंग्स क्या बदलती हैं
+xaerominimap.about.settings.body=आकार, स्थिति, ज़ूम और आकृति तय करते हैं कि आप कितना नक्शा देखते हैं; अपारदर्शिता, किनारा और कम्पास ढाँचा बदलते हैं, और अंतराल तीक्ष्णता को गति से बदलता है।
+xaerominimap.about.waypoints=वेपॉइंट
+xaerominimap.about.waypoints.body=वेपॉइंट प्रति विश्व और आयाम 16 रंगों के साथ सहेजे जाते हैं; मृत्यु वेपॉइंट आपकी मृत्यु पर बनता है और सूची उन्हें नाम, रंग बदलने और हटाने देती है।
+xaerominimap.gui.about=परिचय
+xaerominimap.gui.aboutTitle=Xaero's Minimap - परिचय
+xaerominimap.tooltip.about=बताता है कि मिनीमैप कैसे काम करता है।

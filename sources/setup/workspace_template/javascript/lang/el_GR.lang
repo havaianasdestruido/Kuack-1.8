@@ -499,7 +499,6 @@ demo.help.inventory=Χρησιμοποιήστε το %1$s για να δείτ�
 demo.help.jump=Πήδα πατώντας το %1$s
 demo.help.later=Συνέχισε το παιχνίδι!
 demo.help.movement=Χρησιμοποίησε τα κουμπια %1$s, %2$s, %3$s ,%4$s και το ποντίκι
-για να μετακινηθείς
 demo.help.movementMouse=Κοίτα γύρω σου με το ποντίκι
 demo.help.movementShort=Κινήσου με τα πλήκτρα %1$s, %2$s, %3$s, %4$s
 demo.help.title=Δοκιμαστική λειτουργία Minecraft
@@ -738,11 +737,9 @@ item.fireworksCharge.magenta=Ματζέντα
 item.fireworksCharge.name=Αστέρι Πυροτεχνήματος
 item.fireworksCharge.orange=Πορτοκαλί
 item.fireworksCharge.pink=Ροζ
-
 item.fireworksCharge.purple=Μωβ
 item.fireworksCharge.red=Κόκκινο
 item.fireworksCharge.silver=Ανοιχτό Γκρι
-
 item.fireworksCharge.trail=Ουρά
 item.fireworksCharge.type=Άγνωστο σχήμα
 item.fireworksCharge.type.0=Μικρή Μπάλα
@@ -938,7 +935,6 @@ key.togglePerspective=Εναλλαγή κάμερας
 key.use=Χρήση Αντικειμένου/Τοποθέτηση κύβου
 lanServer.otherPlayers=Ρυθμίσεις Υπόλοιπων Παικτών
 lanServer.scanning=Σάρωση για παιχνίδια στο τοπικό σου δίκτυο 
-
 lanServer.start=Εκκίνηση κόσμου Τοπικού Δικτύου
 lanServer.title=Κόσμος Τοπικού Δικτύου
 language.code=el_GR
@@ -1062,7 +1058,6 @@ options.performanceButton=Απόδοση Ποιότητας Βίντεο...
 options.performanceVideoTitle=Απόδοση Ποιότητας Βίντεο
 options.postButton=Επανα-επεξεργασία Ρυθμίσεων...
 options.postProcessEnable=Αποδοχή Post-Processing
-
 options.postVideoTitle=Επανα-επεξεργασία Ρυθμίσεων
 options.qualityButton=Ρυθμίσεις Ποιότητας Βίντεο...
 options.qualityVideoTitle=Ρυθμίσεις ποιότητας βίντεο
@@ -1487,7 +1482,6 @@ tile.fenceIron.name=Σιδερένια κάγκελα
 tile.fire.name=Φωτιά
 tile.flower1.dandelion.name=Πικραλίδα
 tile.flower1.name=Λουλούδι
-
 tile.flower2.allium.name=Άλλιο
 tile.flower2.blueOrchid.name=Μπλε Ορχιδέα
 tile.flower2.houstonia.name=Ανεμολούλουδο
@@ -1605,7 +1599,6 @@ tile.spruceFenceGate.name=Πύλη φράχτη από ερυθρελάτη
 tile.stainedGlass.black.name=Μαύρο χρωματισμένο γυαλί
 tile.stainedGlass.blue.name=Μπλε χρωματισμένο γυαλί
 tile.stainedGlass.brown.name=Καφέ χρωματισμένο γυαλί
-
 tile.stainedGlass.cyan.name=Κυανό χρωματισμένο γυαλί
 tile.stainedGlass.gray.name=Γκρι χρωματισμένο γυαλί
 tile.stainedGlass.green.name=Πράσινο χρωματισμένο γυαλί
@@ -1732,3 +1725,20 @@ translation.test.invalid=γεια %
 translation.test.invalid2=γεια %s
 translation.test.none=Γεια σου κόσμε!
 translation.test.world=κόσμος
+xaerominimap.about.data=Από πού έρχονται τα χρώματα
+xaerominimap.about.data.body=Κάθε chunk διαβάζεται μία φορά και μένει αποθηκευμένο· μόνο το chunk που αλλάζεις διαβάζεται ξανά, χρωματισμένο με το χρώμα του βιοτόπου.
+xaerominimap.about.footer=Πάτησε το κουμπί παρακάτω για να ανοίξεις τη σελίδα του αρχικού έργου. Κάνε κύλιση με τη ρόδα ή τα βελάκια.
+xaerominimap.about.intro=Το Xaero's Minimap σχεδιάζει έναν χάρτη του εδάφους γύρω σου στη γωνία της οθόνης, με σημεία, ραντάρ, συντεταγμένες και πυξίδα. Δεν κατεβάζεται τίποτα: κάθε pixel προέρχεται από τα chunks που έχει ήδη ο πελάτης σου.
+xaerominimap.about.map=Τι δείχνει ο χάρτης
+xaerominimap.about.map.body=Ο χάρτης είναι ένα τετράγωνο ή κύκλος pixel γύρω σου και δείχνει την επιφάνεια· η λειτουργία σπηλαίων κόβει τη στήλη στο δικό σου ύψος.
+xaerominimap.about.openLink=Άνοιγμα σελίδας έργου
+xaerominimap.about.port=Σχετικά με αυτή τη μεταφορά
+xaerominimap.about.port.body=Το αρχικό mod είναι Forge mod με όλα τα δικαιώματα και ένα αρχείο Forge δεν τρέχει σε αυτόν τον πελάτη. Οι οθόνες κρατούν τα ονόματα και τις συμβουλές του mod, αλλά δεν περιλαμβάνεται αρχικός κώδικας ή αρχείο.
+xaerominimap.about.settings=Τι αλλάζουν οι ρυθμίσεις
+xaerominimap.about.settings.body=Μέγεθος, θέση, ζουμ και σχήμα καθορίζουν πόσο χάρτη βλέπεις· η αδιαφάνεια, το περίγραμμα και η πυξίδα αλλάζουν το πλαίσιο, και το διάστημα ανταλλάσσει ευκρίνεια με ταχύτητα.
+xaerominimap.about.waypoints=Σημεία
+xaerominimap.about.waypoints.body=Τα σημεία αποθηκεύονται ανά κόσμο και διάσταση με 16 χρώματα· το σημείο θανάτου δημιουργείται όταν πεθάνεις και η λίστα τα μετονομάζει, τα χρωματίζει και τα διαγράφει.
+xaerominimap.gui.about=Σχετικά
+xaerominimap.gui.aboutTitle=Xaero's Minimap - Σχετικά
+xaerominimap.tooltip.about=Εξηγεί πώς λειτουργεί ο μίνι χάρτης.
+για να μετακινηθείς
