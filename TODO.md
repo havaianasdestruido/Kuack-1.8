@@ -9,6 +9,7 @@ everything that is **bold** is a prority.
 - - [ ] **[LagAssist](https://github.com/luneflu/LagAssist)**
   - [ ] **[Chunky](https://github.com/pop4959/Chunky)**
   - [ ] **[ChunkSpawnerLimiter](https://github.com/sarhatabaot/ChunkSpawnerLimiter)**
+  - [ ] **[FerriteCore](https://github.com/malte0811/FerriteCore)**
 - - [ ] **Entity Culling** — não desenhar mobs e outras entidades que estejam totalmente escondidos atrás de blocos. É uma boa próxima etapa: potencial de ganho em áreas cheias de entidades, sem exigir mudar a aparência do jogo.
 - - [ ] **ImmediatelyFast** — reduzir custo de renderização de coisas como HUD, partículas e elementos da interface. Combina bem com os limites de CPU e WebGL do navegador.
 - - [ ] **FerriteCore** — diminuir o uso de memória, especialmente com muitos blocos, entidades e dados de chunks. A ideia é mais útil que um port literal, porque o cliente tem uma arquitetura própria.
