@@ -66,6 +66,8 @@ public class GuiVideoSettings extends GuiScreen {
 				I18n.format("options.performancePresetsButton", new Object[0])));
 		this.buttonList.add(new GuiButton(202, this.width / 2 + 5, this.height - 52, 150, 20,
 				I18n.format("distanthorizons.gui.videoSettingsEntry")));
+		this.buttonList.add(new GuiButton(203, this.width / 2 - 155, this.height - 76, 150, 20,
+				I18n.format("xaerominimap.gui.videoSettingsEntry")));
 		this.buttonList.add(new GuiButton(200, this.width / 2 - 75, this.height - 27, 150, 20,
 				I18n.format("gui.done", new Object[0])));
 		this.optionsRowList = new GuiOptionsRowList(this.mc, this.width, this.height, 32, this.height - 56, 25,
@@ -97,6 +99,10 @@ public class GuiVideoSettings extends GuiScreen {
 				GoogleAnalytics.logEvent("open_distant_horizons_options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiDistantHorizons(this));
+			} else if (parGuiButton.id == 203) {
+				GoogleAnalytics.logEvent("open_xaero_minimap_options");
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(new GuiXaeroMinimap(this));
 			}
 
 		}

@@ -2138,6 +2138,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 		int k = blockpos.getZ();
 		this.markBlocksForUpdate(i - 1, j - 1, k - 1, i + 1, j + 1, k + 1);
 		DistantHorizonsAPI.onBlockChanged(blockpos);
+		net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI.onBlockChanged(blockpos);
 	}
 
 	public void notifyLightSet(BlockPos blockpos) {
@@ -2156,6 +2157,8 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 		this.markBlocksForUpdate(i - 1, j - 1, k - 1, l + 1, i1 + 1, j1 + 1);
 		DistantHorizonsAPI.onBlockChanged(new BlockPos(i, j, k));
 		DistantHorizonsAPI.onBlockChanged(new BlockPos(l, i1, j1));
+		net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI.onBlockChanged(new BlockPos(i, j, k));
+		net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI.onBlockChanged(new BlockPos(l, i1, j1));
 	}
 
 	public void playRecord(String s, BlockPos blockpos) {

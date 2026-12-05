@@ -289,7 +289,6 @@ commands.testforblock.failed.data=كانت الكتلة في %s، د % % d قي�
 commands.testforblock.failed.nbt=الكتلة في %s، د % % d لم تكن مفاتيح NBT المطلوبة.
 commands.testforblock.failed.tile=الكتلة في %s، د % % d من %s (المتوقع: %s).
 commands.testforblock.failed.tileEntity=عادي
-
 commands.testforblock.outOfWorld=لا يمكن اختبار للكتلة خارج العالم
 commands.testforblock.success=العثور بنجاح كتلة في d%s%s%,
 commands.testforblock.usage=/testforblock <x><y><z><TileName>[dataValue] [داتاتاج]
@@ -952,7 +951,6 @@ menu.shareToLan=فتح للشبكة المحلية
 menu.simulating=يتم الآن فحص العالم للتأكد من خلوه من الأخطاء
 menu.singleplayer=اللعب الفردي
 menu.switchingLevel=تبديل العوالم
-
 merchant.deprecated=اشتر شيأَ لتفتح شياَ آخر!
 mount.onboard=اضغط %1$s إلى ترجل
 multiplayer.connect=إتصال
@@ -979,7 +977,6 @@ options.ao.off=إيقاف
 options.blockAlternatives=مكعبات بديلة
 options.chat.color=الألوان
 options.chat.height.focused=الارتفاع المركز 
-
 options.chat.height.unfocused=الارتفاع غير مركزة
 options.chat.links=روابط ويب
 options.chat.links.prompt=المطالبة عند ضغط الروابط
@@ -1254,7 +1251,6 @@ selectWorld.mapFeatures=بناء الهياكل:
 selectWorld.mapFeatures.info=قرى، مغارات، الخ
 selectWorld.mapType=نوع العالم:
 selectWorld.mapType.normal=طبيعي
-
 selectWorld.moreWorldOptions=...خيارات اضافية للعالم
 selectWorld.newWorld=عالم جديد
 selectWorld.newWorld.copyOf=نسخة من %s
@@ -1293,7 +1289,6 @@ stat.diveOneCm=مسافة الغوص
 stat.drop=المواد الملقاة
 stat.entityKilledBy=%s قتلك %s مرة(ات)
 stat.entityKilledBy.none=انت لم تمت أبداً من أحد s%
-
 stat.entityKills=انت قتلت 
 stat.entityKills.none=انت لم تقتل ابداً &s
 stat.fallOneCm=مسافة السقوط
@@ -1464,8 +1459,6 @@ tile.doorWood.name=باب خشبي
 tile.doublePlant.fern.name=السرخس الكبيرة
 tile.doublePlant.grass.name=عشب طويل مزدوج
 tile.doublePlant.name=نبات
-
-
 tile.doublePlant.paeonia.name=عود
 tile.doublePlant.rose.name=ﺩﻭﺭﻭ ﺓﺮﻴﺠﺷ
 tile.doublePlant.sunflower.name=عباد الشمس
@@ -1719,3 +1712,19 @@ title.oldgl2=اللعب في المستقبل إلى حد بعيد برنامج 
 translation.test.invalid=مرحبا %
 translation.test.none=مرحبا بالعالم!
 translation.test.world=العالم
+xaerominimap.about.data=من أين تأتي الألوان
+xaerominimap.about.data.body=تُقرأ كل قطعة مرة واحدة وتبقى محفوظة، ولا تُقرأ مرة أخرى إلا القطعة التي تعدّلها، ويُصبغ لونها بلون الأحياء.
+xaerominimap.about.footer=اضغط الزر أدناه لفتح صفحة المشروع الأصلي. مرّر هذه الصفحة بعجلة الفأرة أو بمفاتيح الأسهم.
+xaerominimap.about.intro=ترسم خريطة Xaero الصغيرة مخططًا للتضاريس حولك في زاوية الشاشة، مع العلامات والرادار والإحداثيات والبوصلة. لا يتم تنزيل أي شيء: كل بكسل يأتي من القطع التي يملكها عميلك بالفعل.
+xaerominimap.about.map=ماذا تعرض الخريطة
+xaerominimap.about.map.body=الخريطة مربع أو دائرة من البكسلات حولك، وتعرض السطح فوق الأرض، أما وضع الكهوف فيقطع العمود عند ارتفاعك.
+xaerominimap.about.openLink=افتح صفحة المشروع
+xaerominimap.about.port=حول هذا النقل
+xaerominimap.about.port.body=النسخة الأصلية إضافة Forge محفوظة الحقوق، ولا يمكن تشغيل ملف Forge في هذا العميل. تحتفظ الشاشات بأسماء الخيارات وتلميحاتها، لكن لا يُضمَّن أي كود أو ملف من الأصل.
+xaerominimap.about.settings=ماذا تغيّر الإعدادات
+xaerominimap.about.settings.body=الحجم والموضع والتكبير والشكل تحدد مقدار الخريطة التي تراها؛ والشفافية والحدود والبوصلة تغيّر الإطار، وفاصل التحديث يقايض الحدّة بالسرعة.
+xaerominimap.about.waypoints=العلامات
+xaerominimap.about.waypoints.body=تُحفظ العلامات لكل عالم وبُعد وبلون من 16 لونًا؛ تُنشأ علامة الموت عند موتك، ويمكن للقائمة إعادة تسميتها وتلوينها وحذفها.
+xaerominimap.gui.about=حول
+xaerominimap.gui.aboutTitle=خريطة Xaero الصغيرة - حول
+xaerominimap.tooltip.about=يشرح كيف تعمل الخريطة الصغيرة.

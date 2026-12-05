@@ -7,6 +7,7 @@
   - Performance fixes (shaders, rendering, important game logic, etc.)
   - SodiumMC port (native renderer reimplementation; no upstream files bundled)
   - Distant Horizons port (native renderer reimplementation; no upstream files bundled)
+  - Xaero's Minimap port (native client-side reimplementation; no upstream files bundled)
   - PT-BR translation patches
   - ... and some other stuff
 

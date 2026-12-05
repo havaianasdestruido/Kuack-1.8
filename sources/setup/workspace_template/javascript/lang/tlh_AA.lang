@@ -1,3 +1,5 @@
+(Dujvetlh Quj poS jatlhqa') qet qab
+Colored Words
 achievement.acquireIron=baS DaSuqta'
 achievement.acquireIron.desc=baS lam yItet
 achievement.bakeCake=Su'ghar tIr ngogh yIchenmoH
@@ -80,7 +82,6 @@ chat.copy=ru'taHvIS mu' pol
 chat.link.confirm='Internet Daqvam Danaw' DaneHbej'a'?
 chat.link.confirmTrusted=link poS pagh 'oH copy clipboard DaneH?
 chat.link.open=  	
-mInDu'lIj bey' ghun
 chat.link.warning=vay' Davoqqu'be'chugh, 'Internet rarwI'mey DungeHbogh tInaw'Qo'!
 chat.stream.emote=(%s) * %s %s
 chat.stream.text=(%s) <%s> %s
@@ -307,7 +308,6 @@ disconnect.kicked=QujDaq puplu'
 disconnect.loginFailed=chaw'laHbe'
 disconnect.loginFailedInfo=chaw'laHbe': %s
 disconnect.loginFailedInfo.invalidSession= 	  	
-(Dujvetlh Quj poS jatlhqa') qet qab
 disconnect.loginFailedInfo.serversUnavailable=  jabwI' vI'ogh leH.
 disconnect.lost=rarHa'
 disconnect.overflow=tlhoy yap qawHaq ru'
@@ -664,6 +664,7 @@ itemGroup.redstone=nagh Doqqu'
 itemGroup.search=DochmeyDaq nej
 itemGroup.tools=janmey
 itemGroup.transportation=lupwI'
+joq ja'meH DataHvIS
 key.attack=HIv ghap Qaw'
 key.back=Backwards yIt
 key.categories.gameplay=gameplay
@@ -684,7 +685,6 @@ key.hotbar.5=hotbar Slot 5
 key.hotbar.6=hotbar Slot 6
 key.hotbar.7=hotbar Slot 7
 key.hotbar.8=hotbar Slot 8
-
 key.hotbar.9=hotbar Slot 9
 key.inventory='aplo'Daq
 key.jump=Sup
@@ -706,6 +706,7 @@ lanServer.title=Daq De'wI'ghom qo'
 language.code=tlh_AA
 language.name=tlhIngan Hol
 language.region=tlhIngan wo'
+mInDu'lIj bey' ghun
 mcoServer.title=Mnecraft online qo'
 menu.convertingLevel=qo' choHlI'
 menu.disconnect=rarHa'
@@ -726,6 +727,7 @@ menu.shareToLan=LAN-vaD poSmoH
 menu.simulating=qo' chenmoH
 menu.singleplayer=wa' QujwI'
 menu.switchingLevel=qo' tamlI'
+muD ghap HIjmeH
 multiplayer.connect=rar
 multiplayer.downloadingStats=download statistics je chav...
 multiplayer.downloadingTerrain=qo' lI'taH
@@ -746,8 +748,6 @@ options.ao.max=law'
 options.ao.min=loQ
 options.ao.off=chu'Ha'
 options.chat.color=nguv­moH  mu'mey
-
-Colored Words
 options.chat.height.focused=Focused Height
 options.chat.height.unfocused=Unfocused 'ab
 options.chat.links=[Web] [Links]
@@ -775,7 +775,6 @@ options.fov.max=leghqu'taH
 options.fov.min=motlh
 options.framerateLimit=Dalbogh naQ rate
 options.framerateLimit.max= 	  	
-joq ja'meH DataHvIS
 options.fullscreen=jIH naQ
 options.gamepad.deadzone=QIDwI' mI'Q
 options.gamepad.enable=QIDwI'
@@ -991,7 +990,6 @@ selectWorld.select=qo'vetlhDaq Quj
 selectWorld.title=qo' yIwIv
 selectWorld.world=qo'
 soundCategory.ambient= 	
-muD ghap HIjmeH
 soundCategory.block=ngogh
 soundCategory.hostile=jagh Ha'DIbaHmey
 soundCategory.master=pIn'a' QoQ
@@ -1276,3 +1274,19 @@ tile.workbench.name=vummeH raS
 translation.test.invalid=qavan, %
 translation.test.none=qo' vIvan!
 translation.test.world=qo'
+xaerominimap.about.data=nuqvo' 'och
+xaerominimap.about.data.body=Hoch chunk wa' logh 'oH 'ej 'oH; neH chunk 'oH DachenmoH 'oH, biome 'och je.
+xaerominimap.about.footer=ghom 'oH 'och. 'och 'oH 'och je.
+xaerominimap.about.intro=Xaero's Minimap 'och 'oH vI'ogh 'ej qo' wIbDaq 'och 'oH, waypointmey, radar, Qu' Datagh, 'ej 'och chay'. pagh lI' 'oH: Hoch 'och veH chunk lIng ghaj DaH.
+xaerominimap.about.map=nuq 'oH 'och
+xaerominimap.about.map.body='och 'oH loS 'ej 'och 'oH Dung; cave mI' 'och 'oH yIn 'oH.
+xaerominimap.about.openLink=poSmoH 'och
+xaerominimap.about.port=portvam 'oH nuq
+xaerominimap.about.port.body=Forge mod 'oH 'ej 'och chay Forge 'oH. 'och 'oH, 'ach pagh 'oH 'och 'oH.
+xaerominimap.about.settings=nuq choH
+xaerominimap.about.settings.body=Size, position, zoom 'ej shape 'och; opacity, border 'ej 'och chay choH, 'ej interval 'och je.
+xaerominimap.about.waypoints=waypointmey
+xaerominimap.about.waypoints.body=waypointmey 'oH qo' 'ej 'och 16 'och; Hegh waypoint 'oH bIHegh 'ej tetlh pong, 'och, 'ej Qaw'.
+xaerominimap.gui.about=ghoqwI'
+xaerominimap.gui.aboutTitle=Xaero's Minimap - ghoqwI'
+xaerominimap.tooltip.about=mIn 'och chay' lo' chay' 'oH.

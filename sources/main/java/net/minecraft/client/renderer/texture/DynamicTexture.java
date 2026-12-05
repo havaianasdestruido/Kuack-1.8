@@ -1,7 +1,15 @@
 package net.minecraft.client.renderer.texture;
 
+import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.GL_LINEAR;
+import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.GL_NEAREST;
+import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.GL_TEXTURE_2D;
+import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.GL_TEXTURE_MAG_FILTER;
+import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.GL_TEXTURE_MIN_FILTER;
+
 import java.io.IOException;
 
+import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
+import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.ImageData;
 import net.minecraft.client.resources.IResourceManager;
 
@@ -29,6 +37,12 @@ public class DynamicTexture extends AbstractTexture {
 	private final int[] dynamicTextureData;
 	private final int width;
 	private final int height;
+	/**
+	 * Bilinear filtering requested by the texture's owner (the Xaero's Minimap
+	 * port uses it for its "Smooth Texture Filtering" option). Dynamic textures
+	 * default to nearest-neighbour so map-style textures stay crisp.
+	 */
+	private boolean smoothFiltering = false;
 
 	public DynamicTexture(ImageData bufferedImage) {
 		this(bufferedImage.width, bufferedImage.height);
@@ -42,6 +56,28 @@ public class DynamicTexture extends AbstractTexture {
 		this.dynamicTextureData = new int[textureWidth * textureHeight];
 		this.hasAllocated = true;
 		TextureUtil.allocateTexture(this.getGlTextureId(), textureWidth, textureHeight);
+		this.updateFiltering();
+	}
+
+	/** Applies the current {@link #smoothFiltering} mode to the bound texture. */
+	public void updateFiltering() {
+		this.setBlurMipmapDirect(this.smoothFiltering, false);
+		GlStateManager.bindTexture(this.getGlTextureId());
+		EaglercraftGPU.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+				this.smoothFiltering ? GL_LINEAR : GL_NEAREST);
+		EaglercraftGPU.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+				this.smoothFiltering ? GL_LINEAR : GL_NEAREST);
+	}
+
+	public boolean isSmoothFiltering() {
+		return this.smoothFiltering;
+	}
+
+	public void setSmoothFiltering(boolean smooth) {
+		if (this.smoothFiltering != smooth) {
+			this.smoothFiltering = smooth;
+			this.updateFiltering();
+		}
 	}
 
 	public void loadTexture(IResourceManager resourceManager) throws IOException {

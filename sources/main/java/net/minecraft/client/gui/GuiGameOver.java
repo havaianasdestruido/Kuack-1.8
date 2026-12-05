@@ -36,6 +36,11 @@ public class GuiGameOver extends GuiScreen implements GuiYesNoCallback {
 	 * window resizes, the buttonList is cleared beforehand.
 	 */
 	public void initGui() {
+		// Xaero's Minimap: the "Death Waypoint" option drops a waypoint here,
+		// which is the moment the mod's own death waypoint is created
+		if (this.mc != null) {
+			net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI.onPlayerDeath(this.mc);
+		}
 		this.buttonList.clear();
 		if (this.mc.theWorld.getWorldInfo().isHardcoreModeEnabled()) {
 			if (this.mc.isIntegratedServerRunning()) {

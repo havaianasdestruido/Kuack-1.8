@@ -228,9 +228,7 @@ commands.replaceitem.noContainer=บล็อกที่ %s, %s, %s ไม่�
 commands.replaceitem.success=แทนที่ช่อง %s ด้วย %s * %s เรียบร้อยแล้ว
 commands.replaceitem.usage=/replaceitem <entity|block> ...
 commands.save-off.alreadyOff=ออมทรัพย์ที่มีเปิดแล้วปิด
-
 commands.save-on.alreadyOn=ออมทรัพย์ที่มีเปิดอยู่แล้ว,
-
 commands.save.disabled=ปิดการบันทึกโลกอัตโนมัติ
 commands.save.enabled=เปิดการบันทึกโลกอัตโนมัติ
 commands.save.failed=การบันทึกล้มเหลว: %s
@@ -239,7 +237,6 @@ commands.save.success=บันทึกโลกแล้ว
 commands.say.usage=/say <ข้อความ>
 commands.scoreboard.objectiveNotFound=ไม่มีวัตถุประสงค์ถูกพบโดยชื่อ '%s'
 commands.scoreboard.objectiveReadOnly=วัตถุประสงค์ '%s' คืออ่านอย่างเดียวและไม่สามารถตั้งค่า
-
 commands.scoreboard.objectives.add.alreadyExists=วัตถุประสงค์กับ '%s' ชื่อที่มีอยู่แล้ว
 commands.scoreboard.objectives.add.displayTooLong='%s' ชื่อที่ปรากฏจะยาวเกินไปสำหรับวัตถุประสงค์ก็สามารถที่มากที่สุด%s ตัวอักษรยาว
 commands.scoreboard.objectives.add.success='%s' วัตถุประสงค์ใหม่ที่เพิ่มเข้ามาประสบความสำเร็จ
@@ -253,7 +250,6 @@ commands.scoreboard.objectives.remove.success=เอาวัตถุประ�
 commands.scoreboard.objectives.remove.usage=/scoreboard objectives remove <name>
 commands.scoreboard.objectives.setdisplay.invalidSlot=ช่องเสียบจอแสดงผลดังกล่าวไม่มี '%s'
 commands.scoreboard.objectives.setdisplay.successCleared=ช่องเสียบจอแสดงผลเคลียร์วัตถุประสงค์ '%s'
-
 commands.scoreboard.objectives.setdisplay.successSet=ตั้งวัตถุประสงค์ที่จะแสดงใน '%s' สล็อต '%s'
 commands.scoreboard.objectives.setdisplay.usage=/scoreboard objectives setdisplay <slot> [วัตถุประสงค์]
 commands.scoreboard.players.list.count=แสดงผู้เล่น %s คน บนกระดานคะแนน %s:
@@ -1752,3 +1748,19 @@ title.oldgl2=การเล่นในอนาคตซึ่งต้อง�
 translation.test.invalid=สวัสดี %
 translation.test.none=สวัสดีชาวโลก!
 translation.test.world=โลก
+xaerominimap.about.data=สีมาจากไหน
+xaerominimap.about.data.body=แต่ละชังก์ถูกอ่านครั้งเดียวและเก็บไว้ มีเพียงชังก์ที่คุณแก้ไขเท่านั้นที่อ่านใหม่ โดยย้อมด้วยสีของไบโอม
+xaerominimap.about.footer=กดปุ่มด้านล่างเพื่อเปิดหน้าโปรเจกต์ต้นฉบับ เลื่อนหน้าด้วยล้อเมาส์หรือปุ่มลูกศร
+xaerominimap.about.intro=Xaero's Minimap วาดแผนที่ภูมิประเทศรอบตัวคุณที่มุมหน้าจอ พร้อมจุดอ้างอิง เรดาร์ พิกัด และเข็มทิศ ไม่มีการดาวน์โหลดใด ๆ ทุกพิกเซลมาจากชังก์ที่ไคลเอนต์ของคุณมีอยู่แล้ว
+xaerominimap.about.map=แผนที่แสดงอะไร
+xaerominimap.about.map.body=แผนที่เป็นสี่เหลี่ยมหรือวงกลมของพิกเซลรอบตัวคุณ และแสดงพื้นผิว โหมดถ้ำจะตัดคอลัมน์ที่ความสูงของคุณ
+xaerominimap.about.openLink=เปิดหน้าโปรเจกต์
+xaerominimap.about.port=เกี่ยวกับพอร์ตนี้
+xaerominimap.about.port.body=มอดต้นฉบับเป็นมอด Forge ที่สงวนลิขสิทธิ์ทั้งหมด และไฟล์ Forge ไม่สามารถทำงานในไคลเอนต์นี้ได้ หน้าจอคงชื่อตัวเลือกและคำใบ้ของมอดไว้ แต่ไม่มีโค้ดหรือไฟล์ต้นฉบับรวมอยู่
+xaerominimap.about.settings=การตั้งค่าเปลี่ยนอะไร
+xaerominimap.about.settings.body=ขนาด ตำแหน่ง ซูม และรูปทรงกำหนดว่าคุณเห็นแผนที่มากแค่ไหน ความทึบ ขอบ และเข็มทิศเปลี่ยนกรอบ และช่วงเวลาจะแลกความคมชัดกับความเร็ว
+xaerominimap.about.waypoints=จุดอ้างอิง
+xaerominimap.about.waypoints.body=จุดอ้างอิงถูกบันทึกแยกตามโลกและมิติด้วย 16 สี จุดตายถูกสร้างเมื่อคุณตาย และรายการสามารถเปลี่ยนชื่อ เปลี่ยนสี และลบได้
+xaerominimap.gui.about=เกี่ยวกับ
+xaerominimap.gui.aboutTitle=Xaero's Minimap - เกี่ยวกับ
+xaerominimap.tooltip.about=อธิบายว่ามินิแมปทำงานอย่างไร

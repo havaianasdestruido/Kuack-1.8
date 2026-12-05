@@ -1831,6 +1831,7 @@ public class Minecraft implements IThreadListener {
 						}
 
 						DistantHorizonsAPI.handleDebugKeys(this);
+						net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI.handleDebugKeys(this);
 					}
 
 					if (this.gameSettings.showDebugInfo && this.gameSettings.showDebugProfilerChart) {
@@ -2110,6 +2111,7 @@ public class Minecraft implements IThreadListener {
 
 		this.mcSoundHandler.stopSounds();
 		DistantHorizonsAPI.resetWorld();
+		net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI.resetWorld();
 		this.theWorld = worldClientIn;
 		if (worldClientIn != null) {
 			if (this.renderGlobal != null) {

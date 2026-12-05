@@ -145,6 +145,26 @@ Settings persist in the options file with `dh_` keys. The F3 debug screen shows 
 
 This is an ongoing renderer port, not the upstream Distant Horizons mod or a claim of feature-for-feature parity (for example, the generator fills terrain with noise rather than the mod's server-backed world generation, and height fog is approximated on the fixed-function pipeline). No Distant Horizons binaries or source files are bundled. See [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) for the upstream project, which is licensed under the LGPL-3.0.
 
+## Xaero's Minimap port
+
+The Xaero's Minimap mod is a Forge mod for 1.8.8 and cannot be loaded into this WebGL/TeaVM client either, so the minimap is implemented natively as a client-side feature: the HUD map, the entity radar, waypoints and the mod's config screens all run in this client with no upstream binary or source file bundled.
+
+The map is sampled from the chunks the client already has. Each cached chunk stores a 4x4-block color grid, the height of every column, the water color and height, and its slime-chunk flag; a column is colored with the map color of its top solid block and tinted with the biome's grass or foliage color, so plains and swamps do not look alike. Loading a chunk never triggers a chunk load, and editing a block only re-samples the chunk that was touched (`RenderGlobal` notifies the port the same way it notifies Distant Horizons). The resulting 128x128 texture is uploaded through `DynamicTexture` and drawn as a HUD widget with `Gui.drawModalRectWithCustomSizedTexture`, optionally smoothed with bilinear filtering.
+
+The configuration screens are ported from the mod's own pages and opened from the **Options** screen (the "XM" button next to the FOV slider) and from **Video Settings**:
+
+* the main page: Minimap on/off, Position, Size, Zoom, Shape (square/circle), Rotating Minimap, Show Coordinates, Show Chunk Grid, Show Slime Chunks and Cave Mode;
+* **Entity Radar**: Show Entities, Show Hostile Entities, Show Passive Entities, Show Items, Show Players, Entity Radar Range and Show Entity Radar Icons;
+* **Waypoints**: Show Waypoints, names, distances and coordinates, waypoint dot size and color, the death waypoint, plus the waypoint list of the current world with "Add Waypoint Here" (left click recolors, shift-left click deletes);
+* **Settings**: Show Compass, Show Border, Background Opacity, Update Interval, Smooth Texture Filtering, Show Biome, Show In Pause Screens and Show During F3;
+* **Debug**: the F3 lines, update time, sample count, raw debug colors, the debug keybindings and a live counter page (cached chunks, rebuilds, rebuild duration, sampled cells, waypoint count).
+
+**About...** opens a hand-scrolled help page that explains what the map shows, where the colors come from, how waypoints are stored, what the settings change and how this differs from the upstream mod; like the Distant Horizons page it is translated into English and all 73 shipped languages.
+
+Waypoints are kept per world and per dimension (16 colors, own name, own coordinates) and persisted in the client's storage, keyed by the world name and seed, in a plain tab-separated text format that is escaped so names can contain any character. The death waypoint is created when the death screen opens. Settings persist in the options file with `xm_` keys. With **Debug Keybindings** enabled, J toggles the minimap, Z cycles the zoom and B drops a waypoint at your feet, and the F3 screen gets a "Xaero's Minimap" section.
+
+Note that this is a client-side map of terrain the client already fetched: it cannot reveal chunks the server never sent, which is exactly the information the server already gave the client. This is a native reimplementation, not the upstream mod or a claim of feature-for-feature parity (for example, waypoint icons and the mod's cave-mode cave detection are approximated on this renderer). No Xaero's Minimap binaries or source files are bundled. See [Xaero's Minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap) for the upstream project, which is All Rights Reserved.
+
 ## Frame pacing
 
 The browser client drives its render loop from the browser's `requestAnimationFrame` callback, so every frame is presented on a display refresh and the camera advances by an even amount while it is being turned. The loop used to fall back to a `setTimeout` timer whenever the VSync option was off, which produced frames faster than the display could show them and then presented them unevenly; that is what made the view appear to move in steps while walking and looking around. The measured refresh interval is also used to keep the **Max Framerate** limiter from sleeping on top of an already completed vsync wait, which would cost a whole frame every time it overshot. The **VSync** option now only controls whether that limiter waits at all in the browser, since a WebGL canvas cannot present faster than the display anyway. The desktop debug runtime still paces frames with the GL swap and behaves as before.
