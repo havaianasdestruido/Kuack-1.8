@@ -78,6 +78,13 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 					this.buttonList.add(new GuiButton(120, this.width / 2 - 155 + i % 2 * 160 - 24,
 							this.height / 6 - 12 + 24 * (i >> 1), 20, 20, "DH"));
 				}
+				// Xaero's Minimap: the mod places its button next to the DH one
+				// ("Show The Options Button" config option).
+				if (this.game_settings_1 != null && this.game_settings_1.xaeroMinimapConfig != null
+						&& this.game_settings_1.xaeroMinimapConfig.showOptionsButton) {
+					this.buttonList.add(new GuiButton(121, this.width / 2 - 155 + i % 2 * 160 - 24,
+							this.height / 6 - 12 + 24 * (i >> 1), 20, 20, "XM"));
+				}
 			} else {
 				GuiOptionButton guioptionbutton = new GuiOptionButton(gamesettings$options.returnEnumOrdinal(),
 						this.width / 2 - 155 + i % 2 * 160, this.height / 6 - 12 + 24 * (i >> 1), gamesettings$options,
@@ -258,6 +265,12 @@ public class GuiOptions extends GuiScreen implements GuiYesNoCallback {
 				GoogleAnalytics.logEvent("open_distant_horizons_options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiDistantHorizons(this));
+			}
+
+			if (parGuiButton.id == 121) {
+				GoogleAnalytics.logEvent("open_xaero_minimap_options");
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(new GuiXaeroMinimap(this));
 			}
 
 			if (parGuiButton.id == 107) {

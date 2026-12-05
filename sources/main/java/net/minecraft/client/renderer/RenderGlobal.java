@@ -26,6 +26,7 @@ import net.lax1dude.eaglercraft.v1_8.minecraft.ChunkUpdateManager;
 import net.lax1dude.eaglercraft.v1_8.minecraft.EaglerTextureAtlasSprite;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.VertexFormat;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
@@ -2138,6 +2139,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 		int k = blockpos.getZ();
 		this.markBlocksForUpdate(i - 1, j - 1, k - 1, i + 1, j + 1, k + 1);
 		DistantHorizonsAPI.onBlockChanged(blockpos);
+		XaeroMinimapAPI.onBlockChanged(blockpos.getX(), blockpos.getZ());
 	}
 
 	public void notifyLightSet(BlockPos blockpos) {
@@ -2156,6 +2158,8 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 		this.markBlocksForUpdate(i - 1, j - 1, k - 1, l + 1, i1 + 1, j1 + 1);
 		DistantHorizonsAPI.onBlockChanged(new BlockPos(i, j, k));
 		DistantHorizonsAPI.onBlockChanged(new BlockPos(l, i1, j1));
+		XaeroMinimapAPI.onBlockChanged(i, k);
+		XaeroMinimapAPI.onBlockChanged(l, j1);
 	}
 
 	public void playRecord(String s, BlockPos blockpos) {

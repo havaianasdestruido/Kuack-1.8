@@ -32,6 +32,7 @@ import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.DeferredStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.DynamicLightManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredConfig;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.XaeroMinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredPipeline;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.NameTagRenderer;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.ShadersRenderPassFuture;
@@ -1341,6 +1342,11 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			FramePerformanceDebug.endSection();
 			RenderHelper.disableStandardItemLighting();
 			this.disableLightmap();
+			// Xaero's Minimap: translucent waypoint beams are camera-relative and
+			// drawn after the entities so they fade over terrain like markers
+			FramePerformanceDebug.beginSection("world.xaero_minimap_waypoints");
+			XaeroMinimapAPI.renderWorld(this.mc, d0, d1, d2);
+			FramePerformanceDebug.endSection();
 			GlStateManager.matrixMode(GL_MODELVIEW);
 			GlStateManager.popMatrix();
 			GlStateManager.pushMatrix();
