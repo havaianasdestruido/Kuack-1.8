@@ -83,6 +83,17 @@ public class GuiIngameMenu extends GuiScreen {
 				I18n.format("gui.achievements", new Object[0])));
 		this.buttonList.add(new GuiButton(6, this.width / 2 + 2, this.height / 4 + 48 + b0, 98, 20,
 				I18n.format("gui.stats", new Object[0])));
+		if (this.mc.gameSettings.minimapConfig != null && this.mc.gameSettings.minimapConfig.showOptionsButton) {
+			GuiButton xmSettings = new GuiButton(8, this.width / 2 - 100, this.height / 4 + 72 + b0, 98, 20,
+					I18n.format("minimap.gui.optionsButton"));
+			GuiButton xmWps = new GuiButton(9, this.width / 2 + 2, this.height / 4 + 72 + b0, 98, 20,
+					I18n.format("gui.xaero_waypoints"));
+			net.lax1dude.eaglercraft.v1_8.xaerominimap.gui.MinimapGuiUtil.fitButtonText(xmSettings,
+					this.mc.fontRendererObj);
+			net.lax1dude.eaglercraft.v1_8.xaerominimap.gui.MinimapGuiUtil.fitButtonText(xmWps, this.mc.fontRendererObj);
+			this.buttonList.add(xmSettings);
+			this.buttonList.add(xmWps);
+		}
 		lanButton.enabled = SingleplayerServerController.isWorldRunning();
 		if (!hasSentAutoSave) {
 			hasSentAutoSave = true;
@@ -114,6 +125,12 @@ public class GuiIngameMenu extends GuiScreen {
 		case 2:
 		case 3:
 		default:
+			break;
+		case 8:
+			this.mc.displayGuiScreen(new net.lax1dude.eaglercraft.v1_8.xaerominimap.gui.GuiMinimapSettings(this));
+			break;
+		case 9:
+			this.mc.displayGuiScreen(new net.lax1dude.eaglercraft.v1_8.xaerominimap.gui.GuiMinimapWaypoints(this));
 			break;
 		case 4:
 			this.mc.displayGuiScreen((GuiScreen) null);

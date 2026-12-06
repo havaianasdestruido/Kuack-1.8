@@ -26,6 +26,7 @@ import net.lax1dude.eaglercraft.v1_8.minecraft.ChunkUpdateManager;
 import net.lax1dude.eaglercraft.v1_8.minecraft.EaglerTextureAtlasSprite;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.VertexFormat;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
@@ -2130,6 +2131,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	 */
 	private void markBlocksForUpdate(int x1, int y1, int z1, int x2, int y2, int z2) {
 		this.viewFrustum.markBlocksForUpdate(x1, y1, z1, x2, y2, z2);
+		MinimapAPI.onBlockRangeChanged(x1, z1, x2, z2);
 	}
 
 	public void markBlockForUpdate(BlockPos blockpos) {

@@ -929,6 +929,8 @@ key.categories.movement=Gwayans
 key.categories.multiplayer=Liesgwarier
 key.categories.stream=Streaming
 key.categories.ui=Gwari Ynterfas
+# Xaero's Minimap (gui.xaero_* translations: CC0 1.0 upstream)
+key.categories.xaerominimap=Xaero's Minimap
 key.chat=Ygeri Keskowsva
 key.command=Ygeri Arhadow
 key.drop=Droppya Tra
@@ -989,6 +991,31 @@ menu.simulating=Ow simulatya an bys rag tecken
 menu.singleplayer=Unn warier
 menu.switchingLevel=Ow skwychella bysow
 merchant.deprecated=Trade something else to unlock!
+minimap.about.fairplay=Gwari Gweyth ha Reolyow Servjyer
+minimap.about.fairplay.body=Servjyoryon a yll finwelhegi gnasow gans kodhow fair-play Xaero y'n kesklappa: fair-play a dhibarth radar ha mogow a-ves dhe Nether, ha no-minimap a gudh an byhanmap oll. Modh Saws a wor an keth finwethow dhis dha honan.
+minimap.about.features=Map ha Radar
+minimap.about.features.body=Byhanmap pedrek po kylghyl troyllys gans downter an nor ha lederow, liwyow biom, mappys mogow awtomatek, gweyth chunk, chunks slime, gwisk golow ha radar entyttys formadow. Gwirhweytha yw teylennow y'n kov ha yn system restrennow ferwel an pelegel mar mynnydh.
+minimap.about.footer=Mod gwreydhek gans thexaero. Treylyansow gwreydhek yn-dann CC0 1.0.
+minimap.about.intro=Xaero's Minimap gans thexaero, porthys yn naturel dhe Eaglercraft 1.8.8. Yma ow resek y'n klyyent heb mod Forge na restren map a-ves.
+minimap.about.keys=Allwhedhow Defowt
+minimap.about.keys.body=Y a eger an settyansow ma. Syns Z dhe vrasa an byhanmap. I ha O a zoum. B a wruth poynt fordh, Numpad + war an dro (skwatya rag poynt dempor) hag U a eger an rol. Res yw chanjya pub allwhedh yn Governansow.
+minimap.about.openLink=Folen CurseForge
+minimap.about.openLink.tooltip=Egeri folen gwreydhek Xaero's Minimap war CurseForge
+minimap.about.port=A-dro dhe'n Porth Ma
+minimap.about.port.body=Porth Java naturel rag Eaglercraft 1.8.8 (TeaVM ha LWJGL desek), awenys gans Xaero's Minimap rag Minecraft 1.8.8. Heb kevreans dhe thexaero. Nebes keskeworansow an mod (World Map, pluginyow teleport, gwarioryon helerghys) nag usons ow kavoes; teleport a us komondys kesklappa.
+minimap.about.title=A-dro dhe Xaero's Minimap
+minimap.about.waypoints=Poyntys Fordh hag Isbysi
+minimap.about.waypoints.body=Yma poyntys fordh ow tiskwedhes war an map ha kepar ha gwaynyow golow y'n bys, gans poyntys mernans awtomatek ha treylyans 1:8 yntre Nether hag Overworld. Onan gwariour a us udn isbys; servjyoryon a dhalleth yn awtomatek hag a rann wosa teleport pell. Ctrl+klek war Isbys rag poyntys ollvysel.
+minimap.gui.about=A-dro dhe
+minimap.gui.dimension.end=An End
+minimap.gui.dimension.nether=Nether
+minimap.gui.dimension.overworld=Overworld
+minimap.gui.dimension.unknown=Myns Anaswothys
+minimap.gui.optionsButton=Byhanmap...
+minimap.gui.settingsTitle=Settyansow Xaero's Minimap
+minimap.gui.subworld.auto=Awtomatek
+minimap.gui.subworld.spawn=Dallethva
+minimap.gui.videoSettingsEntry=Byhanmap...
 mount.onboard=Press %1$s to dismount
 multiplayer.connect=Junya
 multiplayer.downloadingStats=Owth iskarga statystygyon ha kowlwriansow...
@@ -1306,7 +1333,6 @@ stat.entityKilledBy.none=You have never been killed by %s
 stat.entityKills=You killed %s %s
 stat.entityKills.none=You have never killed %s
 stat.fallOneCm=Distance Fallen-English
-
 Pelder Kodha- Cornish
 stat.fishCaught=Pysk Kachys
 stat.flyOneCm=Pelder Kelyon
@@ -1373,25 +1399,20 @@ tile.clay.name=Pri
 tile.clayHardened.name=Pri Kalesek
 tile.clayHardenedStained.black.name=Kālā dāga klē
 tile.clayHardenedStained.blue.name=Blåttmålat Clay
-
 tile.clayHardenedStained.brown.name=Brun målat Clay
 tile.clayHardenedStained.cyan.name=Cyan Målat Clay
 tile.clayHardenedStained.gray.name=Gray Stained Clay
 tile.clayHardenedStained.green.name=Grön Stained Clay
 tile.clayHardenedStained.lightBlue.name=Ljusblå målat Clay
 tile.clayHardenedStained.lime.name=Lime målat Clay
-
 tile.clayHardenedStained.magenta.name=Magenta Stained Clay
 tile.clayHardenedStained.orange.name=Orange Stained Clay
-
 tile.clayHardenedStained.pink.name=Rosa målat Clay
 tile.clayHardenedStained.purple.name=Lila målat Clay
-
 tile.clayHardenedStained.red.name=Lāla dāga klē
 tile.clayHardenedStained.silver.name=Ljusgrå målat Clay
 tile.clayHardenedStained.white.name=Vitlaserad Clay
 tile.clayHardenedStained.yellow.name=Gul målat Clay
-
 tile.cloth.black.name=Gwlan Du
 tile.cloth.blue.name=Gwelen Blou
 tile.cloth.brown.name=Gwelan Gell

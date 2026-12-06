@@ -29,6 +29,7 @@ import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsConfig;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapConfig;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
@@ -161,6 +162,38 @@ public class GameSettings {
 			"key.categories.misc");
 	public KeyBinding keyBindDhDebug = new KeyBinding("key.distantHorizons.debug", KeyboardConstants.KEY_F8,
 			"key.categories.misc");
+	public KeyBinding keyBindXmSettings = new KeyBinding("gui.xaero_minimap_settings", KeyboardConstants.KEY_Y,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmEnlarge = new KeyBinding("gui.xaero_enlarge_map", KeyboardConstants.KEY_Z,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmNewWaypoint = new KeyBinding("gui.xaero_new_waypoint", KeyboardConstants.KEY_B,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmWaypoints = new KeyBinding("gui.xaero_waypoints_key", KeyboardConstants.KEY_U,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmZoomIn = new KeyBinding("gui.xaero_zoom_in", KeyboardConstants.KEY_I,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmZoomOut = new KeyBinding("gui.xaero_zoom_out", KeyboardConstants.KEY_O,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmQuickWaypoint = new KeyBinding("gui.xaero_instant_waypoint", KeyboardConstants.KEY_ADD,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleMap = new KeyBinding("gui.xaero_toggle_map", 0, "key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleRadar = new KeyBinding("gui.xaero_toggle_entity_radar", 0,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleWorldWaypoints = new KeyBinding("gui.xaero_toggle_waypoints", 0,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleMapWaypoints = new KeyBinding("gui.xaero_toggle_map_waypoints", 0,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleSlime = new KeyBinding("gui.xaero_toggle_slime", 0, "key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleGrid = new KeyBinding("gui.xaero_toggle_grid", 0, "key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleLightOverlay = new KeyBinding("gui.xaero_toggle_light_overlay", 0,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmSwitchSet = new KeyBinding("gui.xaero_switch_waypoint_set", 0,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmToggleManualCave = new KeyBinding("gui.xaero_toggle_manual_cave_mode", 0,
+			"key.categories.xaerominimap");
+	public KeyBinding keyBindXmEditMode = new KeyBinding("gui.xaero_edit_mode", 0, "key.categories.xaerominimap");
+	public KeyBinding keyBindXmSubWorld = new KeyBinding("gui.xaero_subworld_dimension", 0,
+			"key.categories.xaerominimap");
 	public KeyBinding[] keyBindsHotbar = new KeyBinding[] {
 			new KeyBinding("key.hotbar.1", 2, "key.categories.inventory"),
 			new KeyBinding("key.hotbar.2", 3, "key.categories.inventory"),
@@ -231,6 +264,12 @@ public class GameSettings {
 	 */
 	public final DistantHorizonsConfig distantHorizonsConfig = new DistantHorizonsConfig();
 
+	/**
+	 * Built-in Xaero's Minimap (1.8.8) port settings, persisted with the rest of
+	 * the options as xm* lines.
+	 */
+	public final MinimapConfig minimapConfig = new MinimapConfig();
+
 	/**+
 	 * Whether gamepad (controller) input is enabled.
 	 */
@@ -267,7 +306,12 @@ public class GameSettings {
 				this.keyBindSneak, this.keyBindSprint, this.keyBindDrop, this.keyBindInventory, this.keyBindChat,
 				this.keyBindPlayerList, this.keyBindPickBlock, this.keyBindCommand, this.keyBindScreenshot,
 				this.keyBindTogglePerspective, this.keyBindSmoothCamera, this.keyBindZoomCamera, this.keyBindFunction,
-				this.keyBindClose, this.keyBindDhToggle, this.keyBindDhDebug }, this.keyBindsHotbar);
+				this.keyBindClose, this.keyBindDhToggle, this.keyBindDhDebug, this.keyBindXmSettings,
+				this.keyBindXmEnlarge, this.keyBindXmNewWaypoint, this.keyBindXmWaypoints, this.keyBindXmZoomIn,
+				this.keyBindXmZoomOut, this.keyBindXmQuickWaypoint, this.keyBindXmToggleMap, this.keyBindXmToggleRadar,
+				this.keyBindXmToggleWorldWaypoints, this.keyBindXmToggleMapWaypoints, this.keyBindXmToggleSlime,
+				this.keyBindXmToggleGrid, this.keyBindXmToggleLightOverlay, this.keyBindXmSwitchSet,
+				this.keyBindXmToggleManualCave, this.keyBindXmEditMode, this.keyBindXmSubWorld }, this.keyBindsHotbar);
 		this.difficulty = EnumDifficulty.NORMAL;
 		this.relayTimeout = 4;
 		this.hideJoinCode = false;
@@ -909,7 +953,7 @@ public class GameSettings {
 
 			while ((s = bufferedreader.readLine()) != null) {
 				try {
-					String[] astring = s.split(":");
+					String[] astring = s.split(":", 2);
 					if (astring[0].equals("mouseSensitivity")) {
 						this.mouseSensitivity = this.parseFloat(astring[1]);
 					}
@@ -1261,6 +1305,8 @@ public class GameSettings {
 
 					distantHorizonsConfig.readOption(astring[0], astring[1]);
 
+					minimapConfig.readOption(astring[0], astring[1]);
+
 					deferredShaderConf.readOption(astring[0], astring[1]);
 				} catch (Exception var8) {
 					logger.warn("Skipping bad option: " + s);
@@ -1431,6 +1477,8 @@ public class GameSettings {
 			}
 
 			distantHorizonsConfig.writeOptions(printwriter);
+
+			minimapConfig.writeOptions(printwriter);
 
 			deferredShaderConf.writeOptions(printwriter);
 

@@ -365,6 +365,9 @@ public abstract class GuiScreen extends Gui implements GuiYesNoCallback {
 					this.setText(parIChatComponent.getChatStyle().getInsertion(), false);
 				}
 			} else if (clickevent != null) {
+				if (net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI.handleClickEvent(clickevent)) {
+					return true;
+				}
 				if (clickevent.getAction() == ClickEvent.Action.OPEN_URL) {
 					if (!this.mc.gameSettings.chatLinks) {
 						return false;

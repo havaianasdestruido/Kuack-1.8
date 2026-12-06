@@ -2,7 +2,6 @@ achievement.acquireIron=Upgradin' ye hardware
 achievement.acquireIron.desc=Smelt yerself an iron ingot
 achievement.bakeCake=Pirates Don' Get Portal References
 achievement.bakeCake.desc=Wheat, sugar, milk and eggs! That's how I lost me teeth
-
 achievement.blazeRod=Blazing Demons!
 achievement.blazeRod.desc=Plunder treasure from the monsters of fire
 achievement.bookcase=Book Keeper
@@ -45,7 +44,6 @@ achievement.killEnemy.desc=Plunder and Pillage a scurvy hound
 achievement.killWither=the Start o' th' game.
 achievement.killWither.desc=Slay the skull shooter
 achievement.makeBread=Bake some Hard Tack
-
 achievement.makeBread.desc=Turn wheat ta Hard Tack
 achievement.mineWood=tree chopper 
 achievement.mineWood.desc=Hit a tree w' yer fist till timber falls
@@ -756,7 +754,6 @@ gui.done=Plundered
 gui.down=Downwards
 gui.no=Nay
 gui.none=Cookie
-
 gui.stats=Ship's Manifest
 gui.toMenu=Back ta deck
 gui.up=Skywards
@@ -921,9 +918,6 @@ item.dyePowder.pink.name=Dye o' Pink
 item.dyePowder.purple.name=Dye o' the Evening
 item.dyePowder.red.name=Scarlet o' Roses
 item.dyePowder.silver.name=Dye o' Mist
-
-
-
 item.dyePowder.white.name=Mashed Bones
 item.dyePowder.yellow.name=Yellow o' Dandelion
 item.dyed=Colorrred
@@ -1122,6 +1116,8 @@ key.categories.movement=Wobbling
 key.categories.multiplayer=Play with yer mates
 key.categories.stream=Streamin'
 key.categories.ui=Inside o' t' chests and furnaces
+# Xaero's Minimap (gui.xaero_* translations: CC0 1.0 upstream)
+key.categories.xaerominimap=Xaero's Minimap
 key.chat=Open thar Chat
 key.command=Open Yer Foul Sailing
 key.drop=Drop yer loot
@@ -1182,6 +1178,31 @@ menu.simulating=Catching tha wind in tha sails
 menu.singleplayer=Lonely Voyage
 menu.switchingLevel=Enterin new waters
 merchant.deprecated=Trade somethin' else to unlock!
+minimap.about.fairplay=Code o' Fair Play
+minimap.about.fairplay.body=Captains can restrict features with Xaero fair-play codes in chat: fair-play disables radar an' cave charts outside the Nether, an' no-minimap hides the whole chart. Safe Mode applies the same rules to yerself.
+minimap.about.features=Chart & Spyglass
+minimap.about.features.body=Square or spinnin' circular chart showin' land depth an' slopes, biome colours, cave charts below deck, chunk lines, slime chunks, light overlay an' a radar fer nearby scallywags. Explored waters be cached an' can be stowed in the browser.
+minimap.about.footer=Original mod by thexaero. Upstream translations be CC0 1.0.
+minimap.about.intro=Xaero's Minimap by thexaero, ported natively to Eaglercraft 1.8.8. It sails right inside yer client with no Forge mod or outside chart required.
+minimap.about.keys=Default Belayin' Keys
+minimap.about.keys.body=Y opens these settin's. Hold Z to make the chart big. I an' O spy closer or farther. B drops a new marker, Numpad + drops one right away (sneak fer a temporary one) an' U opens yer marker log. Rebind 'em all in Controls.
+minimap.about.openLink=CurseForge Page
+minimap.about.openLink.tooltip=Open the original Xaero's Minimap page on CurseForge
+minimap.about.port=About This Port
+minimap.about.port.body=A native Java port fer Eaglercraft 1.8.8 (TeaVM an' desktop LWJGL), inspired by Xaero's Minimap fer Minecraft 1.8.8. Not affiliated with thexaero. Teleportin' uses chat commands; mod-only extras like World Map sync be not included.
+minimap.about.title=About Xaero's Minimap
+minimap.about.waypoints=Markers & Sub-Waters
+minimap.about.waypoints.body=Markers show on the chart an' as light beams in the world, with automatic markers where ye met Davy Jones an' 1:8 Nether conversion. Singleplayer seas use one sub-world; servers start on auto an' split when ye teleport far away.
+minimap.gui.about=About
+minimap.gui.dimension.end=The End
+minimap.gui.dimension.nether=Nether
+minimap.gui.dimension.overworld=Overworld
+minimap.gui.dimension.unknown=Uncharted Waters
+minimap.gui.optionsButton=Minimap...
+minimap.gui.settingsTitle=Xaero's Minimap Settin's
+minimap.gui.subworld.auto=Auto
+minimap.gui.subworld.spawn=Spawn
+minimap.gui.videoSettingsEntry=Minimap...
 mount.onboard=Y'arr, %1$s to get 'ff
 multiplayer.connect=Visit
 multiplayer.downloadingStats=Gettin' the Stats & Achievements
@@ -1311,7 +1332,6 @@ options.stream.chat.enabled=Set sail
 options.stream.chat.enabled.always=All tha Time
 options.stream.chat.enabled.never=Nev'r
 options.stream.chat.enabled.streaming=Dur'in teh stream
-
 options.stream.chat.title=Twitch Talk Sett'ins
 options.stream.chat.userFilter=Userrrr filterrrr
 options.stream.chat.userFilter.all=All Pirates
