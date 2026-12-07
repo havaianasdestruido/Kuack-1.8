@@ -35,6 +35,7 @@ public final class MinimapCoreFixture {
 
 	public static void main(String[] args) throws Exception {
 		testConfigRoundTrip();
+		testRadarPresets();
 		testMath();
 		testLayoutPushbox();
 		testFairPlay();
@@ -77,6 +78,91 @@ public final class MinimapCoreFixture {
 		eq(15, b.frameColor, "color enum max round-trip");
 		eq(4, b.zoom, "zoom enum max round-trip");
 		check("/tppos {x} {y} {z}".equals(b.defaultTeleportCommand), "command with spaces round-trip");
+	}
+
+	private static void testRadarPresets() {
+		MinimapConfig cfg = new MinimapConfig();
+		// Shipped defaults (everything but Other) match no preset.
+		eq(MinimapConfig.RADAR_PRESET_CUSTOM, cfg.getRadarPreset(), "defaults are Custom");
+		eq(MinimapConfig.RADAR_PRESET_CUSTOM, cfg.radarPreset, "stored preset defaults to Custom");
+
+		// Players Only: only the Players category stays enabled.
+		cfg.radarEnabled = false;
+		cfg.applyRadarPreset(MinimapConfig.RADAR_PRESET_PLAYERS);
+		check(cfg.radar[MinimapConfig.CAT_PLAYERS].enabled, "players preset keeps players");
+		check(!cfg.radar[MinimapConfig.CAT_FRIENDLY].enabled, "players preset drops friendly");
+		check(!cfg.radar[MinimapConfig.CAT_HOSTILE].enabled, "players preset drops hostile");
+		check(!cfg.radar[MinimapConfig.CAT_TAMED].enabled, "players preset drops tamed");
+		check(!cfg.radar[MinimapConfig.CAT_ITEMS].enabled, "players preset drops items");
+		check(!cfg.radar[MinimapConfig.CAT_OTHER].enabled, "players preset drops other");
+		check(cfg.radarEnabled, "applying a preset turns the radar on");
+		eq(MinimapConfig.RADAR_PRESET_PLAYERS, cfg.radarPreset, "stored preset after apply");
+		eq(MinimapConfig.RADAR_PRESET_PLAYERS, cfg.getRadarPreset(), "derived preset after apply");
+
+		// Players + Hostile Mobs: harmful mobs (IMob) join, nothing else does.
+		cfg.applyRadarPreset(MinimapConfig.RADAR_PRESET_PLAYERS_HOSTILE);
+		check(cfg.radar[MinimapConfig.CAT_PLAYERS].enabled, "hostile preset keeps players");
+		check(cfg.radar[MinimapConfig.CAT_HOSTILE].enabled, "hostile preset keeps hostile");
+		check(!cfg.radar[MinimapConfig.CAT_FRIENDLY].enabled, "hostile preset drops friendly");
+		check(!cfg.radar[MinimapConfig.CAT_TAMED].enabled, "hostile preset drops tamed");
+		check(!cfg.radar[MinimapConfig.CAT_ITEMS].enabled, "hostile preset drops items");
+		check(!cfg.radar[MinimapConfig.CAT_OTHER].enabled, "hostile preset drops other");
+		eq(MinimapConfig.RADAR_PRESET_PLAYERS_HOSTILE, cfg.getRadarPreset(), "derived hostile preset");
+
+		// All Entities: every category on, item frames included.
+		cfg.radarItemFrames = false;
+		cfg.applyRadarPreset(MinimapConfig.RADAR_PRESET_ALL);
+		for (int c = 0; c < MinimapConfig.CAT_COUNT; ++c) {
+			check(cfg.radar[c].enabled, "all preset enables category " + c);
+		}
+		check(cfg.radarItemFrames, "all preset includes item frames");
+		eq(MinimapConfig.RADAR_PRESET_ALL, cfg.getRadarPreset(), "derived all preset");
+
+		// Presets never touch colors, icons or names.
+		cfg.radar[MinimapConfig.CAT_PLAYERS].color = 3;
+		cfg.radar[MinimapConfig.CAT_PLAYERS].icons = 2;
+		cfg.radar[MinimapConfig.CAT_PLAYERS].names = 2;
+		cfg.applyRadarPreset(MinimapConfig.RADAR_PRESET_PLAYERS);
+		eq(3, cfg.radar[MinimapConfig.CAT_PLAYERS].color, "preset keeps player color");
+		eq(2, cfg.radar[MinimapConfig.CAT_PLAYERS].icons, "preset keeps player icons");
+		eq(2, cfg.radar[MinimapConfig.CAT_PLAYERS].names, "preset keeps player names");
+
+		// Custom only records the selection; categories stay as they were.
+		cfg.applyRadarPreset(MinimapConfig.RADAR_PRESET_CUSTOM);
+		eq(MinimapConfig.RADAR_PRESET_CUSTOM, cfg.radarPreset, "custom records selection");
+		check(cfg.radar[MinimapConfig.CAT_PLAYERS].enabled && !cfg.radar[MinimapConfig.CAT_HOSTILE].enabled,
+				"custom keeps current categories");
+
+		// Manual toggles re-derive the preset (syncRadarPreset).
+		cfg.radar[MinimapConfig.CAT_HOSTILE].enabled = true;
+		cfg.syncRadarPreset();
+		eq(MinimapConfig.RADAR_PRESET_PLAYERS_HOSTILE, cfg.radarPreset,
+				"manual toggle matching a preset is detected");
+		cfg.radar[MinimapConfig.CAT_ITEMS].enabled = true;
+		cfg.syncRadarPreset();
+		eq(MinimapConfig.RADAR_PRESET_CUSTOM, cfg.radarPreset, "manual toggle off-preset becomes Custom");
+
+		// Out-of-range presets are ignored.
+		cfg.applyRadarPreset(99);
+		eq(MinimapConfig.RADAR_PRESET_CUSTOM, cfg.radarPreset, "out-of-range preset ignored");
+
+		// The preset persists like every other option.
+		cfg.applyRadarPreset(MinimapConfig.RADAR_PRESET_ALL);
+		StringWriter sw = new StringWriter();
+		PrintWriter pw = new PrintWriter(sw);
+		cfg.writeOptions(pw);
+		pw.flush();
+		check(sw.toString().contains("xmRadarPreset:" + MinimapConfig.RADAR_PRESET_ALL),
+				"preset serialized to options.txt");
+		MinimapConfig loaded = new MinimapConfig();
+		for (String line : sw.toString().split("\n")) {
+			String[] kv = line.split(":", 2);
+			if (kv.length == 2) {
+				loaded.readOption(kv[0], kv[1]);
+			}
+		}
+		eq(MinimapConfig.RADAR_PRESET_ALL, loaded.radarPreset, "preset round-trip");
+		eq(MinimapConfig.RADAR_PRESET_ALL, loaded.getRadarPreset(), "loaded categories match preset");
 	}
 
 	private static void testMath() {
