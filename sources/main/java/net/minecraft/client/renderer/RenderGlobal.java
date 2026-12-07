@@ -561,6 +561,11 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 							entity2 = (Entity) iterator.next();
 							flag2 = this.renderManager.shouldRender(entity2, camera, d0, d1, d2)
 									|| entity2.riddenByEntity == this.mc.thePlayer;
+							if (flag2 && !(entity2 instanceof EntityPlayer)
+									&& EntityCulling.isOccluded(entity2, renderViewEntity)) {
+								flag2 = false;
+								++this.countEntitiesHidden;
+							}
 							if (light) {
 								entity2.renderDynamicLightsEagler(partialTicks, flag2);
 							}
