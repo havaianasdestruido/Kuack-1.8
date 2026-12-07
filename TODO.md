@@ -7,16 +7,16 @@ everything that is **bold** is a prority.
 - [x] **add [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) baked-in with the game** (native renderer port with the mod's config menus, submenus and presets; see README "Distant Horizons port"; the config screen also has an "About..." page explaining how the renderer works, translated into every shipped language)
 - [ ] port those mods:
 - - [ ] **[ItemZoom](https://github.com/mezz/ItemZoom)**
-  - [ ] **[Mandala's GUI](https://www.curseforge.com/minecraft/texture-packs/mandalas-gui-dark-mode)** (_MUST be toggleable, on by default_)
-  - [ ] **[Sophisticated Item Actions](https://www.curseforge.com/minecraft/mc-mods/sophisticated-item-actions)**
-  - [ ] **[Mouse Tweaks](https://github.com/YaLTeR/MouseTweaks)**
-  - [ ] **[AppleSkin](https://github.com/squeek502/AppleSkin)**
-  - [ ] **[Jade](https://github.com/Snownee/Jade)**
-  - [ ] **[Clumps](https://github.com/jaredlll08/Clumps)**
+- - [ ] **[Mandala's GUI](https://www.curseforge.com/minecraft/texture-packs/mandalas-gui-dark-mode)** (_MUST be toggleable, on by default_)
+- - [ ] **[Sophisticated Item Actions](https://www.curseforge.com/minecraft/mc-mods/sophisticated-item-actions)**
+- - [ ] **[Mouse Tweaks](https://github.com/YaLTeR/MouseTweaks)**
+- - [ ] **[AppleSkin](https://github.com/squeek502/AppleSkin)**
+- - [ ] **[Jade](https://github.com/Snownee/Jade)**
+- - [ ] **[Clumps](https://github.com/jaredlll08/Clumps)**
 - - [ ] **[LagAssist](https://github.com/luneflu/LagAssist)**
-  - [ ] **[Chunky](https://github.com/pop4959/Chunky)**
-  - [ ] **[ChunkSpawnerLimiter](https://github.com/sarhatabaot/ChunkSpawnerLimiter)**
-  - [ ] **[FerriteCore](https://github.com/malte0811/FerriteCore)**
+- - [ ] **[Chunky](https://github.com/pop4959/Chunky)**
+- - [ ] **[ChunkSpawnerLimiter](https://github.com/sarhatabaot/ChunkSpawnerLimiter)**
+- - [ ] **[FerriteCore](https://github.com/malte0811/FerriteCore)**
 - - [ ] **Entity Culling** — não desenhar mobs e outras entidades que estejam totalmente escondidos atrás de blocos. É uma boa próxima etapa: potencial de ganho em áreas cheias de entidades, sem exigir mudar a aparência do jogo.
 - - [ ] **ImmediatelyFast** — reduzir custo de renderização de coisas como HUD, partículas e elementos da interface. Combina bem com os limites de CPU e WebGL do navegador.
 - - [ ] **FerriteCore** — diminuir o uso de memória, especialmente com muitos blocos, entidades e dados de chunks. A ideia é mais útil que um port literal, porque o cliente tem uma arquitetura própria.
