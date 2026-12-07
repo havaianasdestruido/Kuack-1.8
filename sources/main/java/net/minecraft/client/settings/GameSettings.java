@@ -115,6 +115,8 @@ public class GameSettings {
 	public boolean enableVsync = EagRuntime.getPlatformType() != EnumPlatformType.DESKTOP;
 	public boolean allowBlockAlternatives = true;
 	public boolean reducedDebugInfo = false;
+	/** Enables client-side line-of-sight culling for entities hidden behind solid blocks. */
+	public boolean entityCulling = true;
 	public boolean hideServerAddress;
 	public boolean advancedItemTooltips;
 	/**+
@@ -597,6 +599,10 @@ public class GameSettings {
 			this.field_181151_V = !this.field_181151_V;
 		}
 
+		if (parOptions == GameSettings.Options.ENTITY_CULLING) {
+			this.entityCulling = !this.entityCulling;
+		}
+
 		if (parOptions == GameSettings.Options.HUD_FPS) {
 			this.hudFps = !this.hudFps;
 		}
@@ -758,6 +764,8 @@ public class GameSettings {
 			return this.reducedDebugInfo;
 		case ENTITY_SHADOWS:
 			return this.field_181151_V;
+		case ENTITY_CULLING:
+			return this.entityCulling;
 		case HUD_COORDS:
 			return this.hudCoords;
 		case HUD_FPS:
@@ -1266,6 +1274,10 @@ public class GameSettings {
 						this.enableDynamicLights = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("entityCulling")) {
+						this.entityCulling = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("spoofVanillaBrand")) {
 						this.spoofVanillaBrand = astring[1].equals("true");
 					}
@@ -1450,6 +1462,7 @@ public class GameSettings {
 			printwriter.println("voicePTTKey:" + this.voicePTTKey);
 			printwriter.println("enableFNAWSkins:" + this.enableFNAWSkins);
 			printwriter.println("enableDynamicLights:" + this.enableDynamicLights);
+			printwriter.println("entityCulling:" + this.entityCulling);
 			printwriter.println("spoofVanillaBrand:" + this.spoofVanillaBrand);
 			printwriter.println("spoofOfficialEaglerBrand:" + this.spoofOfficialEaglerBrand);
 			printwriter.println("gamepadEnabled:" + this.gamepadEnabled);
@@ -1590,7 +1603,8 @@ public class GameSettings {
 		STREAM_MIC_TOGGLE_BEHAVIOR("options.stream.micToggleBehavior", false, false),
 		BLOCK_ALTERNATIVES("options.blockAlternatives", false, true),
 		REDUCED_DEBUG_INFO("options.reducedDebugInfo", false, true),
-		ENTITY_SHADOWS("options.entityShadows", false, true), HUD_FPS("options.hud.fps", false, true),
+		ENTITY_SHADOWS("options.entityShadows", false, true),
+		ENTITY_CULLING("options.entityCulling", false, true), HUD_FPS("options.hud.fps", false, true),
 		HUD_COORDS("options.hud.coords", false, true), HUD_STATS("options.hud.stats", false, true),
 		HUD_WORLD("options.hud.world", false, true), HUD_PLAYER("options.hud.player", false, true),
 		HUD_24H("options.hud.24h", false, true), CHUNK_FIX("options.chunkFix", false, true),

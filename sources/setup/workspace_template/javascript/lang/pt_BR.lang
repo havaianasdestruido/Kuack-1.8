@@ -2942,6 +2942,7 @@ options.difficulty.hardcore=Hardcore
 options.difficulty.normal=Normal
 options.difficulty.peaceful=Pacífico
 options.disableBlur=Desativar Desfoque
+options.entityCulling=Corte de Entidades
 options.entityShadows=Sombras de Entidades
 options.farWarning1=Recomenda-se uma instalação do Java de 64 bits
 options.farWarning2=para a distância 'Longa' (você tem 32 bits)

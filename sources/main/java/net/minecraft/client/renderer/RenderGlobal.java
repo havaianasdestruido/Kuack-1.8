@@ -176,6 +176,9 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	private int countEntitiesTotal;
 	private int countEntitiesRendered;
 	private int countEntitiesHidden;
+	private final Map<Integer, EntityCullingEntry> entityCullingCache = Maps.newHashMap();
+	private int entityCullingFrame;
+	private int entityCullingBudget;
 	private boolean debugFixTerrainFrustum = false;
 	private ClippingHelper debugFixedClippingHelper;
 	private final Vector4f[] debugTerrainMatrix = new Vector4f[8];
@@ -492,10 +495,106 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 
 	}
 
+	/**
+	 * Returns true only when a recent, conservative line-of-sight check found the
+	 * entity completely hidden behind opaque blocks. Checks are deliberately
+	 * budgeted and cached so the main render thread never stalls on a large herd.
+	 */
+	private boolean shouldCullEntity(Entity entity, Entity viewEntity, Vec3 eyePosition) {
+		if (!this.mc.gameSettings.entityCulling || this.mc.gameSettings.thirdPersonView != 0
+				|| this.mc.gameSettings.anaglyph || entity == viewEntity || entity == this.mc.pointedEntity
+				|| entity == viewEntity.ridingEntity || entity == viewEntity.riddenByEntity
+				|| entity.riddenByEntity == viewEntity) {
+			return false;
+		}
+
+		AxisAlignedBB box = entity.getEntityBoundingBox();
+		if (box == null || box.maxX - box.minX > 4.0D || box.maxY - box.minY > 4.0D
+				|| box.maxZ - box.minZ > 4.0D) {
+			return false;
+		}
+
+		double centerX = (box.minX + box.maxX) * 0.5D;
+		double centerY = (box.minY + box.maxY) * 0.5D;
+		double centerZ = (box.minZ + box.maxZ) * 0.5D;
+		double dx = centerX - eyePosition.xCoord;
+		double dy = centerY - eyePosition.yCoord;
+		double dz = centerZ - eyePosition.zCoord;
+		double distanceSq = dx * dx + dy * dy + dz * dz;
+		// Nearby entities and extreme distances are left to the regular renderer.
+		if (distanceSq < 64.0D || distanceSq > 9216.0D) {
+			return false;
+		}
+
+		int entityId = entity.getEntityId();
+		EntityCullingEntry entry = this.entityCullingCache.get(Integer.valueOf(entityId));
+		if (entry == null || entry.entity != entity) {
+			if (this.entityCullingBudget <= 0) {
+				return false;
+			}
+			entry = new EntityCullingEntry(entity);
+			this.entityCullingCache.put(Integer.valueOf(entityId), entry);
+		}
+
+		if (this.entityCullingFrame - entry.lastCheckFrame >= 5 && this.entityCullingBudget > 0) {
+			--this.entityCullingBudget;
+			entry.occluded = this.isEntityOccluded(box, eyePosition);
+			entry.lastCheckFrame = this.entityCullingFrame;
+		}
+
+		// Expire old negative/positive results quickly; stale visibility must not
+		// make entities remain hidden while the camera or world is moving.
+		return entry.occluded && this.entityCullingFrame - entry.lastCheckFrame <= 10;
+	}
+
+	private boolean isEntityOccluded(AxisAlignedBB box, Vec3 eyePosition) {
+		double centerX = (box.minX + box.maxX) * 0.5D;
+		double centerY = (box.minY + box.maxY) * 0.5D;
+		double centerZ = (box.minZ + box.maxZ) * 0.5D;
+		double insetX = Math.min(0.05D, (box.maxX - box.minX) * 0.2D);
+		double insetY = Math.min(0.05D, (box.maxY - box.minY) * 0.2D);
+		double insetZ = Math.min(0.05D, (box.maxZ - box.minZ) * 0.2D);
+
+		// Requiring all five representative sight lines to be blocked keeps the
+		// test conservative around doorways, corners, and partially visible mobs.
+		return this.isSightLineBlocked(eyePosition, centerX, centerY, centerZ)
+				&& this.isSightLineBlocked(eyePosition, centerX, box.maxY - insetY, centerZ)
+				&& this.isSightLineBlocked(eyePosition, centerX, box.minY + insetY, centerZ)
+				&& this.isSightLineBlocked(eyePosition, box.minX + insetX, centerY, centerZ)
+				&& this.isSightLineBlocked(eyePosition, box.maxX - insetX, centerY, centerZ);
+	}
+
+	private boolean isSightLineBlocked(Vec3 eyePosition, double x, double y, double z) {
+		MovingObjectPosition hit = this.theWorld.rayTraceBlocks(eyePosition, new Vec3(x, y, z), false, true, false);
+		return hit != null && hit.getBlockPos() != null
+				&& this.theWorld.getBlockState(hit.getBlockPos()).getBlock().isOpaqueCube();
+	}
+
+	private static class EntityCullingEntry {
+		final Entity entity;
+		int lastCheckFrame = Integer.MIN_VALUE / 2;
+		boolean occluded;
+
+		EntityCullingEntry(Entity entity) {
+			this.entity = entity;
+		}
+	}
+
 	public void renderEntities(Entity renderViewEntity, ICamera camera, float partialTicks) {
 		if (this.renderEntitiesStartupCounter > 0) {
 			--this.renderEntitiesStartupCounter;
 		} else {
+			++this.entityCullingFrame;
+			this.entityCullingBudget = 8;
+			if ((this.entityCullingFrame % 100) == 0) {
+				Iterator<Map.Entry<Integer, EntityCullingEntry>> cullingIterator = this.entityCullingCache.entrySet().iterator();
+				while (cullingIterator.hasNext()) {
+					EntityCullingEntry cached = cullingIterator.next().getValue();
+					if (cached.entity.isDead || this.entityCullingFrame - cached.lastCheckFrame > 40) {
+						cullingIterator.remove();
+					}
+				}
+			}
 			boolean light = DynamicLightManager.isRenderingLights();
 			double d0 = renderViewEntity.prevPosX
 					+ (renderViewEntity.posX - renderViewEntity.prevPosX) * (double) partialTicks;
@@ -512,6 +611,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 			this.countEntitiesRendered = 0;
 			this.countEntitiesHidden = 0;
 			Entity entity = this.mc.getRenderViewEntity();
+			Vec3 entityCullingEye = renderViewEntity.getPositionEyes(partialTicks);
 			double d3 = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * (double) partialTicks;
 			double d4 = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * (double) partialTicks;
 			double d5 = entity.lastTickPosZ + (entity.posZ - entity.lastTickPosZ) * (double) partialTicks;
@@ -553,6 +653,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 					while (true) {
 						Entity entity2;
 						boolean flag2;
+						boolean entityOccluded;
 						while (true) {
 							if (!iterator.hasNext()) {
 								continue label738;
@@ -561,6 +662,11 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 							entity2 = (Entity) iterator.next();
 							flag2 = this.renderManager.shouldRender(entity2, camera, d0, d1, d2)
 									|| entity2.riddenByEntity == this.mc.thePlayer;
+							entityOccluded = flag2 && this.shouldCullEntity(entity2, renderViewEntity, entityCullingEye);
+							if (entityOccluded) {
+								flag2 = false;
+								++this.countEntitiesHidden;
+							}
 							if (light) {
 								entity2.renderDynamicLightsEagler(partialTicks, flag2);
 							}
@@ -583,7 +689,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 							}
 						}
 
-						if (!flag2 && entity2 instanceof EntityWitherSkull) {
+						if (!flag2 && !entityOccluded && entity2 instanceof EntityWitherSkull) {
 							this.mc.getRenderManager().renderWitherSkull(entity2, partialTicks);
 						}
 					}
