@@ -1837,6 +1837,15 @@ public class Minecraft implements IThreadListener {
 							this.gameSettings.smoothCamera = !this.gameSettings.smoothCamera;
 						}
 
+						if (this.gameSettings.keyBindToggleEntityCulling.isPressed()) {
+							this.gameSettings.entityCulling = !this.gameSettings.entityCulling;
+							this.gameSettings.saveOptions();
+							if (this.ingameGUI != null && this.ingameGUI.getChatGUI() != null) {
+								this.ingameGUI.getChatGUI().printChatMessage(
+										new ChatComponentText("Entity Culling: " + (this.gameSettings.entityCulling ? "ON" : "OFF")));
+							}
+						}
+
 						DistantHorizonsAPI.handleDebugKeys(this);
 					}
 

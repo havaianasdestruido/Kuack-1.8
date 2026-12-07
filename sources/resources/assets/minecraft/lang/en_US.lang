@@ -3969,3 +3969,8 @@ minimap.value.zoom.15=1.5x
 minimap.value.zoom.20=2.0x
 minimap.value.zoom.30=3.0x
 # <<< Xaero's Minimap (generated) <<<
+
+# Native Entity Culling (Kuack)
+key.entityCulling.toggle=Toggle Entity Culling
+options.entityCulling=Entity Culling
+options.entityCulling.blockEntities=Block Entity Culling

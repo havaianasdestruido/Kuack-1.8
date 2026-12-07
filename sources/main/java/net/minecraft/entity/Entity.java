@@ -105,6 +105,15 @@ public abstract class Entity implements ICommandSender {
 	protected boolean isInWeb;
 	private boolean isOutsideBorder;
 	public boolean isDead;
+	/**
+	 * Native Entity Culling scratch state (see
+	 * net.minecraft.client.renderer.entityculling.EntityCulling). {@code culled}
+	 * is the cached occlusion result and {@code cullCheckTick} is the world time it
+	 * was last recomputed, used to throttle the ray-march. Render-only; never
+	 * persisted or used by simulation/collision/networking.
+	 */
+	public boolean culled = false;
+	public long cullCheckTick = 0L;
 	public float width;
 	public float height;
 	public float prevDistanceWalkedModified;

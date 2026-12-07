@@ -1189,3 +1189,58 @@ stays opt-in. Rejected after measurement: `setFastDependencyAnalysis` (2 hard er
 output), TeaVM disk cache (42.7 s vs 37.4 s warm), parallel javac (34.8 s vs 17.5 s), C1-only
 TeaVM JVM (43.2 s vs 40.0 s), `setAssertionsRemoved` (no win, removes runtime checks).
 Table, reproduce steps and the rejected list: `perfbench/BUILD_TIMES.md`.
+
+---
+
+## #23 Native Entity Culling — occluded-entity skip (render only)
+
+**Files:** `client/renderer/entityculling/{EntityCulling,CullingRay,BlockOcclusion}.java`,
+`client/renderer/RenderGlobal.java` (entities + tile entities), `entity/Entity.java`,
+`tileentity/TileEntity.java` (cull state), `client/settings/GameSettings.java`
+(options + keybind), `client/Minecraft.java` (runtime toggle), `client/gui/GuiOverlayDebug.java`
+(F3 line), `resources/.../lang/en_US.lang`.
+
+**What it does.** Ports the algorithm from tr7zw/EntityCulling
+(https://github.com/tr7zw/EntityCulling) to run synchronously on the render thread. For every
+entity / tile entity that already passed the frustum test, a short voxel ray-march (Amanatides-Woo
+3D DDA) runs from the camera to the object. If an opaque block lies strictly between them on every
+sampled point of the bounding box, the object is skipped — its (expensive) model/GL render never
+runs. The view entity, the entity you ride, and anything within 2 blocks of the camera are never
+culled; shadow / paraboloid passes are untouched.
+
+**Why synchronous (not the upstream worker).** EaglercraftX 1.8 is single-threaded and compiled to
+JavaScript via TeaVM, so the mod's background-worker design (separate thread + multi-frame readback)
+is unavailable. The DDA itself is identical in spirit; we just run it inline, throttled to one
+recompute every 4 world ticks per object via a small cached flag on `Entity`/`TileEntity`.
+
+**Verification (equivalence).** `perfbench.EntityCullingBench` compares the DDA against an
+independently written fine-sampling oracle over 200k random line-of-sight queries (centre ray) and
+another 200k (full AABB sampling: centre + 4 near-face corners). Both must agree on the visibility
+decision for every query.
+
+```
+$ ./perfbench/run_bench.sh perfbench.EntityCullingBench
+  equivalence (centre ray)                     0 / 200000 mismatches
+  equivalence (AABB sampling)                  0 / 200000 mismatches
+```
+
+**Cost (measured by the same harness).** Ray-march over a boolean grid, 2–40 block lines of sight,
+median of 41 trials × 2000 reps:
+
+```
+  centre ray, 2-40 block LOS                ~30 ns/call   (boolean-grid, lower bound)
+  AABB (centre + <=4 corners)              ~120 ns/call   (lower bound; real World.getBlockState adds cost)
+  walled world, random entities          ~55% culled      (2048 entities behind 1-block walls)
+```
+
+These are the *pure ray-march* numbers (the harness uses a `boolean[]` world, so they are a hard
+lower bound; a real `World.getBlockState(...).getBlock().isOpaqueCube()` lookup is more expensive but
+still sub-microsecond). Because a single entity model/GL render costs orders of magnitude more than a
+few hundred ns, skipping the ~55% of entities that are fully occluded in a walled scene is a clear net
+win. The per-object 4-tick throttle bounds the work to at most one ray-march per entity every ~66 ms,
+and only for objects that already passed the frustum test.
+
+**Caveats.** Occlusion uses `Block.isOpaqueCube()` (the standard "blocks sight" test), so glass /
+leaves / doors are correctly see-through. Culling lags wall changes by up to 4 ticks (~0.2 s), matching
+the upstream feel. The feature is on by default and toggleable live with **N** (keybind) or via the
+persisted `entityCulling` / `entityCullingBlockEntities` options.

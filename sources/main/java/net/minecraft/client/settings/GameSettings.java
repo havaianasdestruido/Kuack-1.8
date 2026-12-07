@@ -158,6 +158,8 @@ public class GameSettings {
 			"key.categories.misc");
 	public KeyBinding keyBindFunction = new KeyBinding("key.function", KeyboardConstants.KEY_F, "key.categories.misc");
 	public KeyBinding keyBindClose = new KeyBinding("key.close", KeyboardConstants.KEY_GRAVE, "key.categories.misc");
+	public KeyBinding keyBindToggleEntityCulling = new KeyBinding("key.entityCulling.toggle", KeyboardConstants.KEY_N,
+			"key.categories.misc");
 	public KeyBinding keyBindDhToggle = new KeyBinding("key.distantHorizons.toggle", KeyboardConstants.KEY_F6,
 			"key.categories.misc");
 	public KeyBinding keyBindDhDebug = new KeyBinding("key.distantHorizons.debug", KeyboardConstants.KEY_F8,
@@ -300,13 +302,22 @@ public class GameSettings {
 	public float voiceSpeakVolume = 0.5f;
 	public int voicePTTKey = 47; // V
 
+	/**
+	 * Native Entity Culling (see
+	 * net.minecraft.client.renderer.entityculling.EntityCulling). When on, entities
+	 * and block entities fully occluded by opaque blocks are not rendered.
+	 */
+	public boolean entityCulling = true;
+	public boolean entityCullingBlockEntities = true;
+
 	public GameSettings(Minecraft mcIn) {
 		this.keyBindings = (KeyBinding[]) ArrayUtils.addAll(new KeyBinding[] { this.keyBindAttack, this.keyBindUseItem,
 				this.keyBindForward, this.keyBindLeft, this.keyBindBack, this.keyBindRight, this.keyBindJump,
 				this.keyBindSneak, this.keyBindSprint, this.keyBindDrop, this.keyBindInventory, this.keyBindChat,
 				this.keyBindPlayerList, this.keyBindPickBlock, this.keyBindCommand, this.keyBindScreenshot,
 				this.keyBindTogglePerspective, this.keyBindSmoothCamera, this.keyBindZoomCamera, this.keyBindFunction,
-				this.keyBindClose, this.keyBindDhToggle, this.keyBindDhDebug, this.keyBindXmSettings,
+						this.keyBindClose, this.keyBindDhToggle, this.keyBindDhDebug, this.keyBindToggleEntityCulling,
+						this.keyBindXmSettings,
 				this.keyBindXmEnlarge, this.keyBindXmNewWaypoint, this.keyBindXmWaypoints, this.keyBindXmZoomIn,
 				this.keyBindXmZoomOut, this.keyBindXmQuickWaypoint, this.keyBindXmToggleMap, this.keyBindXmToggleRadar,
 				this.keyBindXmToggleWorldWaypoints, this.keyBindXmToggleMapWaypoints, this.keyBindXmToggleSlime,
@@ -694,6 +705,16 @@ public class GameSettings {
 				nextPreset += PerformancePresets.PRESET_COUNT;
 			}
 			this.applyPerformancePreset(nextPreset);
+			return;
+		}
+
+		if (parOptions == GameSettings.Options.ENTITY_CULLING) {
+			this.entityCulling = !this.entityCulling;
+			return;
+		}
+
+		if (parOptions == GameSettings.Options.ENTITY_CULLING_BLOCK_ENTITIES) {
+			this.entityCullingBlockEntities = !this.entityCullingBlockEntities;
 			return;
 		}
 
@@ -1207,9 +1228,17 @@ public class GameSettings {
 						this.disableBlur = astring[1].equals("true");
 					}
 
-					if (astring[0].equals("fog")) {
-						this.fog = astring[1].equals("true");
-					}
+						if (astring[0].equals("fog")) {
+							this.fog = astring[1].equals("true");
+						}
+
+						if (astring[0].equals("entityCulling")) {
+							this.entityCulling = astring[1].equals("true");
+						}
+
+						if (astring[0].equals("entityCullingBlockEntities")) {
+							this.entityCullingBlockEntities = astring[1].equals("true");
+						}
 
 					if (astring[0].equals("fxaa")) {
 						this.fxaa = (astring[1].equals("true") || astring[1].equals("false")) ? 0
@@ -1441,6 +1470,8 @@ public class GameSettings {
 			printwriter.println("chunkFix:" + this.chunkFix);
 			printwriter.println("disableBlur:" + this.disableBlur);
 			printwriter.println("fog:" + this.fog);
+			printwriter.println("entityCulling:" + this.entityCulling);
+			printwriter.println("entityCullingBlockEntities:" + this.entityCullingBlockEntities);
 			printwriter.println("fxaa:" + this.fxaa);
 			printwriter.println("shaders:" + this.shaders);
 			printwriter.println("enableUpdateSvc:" + this.enableUpdateSvc);
@@ -1608,7 +1639,9 @@ public class GameSettings {
 		GAMEPAD_LOOK_INVERT("options.gamepad.lookInvert", false, true),
 		GAMEPAD_IGNORE_DPAD("options.gamepad.ignoreDpad", false, true),
 		GAMEPAD_DEADZONE("options.gamepad.deadzone", true, false, 0.0F, 0.5F, 0.05F),
-		PERFORMANCE_PRESET("options.performancePreset", false, false);
+		PERFORMANCE_PRESET("options.performancePreset", false, false),
+		ENTITY_CULLING("options.entityCulling", false, true),
+		ENTITY_CULLING_BLOCK_ENTITIES("options.entityCulling.blockEntities", false, true);
 
 		private final boolean enumFloat;
 		private final boolean enumBoolean;

@@ -374,8 +374,9 @@ public class GuiOverlayDebug extends Gui {
 			return Lists.newArrayList(new String[] {
 					"Minecraft 1.8.8 (" + this.mc.getVersion() + "/" + ClientBrandRetriever.getClientModName() + ")",
 					this.mc.debug, this.mc.renderGlobal.getDebugInfoRenders(),
-					this.mc.renderGlobal.getDebugInfoEntities(),
-					"P: " + this.mc.effectRenderer.getStatistics() + ". T: "
+						this.mc.renderGlobal.getDebugInfoEntities(),
+						net.minecraft.client.renderer.entityculling.EntityCulling.instance.getDebugString(),
+						"P: " + this.mc.effectRenderer.getStatistics() + ". T: "
 							+ this.mc.theWorld.getDebugLoadedEntities(),
 					this.mc.theWorld.getProviderName(), "",
 					HString.format("Chunk-relative: %d %d %d", new Object[] { Integer.valueOf(blockpos.getX() & 15),
@@ -401,7 +402,9 @@ public class GuiOverlayDebug extends Gui {
 			ArrayList arraylist = Lists.newArrayList(new String[] {
 					"Minecraft 1.8.8 (" + this.mc.getVersion() + "/" + ClientBrandRetriever.getClientModName() + ")",
 					this.mc.debug, this.mc.renderGlobal.getDebugInfoRenders(),
-					this.mc.renderGlobal.getDebugInfoEntities(), "P: " + this.mc.effectRenderer.getStatistics()
+						this.mc.renderGlobal.getDebugInfoEntities(),
+						net.minecraft.client.renderer.entityculling.EntityCulling.instance.getDebugString(),
+						"P: " + this.mc.effectRenderer.getStatistics()
 							+ ". T: " + this.mc.theWorld.getDebugLoadedEntities(),
 					this.mc.theWorld.getProviderName(), "",
 					HString.format("XYZ: %.3f / %.5f / %.3f",

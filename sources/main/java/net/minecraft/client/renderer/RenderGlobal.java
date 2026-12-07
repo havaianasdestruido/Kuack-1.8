@@ -519,6 +519,11 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 			TileEntityRendererDispatcher.staticPlayerY = d4;
 			TileEntityRendererDispatcher.staticPlayerZ = d5;
 			this.renderManager.setRenderPosition(d3, d4, d5);
+			// Native Entity Culling: camera eye used as the ray-march origin.
+			double camX = d3;
+			double camY = d4 + (double) entity.getEyeHeight();
+			double camZ = d5;
+			net.minecraft.client.renderer.entityculling.EntityCulling.instance.beginFrame();
 			this.mc.entityRenderer.enableLightmap();
 			this.theWorld.theProfiler.endStartSection("global");
 			List list = this.theWorld.getLoadedEntityList();
@@ -571,16 +576,18 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 							boolean flag3 = this.mc.getRenderViewEntity() instanceof EntityLivingBase
 									? ((EntityLivingBase) this.mc.getRenderViewEntity()).isPlayerSleeping()
 									: false;
-							if ((entity2 != this.mc.getRenderViewEntity() || this.mc.gameSettings.thirdPersonView != 0
-									|| flag3)
-									&& (entity2.posY < 0.0D || entity2.posY >= 256.0D
-											|| this.theWorld.isChunkLoaded(
-													MathHelper.floor_double(entity2.posX) >> 4,
-													MathHelper.floor_double(entity2.posZ) >> 4, true))) {
-								++this.countEntitiesRendered;
-								this.renderManager.renderEntitySimple(entity2, partialTicks);
-								break;
-							}
+						if ((entity2 != this.mc.getRenderViewEntity() || this.mc.gameSettings.thirdPersonView != 0
+								|| flag3)
+								&& (entity2.posY < 0.0D || entity2.posY >= 256.0D
+										|| this.theWorld.isChunkLoaded(
+												MathHelper.floor_double(entity2.posX) >> 4,
+												MathHelper.floor_double(entity2.posZ) >> 4, true))
+								&& !net.minecraft.client.renderer.entityculling.EntityCulling.instance.isEntityHidden(
+										entity2, camX, camY, camZ, this.theWorld, partialTicks)) {
+							++this.countEntitiesRendered;
+							this.renderManager.renderEntitySimple(entity2, partialTicks);
+							break;
+						}
 						}
 
 						if (!flag2 && entity2 instanceof EntityWitherSkull) {
@@ -600,15 +607,21 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 						.getTileEntities();
 				if (!list1.isEmpty()) {
 					for (int m = 0, n = list1.size(); m < n; ++m) {
-						TileEntityRendererDispatcher.instance.renderTileEntity((TileEntity) list1.get(m), partialTicks,
-								-1);
+						TileEntity tileentity2 = (TileEntity) list1.get(m);
+						if (!net.minecraft.client.renderer.entityculling.EntityCulling.instance.isTileEntityHidden(
+								tileentity2, camX, camY, camZ, this.theWorld)) {
+							TileEntityRendererDispatcher.instance.renderTileEntity(tileentity2, partialTicks, -1);
+						}
 					}
 				}
 			}
 
 			synchronized (this.field_181024_n) {
 				for (TileEntity tileentity : this.field_181024_n) {
-					TileEntityRendererDispatcher.instance.renderTileEntity(tileentity, partialTicks, -1);
+					if (!net.minecraft.client.renderer.entityculling.EntityCulling.instance.isTileEntityHidden(tileentity,
+							camX, camY, camZ, this.theWorld)) {
+						TileEntityRendererDispatcher.instance.renderTileEntity(tileentity, partialTicks, -1);
+					}
 				}
 			}
 

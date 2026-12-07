@@ -145,6 +145,35 @@ Settings persist in the options file with `dh_` keys. The F3 debug screen shows 
 
 This is an ongoing renderer port, not the upstream Distant Horizons mod or a claim of feature-for-feature parity (for example, the generator fills terrain with noise rather than the mod's server-backed world generation, and height fog is approximated on the fixed-function pipeline). No Distant Horizons binaries or source files are bundled. See [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) for the upstream project, which is licensed under the LGPL-3.0.
 
+## Entity Culling
+
+Kuack-1.8 implements native **Entity Culling** (the technique from
+[tr7zw/EntityCulling](https://github.com/tr7zw/EntityCulling)) directly in the
+client renderer. After an entity or tile entity passes the normal frustum test, a
+short voxel ray-march (Amanatides-Woo 3D DDA) runs from the camera to the object.
+If an opaque block lies strictly between them on every sampled point of the
+object's bounding box, the object is skipped and its (expensive) model/GL render
+never happens. This is a pure rendering optimization: simulation, collision and
+networking are unchanged, and shadow / paraboloid passes are untouched.
+
+The upstream mod offloads the ray-march to a background thread, but EaglercraftX
+1.8 is single-threaded and compiled to JavaScript via TeaVM, so here the test runs
+inline on the render thread and is throttled to one recompute every 4 world ticks
+per object. Occlusion uses `Block.isOpaqueCube()`, so glass, leaves and doors are
+correctly see-through. The view entity, the entity you are riding, and anything
+within 2 blocks of the camera are never culled.
+
+- **On by default** and toggleable live with the **N** key (a chat message confirms
+  the new state). Both it and block-entity culling persist in the options file under
+  `entityCulling` / `entityCullingBlockEntities`.
+- The **F3** debug screen shows a `EntityCulling:` line with entities and block
+  entities rendered vs culled this frame.
+
+See `perfbench/FINDINGS.md` #23 for the equivalence check (0 mismatches vs an
+independent fine-sampling oracle over 400k queries) and the measured per-entity cost.
+No upstream EntityCulling binaries or source files are bundled; the algorithm is
+reimplemented for the TeaVM/single-threaded runtime.
+
 ## Xaero's Minimap port
 
 Xaero's Minimap is a Forge mod and cannot be loaded inside the WebGL/TeaVM runtime, so Kuack-1.8 reimplements it natively in Java for both the browser client and the desktop LWJGL runtime (`net.lax1dude.eaglercraft.v1_8.xaerominimap`). Loaded chunk columns are sampled into a pooled 16.16 fixed-point compositor that draws a square or rotating circular minimap with terrain depth and slopes, vanilla or accurate biome colors, block transparency, automatic cave maps (with manual Y start, roof detection and legible shading), chunk grid, slime chunks, light-level overlays, player arrow and configurable entity radar dots/icons/nametags per category (players, friendly, hostile, tamed, items, other). Map tiles live in a bounded LRU cache, are rebuilt on block updates and chunk unloads within a per-frame update budget, and can optionally persist as GZIP region files in the browser's virtual filesystem (`minimap/mapdata/`).
