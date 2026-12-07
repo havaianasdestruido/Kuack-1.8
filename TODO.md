@@ -15,7 +15,7 @@ everything that is **bold** is a prority.
 - - [ ] **FerriteCore** — diminuir o uso de memória, especialmente com muitos blocos, entidades e dados de chunks. A ideia é mais útil que um port literal, porque o cliente tem uma arquitetura própria.
 - - [ ] **More Culling** — ampliar o culling para folhas, blocos e elementos visuais que não precisam ser desenhados. Pode complementar o trabalho do Sodium.
 - - [ ] **Lithium** — otimizar lógica de jogo, como ticks de entidades e blocos. Tem valor, mas eu deixaria depois das otimizações de renderização, porque é mais fácil introduzir diferenças de comportamento.
-- - [x] **Xaero’s Minimap** — port nativo integrado ao cliente com mapa de superfície e cavernas, radar de entidades, waypoints (persistência TSV, compartilhamento no chat, fair-play de servidor), telas de configuração e página "About..." traduzidas em português (pt_BR) e em todos os 74 idiomas do jogo (veja README "Xaero's Minimap port").
+- - [x] **Xaero’s Minimap** — port nativo integrado ao cliente com mapa de superfície e cavernas, radar de entidades com predefinições (somente jogadores, jogadores + mobs hostis e todas as entidades), waypoints (persistência TSV, compartilhamento no chat, fair-play de servidor), telas de configuração e página "About..." traduzidas em português (pt_BR) e em todos os 74 idiomas do jogo (veja README "Xaero's Minimap port").
 - - [ ] **ReplayMod** — interessante, porém provavelmente o mais trabalhoso: gravação/reprodução de pacotes, câmera e armazenamento.
 - [ ] compile to WASM instead of JS, since it's way faster and TeaVM supports it natively.
 - [ ] **add [in-game music](https://bafybeiayojww5jfyzvlmtuk7l5ufkt7nlfto7mhwmzf2vs4bvsjd5ouiuq.ipfs.nftstorage.link/?filename=Music_For_Eaglercraft.zip)**

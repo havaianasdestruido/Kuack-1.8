@@ -195,7 +195,7 @@ public class GuiMinimapSettings extends GuiMinimapScreen implements GuiYesNoCall
 					I18n.format("gui.xaero_category_settings"));
 			this.buttonList.add(cats);
 			this.optionButtons.add(cats);
-			row = 1;
+			row = 2;
 		}
 		for (int i = 0; i < defs.size(); ++i) {
 			MinimapConfig.OptionDef d = defs.get(i);
@@ -258,7 +258,7 @@ public class GuiMinimapSettings extends GuiMinimapScreen implements GuiYesNoCall
 		int cw = colWidth() * 2 + 6;
 		int lx = leftX();
 		int y = 30;
-		addFixed(new RadarToggleButton(MinimapConfig.OPT_MINIMAP_ENABLED, lx, y, cw, 20, cat));
+		addFixed(new RadarToggleButton(MinimapConfig.OPT_MINIMAP_ENABLED, lx, y, cw, 20, cat, cfg));
 		y += 24;
 		addFixed(new RadarColorButton(MinimapConfig.OPT_MINIMAP_ENABLED + 1, lx, y, cw, 20, cat, false));
 		y += 24;
@@ -393,6 +393,14 @@ public class GuiMinimapSettings extends GuiMinimapScreen implements GuiYesNoCall
 
 	private void cycleOption(MinimapConfig.OptionDef def, int dir) {
 		MinimapConfig cfg = this.mc.gameSettings.minimapConfig;
+		if (def.id == MinimapConfig.OPT_RADAR_PRESET && def.enumValueKeys != null) {
+			// Presets apply immediately (category enables + radar on) instead
+			// of just storing the enum value like a plain row would.
+			int len = def.enumValueKeys.length;
+			int cur = (int) cfg.getNumeric(def.id);
+			cfg.applyRadarPreset((cur + (dir >= 0 ? 1 : len - 1)) % len);
+			return;
+		}
 		if (def.type == MinimapConfig.TYPE_BOOL) {
 			cfg.setBool(def.id, !cfg.getBool(def.id));
 		} else if (def.type == MinimapConfig.TYPE_ENUM && def.enumValueKeys != null) {
@@ -631,13 +639,22 @@ public class GuiMinimapSettings extends GuiMinimapScreen implements GuiYesNoCall
 	}
 
 	private static class RadarToggleButton extends RadarBaseButton {
-		RadarToggleButton(int id, int x, int y, int w, int h, MinimapConfig.RadarCategory cat) {
+		private final MinimapConfig cfg;
+
+		RadarToggleButton(int id, int x, int y, int w, int h, MinimapConfig.RadarCategory cat,
+				MinimapConfig cfg) {
 			super(id, x, y, w, h, cat);
+			this.cfg = cfg;
 		}
 
 		@Override
 		void cycle(int dir) {
 			cat.enabled = !cat.enabled;
+			// A manual toggle means the preset row must stop claiming a preset
+			// (or start claiming the one the new flags happen to match).
+			if (this.cfg != null) {
+				this.cfg.syncRadarPreset();
+			}
 		}
 
 		@Override

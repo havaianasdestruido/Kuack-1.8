@@ -259,5 +259,98 @@ class MinimapVanillaWiringTests(unittest.TestCase):
         self.assertIn("hostile", radar_slugs)
 
 
+class MinimapRadarPresetTests(unittest.TestCase):
+    """Radar presets: Players Only, Players + Hostile Mobs, All Entities."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.preset_opt = next(
+            o for o in config_spec.OPTIONS if o["field"] == "radarPreset"
+        )
+        cls.config_java = (XAERO_DIR / "MinimapConfig.java").read_text(encoding="utf-8")
+        cls.settings_java = (XAERO_DIR / "gui" / "GuiMinimapSettings.java").read_text(
+            encoding="utf-8"
+        )
+
+    def test_preset_option_is_first_radar_row(self):
+        self.assertEqual("xmRadarPreset", self.preset_opt["key"])
+        self.assertEqual(config_spec.GROUP_RADAR, self.preset_opt["group"])
+        self.assertEqual(config_spec.T_ENUM, self.preset_opt["type"])
+        self.assertEqual(0, self.preset_opt["default"])
+        self.assertEqual(
+            [
+                "minimap.value.radarPreset.custom",
+                "minimap.value.radarPreset.players",
+                "minimap.value.radarPreset.playersHostile",
+                "minimap.value.radarPreset.all",
+            ],
+            self.preset_opt["values"],
+        )
+        radar_fields = [
+            o["field"] for o in config_spec.OPTIONS if o["group"] == config_spec.GROUP_RADAR
+        ]
+        self.assertEqual("radarPreset", radar_fields[0])
+
+    def test_preset_table_masks_match_categories(self):
+        slugs = [c[0] for c in config_spec.RADAR_CATEGORIES]
+        self.assertEqual(
+            ["players", "friendly", "hostile", "tamed", "items", "other"], slugs
+        )
+        presets = {slug: (mask, frames) for slug, mask, frames in config_spec.RADAR_PRESETS}
+        self.assertEqual(["custom", "players", "playersHostile", "all"], list(presets))
+        self.assertIsNone(presets["custom"][0])
+        self.assertEqual(
+            (True, False, False, False, False, False), presets["players"][0]
+        )
+        self.assertEqual(
+            (True, False, True, False, False, False), presets["playersHostile"][0]
+        )
+        self.assertEqual((True,) * len(slugs), presets["all"][0])
+        self.assertTrue(presets["all"][1], "All Entities must include item frames")
+        for mask, _ in presets.values():
+            if mask is not None:
+                self.assertEqual(len(slugs), len(mask))
+
+    def test_generated_config_has_preset_api(self):
+        for needle in (
+            "RADAR_PRESET_CUSTOM = 0",
+            "RADAR_PRESET_PLAYERS = 1",
+            "RADAR_PRESET_PLAYERS_HOSTILE = 2",
+            "RADAR_PRESET_ALL = 3",
+            "RADAR_PRESET_COUNT = 4",
+            "public int getRadarPreset()",
+            "public void applyRadarPreset(int preset)",
+            "public void syncRadarPreset()",
+            "setRadarEnabledMask(true, false, false, false, false, false)",
+            "setRadarEnabledMask(true, false, true, false, false, false)",
+            "setRadarEnabledMask(true, true, true, true, true, true)",
+            "xmRadarPreset:",
+        ):
+            self.assertIn(needle, self.config_java)
+
+    def test_gui_applies_preset_and_syncs_on_manual_toggle(self):
+        self.assertIn("def.id == MinimapConfig.OPT_RADAR_PRESET", self.settings_java)
+        self.assertIn("cfg.applyRadarPreset(", self.settings_java)
+        self.assertIn("this.cfg.syncRadarPreset();", self.settings_java)
+
+    def test_preset_translations_exist(self):
+        keys = [
+            "minimap.option.radarPreset",
+            "minimap.tooltip.radarPreset",
+            "minimap.value.radarPreset.custom",
+            "minimap.value.radarPreset.players",
+            "minimap.value.radarPreset.playersHostile",
+            "minimap.value.radarPreset.all",
+        ]
+        for key in keys:
+            self.assertIn(key, custom_translations.EN_CUSTOM, key)
+            self.assertIn(key, custom_translations.PT_CUSTOM, key)
+            self.assertNotEqual(
+                custom_translations.EN_CUSTOM[key],
+                custom_translations.PT_CUSTOM[key],
+                key,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

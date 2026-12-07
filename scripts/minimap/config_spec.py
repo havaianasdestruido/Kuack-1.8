@@ -216,6 +216,10 @@ OPTIONS = [
         min_v=0, max_v=255, steps=255, fmt=FMT_AUTO),
 
     # --- Entity Radar Settings (global) ---
+    opt("radarPreset", "xmRadarPreset", GROUP_RADAR, T_ENUM, 0,
+        "minimap.option.radarPreset", "minimap.tooltip.radarPreset",
+        values=["minimap.value.radarPreset.custom", "minimap.value.radarPreset.players",
+                "minimap.value.radarPreset.playersHostile", "minimap.value.radarPreset.all"]),
     opt("entityAmount", "xmEntityAmount", GROUP_RADAR, T_INT, 100,
         "gui.xaero_entity_amount", "gui.xaero_box_entity_amount",
         min_v=10, max_v=1000, steps=99),
@@ -447,6 +451,21 @@ RADAR_CATEGORIES = [
     ("tamed", "Tamed", "gui.xaero_tamed", 11, True, 0, 0),
     ("items", "Items", "gui.xaero_items", 12, True, 0, 0),
     ("other", "Other", "gui.xaero_other", 13, False, 0, 0),
+]
+
+# Radar presets: (slug, enabled mask per RADAR_CATEGORIES index, item frames).
+# A preset only toggles which categories show dots; colors, icons and names are
+# left untouched. "custom" (index 0) keeps the current categories and is also
+# what the preset reports when the enabled flags match no preset. Applying any
+# other preset turns the radar on; "all" also enables item frames so that every
+# entity (dropped items, XP orbs, arrows, ...) is covered. Hostile means the
+# IMob category (zombies, creepers, skeletons, ...); tamed animals stay in
+# their own category and are therefore not part of the hostile preset.
+RADAR_PRESETS = [
+    ("custom", None, None),
+    ("players", (True, False, False, False, False, False), None),
+    ("playersHostile", (True, False, True, False, False, False), None),
+    ("all", (True, True, True, True, True, True), True),
 ]
 
 # Extra non-option translation keys used by Java/GUI code that are not in config_spec.

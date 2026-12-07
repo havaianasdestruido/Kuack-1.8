@@ -77,6 +77,8 @@ public class MinimapConfig {
 	public static final int HIDE_OFF = 0, HIDE_PARTIAL = 1, HIDE_FULL = 2;
 	public static final int CAT_PLAYERS = 0, CAT_FRIENDLY = 1, CAT_HOSTILE = 2, CAT_TAMED = 3,
 			CAT_ITEMS = 4, CAT_OTHER = 5, CAT_COUNT = 6;
+	public static final int RADAR_PRESET_CUSTOM = 0, RADAR_PRESET_PLAYERS = 1,
+			RADAR_PRESET_PLAYERS_HOSTILE = 2, RADAR_PRESET_ALL = 3, RADAR_PRESET_COUNT = 4;
 
 	/** Vanilla chat colors, indexed 0..15. */
 	public static final int[] CHAT_COLOR_RGB = new int[] { 0x000000, 0x0000AA, 0x00AA00, 0x00AAAA,
@@ -142,89 +144,90 @@ public class MinimapConfig {
 	public static final int OPT_CAVE_TOGGLE_TIMER_MS = 1045;
 	public static final int OPT_LEGIBLE_CAVE_MAPS = 1046;
 	public static final int OPT_MANUAL_CAVE_START_Y = 1047;
-	public static final int OPT_ENTITY_AMOUNT = 1048;
-	public static final int OPT_ENTITY_HEIGHT_LIMIT = 1049;
-	public static final int OPT_ENTITY_DEPTH = 1050;
-	public static final int OPT_START_FADING_AT = 1051;
-	public static final int OPT_DOTS_SIZE = 1052;
-	public static final int OPT_DOTS_STYLE = 1053;
-	public static final int OPT_SMOOTH_DOTS = 1054;
-	public static final int OPT_MAIN_ENTITY_AS = 1055;
-	public static final int OPT_MAIN_ENTITY_DOT_SIZE = 1056;
-	public static final int OPT_ARROW_SCALE = 1057;
-	public static final int OPT_ARROW_COLOR = 1058;
-	public static final int OPT_ARROW_OPACITY = 1059;
-	public static final int OPT_ALWAYS_ENTITY_NAMETAGS = 1060;
-	public static final int OPT_RENDER_OVER_FRAME = 1061;
-	public static final int OPT_RADAR_ITEM_FRAMES = 1062;
-	public static final int OPT_HIDE_INVISIBLE_ENTITIES = 1063;
-	public static final int OPT_CHUNK_GRID = 1064;
-	public static final int OPT_SLIME_CHUNKS = 1065;
-	public static final int OPT_CHUNK_GRID_LINE_WIDTH = 1066;
-	public static final int OPT_COMPASS_LOCATION = 1067;
-	public static final int OPT_COMPASS_OVER_WAYPOINTS = 1068;
-	public static final int OPT_COMPASS_OVER_EVERYTHING = 1069;
-	public static final int OPT_COMPASS_SCALE = 1070;
-	public static final int OPT_COMPASS_COLOR = 1071;
-	public static final int OPT_NORTH_COMPASS_COLOR = 1072;
-	public static final int OPT_DEATHPOINTS = 1073;
-	public static final int OPT_KEEP_OLD_DEATHPOINTS = 1074;
-	public static final int OPT_DELETE_REACHED_DEATHPOINTS = 1075;
-	public static final int OPT_SWITCH_TO_AUTO_ON_DEATH = 1076;
-	public static final int OPT_RENDER_ALL_WP_SETS = 1077;
-	public static final int OPT_WAYPOINTS_BOTTOM = 1078;
-	public static final int OPT_HIDE_WP_COORDS = 1079;
-	public static final int OPT_SHOW_DISTANCE = 1080;
-	public static final int OPT_MULTIPLE_WAYPOINT_INFO = 1081;
-	public static final int OPT_ALWAYS_SHOW_DISTANCE = 1082;
-	public static final int OPT_WAYPOINT_NAME_ABOVE_DISTANCE = 1083;
-	public static final int OPT_WAYPOINTS_SCALE = 1084;
-	public static final int OPT_WAYPOINTS_CLOSE_SCALE = 1085;
-	public static final int OPT_WAYPOINTS_CLAMP_DEPTH = 1086;
-	public static final int OPT_WAYPOINTS_NAME_SCALE = 1087;
-	public static final int OPT_WAYPOINTS_DISTANCE_SCALE = 1088;
-	public static final int OPT_ON_MAP_WP_SCALE = 1089;
-	public static final int OPT_WAYPOINT_OPACITY_INGAME = 1090;
-	public static final int OPT_WAYPOINT_OPACITY_MAP = 1091;
-	public static final int OPT_WAYPOINTS_MAX_DISTANCE = 1092;
-	public static final int OPT_WAYPOINTS_MIN_DISTANCE = 1093;
-	public static final int OPT_DIMENSION_SCALED_MAX_DISTANCE = 1094;
-	public static final int OPT_DISTANCE_ANGLE_H = 1095;
-	public static final int OPT_DISTANCE_ANGLE_V = 1096;
-	public static final int OPT_AUTO_CONVERT_KM = 1097;
-	public static final int OPT_WAYPOINT_DISTANCE_PRECISION = 1098;
-	public static final int OPT_CROSS_DIMENSIONAL_TP = 1099;
-	public static final int OPT_TEMP_WAYPOINTS_GLOBAL = 1100;
-	public static final int OPT_PARTIAL_Y_TELEPORTATION = 1101;
-	public static final int OPT_DEFAULT_TELEPORT_COMMAND = 1102;
-	public static final int OPT_DISPLAY_COORDS = 1103;
-	public static final int OPT_DISPLAY_BIOME = 1104;
-	public static final int OPT_DISPLAY_LIGHT_LEVEL = 1105;
-	public static final int OPT_LIGHT_LEVEL_TYPE = 1106;
-	public static final int OPT_SHOW_TIME = 1107;
-	public static final int OPT_SHOW_REAL_TIME = 1108;
-	public static final int OPT_SHOW_ANGLES = 1109;
-	public static final int OPT_SHOW_DIMENSION = 1110;
-	public static final int OPT_SHOW_WEATHER = 1111;
-	public static final int OPT_SHOW_CHUNK_COORDS = 1112;
-	public static final int OPT_SHOW_OVERWORLD_COORDS = 1113;
-	public static final int OPT_SHOW_CUSTOM_SUB_WORLD = 1114;
-	public static final int OPT_SHOW_LIGHT_OVERLAY_INDICATOR = 1115;
-	public static final int OPT_SHOW_MANUAL_CAVE_INDICATOR = 1116;
-	public static final int OPT_INFO_TEXT_ALIGN = 1117;
-	public static final int OPT_INFO_BACKGROUND = 1118;
-	public static final int OPT_INFO_BACKGROUND_OPACITY = 1119;
-	public static final int OPT_INFO_TEXT_COLOR = 1120;
-	public static final int OPT_SHOW_OPTIONS_BUTTON = 1121;
-	public static final int OPT_FAIR_PLAY = 1122;
-	public static final int OPT_HIDE_I_PS_WORLD_NAMES = 1123;
-	public static final int OPT_PERSIST_MAP_DATA = 1124;
-	public static final int OPT_UPDATE_BUDGET_LEVEL = 1125;
-	public static final int OPT_MINIMAP_ITEM = 1126;
-	public static final int OPT_CLEAR_MAP_CACHE_ACTION = 1127;
-	public static final int OPT_POSITION_PRESET = 1128;
-	public static final int OPT_CUSTOM_X = 1129;
-	public static final int OPT_CUSTOM_Y = 1130;
+	public static final int OPT_RADAR_PRESET = 1048;
+	public static final int OPT_ENTITY_AMOUNT = 1049;
+	public static final int OPT_ENTITY_HEIGHT_LIMIT = 1050;
+	public static final int OPT_ENTITY_DEPTH = 1051;
+	public static final int OPT_START_FADING_AT = 1052;
+	public static final int OPT_DOTS_SIZE = 1053;
+	public static final int OPT_DOTS_STYLE = 1054;
+	public static final int OPT_SMOOTH_DOTS = 1055;
+	public static final int OPT_MAIN_ENTITY_AS = 1056;
+	public static final int OPT_MAIN_ENTITY_DOT_SIZE = 1057;
+	public static final int OPT_ARROW_SCALE = 1058;
+	public static final int OPT_ARROW_COLOR = 1059;
+	public static final int OPT_ARROW_OPACITY = 1060;
+	public static final int OPT_ALWAYS_ENTITY_NAMETAGS = 1061;
+	public static final int OPT_RENDER_OVER_FRAME = 1062;
+	public static final int OPT_RADAR_ITEM_FRAMES = 1063;
+	public static final int OPT_HIDE_INVISIBLE_ENTITIES = 1064;
+	public static final int OPT_CHUNK_GRID = 1065;
+	public static final int OPT_SLIME_CHUNKS = 1066;
+	public static final int OPT_CHUNK_GRID_LINE_WIDTH = 1067;
+	public static final int OPT_COMPASS_LOCATION = 1068;
+	public static final int OPT_COMPASS_OVER_WAYPOINTS = 1069;
+	public static final int OPT_COMPASS_OVER_EVERYTHING = 1070;
+	public static final int OPT_COMPASS_SCALE = 1071;
+	public static final int OPT_COMPASS_COLOR = 1072;
+	public static final int OPT_NORTH_COMPASS_COLOR = 1073;
+	public static final int OPT_DEATHPOINTS = 1074;
+	public static final int OPT_KEEP_OLD_DEATHPOINTS = 1075;
+	public static final int OPT_DELETE_REACHED_DEATHPOINTS = 1076;
+	public static final int OPT_SWITCH_TO_AUTO_ON_DEATH = 1077;
+	public static final int OPT_RENDER_ALL_WP_SETS = 1078;
+	public static final int OPT_WAYPOINTS_BOTTOM = 1079;
+	public static final int OPT_HIDE_WP_COORDS = 1080;
+	public static final int OPT_SHOW_DISTANCE = 1081;
+	public static final int OPT_MULTIPLE_WAYPOINT_INFO = 1082;
+	public static final int OPT_ALWAYS_SHOW_DISTANCE = 1083;
+	public static final int OPT_WAYPOINT_NAME_ABOVE_DISTANCE = 1084;
+	public static final int OPT_WAYPOINTS_SCALE = 1085;
+	public static final int OPT_WAYPOINTS_CLOSE_SCALE = 1086;
+	public static final int OPT_WAYPOINTS_CLAMP_DEPTH = 1087;
+	public static final int OPT_WAYPOINTS_NAME_SCALE = 1088;
+	public static final int OPT_WAYPOINTS_DISTANCE_SCALE = 1089;
+	public static final int OPT_ON_MAP_WP_SCALE = 1090;
+	public static final int OPT_WAYPOINT_OPACITY_INGAME = 1091;
+	public static final int OPT_WAYPOINT_OPACITY_MAP = 1092;
+	public static final int OPT_WAYPOINTS_MAX_DISTANCE = 1093;
+	public static final int OPT_WAYPOINTS_MIN_DISTANCE = 1094;
+	public static final int OPT_DIMENSION_SCALED_MAX_DISTANCE = 1095;
+	public static final int OPT_DISTANCE_ANGLE_H = 1096;
+	public static final int OPT_DISTANCE_ANGLE_V = 1097;
+	public static final int OPT_AUTO_CONVERT_KM = 1098;
+	public static final int OPT_WAYPOINT_DISTANCE_PRECISION = 1099;
+	public static final int OPT_CROSS_DIMENSIONAL_TP = 1100;
+	public static final int OPT_TEMP_WAYPOINTS_GLOBAL = 1101;
+	public static final int OPT_PARTIAL_Y_TELEPORTATION = 1102;
+	public static final int OPT_DEFAULT_TELEPORT_COMMAND = 1103;
+	public static final int OPT_DISPLAY_COORDS = 1104;
+	public static final int OPT_DISPLAY_BIOME = 1105;
+	public static final int OPT_DISPLAY_LIGHT_LEVEL = 1106;
+	public static final int OPT_LIGHT_LEVEL_TYPE = 1107;
+	public static final int OPT_SHOW_TIME = 1108;
+	public static final int OPT_SHOW_REAL_TIME = 1109;
+	public static final int OPT_SHOW_ANGLES = 1110;
+	public static final int OPT_SHOW_DIMENSION = 1111;
+	public static final int OPT_SHOW_WEATHER = 1112;
+	public static final int OPT_SHOW_CHUNK_COORDS = 1113;
+	public static final int OPT_SHOW_OVERWORLD_COORDS = 1114;
+	public static final int OPT_SHOW_CUSTOM_SUB_WORLD = 1115;
+	public static final int OPT_SHOW_LIGHT_OVERLAY_INDICATOR = 1116;
+	public static final int OPT_SHOW_MANUAL_CAVE_INDICATOR = 1117;
+	public static final int OPT_INFO_TEXT_ALIGN = 1118;
+	public static final int OPT_INFO_BACKGROUND = 1119;
+	public static final int OPT_INFO_BACKGROUND_OPACITY = 1120;
+	public static final int OPT_INFO_TEXT_COLOR = 1121;
+	public static final int OPT_SHOW_OPTIONS_BUTTON = 1122;
+	public static final int OPT_FAIR_PLAY = 1123;
+	public static final int OPT_HIDE_I_PS_WORLD_NAMES = 1124;
+	public static final int OPT_PERSIST_MAP_DATA = 1125;
+	public static final int OPT_UPDATE_BUDGET_LEVEL = 1126;
+	public static final int OPT_MINIMAP_ITEM = 1127;
+	public static final int OPT_CLEAR_MAP_CACHE_ACTION = 1128;
+	public static final int OPT_POSITION_PRESET = 1129;
+	public static final int OPT_CUSTOM_X = 1130;
+	public static final int OPT_CUSTOM_Y = 1131;
 
 	// Persisted fields
 	/** gui.xaero_minimap */
@@ -323,6 +326,8 @@ public class MinimapConfig {
 	public boolean legibleCaveMaps = true;
 	/** gui.xaero_manual_cave_mode_start */
 	public int manualCaveStartY = 0;
+	/** minimap.option.radarPreset */
+	public int radarPreset = 0;
 	/** gui.xaero_entity_amount */
 	public int entityAmount = 100;
 	/** gui.xaero_height_limit */
@@ -582,18 +587,19 @@ public class MinimapConfig {
 	private static final String[] ENUM_7 = new String[] { "gui.xaero_accurate", "gui.xaero_vanilla" };
 	private static final String[] ENUM_8 = new String[] { "gui.xaero_slopes_default_3d", "gui.xaero_slopes_default_2d", "gui.xaero_slopes_legacy", "options.off" };
 	private static final String[] ENUM_9 = new String[] { "gui.xaero_light_block", "gui.xaero_light_sky", "gui.xaero_light_both2" };
-	private static final String[] ENUM_10 = new String[] { "gui.xaero_dots_style_default", "gui.xaero_dots_style_legacy" };
-	private static final String[] ENUM_11 = new String[] { "gui.xaero_arrow", "gui.xaero_dot", "gui.xaero_crosshair" };
-	private static final String[] ENUM_12 = new String[] { "gui.xaero_radar_over_map_never", "gui.xaero_radar_over_map_list", "gui.xaero_radar_over_map_always" };
-	private static final String[] ENUM_13 = new String[] { "options.off", "gui.xaero_minimap_compass_on_frame", "gui.xaero_minimap_compass_inside_frame" };
-	private static final String[] ENUM_14 = new String[] { "options.off", "gui.xaero_looking_at", "gui.xaero_all" };
-	private static final String[] ENUM_15 = new String[] { "options.off", "gui.xaero_while_sneaking", "gui.xaero_multiple_waypoints_always" };
-	private static final String[] ENUM_16 = new String[] { "gui.xaero_light_block", "gui.xaero_light_sky", "gui.xaero_light_both2", "gui.xaero_light_all" };
-	private static final String[] ENUM_17 = new String[] { "options.off", "gui.xaero_24h", "gui.xaero_12h" };
-	private static final String[] ENUM_18 = new String[] { "gui.xaero_left", "gui.xaero_center", "gui.xaero_right" };
-	private static final String[] ENUM_19 = new String[] { "options.off", "gui.xaero_partial", "gui.xaero_full" };
-	private static final String[] ENUM_20 = new String[] { "minimap.value.budget.minimal", "minimap.value.budget.low", "minimap.value.budget.balanced", "minimap.value.budget.high" };
-	private static final String[] ENUM_21 = new String[] { "gui.xaero_preset_topleft", "gui.xaero_preset_topright", "gui.xaero_preset_bottom_right", "gui.xaero_preset_bottom_left", "minimap.value.position.custom" };
+	private static final String[] ENUM_10 = new String[] { "minimap.value.radarPreset.custom", "minimap.value.radarPreset.players", "minimap.value.radarPreset.playersHostile", "minimap.value.radarPreset.all" };
+	private static final String[] ENUM_11 = new String[] { "gui.xaero_dots_style_default", "gui.xaero_dots_style_legacy" };
+	private static final String[] ENUM_12 = new String[] { "gui.xaero_arrow", "gui.xaero_dot", "gui.xaero_crosshair" };
+	private static final String[] ENUM_13 = new String[] { "gui.xaero_radar_over_map_never", "gui.xaero_radar_over_map_list", "gui.xaero_radar_over_map_always" };
+	private static final String[] ENUM_14 = new String[] { "options.off", "gui.xaero_minimap_compass_on_frame", "gui.xaero_minimap_compass_inside_frame" };
+	private static final String[] ENUM_15 = new String[] { "options.off", "gui.xaero_looking_at", "gui.xaero_all" };
+	private static final String[] ENUM_16 = new String[] { "options.off", "gui.xaero_while_sneaking", "gui.xaero_multiple_waypoints_always" };
+	private static final String[] ENUM_17 = new String[] { "gui.xaero_light_block", "gui.xaero_light_sky", "gui.xaero_light_both2", "gui.xaero_light_all" };
+	private static final String[] ENUM_18 = new String[] { "options.off", "gui.xaero_24h", "gui.xaero_12h" };
+	private static final String[] ENUM_19 = new String[] { "gui.xaero_left", "gui.xaero_center", "gui.xaero_right" };
+	private static final String[] ENUM_20 = new String[] { "options.off", "gui.xaero_partial", "gui.xaero_full" };
+	private static final String[] ENUM_21 = new String[] { "minimap.value.budget.minimal", "minimap.value.budget.low", "minimap.value.budget.balanced", "minimap.value.budget.high" };
+	private static final String[] ENUM_22 = new String[] { "gui.xaero_preset_topleft", "gui.xaero_preset_topright", "gui.xaero_preset_bottom_right", "gui.xaero_preset_bottom_left", "minimap.value.position.custom" };
 	public static final String[] CHAT_COLOR_KEYS = new String[] { "gui.xaero_black", "gui.xaero_dark_blue", "gui.xaero_dark_green", "gui.xaero_dark_aqua", "gui.xaero_dark_red", "gui.xaero_dark_purple", "gui.xaero_gold", "gui.xaero_gray", "gui.xaero_dark_gray", "gui.xaero_blue", "gui.xaero_green", "gui.xaero_aqua", "gui.xaero_red", "gui.xaero_purple", "gui.xaero_yellow", "gui.xaero_white" };
 	public static final String[] LIST_ALWAYS_KEYS = new String[] { "gui.xaero_names_off", "gui.xaero_names_list", "gui.xaero_names_always" };
 
@@ -646,89 +652,90 @@ public class MinimapConfig {
 			new OptionDef(1045, 3, TYPE_INT, "gui.xaero_cave_mode_toggle_timer", "gui.xaero_box_cave_mode_toggle_timer", 0.0F, 5000.0F, 1000.0F, 20, FMT_MS, null, false, null),
 			new OptionDef(1046, 3, TYPE_BOOL, "gui.xaero_legible_cave_maps", "gui.xaero_box_legible_cave_maps", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
 			new OptionDef(1047, 3, TYPE_INT, "gui.xaero_manual_cave_mode_start", "gui.xaero_box_manual_cave_mode_start", 0.0F, 255.0F, 0.0F, 255, FMT_AUTO, null, false, null),
-			new OptionDef(1048, 4, TYPE_INT, "gui.xaero_entity_amount", "gui.xaero_box_entity_amount", 10.0F, 1000.0F, 100.0F, 99, FMT_RAW, null, false, null),
-			new OptionDef(1049, 4, TYPE_INT, "gui.xaero_height_limit", "gui.xaero_box_height_limit", 0.0F, 255.0F, 30.0F, 51, FMT_UNLIMITED, null, false, null),
-			new OptionDef(1050, 4, TYPE_BOOL, "gui.xaero_entity_depth", "gui.xaero_box_entity_depth", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1051, 4, TYPE_INT, "gui.xaero_start_fading_at", "gui.xaero_box_start_fading_at", 0.0F, 64.0F, 0.0F, 64, FMT_AUTO, null, false, null),
-			new OptionDef(1052, 4, TYPE_INT, "gui.xaero_dots_size", "minimap.tooltip.dotsSize", 1.0F, 6.0F, 2.0F, 5, FMT_RAW, null, false, null),
-			new OptionDef(1053, 4, TYPE_ENUM, "gui.xaero_dots_style", "minimap.tooltip.dotsStyle", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, ENUM_10, false, null),
-			new OptionDef(1054, 4, TYPE_BOOL, "gui.xaero_smooth_dots", "minimap.tooltip.smoothDots", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1055, 4, TYPE_ENUM, "gui.xaero_main_entity_as", "minimap.tooltip.mainEntityAs", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_11, false, null),
-			new OptionDef(1056, 4, TYPE_INT, "gui.xaero_main_entity_dot_size", "minimap.tooltip.mainEntityDotSize", 1.0F, 6.0F, 2.0F, 5, FMT_RAW, null, false, null),
-			new OptionDef(1057, 4, TYPE_INT, "gui.xaero_arrow_scale", "gui.xaero_box_arrow_scale", 50.0F, 300.0F, 100.0F, 25, FMT_PERCENT, null, false, null),
-			new OptionDef(1058, 4, TYPE_ENUM, "gui.xaero_arrow_colour", "gui.xaero_box_arrow_color", 0.0F, 15.0F, 12.0F, 1, FMT_RAW, ENUM_4, false, null),
-			new OptionDef(1059, 4, TYPE_INT, "gui.xaero_player_arrow_opacity", "minimap.tooltip.arrowOpacity", 10.0F, 100.0F, 100.0F, 90, FMT_PERCENT, null, false, null),
-			new OptionDef(1060, 4, TYPE_BOOL, "gui.xaero_always_entity_nametags", "gui.xaero_box_always_entity_nametags2", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1061, 4, TYPE_ENUM, "gui.xaero_radar_render_over_minimap", "gui.xaero_box_radar_render_over_minimap", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_12, false, null),
-			new OptionDef(1062, 4, TYPE_BOOL, "gui.xaero_radar_item_frames", "minimap.tooltip.radarItemFrames", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1063, 4, TYPE_BOOL, "gui.xaero_hide_invisible_entities", "minimap.tooltip.hideInvisible", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1064, 5, TYPE_BOOL, "gui.xaero_chunkgrid", "minimap.tooltip.chunkGrid", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1065, 5, TYPE_BOOL, "gui.xaero_slime_chunks", "minimap.tooltip.slimeChunks", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1066, 5, TYPE_INT, "gui.xaero_chunk_grid_line_width", "minimap.tooltip.chunkGridWidth", 1.0F, 4.0F, 1.0F, 3, FMT_RAW, null, false, null),
-			new OptionDef(1067, 5, TYPE_ENUM, "gui.xaero_compass", "gui.xaero_box_compass", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_13, false, null),
-			new OptionDef(1068, 5, TYPE_BOOL, "gui.xaero_compass_over_wp", "gui.xaero_box_compass_over_wp2", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1069, 5, TYPE_BOOL, "gui.xaero_compass_over_everything", "gui.xaero_box_compass_over_everything", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1070, 5, TYPE_INT, "gui.xaero_compass_scale2", "gui.xaero_box_compass_scale2", 0.0F, 200.0F, 100.0F, 20, FMT_AUTO, null, false, null),
-			new OptionDef(1071, 5, TYPE_ENUM, "gui.xaero_compass_color", "gui.xaero_box_compass_color", 0.0F, 15.0F, 0.0F, 1, FMT_RAW, ENUM_4, false, null),
-			new OptionDef(1072, 5, TYPE_ENUM, "gui.xaero_north_compass_color", "gui.xaero_box_north_compass_color", 0.0F, 15.0F, 12.0F, 1, FMT_RAW, ENUM_4, false, null),
-			new OptionDef(1073, 6, TYPE_BOOL, "gui.xaero_deathpoints", "minimap.tooltip.deathpoints", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1074, 6, TYPE_BOOL, "gui.xaero_old_deathpoints", "minimap.tooltip.keepOldDeathpoints", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1075, 6, TYPE_BOOL, "gui.xaero_delete_reached_deathpoints", "gui.xaero_box_delete_reached_deathpoints", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1076, 6, TYPE_BOOL, "gui.xaero_switch_to_auto_on_death", "gui.xaero_box_switch_to_auto_on_death", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1077, 6, TYPE_BOOL, "gui.xaero_render_all_wp_sets", "minimap.tooltip.renderAllWpSets", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1078, 6, TYPE_BOOL, "gui.xaero_waypoints_bottom", "gui.xaero_box_waypoints_bottom", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1079, 6, TYPE_BOOL, "gui.xaero_hide_wp_coords", "minimap.tooltip.hideWpCoords", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1080, 6, TYPE_ENUM, "gui.xaero_show_distance", "gui.xaero_box_distance2", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_14, false, null),
-			new OptionDef(1081, 6, TYPE_ENUM, "gui.xaero_multiple_waypoint_info", "gui.xaero_box_multiple_waypoint_info", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_15, false, null),
-			new OptionDef(1082, 6, TYPE_BOOL, "gui.xaero_always_show_distance", "gui.xaero_box_always_distance", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1083, 6, TYPE_BOOL, "gui.xaero_waypoint_names", "minimap.tooltip.wpNameAbove", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1084, 6, TYPE_INT, "gui.xaero_waypoints_scale", "gui.xaero_box_waypoints_scale", 50.0F, 600.0F, 250.0F, 55, FMT_PERCENT, null, false, null),
-			new OptionDef(1085, 6, TYPE_INT, "gui.xaero_ingame_waypoint_close_scale", "gui.xaero_box_ingame_waypoint_close_scale", 25.0F, 400.0F, 100.0F, 15, FMT_PERCENT, null, false, null),
-			new OptionDef(1086, 6, TYPE_INT, "gui.xaero_waypoints_clamp_depth", "gui.xaero_box_waypoints_clamp_depth", 0.0F, 100.0F, 0.0F, 100, FMT_AUTO, null, false, null),
-			new OptionDef(1087, 6, TYPE_INT, "gui.xaero_waypoints_name_scale", "gui.xaero_box_waypoints_name_scale", 25.0F, 300.0F, 50.0F, 22, FMT_PERCENT, null, false, null),
-			new OptionDef(1088, 6, TYPE_INT, "gui.xaero_waypoints_distance_scale", "gui.xaero_box_waypoints_distance_scale", 25.0F, 300.0F, 80.0F, 22, FMT_PERCENT, null, false, null),
-			new OptionDef(1089, 6, TYPE_INT, "gui.xaero_waypoint_onmap_scale", "minimap.tooltip.onMapWpScale", 0.0F, 300.0F, 0.0F, 30, FMT_AUTO, null, false, null),
-			new OptionDef(1090, 6, TYPE_INT, "gui.xaero_waypoint_opacity_ingame", "minimap.tooltip.wpOpacityWorld", 10.0F, 100.0F, 80.0F, 90, FMT_PERCENT, null, false, null),
-			new OptionDef(1091, 6, TYPE_INT, "gui.xaero_waypoint_opacity_map", "minimap.tooltip.wpOpacityMap", 10.0F, 100.0F, 100.0F, 90, FMT_PERCENT, null, false, null),
-			new OptionDef(1092, 6, TYPE_INT, "gui.xaero_waypoints_distance", "gui.xaero_box_waypoints_distance2", 0.0F, 10000.0F, 0.0F, 100, FMT_UNLIMITED, null, false, null),
-			new OptionDef(1093, 6, TYPE_INT, "gui.xaero_waypoints_distance_min", "minimap.tooltip.wpMinDist", 0.0F, 500.0F, 0.0F, 50, FMT_OFF, null, false, null),
-			new OptionDef(1094, 6, TYPE_BOOL, "gui.xaero_dimension_scaled_max_waypoint_distance", "gui.xaero_box_dimension_scaled_max_waypoint_distance", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1095, 6, TYPE_INT, "gui.xaero_waypoint_distance_visibility_angle", "minimap.tooltip.distAngleH", 0.0F, 180.0F, 60.0F, 36, FMT_RAW, null, false, null),
-			new OptionDef(1096, 6, TYPE_INT, "gui.xaero_waypoint_distance_vertical_visibility_angle", "minimap.tooltip.distAngleV", 0.0F, 180.0F, 60.0F, 36, FMT_RAW, null, false, null),
-			new OptionDef(1097, 6, TYPE_INT, "gui.xaero_auto_convert_wp_distance_km", "minimap.tooltip.autoConvertKm", 0.0F, 10000.0F, 1000.0F, 100, FMT_NEVER, null, false, null),
-			new OptionDef(1098, 6, TYPE_INT, "gui.xaero_waypoint_distance_precision", "minimap.tooltip.wpDistPrecision", 0.0F, 2.0F, 1.0F, 2, FMT_RAW, null, false, null),
-			new OptionDef(1099, 6, TYPE_BOOL, "gui.xaero_cross_tp", "minimap.tooltip.crossDimTp", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1100, 6, TYPE_BOOL, "gui.xaero_temp_waypoints_global", "gui.xaero_box_temp_waypoints_global", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1101, 6, TYPE_BOOL, "gui.xaero_partial_y_teleportation", "gui.xaero_box_partial_y_teleportation", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1102, 6, TYPE_STRING, "gui.xaero_teleport_default_command", "gui.xaero_box_teleport_default_command", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1103, 7, TYPE_BOOL, "gui.xaero_display_coords", "minimap.tooltip.displayCoords", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1104, 7, TYPE_BOOL, "gui.xaero_current_biome", "minimap.tooltip.displayBiome", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1105, 7, TYPE_BOOL, "gui.xaero_show_light_level", "minimap.tooltip.displayLightLevel", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1106, 7, TYPE_ENUM, "gui.xaero_light_overlay_type", "gui.xaero_box_light_overlay_type", 0.0F, 3.0F, 0.0F, 1, FMT_RAW, ENUM_16, false, null),
-			new OptionDef(1107, 7, TYPE_ENUM, "gui.xaero_show_time", "minimap.tooltip.showTime", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_17, false, null),
-			new OptionDef(1108, 7, TYPE_ENUM, "gui.xaero_infodisplay_real_time", "minimap.tooltip.showRealTime", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_17, false, null),
-			new OptionDef(1109, 7, TYPE_BOOL, "gui.xaero_show_angles", "minimap.tooltip.showAngles", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1110, 7, TYPE_BOOL, "gui.xaero_show_dimension_name", "minimap.tooltip.showDimension", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1111, 7, TYPE_BOOL, "gui.xaero_weather_display", "minimap.tooltip.showWeather", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1112, 7, TYPE_BOOL, "gui.xaero_infodisplay_chunk_coords", "minimap.tooltip.showChunkCoords", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1113, 7, TYPE_BOOL, "gui.xaero_infodisplay_overworld_coords", "minimap.tooltip.showOverworldCoords", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1114, 7, TYPE_BOOL, "gui.xaero_infodisplay_custom_sub_world", "minimap.tooltip.showCustomSubWorld", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1115, 7, TYPE_BOOL, "gui.xaero_infodisplay_light_overlay_indicator", "minimap.tooltip.showLightOverlayIndicator", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1116, 7, TYPE_BOOL, "gui.xaero_infodisplay_manual_cave_mode_indicator", "minimap.tooltip.showManualCaveIndicator", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1117, 7, TYPE_ENUM, "gui.xaero_minimap_text_align", "minimap.tooltip.infoTextAlign", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_18, false, null),
-			new OptionDef(1118, 7, TYPE_BOOL, "gui.xaero_dropdown_info_display_background_color", "minimap.tooltip.infoBackground", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1119, 7, TYPE_INT, "gui.xaero_info_display_background_opacity", "gui.xaero_box_info_display_background_opacity", 0.0F, 100.0F, 40.0F, 100, FMT_PERCENT, null, false, null),
-			new OptionDef(1120, 7, TYPE_ENUM, "gui.xaero_dropdown_info_display_text_color", "minimap.tooltip.infoTextColor", 0.0F, 15.0F, 15.0F, 1, FMT_RAW, ENUM_4, false, null),
-			new OptionDef(1121, 8, TYPE_BOOL, "minimap.option.showOptionsButton", "minimap.tooltip.showOptionsButton", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1122, 8, TYPE_BOOL, "minimap.option.fairPlay", "minimap.tooltip.fairPlay", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1123, 8, TYPE_ENUM, "gui.xaero_hide_world_names", "minimap.tooltip.hideIPs", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_19, false, null),
-			new OptionDef(1124, 8, TYPE_BOOL, "minimap.option.persistMapData", "minimap.tooltip.persistMapData", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1125, 8, TYPE_ENUM, "minimap.option.updateBudget", "minimap.tooltip.updateBudget", 0.0F, 3.0F, 2.0F, 1, FMT_RAW, ENUM_20, false, null),
-			new OptionDef(1126, 8, TYPE_STRING, "gui.xaero_minimap_item", "gui.xaero_box_minimap_item", 0.0F, 1.0F, 0.0F, 1, FMT_NONE_ITEM, null, false, null),
-			new OptionDef(1127, 8, TYPE_ACTION, "minimap.option.clearMapCache", "minimap.tooltip.clearMapCache", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, "clearMapCache"),
-			new OptionDef(1128, -1, TYPE_ENUM, "minimap.option.position", null, 0.0F, 4.0F, 1.0F, 1, FMT_RAW, ENUM_21, false, null),
-			new OptionDef(1129, -1, TYPE_INT, "minimap.option.customX", null, -1.0F, 10000.0F, -1.0F, 1, FMT_RAW, null, false, null),
-			new OptionDef(1130, -1, TYPE_INT, "minimap.option.customY", null, -1.0F, 10000.0F, -1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1048, 4, TYPE_ENUM, "minimap.option.radarPreset", "minimap.tooltip.radarPreset", 0.0F, 3.0F, 0.0F, 1, FMT_RAW, ENUM_10, false, null),
+			new OptionDef(1049, 4, TYPE_INT, "gui.xaero_entity_amount", "gui.xaero_box_entity_amount", 10.0F, 1000.0F, 100.0F, 99, FMT_RAW, null, false, null),
+			new OptionDef(1050, 4, TYPE_INT, "gui.xaero_height_limit", "gui.xaero_box_height_limit", 0.0F, 255.0F, 30.0F, 51, FMT_UNLIMITED, null, false, null),
+			new OptionDef(1051, 4, TYPE_BOOL, "gui.xaero_entity_depth", "gui.xaero_box_entity_depth", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1052, 4, TYPE_INT, "gui.xaero_start_fading_at", "gui.xaero_box_start_fading_at", 0.0F, 64.0F, 0.0F, 64, FMT_AUTO, null, false, null),
+			new OptionDef(1053, 4, TYPE_INT, "gui.xaero_dots_size", "minimap.tooltip.dotsSize", 1.0F, 6.0F, 2.0F, 5, FMT_RAW, null, false, null),
+			new OptionDef(1054, 4, TYPE_ENUM, "gui.xaero_dots_style", "minimap.tooltip.dotsStyle", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, ENUM_11, false, null),
+			new OptionDef(1055, 4, TYPE_BOOL, "gui.xaero_smooth_dots", "minimap.tooltip.smoothDots", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1056, 4, TYPE_ENUM, "gui.xaero_main_entity_as", "minimap.tooltip.mainEntityAs", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_12, false, null),
+			new OptionDef(1057, 4, TYPE_INT, "gui.xaero_main_entity_dot_size", "minimap.tooltip.mainEntityDotSize", 1.0F, 6.0F, 2.0F, 5, FMT_RAW, null, false, null),
+			new OptionDef(1058, 4, TYPE_INT, "gui.xaero_arrow_scale", "gui.xaero_box_arrow_scale", 50.0F, 300.0F, 100.0F, 25, FMT_PERCENT, null, false, null),
+			new OptionDef(1059, 4, TYPE_ENUM, "gui.xaero_arrow_colour", "gui.xaero_box_arrow_color", 0.0F, 15.0F, 12.0F, 1, FMT_RAW, ENUM_4, false, null),
+			new OptionDef(1060, 4, TYPE_INT, "gui.xaero_player_arrow_opacity", "minimap.tooltip.arrowOpacity", 10.0F, 100.0F, 100.0F, 90, FMT_PERCENT, null, false, null),
+			new OptionDef(1061, 4, TYPE_BOOL, "gui.xaero_always_entity_nametags", "gui.xaero_box_always_entity_nametags2", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1062, 4, TYPE_ENUM, "gui.xaero_radar_render_over_minimap", "gui.xaero_box_radar_render_over_minimap", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_13, false, null),
+			new OptionDef(1063, 4, TYPE_BOOL, "gui.xaero_radar_item_frames", "minimap.tooltip.radarItemFrames", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1064, 4, TYPE_BOOL, "gui.xaero_hide_invisible_entities", "minimap.tooltip.hideInvisible", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1065, 5, TYPE_BOOL, "gui.xaero_chunkgrid", "minimap.tooltip.chunkGrid", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1066, 5, TYPE_BOOL, "gui.xaero_slime_chunks", "minimap.tooltip.slimeChunks", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1067, 5, TYPE_INT, "gui.xaero_chunk_grid_line_width", "minimap.tooltip.chunkGridWidth", 1.0F, 4.0F, 1.0F, 3, FMT_RAW, null, false, null),
+			new OptionDef(1068, 5, TYPE_ENUM, "gui.xaero_compass", "gui.xaero_box_compass", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_14, false, null),
+			new OptionDef(1069, 5, TYPE_BOOL, "gui.xaero_compass_over_wp", "gui.xaero_box_compass_over_wp2", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1070, 5, TYPE_BOOL, "gui.xaero_compass_over_everything", "gui.xaero_box_compass_over_everything", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1071, 5, TYPE_INT, "gui.xaero_compass_scale2", "gui.xaero_box_compass_scale2", 0.0F, 200.0F, 100.0F, 20, FMT_AUTO, null, false, null),
+			new OptionDef(1072, 5, TYPE_ENUM, "gui.xaero_compass_color", "gui.xaero_box_compass_color", 0.0F, 15.0F, 0.0F, 1, FMT_RAW, ENUM_4, false, null),
+			new OptionDef(1073, 5, TYPE_ENUM, "gui.xaero_north_compass_color", "gui.xaero_box_north_compass_color", 0.0F, 15.0F, 12.0F, 1, FMT_RAW, ENUM_4, false, null),
+			new OptionDef(1074, 6, TYPE_BOOL, "gui.xaero_deathpoints", "minimap.tooltip.deathpoints", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1075, 6, TYPE_BOOL, "gui.xaero_old_deathpoints", "minimap.tooltip.keepOldDeathpoints", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1076, 6, TYPE_BOOL, "gui.xaero_delete_reached_deathpoints", "gui.xaero_box_delete_reached_deathpoints", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1077, 6, TYPE_BOOL, "gui.xaero_switch_to_auto_on_death", "gui.xaero_box_switch_to_auto_on_death", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1078, 6, TYPE_BOOL, "gui.xaero_render_all_wp_sets", "minimap.tooltip.renderAllWpSets", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1079, 6, TYPE_BOOL, "gui.xaero_waypoints_bottom", "gui.xaero_box_waypoints_bottom", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1080, 6, TYPE_BOOL, "gui.xaero_hide_wp_coords", "minimap.tooltip.hideWpCoords", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1081, 6, TYPE_ENUM, "gui.xaero_show_distance", "gui.xaero_box_distance2", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_15, false, null),
+			new OptionDef(1082, 6, TYPE_ENUM, "gui.xaero_multiple_waypoint_info", "gui.xaero_box_multiple_waypoint_info", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_16, false, null),
+			new OptionDef(1083, 6, TYPE_BOOL, "gui.xaero_always_show_distance", "gui.xaero_box_always_distance", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1084, 6, TYPE_BOOL, "gui.xaero_waypoint_names", "minimap.tooltip.wpNameAbove", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1085, 6, TYPE_INT, "gui.xaero_waypoints_scale", "gui.xaero_box_waypoints_scale", 50.0F, 600.0F, 250.0F, 55, FMT_PERCENT, null, false, null),
+			new OptionDef(1086, 6, TYPE_INT, "gui.xaero_ingame_waypoint_close_scale", "gui.xaero_box_ingame_waypoint_close_scale", 25.0F, 400.0F, 100.0F, 15, FMT_PERCENT, null, false, null),
+			new OptionDef(1087, 6, TYPE_INT, "gui.xaero_waypoints_clamp_depth", "gui.xaero_box_waypoints_clamp_depth", 0.0F, 100.0F, 0.0F, 100, FMT_AUTO, null, false, null),
+			new OptionDef(1088, 6, TYPE_INT, "gui.xaero_waypoints_name_scale", "gui.xaero_box_waypoints_name_scale", 25.0F, 300.0F, 50.0F, 22, FMT_PERCENT, null, false, null),
+			new OptionDef(1089, 6, TYPE_INT, "gui.xaero_waypoints_distance_scale", "gui.xaero_box_waypoints_distance_scale", 25.0F, 300.0F, 80.0F, 22, FMT_PERCENT, null, false, null),
+			new OptionDef(1090, 6, TYPE_INT, "gui.xaero_waypoint_onmap_scale", "minimap.tooltip.onMapWpScale", 0.0F, 300.0F, 0.0F, 30, FMT_AUTO, null, false, null),
+			new OptionDef(1091, 6, TYPE_INT, "gui.xaero_waypoint_opacity_ingame", "minimap.tooltip.wpOpacityWorld", 10.0F, 100.0F, 80.0F, 90, FMT_PERCENT, null, false, null),
+			new OptionDef(1092, 6, TYPE_INT, "gui.xaero_waypoint_opacity_map", "minimap.tooltip.wpOpacityMap", 10.0F, 100.0F, 100.0F, 90, FMT_PERCENT, null, false, null),
+			new OptionDef(1093, 6, TYPE_INT, "gui.xaero_waypoints_distance", "gui.xaero_box_waypoints_distance2", 0.0F, 10000.0F, 0.0F, 100, FMT_UNLIMITED, null, false, null),
+			new OptionDef(1094, 6, TYPE_INT, "gui.xaero_waypoints_distance_min", "minimap.tooltip.wpMinDist", 0.0F, 500.0F, 0.0F, 50, FMT_OFF, null, false, null),
+			new OptionDef(1095, 6, TYPE_BOOL, "gui.xaero_dimension_scaled_max_waypoint_distance", "gui.xaero_box_dimension_scaled_max_waypoint_distance", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1096, 6, TYPE_INT, "gui.xaero_waypoint_distance_visibility_angle", "minimap.tooltip.distAngleH", 0.0F, 180.0F, 60.0F, 36, FMT_RAW, null, false, null),
+			new OptionDef(1097, 6, TYPE_INT, "gui.xaero_waypoint_distance_vertical_visibility_angle", "minimap.tooltip.distAngleV", 0.0F, 180.0F, 60.0F, 36, FMT_RAW, null, false, null),
+			new OptionDef(1098, 6, TYPE_INT, "gui.xaero_auto_convert_wp_distance_km", "minimap.tooltip.autoConvertKm", 0.0F, 10000.0F, 1000.0F, 100, FMT_NEVER, null, false, null),
+			new OptionDef(1099, 6, TYPE_INT, "gui.xaero_waypoint_distance_precision", "minimap.tooltip.wpDistPrecision", 0.0F, 2.0F, 1.0F, 2, FMT_RAW, null, false, null),
+			new OptionDef(1100, 6, TYPE_BOOL, "gui.xaero_cross_tp", "minimap.tooltip.crossDimTp", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1101, 6, TYPE_BOOL, "gui.xaero_temp_waypoints_global", "gui.xaero_box_temp_waypoints_global", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1102, 6, TYPE_BOOL, "gui.xaero_partial_y_teleportation", "gui.xaero_box_partial_y_teleportation", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1103, 6, TYPE_STRING, "gui.xaero_teleport_default_command", "gui.xaero_box_teleport_default_command", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1104, 7, TYPE_BOOL, "gui.xaero_display_coords", "minimap.tooltip.displayCoords", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1105, 7, TYPE_BOOL, "gui.xaero_current_biome", "minimap.tooltip.displayBiome", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1106, 7, TYPE_BOOL, "gui.xaero_show_light_level", "minimap.tooltip.displayLightLevel", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1107, 7, TYPE_ENUM, "gui.xaero_light_overlay_type", "gui.xaero_box_light_overlay_type", 0.0F, 3.0F, 0.0F, 1, FMT_RAW, ENUM_17, false, null),
+			new OptionDef(1108, 7, TYPE_ENUM, "gui.xaero_show_time", "minimap.tooltip.showTime", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_18, false, null),
+			new OptionDef(1109, 7, TYPE_ENUM, "gui.xaero_infodisplay_real_time", "minimap.tooltip.showRealTime", 0.0F, 2.0F, 0.0F, 1, FMT_RAW, ENUM_18, false, null),
+			new OptionDef(1110, 7, TYPE_BOOL, "gui.xaero_show_angles", "minimap.tooltip.showAngles", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1111, 7, TYPE_BOOL, "gui.xaero_show_dimension_name", "minimap.tooltip.showDimension", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1112, 7, TYPE_BOOL, "gui.xaero_weather_display", "minimap.tooltip.showWeather", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1113, 7, TYPE_BOOL, "gui.xaero_infodisplay_chunk_coords", "minimap.tooltip.showChunkCoords", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1114, 7, TYPE_BOOL, "gui.xaero_infodisplay_overworld_coords", "minimap.tooltip.showOverworldCoords", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1115, 7, TYPE_BOOL, "gui.xaero_infodisplay_custom_sub_world", "minimap.tooltip.showCustomSubWorld", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1116, 7, TYPE_BOOL, "gui.xaero_infodisplay_light_overlay_indicator", "minimap.tooltip.showLightOverlayIndicator", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1117, 7, TYPE_BOOL, "gui.xaero_infodisplay_manual_cave_mode_indicator", "minimap.tooltip.showManualCaveIndicator", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1118, 7, TYPE_ENUM, "gui.xaero_minimap_text_align", "minimap.tooltip.infoTextAlign", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_19, false, null),
+			new OptionDef(1119, 7, TYPE_BOOL, "gui.xaero_dropdown_info_display_background_color", "minimap.tooltip.infoBackground", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1120, 7, TYPE_INT, "gui.xaero_info_display_background_opacity", "gui.xaero_box_info_display_background_opacity", 0.0F, 100.0F, 40.0F, 100, FMT_PERCENT, null, false, null),
+			new OptionDef(1121, 7, TYPE_ENUM, "gui.xaero_dropdown_info_display_text_color", "minimap.tooltip.infoTextColor", 0.0F, 15.0F, 15.0F, 1, FMT_RAW, ENUM_4, false, null),
+			new OptionDef(1122, 8, TYPE_BOOL, "minimap.option.showOptionsButton", "minimap.tooltip.showOptionsButton", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1123, 8, TYPE_BOOL, "minimap.option.fairPlay", "minimap.tooltip.fairPlay", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1124, 8, TYPE_ENUM, "gui.xaero_hide_world_names", "minimap.tooltip.hideIPs", 0.0F, 2.0F, 1.0F, 1, FMT_RAW, ENUM_20, false, null),
+			new OptionDef(1125, 8, TYPE_BOOL, "minimap.option.persistMapData", "minimap.tooltip.persistMapData", 0.0F, 1.0F, 1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1126, 8, TYPE_ENUM, "minimap.option.updateBudget", "minimap.tooltip.updateBudget", 0.0F, 3.0F, 2.0F, 1, FMT_RAW, ENUM_21, false, null),
+			new OptionDef(1127, 8, TYPE_STRING, "gui.xaero_minimap_item", "gui.xaero_box_minimap_item", 0.0F, 1.0F, 0.0F, 1, FMT_NONE_ITEM, null, false, null),
+			new OptionDef(1128, 8, TYPE_ACTION, "minimap.option.clearMapCache", "minimap.tooltip.clearMapCache", 0.0F, 1.0F, 0.0F, 1, FMT_RAW, null, false, "clearMapCache"),
+			new OptionDef(1129, -1, TYPE_ENUM, "minimap.option.position", null, 0.0F, 4.0F, 1.0F, 1, FMT_RAW, ENUM_22, false, null),
+			new OptionDef(1130, -1, TYPE_INT, "minimap.option.customX", null, -1.0F, 10000.0F, -1.0F, 1, FMT_RAW, null, false, null),
+			new OptionDef(1131, -1, TYPE_INT, "minimap.option.customY", null, -1.0F, 10000.0F, -1.0F, 1, FMT_RAW, null, false, null),
 	};
 
 	/** Rows belonging to a submenu, in display order. */
@@ -806,90 +813,92 @@ public class MinimapConfig {
 		case 1047:
 			return manualCaveStartY;
 		case 1048:
-			return entityAmount;
+			return radarPreset;
 		case 1049:
+			return entityAmount;
+		case 1050:
 			return entityHeightLimit;
-		case 1051:
-			return startFadingAt;
 		case 1052:
-			return dotsSize;
+			return startFadingAt;
 		case 1053:
+			return dotsSize;
+		case 1054:
 			return dotsStyle;
-		case 1055:
-			return mainEntityAs;
 		case 1056:
-			return mainEntityDotSize;
+			return mainEntityAs;
 		case 1057:
-			return arrowScale;
+			return mainEntityDotSize;
 		case 1058:
-			return arrowColor;
+			return arrowScale;
 		case 1059:
+			return arrowColor;
+		case 1060:
 			return arrowOpacity;
-		case 1061:
+		case 1062:
 			return renderOverFrame;
-		case 1066:
-			return chunkGridLineWidth;
 		case 1067:
+			return chunkGridLineWidth;
+		case 1068:
 			return compassLocation;
-		case 1070:
-			return compassScale;
 		case 1071:
-			return compassColor;
+			return compassScale;
 		case 1072:
+			return compassColor;
+		case 1073:
 			return northCompassColor;
-		case 1080:
-			return showDistance;
 		case 1081:
+			return showDistance;
+		case 1082:
 			return multipleWaypointInfo;
-		case 1084:
-			return waypointsScale;
 		case 1085:
-			return waypointsCloseScale;
+			return waypointsScale;
 		case 1086:
-			return waypointsClampDepth;
+			return waypointsCloseScale;
 		case 1087:
-			return waypointsNameScale;
+			return waypointsClampDepth;
 		case 1088:
-			return waypointsDistanceScale;
+			return waypointsNameScale;
 		case 1089:
-			return onMapWpScale;
+			return waypointsDistanceScale;
 		case 1090:
-			return waypointOpacityIngame;
+			return onMapWpScale;
 		case 1091:
-			return waypointOpacityMap;
+			return waypointOpacityIngame;
 		case 1092:
-			return waypointsMaxDistance;
+			return waypointOpacityMap;
 		case 1093:
+			return waypointsMaxDistance;
+		case 1094:
 			return waypointsMinDistance;
-		case 1095:
-			return distanceAngleH;
 		case 1096:
-			return distanceAngleV;
+			return distanceAngleH;
 		case 1097:
-			return autoConvertKm;
+			return distanceAngleV;
 		case 1098:
+			return autoConvertKm;
+		case 1099:
 			return waypointDistancePrecision;
-		case 1106:
-			return lightLevelType;
 		case 1107:
-			return showTime;
+			return lightLevelType;
 		case 1108:
+			return showTime;
+		case 1109:
 			return showRealTime;
-		case 1117:
+		case 1118:
 			return infoTextAlign;
-		case 1119:
-			return infoBackgroundOpacity;
 		case 1120:
+			return infoBackgroundOpacity;
+		case 1121:
 			return infoTextColor;
-		case 1123:
+		case 1124:
 			return hideIPsWorldNames;
-		case 1125:
+		case 1126:
 			return updateBudgetLevel;
-		case 1128:
-			return positionPreset;
 		case 1129:
-			return customX;
+			return positionPreset;
 		case 1130:
+			return customX;
+		case 1131:
 			return customY;
 		default:
 			return 0.0F;
@@ -970,132 +979,135 @@ public class MinimapConfig {
 			this.manualCaveStartY = Math.round(value);
 			break;
 		case 1048:
-			this.entityAmount = Math.round(value);
+			this.radarPreset = Math.round(value);
 			break;
 		case 1049:
+			this.entityAmount = Math.round(value);
+			break;
+		case 1050:
 			this.entityHeightLimit = Math.round(value);
 			break;
-		case 1051:
+		case 1052:
 			this.startFadingAt = Math.round(value);
 			break;
-		case 1052:
+		case 1053:
 			this.dotsSize = Math.round(value);
 			break;
-		case 1053:
+		case 1054:
 			this.dotsStyle = Math.round(value);
 			break;
-		case 1055:
+		case 1056:
 			this.mainEntityAs = Math.round(value);
 			break;
-		case 1056:
+		case 1057:
 			this.mainEntityDotSize = Math.round(value);
 			break;
-		case 1057:
+		case 1058:
 			this.arrowScale = Math.round(value);
 			break;
-		case 1058:
+		case 1059:
 			this.arrowColor = Math.round(value);
 			break;
-		case 1059:
+		case 1060:
 			this.arrowOpacity = Math.round(value);
 			break;
-		case 1061:
+		case 1062:
 			this.renderOverFrame = Math.round(value);
 			break;
-		case 1066:
+		case 1067:
 			this.chunkGridLineWidth = Math.round(value);
 			break;
-		case 1067:
+		case 1068:
 			this.compassLocation = Math.round(value);
 			break;
-		case 1070:
+		case 1071:
 			this.compassScale = Math.round(value);
 			break;
-		case 1071:
+		case 1072:
 			this.compassColor = Math.round(value);
 			break;
-		case 1072:
+		case 1073:
 			this.northCompassColor = Math.round(value);
 			break;
-		case 1080:
+		case 1081:
 			this.showDistance = Math.round(value);
 			break;
-		case 1081:
+		case 1082:
 			this.multipleWaypointInfo = Math.round(value);
 			break;
-		case 1084:
+		case 1085:
 			this.waypointsScale = Math.round(value);
 			break;
-		case 1085:
+		case 1086:
 			this.waypointsCloseScale = Math.round(value);
 			break;
-		case 1086:
+		case 1087:
 			this.waypointsClampDepth = Math.round(value);
 			break;
-		case 1087:
+		case 1088:
 			this.waypointsNameScale = Math.round(value);
 			break;
-		case 1088:
+		case 1089:
 			this.waypointsDistanceScale = Math.round(value);
 			break;
-		case 1089:
+		case 1090:
 			this.onMapWpScale = Math.round(value);
 			break;
-		case 1090:
+		case 1091:
 			this.waypointOpacityIngame = Math.round(value);
 			break;
-		case 1091:
+		case 1092:
 			this.waypointOpacityMap = Math.round(value);
 			break;
-		case 1092:
+		case 1093:
 			this.waypointsMaxDistance = Math.round(value);
 			break;
-		case 1093:
+		case 1094:
 			this.waypointsMinDistance = Math.round(value);
 			break;
-		case 1095:
+		case 1096:
 			this.distanceAngleH = Math.round(value);
 			break;
-		case 1096:
+		case 1097:
 			this.distanceAngleV = Math.round(value);
 			break;
-		case 1097:
+		case 1098:
 			this.autoConvertKm = Math.round(value);
 			break;
-		case 1098:
+		case 1099:
 			this.waypointDistancePrecision = Math.round(value);
 			break;
-		case 1106:
+		case 1107:
 			this.lightLevelType = Math.round(value);
 			break;
-		case 1107:
+		case 1108:
 			this.showTime = Math.round(value);
 			break;
-		case 1108:
+		case 1109:
 			this.showRealTime = Math.round(value);
 			break;
-		case 1117:
+		case 1118:
 			this.infoTextAlign = Math.round(value);
 			break;
-		case 1119:
+		case 1120:
 			this.infoBackgroundOpacity = Math.round(value);
 			break;
-		case 1120:
+		case 1121:
 			this.infoTextColor = Math.round(value);
 			break;
-		case 1123:
+		case 1124:
 			this.hideIPsWorldNames = Math.round(value);
 			break;
-		case 1125:
+		case 1126:
 			this.updateBudgetLevel = Math.round(value);
 			break;
-		case 1128:
+		case 1129:
 			this.positionPreset = Math.round(value);
 			break;
-		case 1129:
+		case 1130:
 			this.customX = Math.round(value);
 			break;
-		case 1130:
+		case 1131:
 			this.customY = Math.round(value);
 			break;
 		default:
@@ -1172,79 +1184,79 @@ public class MinimapConfig {
 			return this.autoCaveMode;
 		case 1046:
 			return this.legibleCaveMaps;
-		case 1050:
+		case 1051:
 			return this.entityDepth;
-		case 1054:
+		case 1055:
 			return this.smoothDots;
-		case 1060:
+		case 1061:
 			return this.alwaysEntityNametags;
-		case 1062:
-			return this.radarItemFrames;
 		case 1063:
-			return this.hideInvisibleEntities;
+			return this.radarItemFrames;
 		case 1064:
-			return this.chunkGrid;
+			return this.hideInvisibleEntities;
 		case 1065:
+			return this.chunkGrid;
+		case 1066:
 			return this.slimeChunks;
-		case 1068:
-			return this.compassOverWaypoints;
 		case 1069:
+			return this.compassOverWaypoints;
+		case 1070:
 			return this.compassOverEverything;
-		case 1073:
-			return this.deathpoints;
 		case 1074:
-			return this.keepOldDeathpoints;
+			return this.deathpoints;
 		case 1075:
-			return this.deleteReachedDeathpoints;
+			return this.keepOldDeathpoints;
 		case 1076:
-			return this.switchToAutoOnDeath;
+			return this.deleteReachedDeathpoints;
 		case 1077:
-			return this.renderAllWpSets;
+			return this.switchToAutoOnDeath;
 		case 1078:
-			return this.waypointsBottom;
+			return this.renderAllWpSets;
 		case 1079:
+			return this.waypointsBottom;
+		case 1080:
 			return this.hideWpCoords;
-		case 1082:
-			return this.alwaysShowDistance;
 		case 1083:
+			return this.alwaysShowDistance;
+		case 1084:
 			return this.waypointNameAboveDistance;
-		case 1094:
+		case 1095:
 			return this.dimensionScaledMaxDistance;
-		case 1099:
-			return this.crossDimensionalTp;
 		case 1100:
-			return this.tempWaypointsGlobal;
+			return this.crossDimensionalTp;
 		case 1101:
+			return this.tempWaypointsGlobal;
+		case 1102:
 			return this.partialYTeleportation;
-		case 1103:
-			return this.displayCoords;
 		case 1104:
-			return this.displayBiome;
+			return this.displayCoords;
 		case 1105:
+			return this.displayBiome;
+		case 1106:
 			return this.displayLightLevel;
-		case 1109:
-			return this.showAngles;
 		case 1110:
-			return this.showDimension;
+			return this.showAngles;
 		case 1111:
-			return this.showWeather;
+			return this.showDimension;
 		case 1112:
-			return this.showChunkCoords;
+			return this.showWeather;
 		case 1113:
-			return this.showOverworldCoords;
+			return this.showChunkCoords;
 		case 1114:
-			return this.showCustomSubWorld;
+			return this.showOverworldCoords;
 		case 1115:
-			return this.showLightOverlayIndicator;
+			return this.showCustomSubWorld;
 		case 1116:
+			return this.showLightOverlayIndicator;
+		case 1117:
 			return this.showManualCaveIndicator;
-		case 1118:
+		case 1119:
 			return this.infoBackground;
-		case 1121:
-			return this.showOptionsButton;
 		case 1122:
+			return this.showOptionsButton;
+		case 1123:
 			return this.fairPlay;
-		case 1124:
+		case 1125:
 			return this.persistMapData;
 		default:
 			return false;
@@ -1334,115 +1346,115 @@ public class MinimapConfig {
 		case 1046:
 			this.legibleCaveMaps = value;
 			break;
-		case 1050:
+		case 1051:
 			this.entityDepth = value;
 			break;
-		case 1054:
+		case 1055:
 			this.smoothDots = value;
 			break;
-		case 1060:
+		case 1061:
 			this.alwaysEntityNametags = value;
 			break;
-		case 1062:
+		case 1063:
 			this.radarItemFrames = value;
 			break;
-		case 1063:
+		case 1064:
 			this.hideInvisibleEntities = value;
 			break;
-		case 1064:
+		case 1065:
 			this.chunkGrid = value;
 			break;
-		case 1065:
+		case 1066:
 			this.slimeChunks = value;
 			break;
-		case 1068:
+		case 1069:
 			this.compassOverWaypoints = value;
 			break;
-		case 1069:
+		case 1070:
 			this.compassOverEverything = value;
 			break;
-		case 1073:
+		case 1074:
 			this.deathpoints = value;
 			break;
-		case 1074:
+		case 1075:
 			this.keepOldDeathpoints = value;
 			break;
-		case 1075:
+		case 1076:
 			this.deleteReachedDeathpoints = value;
 			break;
-		case 1076:
+		case 1077:
 			this.switchToAutoOnDeath = value;
 			break;
-		case 1077:
+		case 1078:
 			this.renderAllWpSets = value;
 			break;
-		case 1078:
+		case 1079:
 			this.waypointsBottom = value;
 			break;
-		case 1079:
+		case 1080:
 			this.hideWpCoords = value;
 			break;
-		case 1082:
+		case 1083:
 			this.alwaysShowDistance = value;
 			break;
-		case 1083:
+		case 1084:
 			this.waypointNameAboveDistance = value;
 			break;
-		case 1094:
+		case 1095:
 			this.dimensionScaledMaxDistance = value;
 			break;
-		case 1099:
+		case 1100:
 			this.crossDimensionalTp = value;
 			break;
-		case 1100:
+		case 1101:
 			this.tempWaypointsGlobal = value;
 			break;
-		case 1101:
+		case 1102:
 			this.partialYTeleportation = value;
 			break;
-		case 1103:
+		case 1104:
 			this.displayCoords = value;
 			break;
-		case 1104:
+		case 1105:
 			this.displayBiome = value;
 			break;
-		case 1105:
+		case 1106:
 			this.displayLightLevel = value;
 			break;
-		case 1109:
+		case 1110:
 			this.showAngles = value;
 			break;
-		case 1110:
+		case 1111:
 			this.showDimension = value;
 			break;
-		case 1111:
+		case 1112:
 			this.showWeather = value;
 			break;
-		case 1112:
+		case 1113:
 			this.showChunkCoords = value;
 			break;
-		case 1113:
+		case 1114:
 			this.showOverworldCoords = value;
 			break;
-		case 1114:
+		case 1115:
 			this.showCustomSubWorld = value;
 			break;
-		case 1115:
+		case 1116:
 			this.showLightOverlayIndicator = value;
 			break;
-		case 1116:
+		case 1117:
 			this.showManualCaveIndicator = value;
 			break;
-		case 1118:
+		case 1119:
 			this.infoBackground = value;
 			break;
-		case 1121:
+		case 1122:
 			this.showOptionsButton = value;
 			break;
-		case 1122:
+		case 1123:
 			this.fairPlay = value;
 			break;
-		case 1124:
+		case 1125:
 			this.persistMapData = value;
 			break;
 		default:
@@ -1452,9 +1464,9 @@ public class MinimapConfig {
 
 	public String getString(int id) {
 		switch (id) {
-		case 1102:
+		case 1103:
 			return this.defaultTeleportCommand;
-		case 1126:
+		case 1127:
 			return this.minimapItem;
 		default:
 			return "";
@@ -1469,10 +1481,10 @@ public class MinimapConfig {
 			value = value.substring(0, 96);
 		}
 		switch (id) {
-		case 1102:
+		case 1103:
 			this.defaultTeleportCommand = value;
 			break;
-		case 1126:
+		case 1127:
 			this.minimapItem = value;
 			break;
 		default:
@@ -1723,47 +1735,50 @@ public class MinimapConfig {
 			case "xmManualCaveY":
 				setNumeric(1047, Integer.parseInt(value));
 				break;
-			case "xmEntityAmount":
+			case "xmRadarPreset":
 				setNumeric(1048, Integer.parseInt(value));
 				break;
-			case "xmEntityHeightLimit":
+			case "xmEntityAmount":
 				setNumeric(1049, Integer.parseInt(value));
+				break;
+			case "xmEntityHeightLimit":
+				setNumeric(1050, Integer.parseInt(value));
 				break;
 			case "xmEntityDepth":
 				this.entityDepth = value.equals("true");
 				break;
 			case "xmStartFadingAt":
-				setNumeric(1051, Integer.parseInt(value));
-				break;
-			case "xmDotsSize":
 				setNumeric(1052, Integer.parseInt(value));
 				break;
-			case "xmDotsStyle":
+			case "xmDotsSize":
 				setNumeric(1053, Integer.parseInt(value));
+				break;
+			case "xmDotsStyle":
+				setNumeric(1054, Integer.parseInt(value));
 				break;
 			case "xmSmoothDots":
 				this.smoothDots = value.equals("true");
 				break;
 			case "xmMainEntityAs":
-				setNumeric(1055, Integer.parseInt(value));
-				break;
-			case "xmMainDotSize":
 				setNumeric(1056, Integer.parseInt(value));
 				break;
-			case "xmArrowScale":
+			case "xmMainDotSize":
 				setNumeric(1057, Integer.parseInt(value));
 				break;
-			case "xmArrowColor":
+			case "xmArrowScale":
 				setNumeric(1058, Integer.parseInt(value));
 				break;
-			case "xmArrowOpacity":
+			case "xmArrowColor":
 				setNumeric(1059, Integer.parseInt(value));
+				break;
+			case "xmArrowOpacity":
+				setNumeric(1060, Integer.parseInt(value));
 				break;
 			case "xmAlwaysNametags":
 				this.alwaysEntityNametags = value.equals("true");
 				break;
 			case "xmRadarOverFrame":
-				setNumeric(1061, Integer.parseInt(value));
+				setNumeric(1062, Integer.parseInt(value));
 				break;
 			case "xmRadarItemFrames":
 				this.radarItemFrames = value.equals("true");
@@ -1778,10 +1793,10 @@ public class MinimapConfig {
 				this.slimeChunks = value.equals("true");
 				break;
 			case "xmChunkGridWidth":
-				setNumeric(1066, Integer.parseInt(value));
+				setNumeric(1067, Integer.parseInt(value));
 				break;
 			case "xmCompassLocation":
-				setNumeric(1067, Integer.parseInt(value));
+				setNumeric(1068, Integer.parseInt(value));
 				break;
 			case "xmCompassOverWp":
 				this.compassOverWaypoints = value.equals("true");
@@ -1790,13 +1805,13 @@ public class MinimapConfig {
 				this.compassOverEverything = value.equals("true");
 				break;
 			case "xmCompassScale":
-				setNumeric(1070, Integer.parseInt(value));
-				break;
-			case "xmCompassColor":
 				setNumeric(1071, Integer.parseInt(value));
 				break;
-			case "xmNorthCompassColor":
+			case "xmCompassColor":
 				setNumeric(1072, Integer.parseInt(value));
+				break;
+			case "xmNorthCompassColor":
+				setNumeric(1073, Integer.parseInt(value));
 				break;
 			case "xmDeathpoints":
 				this.deathpoints = value.equals("true");
@@ -1820,10 +1835,10 @@ public class MinimapConfig {
 				this.hideWpCoords = value.equals("true");
 				break;
 			case "xmShowDistance":
-				setNumeric(1080, Integer.parseInt(value));
+				setNumeric(1081, Integer.parseInt(value));
 				break;
 			case "xmMultiWpDist":
-				setNumeric(1081, Integer.parseInt(value));
+				setNumeric(1082, Integer.parseInt(value));
 				break;
 			case "xmAlwaysDistance":
 				this.alwaysShowDistance = value.equals("true");
@@ -1832,49 +1847,49 @@ public class MinimapConfig {
 				this.waypointNameAboveDistance = value.equals("true");
 				break;
 			case "xmWpScale":
-				setNumeric(1084, Integer.parseInt(value));
-				break;
-			case "xmWpCloseScale":
 				setNumeric(1085, Integer.parseInt(value));
 				break;
-			case "xmWpClampDepth":
+			case "xmWpCloseScale":
 				setNumeric(1086, Integer.parseInt(value));
 				break;
-			case "xmWpNameScale":
+			case "xmWpClampDepth":
 				setNumeric(1087, Integer.parseInt(value));
 				break;
-			case "xmWpDistScale":
+			case "xmWpNameScale":
 				setNumeric(1088, Integer.parseInt(value));
 				break;
-			case "xmOnMapWpScale":
+			case "xmWpDistScale":
 				setNumeric(1089, Integer.parseInt(value));
 				break;
-			case "xmWpOpacityWorld":
+			case "xmOnMapWpScale":
 				setNumeric(1090, Integer.parseInt(value));
 				break;
-			case "xmWpOpacityMap":
+			case "xmWpOpacityWorld":
 				setNumeric(1091, Integer.parseInt(value));
 				break;
-			case "xmWpMaxDist":
+			case "xmWpOpacityMap":
 				setNumeric(1092, Integer.parseInt(value));
 				break;
-			case "xmWpMinDist":
+			case "xmWpMaxDist":
 				setNumeric(1093, Integer.parseInt(value));
+				break;
+			case "xmWpMinDist":
+				setNumeric(1094, Integer.parseInt(value));
 				break;
 			case "xmDimScaledDist":
 				this.dimensionScaledMaxDistance = value.equals("true");
 				break;
 			case "xmWpDistAngleH":
-				setNumeric(1095, Integer.parseInt(value));
-				break;
-			case "xmWpDistAngleV":
 				setNumeric(1096, Integer.parseInt(value));
 				break;
-			case "xmAutoKm":
+			case "xmWpDistAngleV":
 				setNumeric(1097, Integer.parseInt(value));
 				break;
-			case "xmWpDistPrecision":
+			case "xmAutoKm":
 				setNumeric(1098, Integer.parseInt(value));
+				break;
+			case "xmWpDistPrecision":
+				setNumeric(1099, Integer.parseInt(value));
 				break;
 			case "xmCrossDimTp":
 				this.crossDimensionalTp = value.equals("true");
@@ -1886,7 +1901,7 @@ public class MinimapConfig {
 				this.partialYTeleportation = value.equals("true");
 				break;
 			case "xmDefaultTpCmd":
-				setString(1102, value);
+				setString(1103, value);
 				break;
 			case "xmInfoCoords":
 				this.displayCoords = value.equals("true");
@@ -1898,13 +1913,13 @@ public class MinimapConfig {
 				this.displayLightLevel = value.equals("true");
 				break;
 			case "xmInfoLightType":
-				setNumeric(1106, Integer.parseInt(value));
-				break;
-			case "xmInfoTime":
 				setNumeric(1107, Integer.parseInt(value));
 				break;
-			case "xmInfoRealTime":
+			case "xmInfoTime":
 				setNumeric(1108, Integer.parseInt(value));
+				break;
+			case "xmInfoRealTime":
+				setNumeric(1109, Integer.parseInt(value));
 				break;
 			case "xmInfoAngles":
 				this.showAngles = value.equals("true");
@@ -1931,16 +1946,16 @@ public class MinimapConfig {
 				this.showManualCaveIndicator = value.equals("true");
 				break;
 			case "xmInfoAlign":
-				setNumeric(1117, Integer.parseInt(value));
+				setNumeric(1118, Integer.parseInt(value));
 				break;
 			case "xmInfoBackground":
 				this.infoBackground = value.equals("true");
 				break;
 			case "xmInfoBgOpacity":
-				setNumeric(1119, Integer.parseInt(value));
+				setNumeric(1120, Integer.parseInt(value));
 				break;
 			case "xmInfoTextColor":
-				setNumeric(1120, Integer.parseInt(value));
+				setNumeric(1121, Integer.parseInt(value));
 				break;
 			case "xmShowOptionsButton":
 				this.showOptionsButton = value.equals("true");
@@ -1949,25 +1964,25 @@ public class MinimapConfig {
 				this.fairPlay = value.equals("true");
 				break;
 			case "xmHideIPs":
-				setNumeric(1123, Integer.parseInt(value));
+				setNumeric(1124, Integer.parseInt(value));
 				break;
 			case "xmPersistMap":
 				this.persistMapData = value.equals("true");
 				break;
 			case "xmUpdateBudget":
-				setNumeric(1125, Integer.parseInt(value));
+				setNumeric(1126, Integer.parseInt(value));
 				break;
 			case "xmMinimapItem":
-				setString(1126, value);
+				setString(1127, value);
 				break;
 			case "xmPosition":
-				setNumeric(1128, Integer.parseInt(value));
-				break;
-			case "xmCustomX":
 				setNumeric(1129, Integer.parseInt(value));
 				break;
-			case "xmCustomY":
+			case "xmCustomX":
 				setNumeric(1130, Integer.parseInt(value));
+				break;
+			case "xmCustomY":
+				setNumeric(1131, Integer.parseInt(value));
 				break;
 			default:
 				break;
@@ -2067,6 +2082,7 @@ public class MinimapConfig {
 		out.println("xmCaveToggleTimer:" + this.caveToggleTimerMs);
 		out.println("xmLegibleCaves:" + this.legibleCaveMaps);
 		out.println("xmManualCaveY:" + this.manualCaveStartY);
+		out.println("xmRadarPreset:" + this.radarPreset);
 		out.println("xmEntityAmount:" + this.entityAmount);
 		out.println("xmEntityHeightLimit:" + this.entityHeightLimit);
 		out.println("xmEntityDepth:" + this.entityDepth);
@@ -2223,6 +2239,7 @@ public class MinimapConfig {
 			this.manualCaveStartY = def.manualCaveStartY;
 			break;
 		case GROUP_RADAR:
+			this.radarPreset = def.radarPreset;
 			this.entityAmount = def.entityAmount;
 			this.entityHeightLimit = def.entityHeightLimit;
 			this.entityDepth = def.entityDepth;
@@ -2329,6 +2346,86 @@ public class MinimapConfig {
 		for (int c = 0; c < this.radar.length; ++c) {
 			this.radar[c].copyFrom(def.radar[c]);
 		}
+		syncRadarPreset();
+	}
+
+	/**
+	 * Which radar preset the current category enables match, or
+	 * {@link #RADAR_PRESET_CUSTOM} when they match none. Only the enabled
+	 * flags are compared; colors, icons and names are user settings.
+	 */
+	public int getRadarPreset() {
+		if (matchesRadarPreset(RADAR_PRESET_PLAYERS)) {
+			return RADAR_PRESET_PLAYERS;
+		}
+		if (matchesRadarPreset(RADAR_PRESET_PLAYERS_HOSTILE)) {
+			return RADAR_PRESET_PLAYERS_HOSTILE;
+		}
+		if (matchesRadarPreset(RADAR_PRESET_ALL)) {
+			return RADAR_PRESET_ALL;
+		}
+		return RADAR_PRESET_CUSTOM;
+	}
+
+	private boolean matchesRadarPreset(int preset) {
+		switch (preset) {
+		case RADAR_PRESET_PLAYERS:
+			return this.radar[CAT_PLAYERS].enabled && !this.radar[CAT_FRIENDLY].enabled && !this.radar[CAT_HOSTILE].enabled && !this.radar[CAT_TAMED].enabled && !this.radar[CAT_ITEMS].enabled && !this.radar[CAT_OTHER].enabled;
+		case RADAR_PRESET_PLAYERS_HOSTILE:
+			return this.radar[CAT_PLAYERS].enabled && !this.radar[CAT_FRIENDLY].enabled && this.radar[CAT_HOSTILE].enabled && !this.radar[CAT_TAMED].enabled && !this.radar[CAT_ITEMS].enabled && !this.radar[CAT_OTHER].enabled;
+		case RADAR_PRESET_ALL:
+			return this.radar[CAT_PLAYERS].enabled && this.radar[CAT_FRIENDLY].enabled && this.radar[CAT_HOSTILE].enabled && this.radar[CAT_TAMED].enabled && this.radar[CAT_ITEMS].enabled && this.radar[CAT_OTHER].enabled;
+		default:
+			return false;
+		}
+	}
+
+	/**
+	 * Applies a radar preset: sets which categories show dots and turns
+	 * the radar on. {@link #RADAR_PRESET_CUSTOM} only records the
+	 * selection and keeps the current categories. Colors, icons and
+	 * names are left untouched.
+	 */
+	public void applyRadarPreset(int preset) {
+		if (preset < RADAR_PRESET_CUSTOM || preset >= RADAR_PRESET_COUNT) {
+			return;
+		}
+		this.radarPreset = preset;
+		if (preset == RADAR_PRESET_CUSTOM) {
+			return;
+		}
+		switch (preset) {
+		case RADAR_PRESET_PLAYERS:
+			setRadarEnabledMask(true, false, false, false, false, false);
+			break;
+		case RADAR_PRESET_PLAYERS_HOSTILE:
+			setRadarEnabledMask(true, false, true, false, false, false);
+			break;
+		case RADAR_PRESET_ALL:
+			setRadarEnabledMask(true, true, true, true, true, true);
+			break;
+		default:
+			break;
+		}
+		if (preset == RADAR_PRESET_ALL) {
+			this.radarItemFrames = true;
+		}
+		this.radarEnabled = true;
+	}
+
+	private void setRadarEnabledMask(boolean players, boolean friendly, boolean hostile,
+			boolean tamed, boolean items, boolean other) {
+		this.radar[CAT_PLAYERS].enabled = players;
+		this.radar[CAT_FRIENDLY].enabled = friendly;
+		this.radar[CAT_HOSTILE].enabled = hostile;
+		this.radar[CAT_TAMED].enabled = tamed;
+		this.radar[CAT_ITEMS].enabled = items;
+		this.radar[CAT_OTHER].enabled = other;
+	}
+
+	/** Re-derives the stored preset after a manual category toggle. */
+	public void syncRadarPreset() {
+		this.radarPreset = getRadarPreset();
 	}
 
 	public void copyFrom(MinimapConfig def) {
@@ -2380,6 +2477,7 @@ public class MinimapConfig {
 		this.caveToggleTimerMs = def.caveToggleTimerMs;
 		this.legibleCaveMaps = def.legibleCaveMaps;
 		this.manualCaveStartY = def.manualCaveStartY;
+		this.radarPreset = def.radarPreset;
 		this.entityAmount = def.entityAmount;
 		this.entityHeightLimit = def.entityHeightLimit;
 		this.entityDepth = def.entityDepth;
