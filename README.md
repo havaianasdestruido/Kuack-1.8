@@ -196,7 +196,7 @@ Gamepad settings are saved with your other options (as the `gamepadIgnoreDpad` e
 
 ## Performance Presets
 
-Under **Options -> Video Settings -> Performance Presets...**, you can switch between seven built-in profiles spanning ultra low-end devices up to high-end systems:
+Under **Options -> Video Settings -> Performance Presets...**, you can switch between eight built-in profiles spanning ultra low-end devices up to maxed-out systems:
 
 - **Bacteria** — ultra-extreme low-end mode: 1-chunk render distance, Fast graphics, no particles, no weather rendering, no sky extras (sun/moon/stars), static textures, no shadows/fog/blur/AO, throttled HUD overlay updates, and 1 chunk update per frame.
 - **Abacus** — extreme low-end mode: 2-chunk render distance, Fast graphics, minimal particles (capped at 100), no weather or sky extras, static textures, and 1 chunk update per frame.
@@ -204,7 +204,8 @@ Under **Options -> Video Settings -> Performance Presets...**, you can switch be
 - **Toaster** — low-end mode: 3-chunk render distance, Fast graphics, decreased particles (capped at 750), no clouds/shadows/fog/blur/mipmaps, and 4 chunk updates per frame.
 - **Balanced** — mid-range profile: 6-chunk render distance, Fast graphics, Minimum Smooth Lighting, Fast clouds, mipmaps 2, fog, and entity shadows.
 - **High** — high-end profile: 10-chunk render distance, Fancy graphics, Max Smooth Lighting, Fancy clouds, all particles, FXAA, mipmaps 4, and dynamic lights.
-- **Ultra** — maximum profile: 16-chunk render distance with full visual settings.
+- **Ultra** — maximum standard profile: 16-chunk render distance with full visual settings (deferred shaders off).
+- **wow, is this some kind of flex?** — absolute maximum profile: 18-chunk render distance (the client maximum), all vanilla video options maxed, deferred PBR shaders enabled with every shader option turned on/maxed (including 128-block sun shadows, colored & smoothed shadows, SSAO, screen-space reflections, paraboloid env map, waving blocks, dynamic lights, realistic water, volumetric light shafts, bloom, lens flares, lens distortion, and FXAA; gracefully skipped if the GPU lacks HDR framebuffer support), Distant Horizons enabled and maxed (4096-chunk LOD radius, Extreme quality preset, "I Paid For The Whole CPU" load, biome blend 5, full transparency, double-pass fade, unculled caves, and distant generation enabled), and Xaero's Minimap visual/update quality maxed.
 
 Manually changing a preset-managed video setting transitions the active preset to **Custom** while preserving your individual tweaks. The selected preset persists in your saved options.
 

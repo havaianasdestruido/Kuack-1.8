@@ -927,6 +927,9 @@ options.performancePreset.high.desc=Fancy graphics, smooth lighting, fancy cloud
 options.performancePreset.ultra=Ultra
 options.performancePreset.ultra.tier=Maximum
 options.performancePreset.ultra.desc=Maximum 16-chunk render distance and full visual quality for high-end hardware.
+options.performancePreset.flex=wow, is this some kind of flex?
+options.performancePreset.flex.tier=Absolute Maximum
+options.performancePreset.flex.desc=Every graphical setting maxed out: 18-chunk render distance, all PBR shaders enabled, Distant Horizons at 4096 chunks, and max minimap detail.
 
 ## Distant Horizons port (menus mirror the upstream mod's config screens) ##
 key.distantHorizons.toggle=Toggle LOD Rendering (Distant Horizons)
