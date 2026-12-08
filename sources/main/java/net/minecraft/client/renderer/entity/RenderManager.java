@@ -383,6 +383,40 @@ public class RenderManager {
 
 	}
 
+	/**
+	 * Renders only an entity's normal name tag in the current world pass.
+	 * Used by native Entity Culling so hiding a model does not hide its name.
+	 */
+	public void renderEntityName(Entity entityIn, float partialTicks) {
+		if (entityIn == null || this.renderEngine == null) {
+			return;
+		}
+		double d0 = entityIn.lastTickPosX + (entityIn.posX - entityIn.lastTickPosX) * (double) partialTicks;
+		double d1 = entityIn.lastTickPosY + (entityIn.posY - entityIn.lastTickPosY) * (double) partialTicks;
+		double d2 = entityIn.lastTickPosZ + (entityIn.posZ - entityIn.lastTickPosZ) * (double) partialTicks;
+		Render render = this.getEntityRenderObject(entityIn);
+		if (render == null) {
+			return;
+		}
+		boolean burning = entityIn.isBurning();
+		if (burning) {
+			DeferredStateManager.setEmissionConstant(1.0F);
+		}
+		try {
+			int i = burning ? 15728880 : entityIn.getBrightnessForRender(partialTicks);
+			int j = i % 65536;
+			int k = i / 65536;
+			OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, (float) j, (float) k);
+			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+			Render.renderNameAdapter(render, entityIn, d0 - this.renderPosX, d1 - this.renderPosY,
+					d2 - this.renderPosZ);
+		} finally {
+			if (burning) {
+				DeferredStateManager.setEmissionConstant(0.0F);
+			}
+		}
+	}
+
 	public boolean renderEntityWithPosYaw(Entity entityIn, double x, double y, double z, float entityYaw,
 			float partialTicks) {
 		try {

@@ -17,7 +17,7 @@ everything that is **bold** is a prority.
 - - [ ] **[Chunky](https://github.com/pop4959/Chunky)**
 - - [ ] **[ChunkSpawnerLimiter](https://github.com/sarhatabaot/ChunkSpawnerLimiter)**
 - - [ ] **[FerriteCore](https://github.com/malte0811/FerriteCore)**
-- - [ ] **Entity Culling** — não desenhar mobs e outras entidades que estejam totalmente escondidos atrás de blocos. É uma boa próxima etapa: potencial de ganho em áreas cheias de entidades, sem exigir mudar a aparência do jogo.
+- - [x] **Entity Culling** — oclusão nativa de entidades e blocos especiais totalmente escondidos atrás de blocos, com orçamento de CPU, consultas apenas em chunks carregados, opções persistentes e tela em Configurações de Vídeo (veja README, “Entity Culling port”).
 - - [ ] **ImmediatelyFast** — reduzir custo de renderização de coisas como HUD, partículas e elementos da interface. Combina bem com os limites de CPU e WebGL do navegador.
 - - [ ] **FerriteCore** — diminuir o uso de memória, especialmente com muitos blocos, entidades e dados de chunks. A ideia é mais útil que um port literal, porque o cliente tem uma arquitetura própria.
 - - [ ] **More Culling** — ampliar o culling para folhas, blocos e elementos visuais que não precisam ser desenhados. Pode complementar o trabalho do Sodium.

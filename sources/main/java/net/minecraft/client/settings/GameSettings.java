@@ -31,6 +31,7 @@ import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsConfig;
+import net.lax1dude.eaglercraft.v1_8.entityculling.EntityCullingConfig;
 import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapConfig;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformType;
 import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
@@ -267,6 +268,9 @@ public class GameSettings {
 	 * screen), persisted with the rest of the options as dh_* lines.
 	 */
 	public final DistantHorizonsConfig distantHorizonsConfig = new DistantHorizonsConfig();
+
+	/** Native Entity Culling settings, persisted as ec* option lines. */
+	public final EntityCullingConfig entityCullingConfig = new EntityCullingConfig();
 
 	/**
 	 * Built-in Xaero's Minimap (1.8.8) port settings, persisted with the rest of
@@ -1364,9 +1368,11 @@ public class GameSettings {
 						presetFound = true;
 					}
 
-					distantHorizonsConfig.readOption(astring[0], astring[1]);
+				distantHorizonsConfig.readOption(astring[0], astring[1]);
 
-					minimapConfig.readOption(astring[0], astring[1]);
+				entityCullingConfig.readOption(astring[0], astring[1]);
+
+				minimapConfig.readOption(astring[0], astring[1]);
 
 					deferredShaderConf.readOption(astring[0], astring[1]);
 				} catch (Exception var8) {
@@ -1538,6 +1544,8 @@ public class GameSettings {
 			}
 
 			distantHorizonsConfig.writeOptions(printwriter);
+
+			entityCullingConfig.writeOptions(printwriter);
 
 			minimapConfig.writeOptions(printwriter);
 

@@ -12,6 +12,7 @@ import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
+import net.lax1dude.eaglercraft.v1_8.entityculling.EntityCulling;
 
 import java.util.Set;
 import java.util.concurrent.Callable;
@@ -130,6 +131,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	private final Minecraft mc;
 	private final TextureManager renderEngine;
 	private final RenderManager renderManager;
+	private final EntityCulling entityCulling = new EntityCulling();
 	private WorldClient theWorld;
 	private Set<RenderChunk> chunksToUpdate = Sets.newLinkedHashSet();
 	/**+
@@ -519,6 +521,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 			TileEntityRendererDispatcher.staticPlayerY = d4;
 			TileEntityRendererDispatcher.staticPlayerZ = d5;
 			this.renderManager.setRenderPosition(d3, d4, d5);
+			this.entityCulling.beginFrame(this.mc, this.theWorld, this.mc.getRenderViewEntity());
 			this.mc.entityRenderer.enableLightmap();
 			this.theWorld.theProfiler.endStartSection("global");
 			List list = this.theWorld.getLoadedEntityList();
@@ -564,27 +567,31 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 							if (light) {
 								entity2.renderDynamicLightsEagler(partialTicks, flag2);
 							}
-							if (!flag2) {
-								break;
-							}
+							if (flag2) {
+								if (this.entityCulling.shouldCullEntity(entity2)) {
+									if (this.entityCulling.isNametagPassthroughEnabled()) {
+										this.renderManager.renderEntityName(entity2, partialTicks);
+									}
+									break;
+								}
 
-							boolean flag3 = this.mc.getRenderViewEntity() instanceof EntityLivingBase
-									? ((EntityLivingBase) this.mc.getRenderViewEntity()).isPlayerSleeping()
-									: false;
-							if ((entity2 != this.mc.getRenderViewEntity() || this.mc.gameSettings.thirdPersonView != 0
-									|| flag3)
-									&& (entity2.posY < 0.0D || entity2.posY >= 256.0D
-											|| this.theWorld.isChunkLoaded(
-													MathHelper.floor_double(entity2.posX) >> 4,
-													MathHelper.floor_double(entity2.posZ) >> 4, true))) {
-								++this.countEntitiesRendered;
-								this.renderManager.renderEntitySimple(entity2, partialTicks);
-								break;
+								boolean flag3 = this.mc.getRenderViewEntity() instanceof EntityLivingBase
+										? ((EntityLivingBase) this.mc.getRenderViewEntity()).isPlayerSleeping()
+										: false;
+								if ((entity2 != this.mc.getRenderViewEntity() || this.mc.gameSettings.thirdPersonView != 0
+										|| flag3)
+										&& (entity2.posY < 0.0D || entity2.posY >= 256.0D
+												|| this.theWorld.isChunkLoaded(
+														MathHelper.floor_double(entity2.posX) >> 4,
+														MathHelper.floor_double(entity2.posZ) >> 4, true))) {
+									++this.countEntitiesRendered;
+									this.renderManager.renderEntitySimple(entity2, partialTicks);
+									break;
+								}
+							} else if (entity2 instanceof EntityWitherSkull
+									&& !this.entityCulling.shouldCullEntity(entity2)) {
+								this.mc.getRenderManager().renderWitherSkull(entity2, partialTicks);
 							}
-						}
-
-						if (!flag2 && entity2 instanceof EntityWitherSkull) {
-							this.mc.getRenderManager().renderWitherSkull(entity2, partialTicks);
 						}
 					}
 				}
@@ -600,15 +607,19 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 						.getTileEntities();
 				if (!list1.isEmpty()) {
 					for (int m = 0, n = list1.size(); m < n; ++m) {
-						TileEntityRendererDispatcher.instance.renderTileEntity((TileEntity) list1.get(m), partialTicks,
-								-1);
+						TileEntity tileentity = (TileEntity) list1.get(m);
+						if (!this.entityCulling.shouldCullTileEntity(tileentity)) {
+							TileEntityRendererDispatcher.instance.renderTileEntity(tileentity, partialTicks, -1);
+						}
 					}
 				}
 			}
 
 			synchronized (this.field_181024_n) {
 				for (TileEntity tileentity : this.field_181024_n) {
-					TileEntityRendererDispatcher.instance.renderTileEntity(tileentity, partialTicks, -1);
+					if (!this.entityCulling.shouldCullTileEntity(tileentity)) {
+						TileEntityRendererDispatcher.instance.renderTileEntity(tileentity, partialTicks, -1);
+					}
 				}
 			}
 
@@ -828,6 +839,11 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	public String getDebugInfoEntities() {
 		return "E: " + this.countEntitiesRendered + "/" + this.countEntitiesTotal + ", B: " + this.countEntitiesHidden
 				+ ", I: " + (this.countEntitiesTotal - this.countEntitiesHidden - this.countEntitiesRendered);
+	}
+
+	/** Native Entity Culling diagnostics for the F3 overlay. */
+	public String getEntityCullingDebugInfo() {
+		return this.entityCulling.getDebugInfo();
 	}
 
 	public void setupTerrain(Entity viewEntity, double partialTicks, ICamera camera, int frameCount,

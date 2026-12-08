@@ -500,6 +500,13 @@ public class GuiOverlayDebug extends Gui {
 
 			DistantHorizonsAPI.appendF3Info(arraylist, this.mc);
 			MinimapAPI.appendF3Info(arraylist, this.mc);
+			if (this.mc.theWorld != null) {
+				String entityCulling = this.mc.renderGlobal.getEntityCullingDebugInfo();
+				if (entityCulling != null && !entityCulling.isEmpty()) {
+					arraylist.add("");
+					arraylist.add(entityCulling);
+				}
+			}
 
 			return arraylist;
 		}

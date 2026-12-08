@@ -64,18 +64,22 @@ public class GuiVideoSettings extends GuiScreen {
 	public void initGui() {
 		this.screenTitle = I18n.format("options.videoTitle", new Object[0]);
 		this.buttonList.clear();
-		GuiButton perfBtn = new GuiButton(201, this.width / 2 - 155, this.height - 52, 100, 20,
+		GuiButton perfBtn = new GuiButton(201, this.width / 2 - 154, this.height - 52, 74, 20,
 				I18n.format("options.performancePresetsButton", new Object[0]));
-		GuiButton dhBtn = new GuiButton(202, this.width / 2 - 50, this.height - 52, 100, 20,
+		GuiButton dhBtn = new GuiButton(202, this.width / 2 - 76, this.height - 52, 74, 20,
 				I18n.format("distanthorizons.gui.videoSettingsEntry"));
-		GuiButton xmBtn = new GuiButton(203, this.width / 2 + 55, this.height - 52, 100, 20,
+		GuiButton xmBtn = new GuiButton(203, this.width / 2 + 2, this.height - 52, 74, 20,
 				I18n.format("minimap.gui.videoSettingsEntry"));
+		GuiButton ecBtn = new GuiButton(204, this.width / 2 + 80, this.height - 52, 74, 20,
+				I18n.format("entityculling.gui.videoSettingsEntry"));
 		MinimapGuiUtil.fitButtonText(perfBtn, this.mc.fontRendererObj);
 		MinimapGuiUtil.fitButtonText(dhBtn, this.mc.fontRendererObj);
 		MinimapGuiUtil.fitButtonText(xmBtn, this.mc.fontRendererObj);
+		MinimapGuiUtil.fitButtonText(ecBtn, this.mc.fontRendererObj);
 		this.buttonList.add(perfBtn);
 		this.buttonList.add(dhBtn);
 		this.buttonList.add(xmBtn);
+		this.buttonList.add(ecBtn);
 		this.buttonList.add(new GuiButton(200, this.width / 2 - 75, this.height - 27, 150, 20,
 				I18n.format("gui.done", new Object[0])));
 		this.optionsRowList = new GuiOptionsRowList(this.mc, this.width, this.height, 32, this.height - 56, 25,
@@ -111,6 +115,10 @@ public class GuiVideoSettings extends GuiScreen {
 				GoogleAnalytics.logEvent("open_xaero_minimap_options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiMinimapSettings(this));
+			} else if (parGuiButton.id == 204) {
+				GoogleAnalytics.logEvent("open_entity_culling_options");
+				this.mc.gameSettings.saveOptions();
+				this.mc.displayGuiScreen(new GuiEntityCulling(this));
 			}
 
 		}

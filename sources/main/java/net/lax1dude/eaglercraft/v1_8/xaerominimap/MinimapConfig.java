@@ -1585,7 +1585,7 @@ public class MinimapConfig {
 	}
 
 	public void readOption(String key, String value) {
-		if (key.startsWith("xmRadar")) {
+		if (key.startsWith("xmRadar") && !"xmRadarPreset".equals(key)) {
 			readRadarOption(key, value);
 			return;
 		}

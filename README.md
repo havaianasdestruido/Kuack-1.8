@@ -133,6 +133,18 @@ Eaglercraft uses its own Minecraft 1.8 renderer for the browser's WebGL/TeaVM ru
 
 This is an ongoing renderer port, not the upstream Sodium mod or a claim of feature-for-feature parity. No Sodium binaries or source files are bundled. See [Sodium](https://github.com/CaffeineMC/sodium) for the upstream project.
 
+## Entity Culling port
+
+Entity Culling is implemented natively in the Minecraft 1.8 renderer (`net.lax1dude.eaglercraft.v1_8.entityculling`), inspired by [tr7zw/EntityCulling](https://github.com/tr7zw/EntityCulling). It skips world entities and block entities whose expanded hitboxes are fully behind opaque blocks, while leaving the rest of the client render pipeline unchanged. No Forge/Fabric mod, upstream binary or worker thread is required.
+
+The query uses the actual `ActiveRenderInfo` camera position, loaded-chunk-only block lookups, camera-facing voxel-face samples and grid-DDA rays. A fixed 4,096-entry direct-mapped cache is invalidated every render pass. Missing chunks, invalid or oversized hitboxes, targets outside the tracing distance, provider errors and exhausted work limits all **fail open** (the object is drawn). The default 128-block reach, 50-block hitbox limit and 1.5 ms main-thread budget keep the browser client responsive; at most 256 queries are attempted per pass.
+
+Visible behavior is preserved in the important edge cases: dynamic lights are still reported before rejection, nametags can render through walls, beacons are not culled, and spectators, third-person view, marker armor stands, F3+B hitboxes, shadow/paraboloid passes and GUI/nested entity renders bypass culling. Leaves follow the active graphics setting by default; “Treat Leaves As Opaque” is an explicit optional override.
+
+Open **Video Settings → Entity Culling** for the settings screen. Options persist in `options.txt` as `ec*` keys, and F3 shows culled/tested/deferred counts plus the configured CPU budget. English and Brazilian Portuguese are included; other languages use the existing English fallback.
+
+This is an ongoing native port, not feature-for-feature parity with upstream. In particular, upstream's background thread is replaced by a bounded main-thread budget, so objects not reached before the budget expires are rendered rather than hidden. The algorithm-level before/after measurements and their limitations are recorded in [perfbench/FINDINGS.md](perfbench/FINDINGS.md).
+
 ## Distant Horizons port
 
 Like with Sodium, the Distant Horizons Fabric mod cannot be loaded as a dependency of the WebGL/TeaVM runtime, so LOD ("distant horizon") rendering is reimplemented natively in this client: chunks at and beyond the render distance are imported into lightweight height-color LOD records, unexplored distance is filled with a deterministic value-noise surface, and the resulting terrain is drawn as camera-relative display-list tile meshes behind the native chunk layers, faded into the vanilla terrain edge. The browser has no worker pool for this, so distant generation and mesh builds are paced per frame by the CPU Load preset instead of running on background threads.
