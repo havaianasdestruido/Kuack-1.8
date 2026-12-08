@@ -4,7 +4,7 @@ EaglerCraftX enhanced.
 
 Pronunced as Quack.
 
-### Play Minecraft 1.8 in your browser, supports singleplayer and multiplayer
+### Play Minecraft 1.8.8 in your browser, supports singleplayer and multiplayer, now with built-in mods
 
 ![EaglercraftX 1.8 Screenshot Main Menu](https://deev.is/eagler/cors/eagler-1.8-u22-titlescreen-480p.png)
 
