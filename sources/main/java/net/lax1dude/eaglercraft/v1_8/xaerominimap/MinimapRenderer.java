@@ -769,7 +769,7 @@ public final class MinimapRenderer {
 				GlStateManager.pushMatrix();
 				GlStateManager.translate(sx, sy + 5.0F * mapScale, 0.0F);
 				GlStateManager.scale(ns, ns, 1.0F);
-				fr.drawStringWithShadow(clean, -tw * 0.5F, 0.0F, ((a << 24) & 0xFF000000) | (b.rgb & 0xFFFFFF) | 0xFF000000);
+					fr.drawStringWithShadow(clean, -tw * 0.5F, 0.0F, (a << 24) | (b.rgb & 0xFFFFFF));
 				GlStateManager.popMatrix();
 			}
 		}
