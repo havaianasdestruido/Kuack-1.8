@@ -180,6 +180,13 @@ class JavaBridgeTest(unittest.TestCase):
         minecraft = read(os.path.join(
             ROOT, "sources", "main", "java", "net", "minecraft", "client", "Minecraft.java"))
         self.assertIn('GameAnalytics.logEvent("game_start"', minecraft)
+        self.assertIn('GameAnalytics.logSettings(this.gameSettings)', minecraft)
+        self.assertIn('GameAnalytics.logServerPlayers(this)', minecraft)
+
+    def test_settings_and_server_players_helpers_exist(self):
+        helper = read(self.JAVA_HELPER)
+        for event_name in ("user_settings", "visual_settings", "mod_settings", "server_players"):
+            self.assertIn(f'logEvent("{event_name}"', helper)
 
 
 class WorkflowTest(unittest.TestCase):

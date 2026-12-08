@@ -1,8 +1,18 @@
 package net.lax1dude.eaglercraft.v1_8.analytics;
 
+import java.util.Collection;
+
+import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformAnalytics;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
+import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapConfig;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.audio.SoundCategory;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.network.NetHandlerPlayClient;
+import net.minecraft.client.network.NetworkPlayerInfo;
+import net.minecraft.client.settings.GameSettings;
 
 /**
  * Helper used to send custom gameplay events to GameAnalytics, through the
@@ -87,6 +97,176 @@ public final class GameAnalytics {
 			PlatformAnalytics.logErrorEvent(severityValue(severity), truncate(message, MAX_PARAM_VALUE_LENGTH));
 		} catch (Throwable t) {
 			logger.error("Failed to send GameAnalytics error event: " + message);
+		}
+	}
+
+	/**
+	 * Logs the player's general, visual, and mod configuration settings once per
+	 * session.
+	 */
+	public static void logSettings(GameSettings gs) {
+		if (!enabled || gs == null || settingsLoggedThisSession) {
+			return;
+		}
+		settingsLoggedThisSession = true;
+		try {
+			StringBuilder packs = new StringBuilder();
+			if (gs.resourcePacks != null) {
+				for (int i = 0; i < gs.resourcePacks.size(); ++i) {
+					if (i > 0) {
+						packs.append(',');
+					}
+					packs.append(gs.resourcePacks.get(i));
+					if (packs.length() >= MAX_PARAM_VALUE_LENGTH) {
+						break;
+					}
+				}
+			}
+
+			logEvent("user_settings",
+					"language", gs.language,
+					"difficulty", gs.difficulty != null ? gs.difficulty.getDifficultyResourceKey() : "normal",
+					"fov", gs.fovSetting,
+					"mouse_sensitivity", gs.mouseSensitivity,
+					"invert_mouse", gs.invertMouse,
+					"gui_scale", gs.guiScale,
+					"chat_visibility", gs.chatVisibility != null ? gs.chatVisibility.name() : "FULL",
+					"chat_colors", gs.chatColours,
+					"chat_opacity", gs.chatOpacity,
+					"chat_scale", gs.chatScale,
+					"touchscreen", gs.touchscreen,
+					"pause_on_lost_focus", gs.pauseOnLostFocus,
+					"reduced_debug_info", gs.reducedDebugInfo,
+					"advanced_item_tooltips", gs.advancedItemTooltips,
+					"hide_server_address", gs.hideServerAddress,
+					"snooper_enabled", gs.snooperEnabled,
+					"force_unicode_font", gs.forceUnicodeFont,
+					"master_volume", gs.getSoundLevel(SoundCategory.MASTER),
+					"music_volume", gs.getSoundLevel(SoundCategory.MUSIC),
+					"sound_volume", gs.getSoundLevel(SoundCategory.BLOCKS),
+					"voice_listen_radius", gs.voiceListenRadius,
+					"gamepad_enabled", gs.gamepadEnabled,
+					"gamepad_preset", gs.gamepadPreset,
+					"gamepad_look", gs.gamepadLookEnabled,
+					"spoof_vanilla_brand", gs.spoofVanillaBrand,
+					"spoof_official_eagler_brand", gs.spoofOfficialEaglerBrand,
+					"resource_packs_count", gs.resourcePacks != null ? gs.resourcePacks.size() : 0,
+					"resource_packs", packs.toString());
+
+			logEvent("visual_settings",
+					"performance_preset", PerformancePresets.getKey(gs.performancePreset),
+					"render_distance", gs.renderDistanceChunks,
+					"fancy_graphics", gs.fancyGraphics,
+					"ambient_occlusion", gs.ambientOcclusion,
+					"clouds", gs.clouds,
+					"particles", gs.particleSetting,
+					"max_fps", gs.limitFramerate,
+					"vsync", gs.enableVsync,
+					"mipmap_levels", gs.mipmapLevels,
+					"anaglyph", gs.anaglyph,
+					"fbo_enable", gs.fboEnable,
+					"view_bobbing", gs.viewBobbing,
+					"entity_shadows", gs.field_181151_V,
+					"block_alternatives", gs.allowBlockAlternatives,
+					"fog", gs.fog,
+					"fxaa", gs.fxaa,
+					"chunk_fix", gs.chunkFix,
+					"disable_blur", gs.disableBlur,
+					"dynamic_lights", gs.enableDynamicLights,
+					"fnaw_skins", gs.enableFNAWSkins,
+					"shaders", gs.shaders,
+					"gamma", gs.gammaSetting,
+					"saturation", gs.saturation,
+					"hud_fps", gs.hudFps,
+					"hud_coords", gs.hudCoords,
+					"hud_player", gs.hudPlayer,
+					"hud_world", gs.hudWorld,
+					"hud_stats", gs.hudStats,
+					"hud_24h", gs.hud24h);
+
+			logEvent("mod_settings",
+					"dh_enabled", gs.distantHorizonsConfig.enableRendering,
+					"dh_lod_radius", gs.distantHorizonsConfig.lodChunkRenderDistanceRadius,
+					"dh_quality_preset", gs.distantHorizonsConfig.qualityPreset,
+					"dh_cpu_load", gs.distantHorizonsConfig.cpuLoad,
+					"dh_fog", gs.distantHorizonsConfig.enableDhFog,
+					"dh_shading", gs.distantHorizonsConfig.lodShading,
+					"dh_distant_gen", gs.distantHorizonsConfig.enableDistantGeneration,
+					"ec_enabled", gs.entityCullingConfig.enabled,
+					"ec_tracing_distance", gs.entityCullingConfig.tracingDistance,
+					"ec_cull_block_entities", gs.entityCullingConfig.cullBlockEntities,
+					"ec_time_budget_ms", gs.entityCullingConfig.timeBudgetMs,
+					"xm_enabled", gs.minimapConfig.getBool(MinimapConfig.OPT_MINIMAP_ENABLED),
+					"xm_radar_enabled", gs.minimapConfig.getBool(MinimapConfig.OPT_RADAR_ENABLED),
+					"xm_radar_preset", gs.minimapConfig.getRadarPreset(),
+					"xm_cave_maps", gs.minimapConfig.getBool(MinimapConfig.OPT_CAVE_MAPS),
+					"xm_waypoints", gs.minimapConfig.getBool(MinimapConfig.OPT_DISPLAY_WAYPOINTS),
+					"xm_shape", (int) gs.minimapConfig.getNumeric(MinimapConfig.OPT_MINIMAP_SHAPE),
+					"xm_size", (int) gs.minimapConfig.getNumeric(MinimapConfig.OPT_MINIMAP_SIZE),
+					"xm_zoom", gs.minimapConfig.getNumeric(MinimapConfig.OPT_ZOOM),
+					"deferred_waving_blocks", gs.deferredShaderConf.wavingBlocks,
+					"deferred_dynamic_lights", gs.deferredShaderConf.dynamicLights,
+					"deferred_ssao", gs.deferredShaderConf.ssao,
+					"deferred_shadows_sun", gs.deferredShaderConf.shadowsSun,
+					"deferred_realistic_water", gs.deferredShaderConf.realisticWater,
+					"deferred_raytracing", gs.deferredShaderConf.raytracing,
+					"deferred_bloom", gs.deferredShaderConf.bloom,
+					"deferred_fxaa", gs.deferredShaderConf.fxaa);
+		} catch (Throwable t) {
+			logger.error("Failed to send GameAnalytics settings events");
+		}
+	}
+
+	/**
+	 * Logs the current server's player count, max players, and player list.
+	 */
+	public static void logServerPlayers(Minecraft mc) {
+		if (!enabled || mc == null) {
+			return;
+		}
+		try {
+			NetHandlerPlayClient netHandler = mc.getNetHandler();
+			if (netHandler == null) {
+				return;
+			}
+			Collection<NetworkPlayerInfo> playerInfoMap = netHandler.getPlayerInfoMap();
+			int playerCount = playerInfoMap != null ? playerInfoMap.size() : 0;
+			StringBuilder players = new StringBuilder();
+			if (playerInfoMap != null) {
+				boolean first = true;
+				for (NetworkPlayerInfo info : playerInfoMap) {
+					if (info == null || info.getGameProfile() == null) {
+						continue;
+					}
+					String name = info.getGameProfile().getName();
+					if (name == null || name.length() == 0) {
+						continue;
+					}
+					if (!first) {
+						players.append(',');
+					}
+					first = false;
+					players.append(name);
+					if (players.length() >= MAX_PARAM_VALUE_LENGTH) {
+						break;
+					}
+				}
+			}
+
+			ServerData serverData = mc.getCurrentServerData();
+			String serverName = serverData != null ? serverData.serverName : "singleplayer";
+			String serverIp = serverData != null ? serverData.serverIP : "local";
+			String localPlayer = mc.getSession() != null ? mc.getSession().getUsername() : "";
+
+			logEvent("server_players",
+					"server_name", serverName,
+					"server_ip", serverIp,
+					"player_count", playerCount,
+					"max_players", netHandler.currentServerMaxPlayers,
+					"local_player", localPlayer,
+					"players", players.toString());
+		} catch (Throwable t) {
+			logger.error("Failed to send GameAnalytics server players event");
 		}
 	}
 

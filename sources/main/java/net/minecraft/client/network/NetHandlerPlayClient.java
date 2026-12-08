@@ -746,6 +746,7 @@ public class NetHandlerPlayClient implements INetHandlerPlayClient {
 	public void onDisconnect(IChatComponent ichatcomponent) {
 		GameAnalytics.logEvent("server_disconnect", "reason",
 				ichatcomponent == null ? "unknown" : ichatcomponent.getUnformattedText());
+		GameAnalytics.logServerPlayers(this.gameController);
 		VoiceClientController.handleServerDisconnect();
 		Minecraft.getMinecraft().getRenderManager()
 				.setEnableFNAWSkins(this.gameController.gameSettings.enableFNAWSkins);

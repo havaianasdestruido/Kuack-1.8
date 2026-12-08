@@ -505,6 +505,7 @@ public class Minecraft implements IThreadListener {
 
 		GameAnalytics.logEvent("game_start", "client", EaglercraftVersion.projectForkName, "version",
 				EaglercraftVersion.projectForkVersion, "platform", EagRuntime.getPlatformType().getName());
+		GameAnalytics.logSettings(this.gameSettings);
 
 		GuiScreen mainMenu = new GuiMainMenu();
 		if (isDemo()) {
@@ -1406,6 +1407,7 @@ public class Minecraft implements IThreadListener {
 	public void displayInGameMenu() {
 		if (this.currentScreen == null) {
 			GameAnalytics.logEvent("open_pause_menu");
+			GameAnalytics.logServerPlayers(this);
 			this.displayGuiScreen(new GuiIngameMenu());
 		}
 	}
