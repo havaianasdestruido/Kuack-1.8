@@ -1,6 +1,7 @@
 package net.minecraft.client.settings;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
@@ -28,6 +29,7 @@ import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
+import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsAPI;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsConfig;
 import net.lax1dude.eaglercraft.v1_8.entityculling.EntityCullingConfig;
 import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapConfig;
@@ -36,6 +38,8 @@ import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredConfig;
+import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.EaglerDeferredPipeline;
+import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.program.ShaderSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.SoundCategory;
 import net.minecraft.client.gui.GuiNewChat;
@@ -453,8 +457,24 @@ public class GameSettings {
 		int oldRenderDist = this.renderDistanceChunks;
 		boolean oldDynLights = this.enableDynamicLights;
 		boolean oldFnaw = this.enableFNAWSkins;
+		int oldShaderFlags = getDeferredShaderFlagMask(this.deferredShaderConf);
+		int oldShadowsSun = this.deferredShaderConf != null ? this.deferredShaderConf.shadowsSun : 0;
 
 		PerformancePresets.applyToSettings(presetId, this);
+
+		if (this.shaders && this.mc != null && !EaglerDeferredPipeline.isSupported()) {
+			logger.warn("Deferred shaders are not supported on this device; leaving shaders disabled for preset: "
+					+ PerformancePresets.getKey(presetId));
+			this.shaders = false;
+		}
+
+		boolean shaderConfChanged = this.deferredShaderConf != null
+				&& (getDeferredShaderFlagMask(this.deferredShaderConf) != oldShaderFlags
+						|| this.deferredShaderConf.shadowsSun != oldShadowsSun);
+
+		if (presetId == PerformancePresets.PRESET_FLEX) {
+			DistantHorizonsAPI.renderer.configSerial++;
+		}
 
 		if (this.enableFNAWSkins != oldFnaw && this.mc != null && this.mc.getRenderManager() != null) {
 			this.mc.getRenderManager().setEnableFNAWSkins(this.mc.getEnableFNAWSkins());
@@ -472,20 +492,61 @@ public class GameSettings {
 
 		if ((this.shaders != oldShaders || this.mipmapLevels != oldMipmap) && this.mc != null) {
 			if (this.shaders != oldShaders) {
-				this.mc.loadingScreen.eaglerShowRefreshResources();
+				if (this.mc.loadingScreen != null) {
+					this.mc.loadingScreen.eaglerShowRefreshResources();
+				}
 				this.mc.refreshResources();
 			} else {
 				this.mc.scheduleResourcesRefresh();
 			}
 		} else if ((this.fancyGraphics != oldFancy || this.ambientOcclusion != oldAo
-				|| this.allowBlockAlternatives != oldBlockAlts || this.enableDynamicLights != oldDynLights)
-				&& this.mc != null && this.mc.renderGlobal != null) {
+				|| this.allowBlockAlternatives != oldBlockAlts || this.enableDynamicLights != oldDynLights
+				|| (this.shaders && shaderConfChanged)) && this.mc != null && this.mc.renderGlobal != null) {
+			if (this.shaders && shaderConfChanged) {
+				if (this.deferredShaderConf != null && this.deferredShaderConf.shaderPackInfo == null) {
+					try {
+						this.deferredShaderConf.reloadShaderPackInfo(this.mc.getResourceManager());
+					} catch (IOException ex) {
+						logger.warn("Could not reload shader pack info; disabling shaders");
+						logger.warn(ex);
+						this.shaders = false;
+						if (this.mc.loadingScreen != null) {
+							this.mc.loadingScreen.eaglerShowRefreshResources();
+						}
+						this.mc.refreshResources();
+						this.saveOptions();
+						return;
+					}
+				}
+				ShaderSource.clearCache();
+			}
 			this.mc.renderGlobal.loadRenderers();
 		} else if (this.renderDistanceChunks != oldRenderDist && this.mc != null && this.mc.renderGlobal != null) {
 			this.mc.renderGlobal.setDisplayListEntitiesDirty();
 		}
 
 		this.saveOptions();
+	}
+
+	private static int getDeferredShaderFlagMask(EaglerDeferredConfig conf) {
+		if (conf == null) {
+			return 0;
+		}
+		int mask = 0;
+		if (conf.wavingBlocks) mask |= 1 << 0;
+		if (conf.dynamicLights) mask |= 1 << 1;
+		if (conf.ssao) mask |= 1 << 2;
+		if (conf.shadowsColored) mask |= 1 << 3;
+		if (conf.shadowsSmoothed) mask |= 1 << 4;
+		if (conf.useEnvMap) mask |= 1 << 5;
+		if (conf.realisticWater) mask |= 1 << 6;
+		if (conf.lightShafts) mask |= 1 << 7;
+		if (conf.raytracing) mask |= 1 << 8;
+		if (conf.lensDistortion) mask |= 1 << 9;
+		if (conf.lensFlares) mask |= 1 << 10;
+		if (conf.bloom) mask |= 1 << 11;
+		if (conf.fxaa) mask |= 1 << 12;
+		return mask;
 	}
 
 	private static boolean isPresetManagedOption(GameSettings.Options option) {

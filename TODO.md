@@ -6,16 +6,23 @@ everything that is **bold** is a prority.
 - [x] **add [SodiumMC](https://github.com/CaffeineMC/sodium) baked-in with the game**
 - [x] **add [Distant Horizons](https://gitlab.com/distant-horizons-team/distant-horizons) baked-in with the game** (native renderer port with the mod's config menus, submenus and presets; see README "Distant Horizons port"; the config screen also has an "About..." page explaining how the renderer works, translated into every shipped language)
 - [ ] port those mods:
+- - [ ] **[ItemZoom](https://github.com/mezz/ItemZoom)**
+- - [ ] **[Mandala's GUI](https://www.curseforge.com/minecraft/texture-packs/mandalas-gui-dark-mode)** (_MUST be toggleable, on by default_)
+- - [ ] **[Sophisticated Item Actions](https://www.curseforge.com/minecraft/mc-mods/sophisticated-item-actions)**
+- - [ ] **[Mouse Tweaks](https://github.com/YaLTeR/MouseTweaks)**
+- - [ ] **[AppleSkin](https://github.com/squeek502/AppleSkin)**
+- - [ ] **[Jade](https://github.com/Snownee/Jade)**
+- - [ ] **[Clumps](https://github.com/jaredlll08/Clumps)**
 - - [ ] **[LagAssist](https://github.com/luneflu/LagAssist)**
-  - [ ] **[Chunky](https://github.com/pop4959/Chunky)**
-  - [ ] **[ChunkSpawnerLimiter](https://github.com/sarhatabaot/ChunkSpawnerLimiter)**
-  - [ ] **[FerriteCore](https://github.com/malte0811/FerriteCore)**
+- - [ ] **[Chunky](https://github.com/pop4959/Chunky)**
+- - [ ] **[ChunkSpawnerLimiter](https://github.com/sarhatabaot/ChunkSpawnerLimiter)**
+- - [ ] **[FerriteCore](https://github.com/malte0811/FerriteCore)**
 - - [x] **Entity Culling** — oclusão nativa de entidades e blocos especiais totalmente escondidos atrás de blocos, com orçamento de CPU, consultas apenas em chunks carregados, opções persistentes e tela em Configurações de Vídeo (veja README, “Entity Culling port”).
 - - [ ] **ImmediatelyFast** — reduzir custo de renderização de coisas como HUD, partículas e elementos da interface. Combina bem com os limites de CPU e WebGL do navegador.
 - - [ ] **FerriteCore** — diminuir o uso de memória, especialmente com muitos blocos, entidades e dados de chunks. A ideia é mais útil que um port literal, porque o cliente tem uma arquitetura própria.
 - - [ ] **More Culling** — ampliar o culling para folhas, blocos e elementos visuais que não precisam ser desenhados. Pode complementar o trabalho do Sodium.
 - - [ ] **Lithium** — otimizar lógica de jogo, como ticks de entidades e blocos. Tem valor, mas eu deixaria depois das otimizações de renderização, porque é mais fácil introduzir diferenças de comportamento.
-- - [x] **Xaero’s Minimap** — port nativo integrado ao cliente com mapa de superfície e cavernas, radar de entidades, waypoints (persistência TSV, compartilhamento no chat, fair-play de servidor), telas de configuração e página "About..." traduzidas em português (pt_BR) e em todos os 74 idiomas do jogo (veja README "Xaero's Minimap port").
+- - [x] **Xaero’s Minimap** — port nativo integrado ao cliente com mapa de superfície e cavernas, radar de entidades com predefinições (somente jogadores, jogadores + mobs hostis e todas as entidades), waypoints (persistência TSV, compartilhamento no chat, fair-play de servidor), telas de configuração e página "About..." traduzidas em português (pt_BR) e em todos os 74 idiomas do jogo (veja README "Xaero's Minimap port").
 - - [ ] **ReplayMod** — interessante, porém provavelmente o mais trabalhoso: gravação/reprodução de pacotes, câmera e armazenamento.
 - [ ] compile to WASM instead of JS, since it's way faster and TeaVM supports it natively.
 - [ ] **add [in-game music](https://bafybeiayojww5jfyzvlmtuk7l5ufkt7nlfto7mhwmzf2vs4bvsjd5ouiuq.ipfs.nftstorage.link/?filename=Music_For_Eaglercraft.zip)**

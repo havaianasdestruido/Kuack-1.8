@@ -2,6 +2,7 @@ package net.minecraft.client.gui;
 
 import java.util.List;
 
+import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsConfig;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsPresets;
 import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
@@ -176,22 +177,27 @@ public class GuiDistantHorizons extends GuiScreen {
 		switch (button.id) {
 		case ID_ENABLE_RENDERING:
 			cfg.enableRendering = !cfg.enableRendering;
+			markFlexPresetCustom();
 			break;
 		case ID_QUALITY:
 			DistantHorizonsPresets.applyQualityPreset((cfg.qualityPreset + 1) % DistantHorizonsPresets.QUALITY_COUNT,
 					cfg);
+			markFlexPresetCustom();
 			break;
 		case ID_CPU:
 			DistantHorizonsPresets.applyCpuLoadPreset((cfg.cpuLoad + 1) % DistantHorizonsPresets.CPU_COUNT, cfg);
+			markFlexPresetCustom();
 			break;
 		case ID_PLAN:
 			cfg.distantGeneratorPlan = (cfg.distantGeneratorPlan + 1) % 4;
+			markFlexPresetCustom();
 			break;
 		case ID_GEN_PROGRESS:
 			cfg.showGenerationProgress = (cfg.showGenerationProgress + 1) % 4;
 			break;
 		case ID_CLOUDS:
 			cfg.enableCloudRendering = !cfg.enableCloudRendering;
+			markFlexPresetCustom();
 			break;
 		case ID_ABOUT:
 			GoogleAnalytics.logEvent("open_distant_horizons_about");
@@ -205,6 +211,7 @@ public class GuiDistantHorizons extends GuiScreen {
 			return;
 		case ID_RESET:
 			cfg.resetToDefaults();
+			markFlexPresetCustom();
 			break;
 		case ID_DONE:
 			this.mc.gameSettings.saveOptions();
@@ -243,8 +250,19 @@ public class GuiDistantHorizons extends GuiScreen {
 		for (int i = 0, l = this.buttonList.size(); i < l; ++i) {
 			GuiButton btn = (GuiButton) this.buttonList.get(i);
 			if (btn.id == ID_RADIUS && btn instanceof GuiDistantHorizonsSlider) {
-				cfg.lodChunkRenderDistanceRadius = (int) Math.round(((GuiDistantHorizonsSlider) btn).value);
+				int newRadius = (int) Math.round(((GuiDistantHorizonsSlider) btn).value);
+				if (newRadius != cfg.lodChunkRenderDistanceRadius) {
+					cfg.lodChunkRenderDistanceRadius = newRadius;
+					markFlexPresetCustom();
+				}
 			}
+		}
+	}
+
+	private void markFlexPresetCustom() {
+		if (this.mc != null && this.mc.gameSettings != null
+				&& this.mc.gameSettings.performancePreset == PerformancePresets.PRESET_FLEX) {
+			this.mc.gameSettings.performancePreset = PerformancePresets.PRESET_CUSTOM;
 		}
 	}
 

@@ -3,6 +3,7 @@ package net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.gui;
 import java.io.IOException;
 import java.util.List;
 
+import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.program.ShaderSource;
@@ -70,6 +71,7 @@ public class GuiShaderConfig extends GuiScreen {
 
 	public void onGuiClosed() {
 		if(shaderStartState != mc.gameSettings.shaders || listView.isDirty()) {
+			mc.gameSettings.performancePreset = PerformancePresets.PRESET_CUSTOM;
 			mc.gameSettings.saveOptions();
 			if(shaderStartState != mc.gameSettings.shaders) {
 				mc.loadingScreen.eaglerShowRefreshResources();

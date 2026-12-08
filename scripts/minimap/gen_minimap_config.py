@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config_spec import (  # noqa: E402
-    GROUPS, OPTIONS, RADAR_CATEGORIES, CHAT_COLORS, LIST_ALWAYS,
+    GROUPS, OPTIONS, RADAR_CATEGORIES, RADAR_PRESETS, CHAT_COLORS, LIST_ALWAYS,
     T_BOOL, T_ENUM, T_INT, T_FLOAT, T_STRING, T_ACTION,
 )
 
@@ -137,6 +137,8 @@ def generate():
         "\tpublic static final int HIDE_OFF = 0, HIDE_PARTIAL = 1, HIDE_FULL = 2;",
         "\tpublic static final int CAT_PLAYERS = 0, CAT_FRIENDLY = 1, CAT_HOSTILE = 2, CAT_TAMED = 3,",
         "\t\t\tCAT_ITEMS = 4, CAT_OTHER = 5, CAT_COUNT = 6;",
+        "\tpublic static final int RADAR_PRESET_CUSTOM = 0, RADAR_PRESET_PLAYERS = 1,",
+        "\t\t\tRADAR_PRESET_PLAYERS_HOSTILE = 2, RADAR_PRESET_ALL = 3, RADAR_PRESET_COUNT = 4;",
         "",
         "\t/** Vanilla chat colors, indexed 0..15. */",
         "\tpublic static final int[] CHAT_COLOR_RGB = new int[] { 0x000000, 0x0000AA, 0x00AA00, 0x00AAAA,",
@@ -649,8 +651,98 @@ def generate():
     L.append("\t\tfor (int c = 0; c < this.radar.length; ++c) {")
     L.append("\t\t\tthis.radar[c].copyFrom(def.radar[c]);")
     L.append("\t\t}")
+    L.append("\t\tsyncRadarPreset();")
     L.append("\t}")
     L.append("")
+
+    # Radar presets (RADAR_PRESETS in config_spec.py): which categories show
+    # dots. Presets never touch colors, icons or names.
+    cat_consts = ["CAT_" + slug.upper() for slug, *_ in RADAR_CATEGORIES]
+    preset_consts = ["RADAR_PRESET_" + camel_to_const(slug) for slug, _, _ in RADAR_PRESETS]
+    L.extend([
+        "\t/**",
+        "\t * Which radar preset the current category enables match, or",
+        "\t * {@link #RADAR_PRESET_CUSTOM} when they match none. Only the enabled",
+        "\t * flags are compared; colors, icons and names are user settings.",
+        "\t */",
+        "\tpublic int getRadarPreset() {",
+    ])
+    for idx, (slug, mask, _) in enumerate(RADAR_PRESETS):
+        if mask is None:
+            continue
+        L.append("\t\tif (matchesRadarPreset(%s)) {" % preset_consts[idx])
+        L.append("\t\t\treturn %s;" % preset_consts[idx])
+        L.append("\t\t}")
+    L.extend([
+        "\t\treturn RADAR_PRESET_CUSTOM;",
+        "\t}",
+        "",
+        "\tprivate boolean matchesRadarPreset(int preset) {",
+        "\t\tswitch (preset) {",
+    ])
+    for idx, (slug, mask, _) in enumerate(RADAR_PRESETS):
+        if mask is None:
+            continue
+        L.append("\t\tcase %s:" % preset_consts[idx])
+        parts = []
+        for c, on in enumerate(mask):
+            parts.append("%sthis.radar[%s].enabled" % ("" if on else "!", cat_consts[c]))
+        L.append("\t\t\treturn " + " && ".join(parts) + ";")
+    L.extend([
+        "\t\tdefault:",
+        "\t\t\treturn false;",
+        "\t\t}",
+        "\t}",
+        "",
+        "\t/**",
+        "\t * Applies a radar preset: sets which categories show dots and turns",
+        "\t * the radar on. {@link #RADAR_PRESET_CUSTOM} only records the",
+        "\t * selection and keeps the current categories. Colors, icons and",
+        "\t * names are left untouched.",
+        "\t */",
+        "\tpublic void applyRadarPreset(int preset) {",
+        "\t\tif (preset < RADAR_PRESET_CUSTOM || preset >= RADAR_PRESET_COUNT) {",
+        "\t\t\treturn;",
+        "\t\t}",
+        "\t\tthis.radarPreset = preset;",
+        "\t\tif (preset == RADAR_PRESET_CUSTOM) {",
+        "\t\t\treturn;",
+        "\t\t}",
+        "\t\tswitch (preset) {",
+    ])
+    for idx, (slug, mask, item_frames) in enumerate(RADAR_PRESETS):
+        if mask is None:
+            continue
+        L.append("\t\tcase %s:" % preset_consts[idx])
+        L.append("\t\t\tsetRadarEnabledMask(%s);" % ", ".join(
+            "true" if on else "false" for on in mask))
+        L.append("\t\t\tbreak;")
+    L.extend([
+        "\t\tdefault:",
+        "\t\t\tbreak;",
+        "\t\t}",
+        "\t\tif (preset == RADAR_PRESET_ALL) {",
+        "\t\t\tthis.radarItemFrames = true;",
+        "\t\t}",
+        "\t\tthis.radarEnabled = true;",
+        "\t}",
+        "",
+        "\tprivate void setRadarEnabledMask(boolean players, boolean friendly, boolean hostile,",
+        "\t\t\tboolean tamed, boolean items, boolean other) {",
+        "\t\tthis.radar[CAT_PLAYERS].enabled = players;",
+        "\t\tthis.radar[CAT_FRIENDLY].enabled = friendly;",
+        "\t\tthis.radar[CAT_HOSTILE].enabled = hostile;",
+        "\t\tthis.radar[CAT_TAMED].enabled = tamed;",
+        "\t\tthis.radar[CAT_ITEMS].enabled = items;",
+        "\t\tthis.radar[CAT_OTHER].enabled = other;",
+        "\t}",
+        "",
+        "\t/** Re-derives the stored preset after a manual category toggle. */",
+        "\tpublic void syncRadarPreset() {",
+        "\t\tthis.radarPreset = getRadarPreset();",
+        "\t}",
+        "",
+    ])
 
     L.append("\tpublic void copyFrom(MinimapConfig def) {")
     for _, o in stored:
