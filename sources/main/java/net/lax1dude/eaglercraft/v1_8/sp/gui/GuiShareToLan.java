@@ -1,6 +1,6 @@
 package net.lax1dude.eaglercraft.v1_8.sp.gui;
 
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformWebRTC;
 import net.lax1dude.eaglercraft.v1_8.sp.SingleplayerServerController;
 import net.lax1dude.eaglercraft.v1_8.sp.lan.LANServerController;
@@ -153,13 +153,13 @@ public class GuiShareToLan extends GuiScreen {
 			LoadingScreenRenderer ls = mc.loadingScreen;
 			String code = LANServerController.shareToLAN(ls::resetProgressAndMessage, worldName, hiddenToggle);
 			if (code != null) {
-				GoogleAnalytics.logEvent("lan_server_started", "game_mode", this.gameMode, "allow_commands",
+				GameAnalytics.logEvent("lan_server_started", "game_mode", this.gameMode, "allow_commands",
 						this.allowCommands, "hidden", this.hiddenToggle);
 				SingleplayerServerController.configureLAN(WorldSettings.GameType.getByName(this.gameMode), this.allowCommands);
 				this.mc.ingameGUI.getChatGUI().printChatMessage(new ChatComponentText(I18n.format("lanServer.opened")
 						.replace("$relay$", LANServerController.getCurrentURI()).replace("$code$", code)));
 			} else {
-				GoogleAnalytics.logEvent("lan_server_start_failed");
+				GameAnalytics.logEvent("lan_server_start_failed");
 				this.mc.displayGuiScreen(new GuiScreenNoRelays(this, "noRelay.titleFail"));
 			}
 		}

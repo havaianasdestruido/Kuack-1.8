@@ -53,7 +53,7 @@ Each client build calculates the splash from the Java sources passed to the clie
 
 The `Build client` workflow (`.github/workflows/build.yml`) compiles the client with the same headless compiler as the GUI scripts on every push, pull request, and manual run. It publishes two Actions artifacts:
 
- - `eaglercraft-web` - the complete site: `index.html`, `classes.js`, `assets.epk`, `favicon.png`, and `lang/`
+ - `eaglercraft-web` - the complete site: `index.html`, `classes.js`, `assets.epk`, `favicon.png`, and `lang/` (the GameAnalytics SDK is inlined in the HTML, see [Analytics](#analytics))
  - `eaglercraft-html` - every generated `.html` file, including the standalone `EaglercraftX_1.8_Offline_en_US.html` and `EaglercraftX_1.8_Offline_International.html` clients
 
 After a successful branch push, the workflow publishes the standalone HTML files to a GitHub prerelease tagged `build-<commit SHA>` (one prerelease per commit). Pushing a `v*` tag attaches them to that GitHub Release instead. Pull requests and manual runs upload artifacts without publishing a release. Release publishing requires Actions to have permission to write repository contents. The optional `Publish web build to Pages` workflow deploys `eaglercraft-web` to GitHub Pages after a successful build on the default branch. It triggers on completion of every `Build client` run, so runs whose build came from a feature branch, a pull request, or a fork finish as **skipped** by design - only builds whose head branch is the default branch are deployed.
@@ -70,7 +70,7 @@ To use different HTTPS sources, optionally configure repository **variables** or
 | `1.8.8.jar` | `MINECRAFT_1_8_8_JAR_URL` | `minecraft_jar_url` |
 | `1.8.json` | `ASSETS_1_8_JSON_URL` | `assets_index_url` |
 
-Dispatch inputs take precedence over the variable/secret with the same name. If override URLs need authentication, add the `BUILD_INPUTS_TOKEN` secret; it is sent as a bearer token to each explicitly configured URL, but not to the defaults. Only use trusted override hosts. Overrides are checked for valid archive/JSON structure, but not against the default hashes. Optional settings: `TEAVM_MAVEN_URL` (variable, defaults to Maven Central), `TEAVM_OPTIMIZATION_LEVEL` (variable, `ADVANCED` by default, see "Build speed" below), `BUILD_JVM_MAX_HEAP` (variable, `-Xmx3g` by default) and `PAGES_ENABLED` (variable, set to `false` to disable automatic Pages deployments). Automatic deployments publish after every successful `Build client` run on the default branch and require GitHub Pages to be enabled for the repository and configured to deploy from GitHub Actions; if Pages is not enabled, the deployment fails with a clear error instead of being silently skipped. To publish manually to Pages, run `Publish web build to Pages` and supply the run ID of a successful `Build client` run.
+Dispatch inputs take precedence over the variable/secret with the same name. If override URLs need authentication, add the `BUILD_INPUTS_TOKEN` secret; it is sent as a bearer token to each explicitly configured URL, but not to the defaults. Only use trusted override hosts. Overrides are checked for valid archive/JSON structure, but not against the default hashes. Optional settings: `TEAVM_MAVEN_URL` (variable, defaults to Maven Central), `TEAVM_OPTIMIZATION_LEVEL` (variable, `ADVANCED` by default, see "Build speed" below), `BUILD_JVM_MAX_HEAP` (variable, `-Xmx3g` by default), `PAGES_ENABLED` (variable, set to `false` to disable automatic Pages deployments) and the analytics keys (`GAMEANALYTICS_GAME_KEY` and `GAMEANALYTICS_SECRET_KEY` secrets, `GAMEANALYTICS_BUILD` variable, see [Analytics](#analytics)). Automatic deployments publish after every successful `Build client` run on the default branch and require GitHub Pages to be enabled for the repository and configured to deploy from GitHub Actions; if Pages is not enabled, the deployment fails with a clear error instead of being silently skipped. To publish manually to Pages, run `Publish web build to Pages` and supply the run ID of a successful `Build client` run.
 
 ### Build speed
 
@@ -359,7 +359,9 @@ On a normal client you will only ever need to handle local storage keys called `
 
 ## Analytics
 
-The browser client sends custom gameplay events to the Google Tag Manager container (`GTM-NQGGWVMZ`) already loaded by the client HTML. The events are emitted by `net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics`, which pushes them to `window.dataLayer` as `{ event: <event_name>, ... }`, and cover the main game flow, including:
+The browser client reports gameplay events to [GameAnalytics](https://gameanalytics.com/) through the official [GameAnalytics JavaScript SDK](https://docs.gameanalytics.com/event-tracking-and-integrations/sdks-and-collection-api/open-source-sdks/javascript) (v5.1.0, MIT licensed), a copy of which is vendored at `sources/setup/workspace_template/javascript/vendor/GameAnalytics.min.js`. The client never loads the SDK from a CDN.
+
+Events are emitted by `net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics` and sent as GameAnalytics **design events**, with the key/value pairs attached as custom fields named after the keys. The event name is the design event id, so `join_multiplayer` appears as `join_multiplayer`; the gameplay flow that is tracked covers:
 
 - `game_start`, `open_options`, `open_singleplayer_menu`, `open_multiplayer_menu`
 - `join_singleplayer`, `create_world`, `delete_world`, `rename_world`, `duplicate_world`
@@ -368,9 +370,39 @@ The browser client sends custom gameplay events to the Google Tag Manager contai
 - `open_pause_menu`, `open_inventory`, `open_chat`, `leave_game`, `respawn`, `player_death`
 - Options screens (`open_video_settings`, `open_controls`, `open_language`, `open_resource_packs`, etc.), LAN/shared world events, and more.
 
-The GTM snippet is already present in `sources/setup/workspace_template/javascript/index.html`, `buildtools/production-index.html`, `buildtools/production-index-ext.html`, `sources/setup/workspace_template/javascript/OfflineDownloadTemplate.txt`, `sources/setup/workspace_template/javascript/SignedClientTemplate.txt`, and `sources/resources/SignedClientTemplate.txt`.
+Every name and value is sanitized to the limits the SDK enforces (5 id parts of 64 characters, at most 50 custom fields, 64 character field keys using only `A-z 0-9 _`, 256 character values) so a stray world name can never make the SDK drop a batch of valid events.
 
-**Important**: The HTML templates include `gtag('config', '{{GTAG}}');`. The GitHub Actions build replaces this placeholder in generated HTML using the repository secret `GTAG`. Set `GTAG` to your GA4 Measurement ID in the format `G-XXXXXXXXXX`. If the secret is unavailable (for example, in a forked pull request) or contains characters outside a tag ID, the build warns and leaves the placeholder unchanged, so analytics will not be configured in those artifacts. The measurement ID is embedded in client-side HTML and is visible to browsers; the GitHub secret keeps it out of the source templates, not from end users. Alternatively, configure the GTM container `GTM-NQGGWVMZ` with a GA4 event tag and triggers matching the event names listed above. If you use a different GTM container, update its ID in the templates. The desktop runtime does not send analytics events.
+### Keys and configuration
+
+The keys are GitHub Actions secrets, never source files:
+
+| Secret | Value |
+| --- | --- |
+| `GAMEANALYTICS_GAME_KEY` | the 32 character game key from the GameAnalytics dashboard |
+| `GAMEANALYTICS_SECRET_KEY` | the 40 character secret key from the GameAnalytics dashboard |
+
+Set them under *Settings → Secrets and variables → Actions → New repository secret*. The build replaces the `{{GAMEANALYTICS_GAME_KEY}}` and `{{GAMEANALYTICS_SECRET_KEY}}` placeholders in every generated page, and `{{GAMEANALYTICS_BUILD}}` is filled with the repository variable `GAMEANALYTICS_BUILD` when it is set, otherwise `kuack-<run number>`, so each run shows up as its own build in GameAnalytics.
+
+Two things follow from that, and both are on purpose:
+
+- When the secrets are missing (a fork, a pull request from another repository) or the values do not look like GameAnalytics keys, they are replaced with an empty string. The page still works and simply collects nothing, and the build logs a warning.
+- The keys end up inside the HTML that browsers download, so they are visible to players. That is how GameAnalytics works for web games; the secret keys only keep them out of the Git history.
+
+The generated pages ship the SDK **inlined** (`dist/index.html` and each standalone client HTML carry it as an inline `<script>`), because the standalone files are downloaded and opened from disk where a relative `<script src>` cannot resolve. The workspace template (`sources/setup/workspace_template/javascript/index.html`) loads the vendored copy with a relative `src` instead.
+
+The templates with the snippet are `sources/setup/workspace_template/javascript/index.html`, `buildtools/production-index.html`, `buildtools/production-index-ext.html`, `sources/setup/workspace_template/javascript/OfflineDownloadTemplate.txt`, `sources/setup/workspace_template/javascript/SignedClientTemplate.txt` and `sources/resources/SignedClientTemplate.txt`. The desktop runtime does not send analytics events.
+
+**Domain restrictions matter**: the key/secret pair is bound to the game in the GameAnalytics dashboard, and GameAnalytics drops events coming from a domain that is not listed there. Add the URL the client is actually served from (for example the GitHub Pages host) to the game's allowed domains, otherwise every event is silently rejected with a `401`/`403` and nothing appears in the dashboards. Opening the standalone HTML from `file://` is also rejected by GameAnalytics.
+
+### Querying the data from an AI assistant
+
+GameAnalytics hosts an MCP server that exposes the same metrics the dashboards show, so an assistant can answer questions like "what was D7 retention for build `kuack-42` last week?". The repository wires it up in `.mcp.json`:
+
+```sh
+claude mcp add --transport http gameanalytics https://mcp.gameanalytics.com
+```
+
+The first connection opens a GameAnalytics sign-in page; access is read-only. See the [GameAnalytics MCP documentation](https://docs.gameanalytics.com/ai-tools/ga-mcp/) — an organization with MCP access is required, and the tools are `get_games`, `query_metric`, `query_retention`, `query_cumulative` and friends.
 
 ## Developing a Client
 

@@ -172,9 +172,11 @@ jobs:
             net.lax1dude.eaglercraft.v1_8.buildtools.gui.headless.CompileLatestClientHeadless \
             -y "$RUNNER_TEMP/eagler-build-config.json"
 
-      - name: Inject GA4 Measurement ID
+      - name: Configure GameAnalytics
         env:
-          GTAG: ${{ secrets.GTAG }}
+          GAME_KEY: ${{ secrets.GAMEANALYTICS_GAME_KEY }}
+          SECRET_KEY: ${{ secrets.GAMEANALYTICS_SECRET_KEY }}
+          BUILD_VERSION: ${{ vars.GAMEANALYTICS_BUILD || format('kuack-{0}', github.run_number) }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -183,28 +185,62 @@ jobs:
           import sys
           from pathlib import Path
 
-          measurement_id = os.environ.get("GTAG", "").strip()
-          if not measurement_id:
-              print("::warning::GTAG secret is not set; generated HTML will keep the placeholder")
-              sys.exit(0)
-          if not re.fullmatch(r"[A-Za-z0-9_.:-]+", measurement_id):
-              print("::warning::GTAG contains unsupported characters; generated HTML will keep the placeholder")
-              sys.exit(0)
+          sdk_path = Path("sources/setup/workspace_template/javascript/vendor/GameAnalytics.min.js")
+          if not sdk_path.is_file():
+              sys.exit(f"the vendored GameAnalytics SDK is missing: {sdk_path}")
+          sdk = sdk_path.read_text(encoding="utf-8")
+          if len(sdk) < 50000:
+              sys.exit(f"{sdk_path} looks truncated ({len(sdk)} bytes)")
+          if "</script" in sdk.lower():
+              sys.exit(f"{sdk_path} contains </script and cannot be inlined")
+
+          # GameAnalytics validates the keys itself (game key: 32 characters,
+          # secret key: 40 characters, letters and digits only). A blank or
+          # malformed key is replaced with an empty string on purpose: the page
+          # stays valid and collects nothing, which is what forks and pull
+          # requests without access to the secrets need.
+          game_key = os.environ.get("GAME_KEY", "").strip()
+          secret_key = os.environ.get("SECRET_KEY", "").strip()
+          build_version = os.environ.get("BUILD_VERSION", "").strip()
+
+          if not re.fullmatch(r"[A-Za-z0-9]{32}", game_key):
+              game_key = ""
+              print("::warning::GAMEANALYTICS_GAME_KEY is not set or is not a 32 character "
+                    "GameAnalytics game key; the generated pages will send no analytics")
+          if not re.fullmatch(r"[A-Za-z0-9]{40}", secret_key):
+              secret_key = ""
+              print("::warning::GAMEANALYTICS_SECRET_KEY is not set or is not a 40 character "
+                    "GameAnalytics secret key; the generated pages will send no analytics")
+          if not re.fullmatch(r"[A-Za-z0-9._-]{1,32}", build_version):
+              build_version = "kuack"
+
+          # The SDK is inlined instead of shipped as GameAnalytics.min.js because
+          # the standalone client HTML files are downloaded and opened from disk,
+          # where a relative <script src> cannot resolve. The tag below replaces
+          # the <script src="GameAnalytics.min.js" async></script> line.
+          inlined = '<script type="text/javascript">\n' + sdk + '\n</script>'
 
           html_files = sorted(Path("dist").glob("*.html"))
           if not html_files:
-              sys.exit("No generated HTML files found to configure GTAG")
+              sys.exit("No generated HTML files found to configure GameAnalytics")
 
-          replacements = 0
+          configured = 0
           for html_file in html_files:
               html = html_file.read_text(encoding="utf-8")
-              count = html.count("{{GTAG}}")
-              if count:
-                  html_file.write_text(html.replace("{{GTAG}}", measurement_id), encoding="utf-8")
-                  replacements += count
-                  print(f"Configured GA4 Measurement ID in {html_file.name}")
-          if not replacements:
-              sys.exit("No {{GTAG}} placeholders found in generated HTML")
+              count = html.count("{{GAMEANALYTICS_GAME_KEY}}")
+              if not count:
+                  continue
+              if '<script src="GameAnalytics.min.js" async></script>' not in html:
+                  sys.exit(f"GameAnalytics SDK tag is missing from {html_file.name}")
+              html = html.replace('<script src="GameAnalytics.min.js" async></script>', inlined)
+              html = (html.replace("{{GAMEANALYTICS_GAME_KEY}}", game_key)
+                          .replace("{{GAMEANALYTICS_SECRET_KEY}}", secret_key)
+                          .replace("{{GAMEANALYTICS_BUILD}}", build_version))
+              html_file.write_text(html, encoding="utf-8")
+              configured += count
+              print(f"Configured GameAnalytics in {html_file.name}")
+          if not configured:
+              sys.exit("No {{GAMEANALYTICS_GAME_KEY}} placeholders found in the generated HTML")
           PY
 
       - name: Verify build output

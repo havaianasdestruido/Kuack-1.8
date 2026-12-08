@@ -2,7 +2,7 @@ package net.minecraft.client.gui;
 
 import java.io.IOException;
 
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.lax1dude.eaglercraft.v1_8.xaerominimap.gui.GuiMinimapSettings;
 import net.lax1dude.eaglercraft.v1_8.xaerominimap.gui.MinimapGuiUtil;
 import net.minecraft.client.resources.I18n;
@@ -104,19 +104,19 @@ public class GuiVideoSettings extends GuiScreen {
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(this.parentGuiScreen);
 			} else if (parGuiButton.id == 201) {
-				GoogleAnalytics.logEvent("open_performance_presets");
+				GameAnalytics.logEvent("open_performance_presets");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiPerformancePresets(this, this.guiGameSettings));
 			} else if (parGuiButton.id == 202) {
-				GoogleAnalytics.logEvent("open_distant_horizons_options");
+				GameAnalytics.logEvent("open_distant_horizons_options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiDistantHorizons(this));
 			} else if (parGuiButton.id == 203) {
-				GoogleAnalytics.logEvent("open_xaero_minimap_options");
+				GameAnalytics.logEvent("open_xaero_minimap_options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiMinimapSettings(this));
 			} else if (parGuiButton.id == 204) {
-				GoogleAnalytics.logEvent("open_entity_culling_options");
+				GameAnalytics.logEvent("open_entity_culling_options");
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new GuiEntityCulling(this));
 			}

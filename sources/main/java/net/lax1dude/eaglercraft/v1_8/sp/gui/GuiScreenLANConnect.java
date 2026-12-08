@@ -1,7 +1,7 @@
 package net.lax1dude.eaglercraft.v1_8.sp.gui;
 
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
@@ -85,7 +85,7 @@ public class GuiScreenLANConnect extends GuiScreen {
 		if(par1GuiButton.id == 1) {
 			mc.displayGuiScreen(parent);
 		}else if(par1GuiButton.id == 0) {
-			GoogleAnalytics.logEvent("join_lan", "source", "lan_code");
+			GameAnalytics.logEvent("join_lan", "source", "lan_code");
 			mc.displayGuiScreen(new GuiScreenLANConnecting(parent, this.codeTextField.getText().trim()));
 		}
 	}

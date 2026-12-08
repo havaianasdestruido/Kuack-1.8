@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.xaerominimap.MinimapAPI;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftUUID;
 
 import com.google.common.collect.Maps;
@@ -744,7 +744,7 @@ public class NetHandlerPlayClient implements INetHandlerPlayClient {
 	 * describing the reason for termination
 	 */
 	public void onDisconnect(IChatComponent ichatcomponent) {
-		GoogleAnalytics.logEvent("server_disconnect", "reason",
+		GameAnalytics.logEvent("server_disconnect", "reason",
 				ichatcomponent == null ? "unknown" : ichatcomponent.getUnformattedText());
 		VoiceClientController.handleServerDisconnect();
 		Minecraft.getMinecraft().getRenderManager()

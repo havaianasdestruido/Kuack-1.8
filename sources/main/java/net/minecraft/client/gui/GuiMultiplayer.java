@@ -7,7 +7,7 @@ import com.google.common.collect.Lists;
 
 import net.lax1dude.eaglercraft.v1_8.EaglerXBungeeVersion;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumCursorType;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
@@ -178,12 +178,12 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 			} else if (parGuiButton.id == 1) {
 				this.connectToSelected();
 			} else if (parGuiButton.id == 4) {
-				GoogleAnalytics.logEvent("open_direct_connect");
+				GameAnalytics.logEvent("open_direct_connect");
 				this.directConnect = true;
 				this.selectedServer = new ServerData(I18n.format("selectServer.defaultName", new Object[0]), "", false);
 				this.mc.displayGuiScreen(new GuiScreenConnectOption(this));
 			} else if (parGuiButton.id == 3) {
-				GoogleAnalytics.logEvent("open_add_server");
+				GameAnalytics.logEvent("open_add_server");
 				this.addingServer = true;
 				this.mc.displayGuiScreen(new GuiScreenAddServer(this,
 						this.selectedServer = new ServerData(I18n.format("selectServer.defaultName", new Object[0]), "",
@@ -192,19 +192,19 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 				this.editingServer = true;
 				ServerData serverdata = ((ServerListEntryNormal) guilistextended$iguilistentry).getServerData();
 				if (serverdata != null) {
-					GoogleAnalytics.logEvent("open_edit_server", "server_name", serverdata.serverName);
+					GameAnalytics.logEvent("open_edit_server", "server_name", serverdata.serverName);
 					this.selectedServer = new ServerData(serverdata.serverName, serverdata.serverIP, false);
 					this.selectedServer.copyFrom(serverdata);
 					this.mc.displayGuiScreen(new GuiScreenAddServer(this, this.selectedServer));
 				}
 			} else if (parGuiButton.id == 0) {
-				GoogleAnalytics.logEvent("close_multiplayer_menu");
+				GameAnalytics.logEvent("close_multiplayer_menu");
 				this.mc.displayGuiScreen(this.parentScreen);
 			} else if (parGuiButton.id == 8) {
 				long millis = System.currentTimeMillis();
 				if (millis - lastRefreshCommit > 700l) {
 					lastRefreshCommit = millis;
-					GoogleAnalytics.logEvent("refresh_server_list");
+					GameAnalytics.logEvent("refresh_server_list");
 					this.refreshServerList();
 				}
 			}
@@ -223,7 +223,7 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 			this.deletingServer = false;
 			if (flag && guilistextended$iguilistentry instanceof ServerListEntryNormal) {
 				ServerData deletedServer = ((ServerListEntryNormal) guilistextended$iguilistentry).getServerData();
-				GoogleAnalytics.logEvent("server_delete", "server_name", deletedServer.serverName,
+				GameAnalytics.logEvent("server_delete", "server_name", deletedServer.serverName,
 						"server_address", deletedServer.serverIP);
 				this.savedServerList.removeServerData(this.serverListSelector.func_148193_k());
 				this.savedServerList.saveServerList();
@@ -238,7 +238,7 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 		} else if (this.directConnect) {
 			this.directConnect = false;
 			if (flag) {
-				GoogleAnalytics.logEvent("join_multiplayer", "join_type", "direct", "server_name",
+				GameAnalytics.logEvent("join_multiplayer", "join_type", "direct", "server_name",
 						this.selectedServer.serverName, "server_address", this.selectedServer.serverIP);
 				this.connectToServer(this.selectedServer);
 			} else {
@@ -247,7 +247,7 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 		} else if (this.addingServer) {
 			this.addingServer = false;
 			if (flag) {
-				GoogleAnalytics.logEvent("server_add", "server_name", this.selectedServer.serverName,
+				GameAnalytics.logEvent("server_add", "server_name", this.selectedServer.serverName,
 						"server_address", this.selectedServer.serverIP);
 				this.savedServerList.addServerData(this.selectedServer);
 				this.savedServerList.saveServerList();
@@ -262,7 +262,7 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 		} else if (this.editingServer) {
 			this.editingServer = false;
 			if (flag && guilistextended$iguilistentry instanceof ServerListEntryNormal) {
-				GoogleAnalytics.logEvent("server_edit", "server_name", this.selectedServer.serverName,
+				GameAnalytics.logEvent("server_edit", "server_name", this.selectedServer.serverName,
 						"server_address", this.selectedServer.serverIP);
 				ServerData serverdata = ((ServerListEntryNormal) guilistextended$iguilistentry).getServerData();
 				serverdata.serverName = this.selectedServer.serverName;
@@ -380,7 +380,7 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 					: this.serverListSelector.getListEntry(this.serverListSelector.func_148193_k());
 			if (guilistextended$iguilistentry instanceof ServerListEntryNormal) {
 				ServerData serverData = ((ServerListEntryNormal) guilistextended$iguilistentry).getServerData();
-				GoogleAnalytics.logEvent("join_multiplayer", "join_type", "server_list", "server_name",
+				GameAnalytics.logEvent("join_multiplayer", "join_type", "server_list", "server_name",
 						serverData.serverName, "server_address", serverData.serverIP);
 				this.connectToServer(serverData);
 			}
@@ -389,7 +389,7 @@ public class GuiMultiplayer extends GuiScreen implements GuiYesNoCallback {
 
 			if (par1 < lanServerList.countServers()) {
 				LANServerList.LanServer var2 = lanServerList.getServer(par1);
-				GoogleAnalytics.logEvent("join_lan", "source", "lan_server_list", "world_name",
+				GameAnalytics.logEvent("join_lan", "source", "lan_server_list", "world_name",
 						var2.getLanServerMotd());
 				connectToLAN("Connecting to '" + var2.getLanServerMotd() + "'...", var2.getLanServerCode(),
 						var2.getLanServerRelay());

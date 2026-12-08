@@ -19,6 +19,7 @@ import org.teavm.jso.webgl.WebGLRenderingContext;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftVersion;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformAgent;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumPlatformOS;
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformApplication;
@@ -233,6 +234,9 @@ public class ClientMain {
 			showCrashScreen(message + "\n\n" + EagRuntime.getStackTrace(t));
 		}catch(Throwable tt) {
 		}
+		// The crash overlay is the last thing that happens, so this is the one
+		// place where fatal errors can still reach GameAnalytics.
+		GameAnalytics.logError("critical", message);
 	}
 
 	private static boolean isCrashed = false;

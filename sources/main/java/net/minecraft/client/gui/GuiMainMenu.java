@@ -13,7 +13,7 @@ import java.util.Date;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EagUtils;
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.lax1dude.eaglercraft.v1_8.EaglerInputStream;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftVersion;
@@ -346,49 +346,49 @@ public class GuiMainMenu extends GuiScreen implements GuiYesNoCallback {
 	 */
 	protected void actionPerformed(GuiButton parGuiButton) {
 		if (parGuiButton.id == 0) {
-			GoogleAnalytics.logEvent("open_options", "source", "main_menu");
+			GameAnalytics.logEvent("open_options", "source", "main_menu");
 			this.mc.displayGuiScreen(new GuiOptions(this, this.mc.gameSettings));
 		}
 
 		if (parGuiButton.id == 5) {
-			GoogleAnalytics.logEvent("open_language", "source", "main_menu");
+			GameAnalytics.logEvent("open_language", "source", "main_menu");
 			this.mc.displayGuiScreen(new GuiLanguage(this, this.mc.gameSettings, this.mc.getLanguageManager()));
 		}
 
 		if (parGuiButton.id == 1) {
-			GoogleAnalytics.logEvent("open_singleplayer_menu");
+			GameAnalytics.logEvent("open_singleplayer_menu");
 			this.mc.displayGuiScreen(new GuiScreenIntegratedServerStartup(this));
 		}
 
 		if (parGuiButton.id == 2) {
-			GoogleAnalytics.logEvent("open_multiplayer_menu");
+			GameAnalytics.logEvent("open_multiplayer_menu");
 			this.mc.displayGuiScreen(new GuiMultiplayer(this));
 		}
 
 		if (parGuiButton.id == 4) {
-			GoogleAnalytics.logEvent("open_profile");
+			GameAnalytics.logEvent("open_profile");
 			this.mc.displayGuiScreen(new GuiScreenEditProfile(this));
 		}
 
 		if (parGuiButton.id == 14) {
-			GoogleAnalytics.logEvent("open_project_link", "url", EaglercraftVersion.projectForkURL);
+			GameAnalytics.logEvent("open_project_link", "url", EaglercraftVersion.projectForkURL);
 			EagRuntime.openLink(EaglercraftVersion.projectForkURL);
 		}
 
 		if (parGuiButton.id == 11) {
-			GoogleAnalytics.logEvent("open_demo_menu");
+			GameAnalytics.logEvent("open_demo_menu");
 			this.mc.displayGuiScreen(new GuiScreenDemoPlayWorldSelection(this));
 		}
 
 		if (parGuiButton.id == 12) {
-			GoogleAnalytics.logEvent("open_reset_demo");
+			GameAnalytics.logEvent("open_reset_demo");
 			GuiYesNo guiyesno = GuiSelectWorld.func_152129_a(this, "Demo World", 12);
 			this.mc.displayGuiScreen(guiyesno);
 		}
 
 		if (parGuiButton.id == 15) {
 			if (EagRuntime.getConfiguration().isEnableDownloadOfflineButton()) {
-				GoogleAnalytics.logEvent("download_offline");
+				GameAnalytics.logEvent("download_offline");
 				String link = EagRuntime.getConfiguration().getDownloadOfflineButtonLink();
 				if (link != null) {
 					EagRuntime.openLink(link);
@@ -401,7 +401,7 @@ public class GuiMainMenu extends GuiScreen implements GuiYesNoCallback {
 
 	public void confirmClicked(boolean flag, int i) {
 		if (flag && i == 12) {
-			GoogleAnalytics.logEvent("reset_demo_world");
+			GameAnalytics.logEvent("reset_demo_world");
 			this.mc.gameSettings.hasCreatedDemoWorld = false;
 			this.mc.gameSettings.saveOptions();
 			ISaveFormat isaveformat = this.mc.getSaveLoader();

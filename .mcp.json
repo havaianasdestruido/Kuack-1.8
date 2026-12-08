@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gameanalytics": {
+      "type": "http",
+      "url": "https://mcp.gameanalytics.com"
+    }
+  }
+}
