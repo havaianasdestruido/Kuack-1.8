@@ -1,6 +1,6 @@
 package net.lax1dude.eaglercraft.v1_8.sp.gui;
 
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.lax1dude.eaglercraft.v1_8.sp.lan.LANServerController;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiMultiplayer;
@@ -50,10 +50,10 @@ public class GuiScreenConnectOption extends GuiScreen {
 			guiScreen.cancelDirectConnect();
 			mc.displayGuiScreen(guiScreen);
 		}else if(par1GuiButton.id == 1) {
-			GoogleAnalytics.logEvent("open_direct_connect_server");
+			GameAnalytics.logEvent("open_direct_connect_server");
 			mc.displayGuiScreen(new GuiScreenServerList(guiScreen, guiScreen.getSelectedServer()));
 		}else if(par1GuiButton.id == 2) {
-			GoogleAnalytics.logEvent("open_lan_connect", "source", "direct_connect");
+			GameAnalytics.logEvent("open_lan_connect", "source", "direct_connect");
 			if(LANServerController.supported()) {
 				guiScreen.cancelDirectConnect();
 				mc.displayGuiScreen(GuiScreenLANInfo.showLANInfoScreen(new GuiScreenLANConnect(guiScreen)));

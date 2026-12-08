@@ -5,7 +5,7 @@ import java.util.List;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsConfig;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsPresets;
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.EnumChatFormatting;
@@ -200,12 +200,12 @@ public class GuiDistantHorizons extends GuiScreen {
 			markFlexPresetCustom();
 			break;
 		case ID_ABOUT:
-			GoogleAnalytics.logEvent("open_distant_horizons_about");
+			GameAnalytics.logEvent("open_distant_horizons_about");
 			this.mc.gameSettings.saveOptions();
 			this.mc.displayGuiScreen(new GuiDistantHorizonsAbout(this));
 			return;
 		case ID_ADVANCED:
-			GoogleAnalytics.logEvent("open_distant_horizons_advanced");
+			GameAnalytics.logEvent("open_distant_horizons_advanced");
 			this.mc.gameSettings.saveOptions();
 			this.mc.displayGuiScreen(new GuiDistantHorizonsAdvanced(this));
 			return;

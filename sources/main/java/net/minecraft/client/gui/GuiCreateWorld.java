@@ -3,7 +3,7 @@ package net.minecraft.client.gui;
 import java.util.Random;
 
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.world.WorldSettings;
@@ -236,7 +236,7 @@ public class GuiCreateWorld extends GuiScreen {
 					worldsettings.enableCommands();
 				}
 
-				GoogleAnalytics.logEvent("create_world", "world_name",
+				GameAnalytics.logEvent("create_world", "world_name",
 						this.field_146333_g.getText().trim(), "game_mode", worldsettings$gametype.getName(),
 						"world_type", WorldType.worldTypes[this.selectedIndex].getWorldTypeName(), "cheats",
 						this.allowCheats, "bonus_chest", this.field_146338_v, "hardcore", this.field_146337_w);

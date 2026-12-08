@@ -2,13 +2,22 @@
 <html>
 	<head>
 		<meta charset="UTF-8" />
-		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQGGWVMZ"></script>
+		<!-- GameAnalytics v5.1.0 begin: replaced at build time from the GAMEANALYTICS_GAME_KEY and GAMEANALYTICS_SECRET_KEY secrets; see the "Configure GameAnalytics" step in .github/workflows/build.yml -->
+		<script src="vendor/GameAnalytics.min.js" async></script>
 		<script>
-		  window.dataLayer = window.dataLayer || [];
-		  function gtag(){dataLayer.push(arguments);}
-		  gtag('js', new Date());
-		  gtag('config', '{{GTAG}}'); // Replaced by GitHub secret GTAG during build
+		  (function(w){ w.GameAnalytics = w.GameAnalytics || function(){ (w.GameAnalytics.q = w.GameAnalytics.q || []).push(arguments); }; })(window);
+		  window.GameAnalyticsBuild = "{{GAMEANALYTICS_BUILD}}";
 		</script>
+		<script>
+		  "use strict";
+		  // Same calls as the docs, in command queue form ("GameAnalytics('method', ...)"):
+		  // the global is the queue function, never an object with the methods on it.
+		  if(window.GameAnalytics && !window.GameAnalytics.q) {
+			window.GameAnalytics("configureBuild", window.GameAnalyticsBuild);
+			window.GameAnalytics("initialize", "{{GAMEANALYTICS_GAME_KEY}}", "{{GAMEANALYTICS_SECRET_KEY}}");
+		  }
+		</script>
+		<!-- GameAnalytics v5.1.0 end -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content="EaglercraftX 1.8 test directory HTML page" />
 		<meta name="keywords" content="eaglercraft, eaglercraftx, minecraft, 1.8, 1.8.8" />

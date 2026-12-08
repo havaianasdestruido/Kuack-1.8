@@ -3,7 +3,7 @@ package net.minecraft.client.gui;
 import java.util.List;
 
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
-import net.lax1dude.eaglercraft.v1_8.analytics.GoogleAnalytics;
+import net.lax1dude.eaglercraft.v1_8.analytics.GameAnalytics;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.util.EnumChatFormatting;
@@ -107,7 +107,7 @@ public class GuiPerformancePresets extends GuiScreen {
 		} else if (parGuiButton.id >= PRESET_BUTTON_BASE_ID
 				&& parGuiButton.id < PRESET_BUTTON_BASE_ID + PerformancePresets.PRESET_COUNT) {
 			int presetId = parGuiButton.id - PRESET_BUTTON_BASE_ID;
-			GoogleAnalytics.logEvent("apply_performance_preset", "preset_id", presetId);
+			GameAnalytics.logEvent("apply_performance_preset", "preset_id", presetId);
 			this.guiGameSettings.applyPerformancePreset(presetId);
 			this.updatePresetButtons();
 		}
