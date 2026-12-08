@@ -88,20 +88,33 @@ class EntityCullingWiringTests(unittest.TestCase):
         self.assertIn("MAX_CELL_VISITS", core)
         self.assertIn("MAX_QUERIES_PER_FRAME", engine)
 
-    def test_english_and_portuguese_define_the_screen_and_debug_strings(self):
+    def test_entity_culling_strings_exist_in_every_locale(self):
         en = read("sources/resources/assets/minecraft/lang/en_US.lang")
+        english = {line.partition("=")[0]: line.partition("=")[2]
+                   for line in en.splitlines()
+                   if line.startswith("entityculling.") and "=" in line}
+        lang_dir = ROOT / "sources/setup/workspace_template/javascript/lang"
+        locales = sorted(lang_dir.glob("*.lang"))
+        self.assertEqual(74, len(locales))
+        for path in locales:
+            with self.subTest(locale=path.name):
+                content = path.read_text(encoding="utf-8")
+                entries = {line.partition("=")[0]: line.partition("=")[2]
+                           for line in content.splitlines()
+                           if line.startswith("entityculling.") and "=" in line}
+                self.assertEqual(set(english), set(entries))
+                self.assertTrue(all(value.strip() for value in entries.values()))
+
         pt = read("sources/setup/workspace_template/javascript/lang/pt_BR.lang")
-        keys = (
-            "entityculling.gui.title", "entityculling.gui.videoSettingsEntry",
-            "entityculling.gui.enabled", "entityculling.gui.nametags",
-            "entityculling.gui.blockEntities", "entityculling.gui.leaves",
-            "entityculling.gui.traceDistance", "entityculling.gui.timeBudget",
-            "entityculling.gui.safetyHelp", "entityculling.debug.title",
-            "entityculling.debug.stats",
+        self.assertIn("entityculling.gui.title=Oclusão de Entidades", pt)
+        self.assertIn("entityculling.debug.stats=%s ocultos, %s testados, %s adiados, %s ms de orçamento", pt)
+
+    def test_entity_culling_translation_generator_is_current(self):
+        result = subprocess.run(
+            ["python3", "scripts/entityculling/gen_translations.py", "--check"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
         )
-        for key in keys:
-            self.assertIn(key + "=", en)
-            self.assertIn(key + "=", pt)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
 
 class EntityCullingJavaFixtureTest(unittest.TestCase):
