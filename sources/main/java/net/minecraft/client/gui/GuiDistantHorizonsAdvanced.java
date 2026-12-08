@@ -2,6 +2,7 @@ package net.minecraft.client.gui;
 
 import java.util.List;
 
+import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.distanthorizons.DistantHorizonsConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
@@ -221,6 +222,7 @@ public class GuiDistantHorizonsAdvanced extends GuiScreen {
 		}
 		if (button.id == ID_RESET) {
 			cfg.resetToDefaults();
+			markFlexPresetCustom();
 			initGui();
 			return;
 		}
@@ -260,11 +262,24 @@ public class GuiDistantHorizonsAdvanced extends GuiScreen {
 				int type = rowType(field);
 				if (type == T_BOOL) {
 					setBoolValue(field, !getBoolValue(field));
+					if (tab != 2) {
+						markFlexPresetCustom();
+					}
 				} else if (type == T_ENUM) {
 					cycleEnum(field);
+					if (tab != 2) {
+						markFlexPresetCustom();
+					}
 				}
 				updateRowLabels();
 			}
+		}
+	}
+
+	private void markFlexPresetCustom() {
+		if (this.mc != null && this.mc.gameSettings != null
+				&& this.mc.gameSettings.performancePreset == PerformancePresets.PRESET_FLEX) {
+			this.mc.gameSettings.performancePreset = PerformancePresets.PRESET_CUSTOM;
 		}
 	}
 
@@ -303,9 +318,20 @@ public class GuiDistantHorizonsAdvanced extends GuiScreen {
 				if (btn.id == 100 + i && btn instanceof GuiDistantHorizonsSlider) {
 					float v = ((GuiDistantHorizonsSlider) btn).value;
 					if (rowType(field) == T_SLIDER_FLOAT) {
-						setFloatValue(field, v);
+						if (v != getFloatValue(field)) {
+							setFloatValue(field, v);
+							if (tab != 2) {
+								markFlexPresetCustom();
+							}
+						}
 					} else {
-						setIntValue(field, (int) Math.round(v));
+						int iv = (int) Math.round(v);
+						if (iv != getIntValue(field)) {
+							setIntValue(field, iv);
+							if (tab != 2) {
+								markFlexPresetCustom();
+							}
+						}
 					}
 					break;
 				}

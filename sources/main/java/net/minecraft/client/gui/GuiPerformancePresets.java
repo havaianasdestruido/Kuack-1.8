@@ -69,14 +69,31 @@ public class GuiPerformancePresets extends GuiScreen {
 	private void updatePresetButtons() {
 		int active = this.guiGameSettings.performancePreset;
 		for (int i = 0; i < PerformancePresets.PRESET_COUNT; ++i) {
-			if (this.presetButtons[i] != null) {
+			GuiButton btn = this.presetButtons[i];
+			if (btn != null) {
 				String label = PerformancePresets.getDisplayName(i);
 				if (i == active) {
-					this.presetButtons[i].displayString = EnumChatFormatting.GREEN + "> " + label + " <";
+					btn.displayString = EnumChatFormatting.GREEN + "> " + label + " <";
 				} else {
-					this.presetButtons[i].displayString = label;
+					btn.displayString = label;
 				}
+				this.fitButtonLabel(btn);
 			}
+		}
+	}
+
+	private void fitButtonLabel(GuiButton btn) {
+		if (this.fontRendererObj == null || btn.displayString == null || btn.displayString.length() == 0) {
+			btn.fontScale = 1.0F;
+			return;
+		}
+		int maxWidth = btn.width - 8;
+		int textWidth = this.fontRendererObj.getStringWidth(btn.displayString);
+		if (textWidth > maxWidth && maxWidth > 0) {
+			float scale = (float) maxWidth / (float) textWidth;
+			btn.fontScale = scale < 0.55F ? 0.55F : scale;
+		} else {
+			btn.fontScale = 1.0F;
 		}
 	}
 
