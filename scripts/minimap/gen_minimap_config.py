@@ -533,7 +533,7 @@ def generate():
     # Persistence
     persisted = [(i, o) for i, o in enumerate(OPTIONS) if o["key"]]
     L.append("\tpublic void readOption(String key, String value) {")
-    L.append("\t\tif (key.startsWith(\"xmRadar\")) {")
+    L.append("\t\tif (key.startsWith(\"xmRadar\") && !\"xmRadarPreset\".equals(key)) {")
     L.append("\t\t\treadRadarOption(key, value);")
     L.append("\t\t\treturn;")
     L.append("\t\t}")
