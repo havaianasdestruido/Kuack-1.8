@@ -4,7 +4,7 @@ Working notes for the algorithmic-hotspot sweep. Every entry records: file(s), o
 bottleneck, old vs new complexity, the verification used, and the measured benchmark.
 
 Benchmarks run under `JAVA_HOME=/tmp/jdkpkg/jdk4py/java-runtime`, `-Xmx2g -XX:+UseParallelGC`.
-Full-tree compile gate: `./perfbench/compile_main.sh` (current after the CI visibility fix: 1524 problems / 104 error files; pristine HEAD baseline 1525 / 105, see REPORT.md).
+Full-tree compile gate: `./perfbench/compile_main.sh` (current after the native Entity Culling port: 1547 problems / 105 error files; the pristine-HEAD baseline file set also has 105 platform-stub files, see REPORT.md). Problem totals vary with the ECJ error cap; the gate checks for newly failing files.
 
 ---
 
@@ -1189,3 +1189,74 @@ stays opt-in. Rejected after measurement: `setFastDependencyAnalysis` (2 hard er
 output), TeaVM disk cache (42.7 s vs 37.4 s warm), parallel javac (34.8 s vs 17.5 s), C1-only
 TeaVM JVM (43.2 s vs 40.0 s), `setAssertionsRemoved` (no win, removes runtime checks).
 Table, reproduce steps and the rejected list: `perfbench/BUILD_TIMES.md`.
+
+---
+
+## #31 Native Entity Culling — budgeted, loaded-chunk AABB occlusion
+
+**Files:** `sources/main/java/net/lax1dude/eaglercraft/v1_8/entityculling/`,
+`client/renderer/RenderGlobal.java`, `client/renderer/entity/RenderManager.java`,
+`client/settings/GameSettings.java`, `client/gui/GuiEntityCulling.java`.
+
+**Bottleneck.** Vanilla 1.8 dispatches every frustum-visible entity and compiled
+block entity, even when an opaque wall completely hides it. The upstream
+EntityCulling mod solves this with a background thread and an occlusion cache;
+Kuack's TeaVM/browser runtime has no worker pool, so a literal port would either
+be unsupported or block the render thread.
+
+**Fix.** A native main-thread pass queries the actual `ActiveRenderInfo` camera
+against expanded entity/tile-entity AABBs. It samples camera-facing voxel faces
+and walks grid-DDA rays through loaded chunks only. A fixed 4,096-entry
+direct-mapped three-state voxel cache is reset each render pass. The pass has a
+1.5 ms default time budget, a hard 256-query ceiling, a 512-target-voxel ceiling
+and a 32,768-cell-visit ceiling per query. Unknown chunks, invalid/oversized
+boxes, out-of-range targets, exceptions and exhausted budgets fail open.
+
+Only `RenderGlobal.renderEntities` is gated. Dynamic-light reporting still runs
+before rejection; normal name tags can be drawn without the model; beacons,
+spectators, third-person view, marker armor stands, F3+B hitboxes and alternate
+shadow/paraboloid passes bypass culling. GUI inventory renders, pickup particles,
+spawner models and other nested `RenderManager` callers are untouched.
+
+**Complexity.** One query is O(sampled target faces × ray length), with all
+three factors explicitly capped. Per-pass memory is fixed at five 4,096-entry
+cache arrays (about 68 KB plus object overhead); there are no unbounded bitsets,
+per-entity maps or threads. When the budget expires, remaining objects render,
+so the optimization trades bounded CPU work for a bounded number of skipped
+draws rather than risking an unbounded frame stall.
+
+**Verification.** `tests/test_entity_culling.py` compiles and runs the real
+production core with ECJ: 327 assertions, including 600 deterministic randomized
+wall/gap trials (300 occluded cases compared with a dense independent ray-march
+reference), negative coordinates, diagonal one-voxel walls, camera-wall escape,
+cache invalidation, unknown chunks, malformed/giant boxes, provider failures,
+time/hard-work budgets and config round-tripping. The same test checks the
+world-only render wiring and translation keys. The full client also compiles
+under Java 8 in `tests.test_minimap_java`, and `compile_main.sh` reports no new
+failing files.
+
+**Benchmark.** `./perfbench/run_bench.sh perfbench.EntityCullingBench`, OpenJDK
+25.0.5, `-Xmx2g -XX:+UseParallelGC`, median of 11 trials × 20 frames. “Before”
+dispatches every synthetic entity draw; “after” runs the production engine and
+dispatches only visible entities. The draw body is a fixed CPU proxy, **not
+OpenGL, GPU time, TeaVM/JavaScript or game FPS**.
+
+| scene | entities | draw operations | before ns/entity | after ns/entity | speedup | culled | deferred |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| hidden | 64 | 400 | 713.2 | 21,451.2 | 0.03× | 64 | 0 |
+| hidden | 256 | 400 | 714.6 | 6,480.7 | 0.11× | 71 | 185 |
+| hidden | 1,024 | 400 | 556.3 | 2,038.9 | 0.27× | 69 | 955 |
+| mixed | 256 | 400 | 558.3 | 6,010.5 | 0.09× | 39 | 43 |
+| open | 256 | 400 | 710.9 | 1,058.4 | 0.67× | 0 | 0 |
+| hidden | 64 | 20,000 | 29,200.2 | 16,550.8 | **1.76×** | 64 | 0 |
+| hidden | 256 | 20,000 | 37,344.9 | 32,896.5 | **1.14×** | 78 | 178 |
+| mixed | 256 | 20,000 | 37,567.4 | 37,123.2 | 1.01× | 12 | 211 |
+| open | 256 | 20,000 | 37,279.9 | 37,577.1 | 0.99× | 0 | 205 |
+
+Honest read: occlusion queries cost more than a trivial draw, so the feature is
+not a universal win. It pays in the intended case of many fully hidden entities
+with nontrivial model/render CPU cost (1.76× at 64 and 1.14× at 256 in the heavy
+proxy), and is approximately neutral when most entities are visible or the
+frame budget is exhausted. Counts and timings vary among runs. Actual browser
+frame-time impact still needs an in-client GPU/TeaVM measurement; the budget and
+fail-open policy are what bound the downside when culling does not pay.
