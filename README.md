@@ -141,7 +141,7 @@ The query uses the actual `ActiveRenderInfo` camera position, loaded-chunk-only 
 
 Visible behavior is preserved in the important edge cases: dynamic lights are still reported before rejection, nametags can render through walls, beacons are not culled, and spectators, third-person view, marker armor stands, F3+B hitboxes, shadow/paraboloid passes and GUI/nested entity renders bypass culling. Leaves follow the active graphics setting by default; “Treat Leaves As Opaque” is an explicit optional override.
 
-Open **Video Settings → Entity Culling** for the settings screen. Options persist in `options.txt` as `ec*` keys, and F3 shows culled/tested/deferred counts plus the configured CPU budget. English and Brazilian Portuguese are included; other languages use the existing English fallback.
+Open **Video Settings → Entity Culling** for the settings screen. Options persist in `options.txt` as `ec*` keys, and F3 shows culled/tested/deferred counts plus the configured CPU budget. Entity Culling keys are now bundled in all 74 supported locale files, so no language displays untranslated key IDs. Brazilian Portuguese has native strings; locales without a contributed translation currently fall back to English. Run `python3 scripts/entityculling/gen_translations.py` after adding keys/translations, or use `--check` to verify generated locale files.
 
 This is an ongoing native port, not feature-for-feature parity with upstream. In particular, upstream's background thread is replaced by a bounded main-thread budget, so objects not reached before the budget expires are rendered rather than hidden. The algorithm-level before/after measurements and their limitations are recorded in [perfbench/FINDINGS.md](perfbench/FINDINGS.md).
 
