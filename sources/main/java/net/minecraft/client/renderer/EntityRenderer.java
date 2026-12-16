@@ -248,7 +248,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	 */
 	public void updateRenderer() {
 		this.updateFovModifierHand();
-		this.updateTorchFlicker();
+		if (this.mc.gameSettings.enableGlobalLighting) {
+			this.updateTorchFlicker();
+		}
 		this.fogColor2 = this.fogColor1;
 		this.thirdPersonDistanceTemp = this.thirdPersonDistance;
 		if (this.mc.gameSettings.smoothCamera) {
@@ -713,9 +715,17 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	public void enableLightmap() {
+		if (!this.mc.gameSettings.enableGlobalLighting) {
+			this.disableLightmap();
+			return;
+		}
 		GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
 		GlStateManager.enableTexture2D();
 		GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+	}
+
+	public void onGlobalLightingChanged() {
+		this.lightmapUpdateNeeded = this.mc.gameSettings.enableGlobalLighting;
 	}
 
 	public static void disableLightmapStatic() {
@@ -725,6 +735,11 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	public static void enableLightmapStatic() {
+		Minecraft minecraft = Minecraft.getMinecraft();
+		if (minecraft != null && minecraft.gameSettings != null && !minecraft.gameSettings.enableGlobalLighting) {
+			disableLightmapStatic();
+			return;
+		}
 		GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
 		GlStateManager.enableTexture2D();
 		GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
@@ -743,6 +758,10 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	private void updateLightmap(float partialTicks) {
+		if (!this.mc.gameSettings.enableGlobalLighting) {
+			this.lightmapUpdateNeeded = false;
+			return;
+		}
 		if (this.lightmapUpdateNeeded) {
 			this.mc.mcProfiler.startSection("lightTex");
 			WorldClient worldclient = this.mc.theWorld;

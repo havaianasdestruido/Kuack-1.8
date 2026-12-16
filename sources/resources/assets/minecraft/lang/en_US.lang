@@ -815,6 +815,7 @@ options.renderDistance.normal=Normal
 options.renderDistance.far=Far
 options.viewBobbing=View Bobbing
 options.ao=Smooth Lighting
+options.globalLighting=Global Lighting
 options.ao.off=OFF
 options.ao.min=Minimum
 options.ao.max=Maximum

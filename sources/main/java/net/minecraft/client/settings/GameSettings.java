@@ -249,6 +249,7 @@ public class GameSettings {
 	public boolean enableUpdateSvc = true;
 	public boolean enableFNAWSkins = true;
 	public boolean enableDynamicLights = false;
+	public boolean enableGlobalLighting = true;
 	// These affect self-reported network brands only, not authentication.
 	public boolean spoofVanillaBrand = false;
 	public boolean spoofOfficialEaglerBrand = false;
@@ -720,6 +721,13 @@ public class GameSettings {
 			this.mc.renderGlobal.loadRenderers();
 		}
 
+		if (parOptions == GameSettings.Options.GLOBAL_LIGHTING) {
+			this.enableGlobalLighting = !this.enableGlobalLighting;
+			if (this.mc != null && this.mc.entityRenderer != null) {
+				this.mc.entityRenderer.onGlobalLightingChanged();
+			}
+		}
+
 		if (parOptions == GameSettings.Options.GAMEPAD_ENABLE) {
 			this.gamepadEnabled = !this.gamepadEnabled;
 		}
@@ -849,6 +857,8 @@ public class GameSettings {
 			return this.enableVsync;
 		case EAGLER_DYNAMIC_LIGHTS:
 			return this.enableDynamicLights;
+		case GLOBAL_LIGHTING:
+			return this.enableGlobalLighting;
 		case GAMEPAD_ENABLE:
 			return this.gamepadEnabled;
 		case GAMEPAD_PRESET_LEGACY:
@@ -1331,6 +1341,10 @@ public class GameSettings {
 						this.enableDynamicLights = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("globalLighting")) {
+						this.enableGlobalLighting = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("spoofVanillaBrand")) {
 						this.spoofVanillaBrand = astring[1].equals("true");
 					}
@@ -1394,7 +1408,7 @@ public class GameSettings {
 						|| this.ambientOcclusion != 0 || this.clouds != 1 || this.particleSetting != 0
 						|| this.fxaa != 0 || this.mipmapLevels != 4 || this.allowBlockAlternatives != true
 						|| this.field_181151_V != true || this.fog != true || this.enableDynamicLights != false
-						|| this.disableBlur != false || this.viewBobbing != true
+						|| this.enableGlobalLighting != true || this.disableBlur != false || this.viewBobbing != true
 						|| this.enableFNAWSkins != true || this.chunkFix != true;
 				if (!customized) {
 					PerformancePresets.applyToSettings(PerformancePresets.DEFAULT_PRESET, this);
@@ -1517,6 +1531,7 @@ public class GameSettings {
 			printwriter.println("voicePTTKey:" + this.voicePTTKey);
 			printwriter.println("enableFNAWSkins:" + this.enableFNAWSkins);
 			printwriter.println("enableDynamicLights:" + this.enableDynamicLights);
+			printwriter.println("globalLighting:" + this.enableGlobalLighting);
 			printwriter.println("spoofVanillaBrand:" + this.spoofVanillaBrand);
 			printwriter.println("spoofOfficialEaglerBrand:" + this.spoofOfficialEaglerBrand);
 			printwriter.println("gamepadEnabled:" + this.gamepadEnabled);
@@ -1677,7 +1692,8 @@ public class GameSettings {
 		GAMEPAD_LOOK_INVERT("options.gamepad.lookInvert", false, true),
 		GAMEPAD_IGNORE_DPAD("options.gamepad.ignoreDpad", false, true),
 		GAMEPAD_DEADZONE("options.gamepad.deadzone", true, false, 0.0F, 0.5F, 0.05F),
-		PERFORMANCE_PRESET("options.performancePreset", false, false);
+		PERFORMANCE_PRESET("options.performancePreset", false, false),
+		GLOBAL_LIGHTING("options.globalLighting", false, true);
 
 		private final boolean enumFloat;
 		private final boolean enumBoolean;

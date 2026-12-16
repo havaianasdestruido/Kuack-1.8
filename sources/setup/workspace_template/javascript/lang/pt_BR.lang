@@ -2971,6 +2971,7 @@ options.gamepad.preset.xbox=Predefinição Xbox
 options.gamma=Brilho
 options.gamma.max=Claro
 options.gamma.min=Sombrio
+options.globalLighting=Iluminação Global
 options.graphics=Gráficos
 options.graphics.fancy=Bonitos
 options.graphics.fast=Rápidos
