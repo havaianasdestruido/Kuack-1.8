@@ -249,6 +249,7 @@ public class GameSettings {
 	public boolean enableUpdateSvc = true;
 	public boolean enableFNAWSkins = true;
 	public boolean enableDynamicLights = false;
+	public boolean globalLighting = true;
 	// These affect self-reported network brands only, not authentication.
 	public boolean spoofVanillaBrand = false;
 	public boolean spoofOfficialEaglerBrand = false;
@@ -715,6 +716,10 @@ public class GameSettings {
 			this.enableVsync = !this.enableVsync;
 		}
 
+		if (parOptions == GameSettings.Options.GLOBAL_LIGHTING) {
+			this.globalLighting = !this.globalLighting;
+		}
+
 		if (parOptions == GameSettings.Options.EAGLER_DYNAMIC_LIGHTS) {
 			this.enableDynamicLights = !this.enableDynamicLights;
 			this.mc.renderGlobal.loadRenderers();
@@ -849,6 +854,8 @@ public class GameSettings {
 			return this.enableVsync;
 		case EAGLER_DYNAMIC_LIGHTS:
 			return this.enableDynamicLights;
+		case GLOBAL_LIGHTING:
+			return this.globalLighting;
 		case GAMEPAD_ENABLE:
 			return this.gamepadEnabled;
 		case GAMEPAD_PRESET_LEGACY:
@@ -1331,6 +1338,10 @@ public class GameSettings {
 						this.enableDynamicLights = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("globalLighting")) {
+						this.globalLighting = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("spoofVanillaBrand")) {
 						this.spoofVanillaBrand = astring[1].equals("true");
 					}
@@ -1517,6 +1528,7 @@ public class GameSettings {
 			printwriter.println("voicePTTKey:" + this.voicePTTKey);
 			printwriter.println("enableFNAWSkins:" + this.enableFNAWSkins);
 			printwriter.println("enableDynamicLights:" + this.enableDynamicLights);
+			printwriter.println("globalLighting:" + this.globalLighting);
 			printwriter.println("spoofVanillaBrand:" + this.spoofVanillaBrand);
 			printwriter.println("spoofOfficialEaglerBrand:" + this.spoofOfficialEaglerBrand);
 			printwriter.println("gamepadEnabled:" + this.gamepadEnabled);
@@ -1668,6 +1680,7 @@ public class GameSettings {
 		FULLSCREEN("options.fullscreen", false, true),
 		FNAW_SKINS("options.skinCustomisation.enableFNAWSkins", false, true),
 		EAGLER_VSYNC("options.vsync", false, true), EAGLER_DYNAMIC_LIGHTS("options.dynamicLights", false, true),
+		GLOBAL_LIGHTING("options.globalLighting", false, true),
 		GAMEPAD_ENABLE("options.gamepad.enable", false, true),
 		GAMEPAD_PRESET_LEGACY("options.gamepad.preset.legacy", false, true),
 		GAMEPAD_PRESET_XBOX("options.gamepad.preset.xbox", false, true),

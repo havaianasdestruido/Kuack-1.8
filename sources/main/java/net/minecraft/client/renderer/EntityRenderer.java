@@ -743,6 +743,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	private void updateLightmap(float partialTicks) {
+		if (!this.mc.gameSettings.globalLighting) {
+			return;
+		}
 		if (this.lightmapUpdateNeeded) {
 			this.mc.mcProfiler.startSection("lightTex");
 			WorldClient worldclient = this.mc.theWorld;

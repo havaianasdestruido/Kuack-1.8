@@ -132,6 +132,7 @@ eaglercraft.options.fastMath.0=OFF
 eaglercraft.options.fastMath.1=Low
 eaglercraft.options.fastMath.2=High
 eaglercraft.options.dynamicLights=Dynamic Lights
+eaglercraft.options.globalLighting=Global Lighting
 
 eaglercraft.key.function=Function
 eaglercraft.key.zoomCamera=Zoom Camera
