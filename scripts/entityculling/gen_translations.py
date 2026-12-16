@@ -35,15 +35,31 @@ def entity_strings(path):
 
 
 def render(original, additions):
-    # Remove prior generated data, then remove any hand-added copies so that
-    # each key has one authoritative generated entry.
-    if BEGIN in original:
-        before, rest = original.split(BEGIN, 1)
-        _, after = rest.split(END, 1)
-        original = before.rstrip("\n") + "\n" + after.lstrip("\n")
+    # Keep the file byte-identical when the generated block is already
+    # current: the minimap generator owns .lang layout (globally sorted
+    # keys), so re-appending the block at the end here would fight its
+    # --check. Rewrite only for stale content or duplicate hand-added
+    # copies; marker lines are matched anywhere in the file because the
+    # minimap generator may have moved them relative to each other.
+    if BEGIN in original and END in original:
+        existing = {}
+        duplicate = False
+        for line in original.splitlines():
+            if line and not line.startswith("#") and "=" in line:
+                key, _, value = line.partition("=")
+                if key.startswith(PREFIX):
+                    if key in existing:
+                        duplicate = True
+                    existing[key] = value
+        if not duplicate and existing == additions:
+            return original
+    # Remove prior generated data (markers wherever they are), then remove
+    # any hand-added copies so that each key has one authoritative entry.
     retained = []
     for line in original.splitlines():
-        if line.partition("=")[0].startswith(PREFIX) and "=" in line:
+        if line == BEGIN or line == END:
+            continue
+        if "=" in line and line.partition("=")[0].startswith(PREFIX):
             continue
         retained.append(line)
     base = "\n".join(retained).rstrip("\n")
