@@ -624,6 +624,11 @@ public class GameSettings {
 			this.mc.renderGlobal.loadRenderers();
 		}
 
+		if (parOptions == GameSettings.Options.GLOBAL_LIGHTING) {
+			this.ambientOcclusion = this.ambientOcclusion == 0 ? 2 : 0;
+			this.mc.renderGlobal.loadRenderers();
+		}
+
 		if (parOptions == GameSettings.Options.CHAT_VISIBILITY) {
 			this.chatVisibility = EntityPlayer.EnumChatVisibility
 					.getEnumChatVisibility((this.chatVisibility.getChatVisibility() + parInt1) % 3);
@@ -961,6 +966,8 @@ public class GameSettings {
 			return s + getTranslation(PARTICLES, this.particleSetting);
 		} else if (parOptions == GameSettings.Options.AMBIENT_OCCLUSION) {
 			return s + getTranslation(AMBIENT_OCCLUSIONS, this.ambientOcclusion);
+		} else if (parOptions == GameSettings.Options.GLOBAL_LIGHTING) {
+			return s + I18n.format(this.ambientOcclusion > 0 ? "options.on" : "options.off");
 		} else if (parOptions == GameSettings.Options.RENDER_CLOUDS) {
 			return s + getTranslation(field_181149_aW, this.clouds);
 		} else if (parOptions == GameSettings.Options.GRAPHICS) {
@@ -1639,6 +1646,7 @@ public class GameSettings {
 		FRAMERATE_LIMIT("options.framerateLimit", true, false, 10.0F, 260.0F, 10.0F),
 		FBO_ENABLE("options.fboEnable", false, true), RENDER_CLOUDS("options.renderClouds", false, false),
 		GRAPHICS("options.graphics", false, false), AMBIENT_OCCLUSION("options.ao", false, false),
+		GLOBAL_LIGHTING("options.globalLighting", false, true),
 		GUI_SCALE("options.guiScale", false, false), PARTICLES("options.particles", false, false),
 		CHAT_VISIBILITY("options.chat.visibility", false, false), CHAT_COLOR("options.chat.color", false, true),
 		CHAT_LINKS("options.chat.links", false, true), CHAT_OPACITY("options.chat.opacity", true, false),

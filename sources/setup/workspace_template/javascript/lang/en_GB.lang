@@ -1814,6 +1814,7 @@ options.advancedButton=Advanced Video Settings...
 options.advancedOpengl=Advanced OpenGL
 options.advancedVideoTitle=Advanced Video Settings
 options.anaglyph=3D Anaglyph
+options.globalLighting=Global Game Lighting
 options.ao=Smooth Lighting
 options.ao.max=Maximum
 options.ao.min=Minimum
