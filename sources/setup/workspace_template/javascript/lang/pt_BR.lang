@@ -3766,3 +3766,5 @@ entityculling.gui.videoSettingsEntry=Oclusão de Entidades
 entityculling.value.blocks=blocos
 entityculling.value.ms=ms
 # <<< Native Entity Culling (generated) <<<
+
+options.worldLightmap=Iluminação do Mundo

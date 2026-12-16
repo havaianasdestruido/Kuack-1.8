@@ -241,6 +241,8 @@ public class GameSettings {
 	public boolean hud24h = false;
 	public boolean chunkFix = true;
 	public boolean disableBlur = false;
+	// Rendering only; does not change world light levels or game mechanics.
+	public boolean worldLightmap = true;
 	public boolean fog = true;
 	public int fxaa = 0;
 	public boolean shaders = false;
@@ -690,6 +692,10 @@ public class GameSettings {
 			this.chunkFix = !this.chunkFix;
 		}
 
+		if (parOptions == GameSettings.Options.WORLD_LIGHTMAP) {
+			this.worldLightmap = !this.worldLightmap;
+		}
+
 		if (parOptions == GameSettings.Options.DISABLE_BLUR) {
 			this.disableBlur = !this.disableBlur;
 		}
@@ -837,6 +843,8 @@ public class GameSettings {
 			return this.hud24h;
 		case CHUNK_FIX:
 			return this.chunkFix;
+		case WORLD_LIGHTMAP:
+			return this.worldLightmap;
 		case DISABLE_BLUR:
 			return this.disableBlur;
 		case FOG:
@@ -1268,6 +1276,10 @@ public class GameSettings {
 						this.chunkFix = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("worldLightmap")) {
+						this.worldLightmap = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("disableBlur")) {
 						this.disableBlur = astring[1].equals("true");
 					}
@@ -1507,6 +1519,7 @@ public class GameSettings {
 			printwriter.println("hud24h:" + this.hud24h);
 			printwriter.println("chunkFix:" + this.chunkFix);
 			printwriter.println("disableBlur:" + this.disableBlur);
+			printwriter.println("worldLightmap:" + this.worldLightmap);
 			printwriter.println("fog:" + this.fog);
 			printwriter.println("fxaa:" + this.fxaa);
 			printwriter.println("shaders:" + this.shaders);
@@ -1677,7 +1690,8 @@ public class GameSettings {
 		GAMEPAD_LOOK_INVERT("options.gamepad.lookInvert", false, true),
 		GAMEPAD_IGNORE_DPAD("options.gamepad.ignoreDpad", false, true),
 		GAMEPAD_DEADZONE("options.gamepad.deadzone", true, false, 0.0F, 0.5F, 0.05F),
-		PERFORMANCE_PRESET("options.performancePreset", false, false);
+		PERFORMANCE_PRESET("options.performancePreset", false, false),
+		WORLD_LIGHTMAP("options.worldLightmap", false, true);
 
 		private final boolean enumFloat;
 		private final boolean enumBoolean;

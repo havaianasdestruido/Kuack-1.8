@@ -206,6 +206,10 @@ By default the d-pad up/down buttons step through the hotbar (next/previous slot
 
 Gamepad settings are saved with your other options (as the `gamepadIgnoreDpad` entry) and persist between sessions. The desktop debug runtime does not read gamepads, so the option has no effect there.
 
+## World lightmap
+
+In **Options → Video Settings**, turn **World Lightmap** off for full-bright rendering in the standard renderer. This avoids repeated lightmap calculations and texture uploads; the performance benefit depends on the device. It does not change gameplay light levels, ambient occlusion, dynamic lights, or the separate deferred shader lighting pipeline. Turn it back on to restore normal lightmap rendering.
+
 ## Performance Presets
 
 Under **Options -> Video Settings -> Performance Presets...**, you can switch between eight built-in profiles spanning ultra low-end devices up to maxed-out systems:

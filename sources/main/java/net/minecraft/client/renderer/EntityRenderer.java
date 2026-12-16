@@ -156,6 +156,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	private final int[] lightmapColors;
 	private final ResourceLocation locationLightMap;
 	private boolean lightmapUpdateNeeded;
+	private boolean fullbrightLightmapUploaded;
 	private float torchFlickerX;
 	private float torchFlickerDX;
 	private int rainSoundCounter;
@@ -743,6 +744,23 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	private void updateLightmap(float partialTicks) {
+		// Keep a neutral texture bound in the normal renderer instead of recalculating
+		// and uploading the lightmap every tick. World light data is not modified.
+		if (!this.mc.gameSettings.worldLightmap) {
+			if (!this.fullbrightLightmapUploaded) {
+				java.util.Arrays.fill(this.lightmapColors, 0xffffffff);
+				GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
+				this.lightmapTexture.updateDynamicTexture();
+				this.mc.getTextureManager().bindTexture(this.locationLightMap);
+				GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+				this.fullbrightLightmapUploaded = true;
+			}
+			return;
+		}
+		if (this.fullbrightLightmapUploaded) {
+			this.fullbrightLightmapUploaded = false;
+			this.lightmapUpdateNeeded = true;
+		}
 		if (this.lightmapUpdateNeeded) {
 			this.mc.mcProfiler.startSection("lightTex");
 			WorldClient worldclient = this.mc.theWorld;
