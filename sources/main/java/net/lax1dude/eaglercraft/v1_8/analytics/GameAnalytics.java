@@ -42,6 +42,8 @@ public final class GameAnalytics {
 
 	private static boolean enabled = true;
 
+	private static boolean settingsLoggedThisSession;
+
 	private GameAnalytics() {
 	}
 
@@ -256,7 +258,7 @@ public final class GameAnalytics {
 			ServerData serverData = mc.getCurrentServerData();
 			String serverName = serverData != null ? serverData.serverName : "singleplayer";
 			String serverIp = serverData != null ? serverData.serverIP : "local";
-			String localPlayer = mc.getSession() != null ? mc.getSession().getUsername() : "";
+			String localPlayer = mc.getSession() != null ? mc.getSession().getProfile().getName() : "";
 
 			logEvent("server_players",
 					"server_name", serverName,
