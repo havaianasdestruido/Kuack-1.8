@@ -1046,6 +1046,7 @@ eaglercraft.options.fastMath.2=Alto
 eaglercraft.options.fog=Névoa
 eaglercraft.options.fxaa=Antisserrilhado FXAA
 eaglercraft.options.fxaa.auto=Auto
+eaglercraft.options.globalLighting=Iluminação Global
 eaglercraft.options.hud.24h=Dia de 24h
 eaglercraft.options.hud.coords=Mostrar XYZ
 eaglercraft.options.hud.fps=Mostrar FPS

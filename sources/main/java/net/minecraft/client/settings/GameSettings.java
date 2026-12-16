@@ -242,6 +242,7 @@ public class GameSettings {
 	public boolean chunkFix = true;
 	public boolean disableBlur = false;
 	public boolean fog = true;
+	public boolean globalLighting = true;
 	public int fxaa = 0;
 	public boolean shaders = false;
 	public boolean shadersAODisable = false;
@@ -698,6 +699,13 @@ public class GameSettings {
 			this.fog = !this.fog;
 		}
 
+		if (parOptions == GameSettings.Options.GLOBAL_LIGHTING) {
+			this.globalLighting = !this.globalLighting;
+			if (this.mc.entityRenderer != null) {
+				this.mc.entityRenderer.onGlobalLightingChanged();
+			}
+		}
+
 		if (parOptions == GameSettings.Options.FXAA) {
 			this.fxaa = (this.fxaa + parInt1) % 3;
 		}
@@ -841,6 +849,8 @@ public class GameSettings {
 			return this.disableBlur;
 		case FOG:
 			return this.fog;
+		case GLOBAL_LIGHTING:
+			return this.globalLighting;
 		case FULLSCREEN:
 			return this.mc.isFullScreen();
 		case FNAW_SKINS:
@@ -1276,6 +1286,10 @@ public class GameSettings {
 						this.fog = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("globalLighting")) {
+						this.globalLighting = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("fxaa")) {
 						this.fxaa = (astring[1].equals("true") || astring[1].equals("false")) ? 0
 								: Integer.parseInt(astring[1]);
@@ -1508,6 +1522,7 @@ public class GameSettings {
 			printwriter.println("chunkFix:" + this.chunkFix);
 			printwriter.println("disableBlur:" + this.disableBlur);
 			printwriter.println("fog:" + this.fog);
+			printwriter.println("globalLighting:" + this.globalLighting);
 			printwriter.println("fxaa:" + this.fxaa);
 			printwriter.println("shaders:" + this.shaders);
 			printwriter.println("enableUpdateSvc:" + this.enableUpdateSvc);
@@ -1677,7 +1692,8 @@ public class GameSettings {
 		GAMEPAD_LOOK_INVERT("options.gamepad.lookInvert", false, true),
 		GAMEPAD_IGNORE_DPAD("options.gamepad.ignoreDpad", false, true),
 		GAMEPAD_DEADZONE("options.gamepad.deadzone", true, false, 0.0F, 0.5F, 0.05F),
-		PERFORMANCE_PRESET("options.performancePreset", false, false);
+		PERFORMANCE_PRESET("options.performancePreset", false, false),
+		GLOBAL_LIGHTING("options.globalLighting", false, true);
 
 		private final boolean enumFloat;
 		private final boolean enumBoolean;

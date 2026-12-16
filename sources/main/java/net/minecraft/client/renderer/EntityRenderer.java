@@ -156,6 +156,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	private final int[] lightmapColors;
 	private final ResourceLocation locationLightMap;
 	private boolean lightmapUpdateNeeded;
+	private boolean globalLightmapBaked;
 	private float torchFlickerX;
 	private float torchFlickerDX;
 	private int rainSoundCounter;
@@ -713,6 +714,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	public void enableLightmap() {
+		if (!this.mc.gameSettings.globalLighting) {
+			return;
+		}
 		GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
 		GlStateManager.enableTexture2D();
 		GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
@@ -725,8 +729,40 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	public static void enableLightmapStatic() {
+		Minecraft minecraft = Minecraft.getMinecraft();
+		if (minecraft != null && minecraft.gameSettings != null && !minecraft.gameSettings.globalLighting) {
+			return;
+		}
 		GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
 		GlStateManager.enableTexture2D();
+		GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+	}
+
+	/**
+	 * Called when the "Global Lighting" video setting is toggled. While global
+	 * lighting is removed, the lightmap is baked to a constant fullbright value,
+	 * its per-frame update is skipped, and enableLightmap() stops enabling the
+	 * lightmap texture unit so world shaders stop fetching the lightmap entirely.
+	 */
+	public void onGlobalLightingChanged() {
+		this.globalLightmapBaked = false;
+		if (this.mc.gameSettings.globalLighting) {
+			this.lightmapUpdateNeeded = true;
+		} else {
+			this.bakeFullbrightLightmap();
+			this.disableLightmap();
+		}
+	}
+
+	private void bakeFullbrightLightmap() {
+		if (this.globalLightmapBaked) {
+			return;
+		}
+		this.globalLightmapBaked = true;
+		Arrays.fill(this.lightmapColors, -1);
+		this.lightmapTexture.updateDynamicTexture();
+		GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
+		this.mc.getTextureManager().bindTexture(this.locationLightMap);
 		GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
 	}
 
@@ -743,7 +779,16 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	private void updateLightmap(float partialTicks) {
+		if (!this.mc.gameSettings.globalLighting) {
+			// Global lighting removed for performance: keep the lightmap at a
+			// constant fullbright value and skip the per-frame recompute and
+			// texture upload entirely.
+			this.lightmapUpdateNeeded = false;
+			this.bakeFullbrightLightmap();
+			return;
+		}
 		if (this.lightmapUpdateNeeded) {
+			this.globalLightmapBaked = false;
 			this.mc.mcProfiler.startSection("lightTex");
 			WorldClient worldclient = this.mc.theWorld;
 			if (worldclient != null) {
