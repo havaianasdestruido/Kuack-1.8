@@ -1260,3 +1260,30 @@ proxy), and is approximately neutral when most entities are visible or the
 frame budget is exhausted. Counts and timings vary among runs. Actual browser
 frame-time impact still needs an in-client GPU/TeaVM measurement; the budget and
 fail-open policy are what bound the downside when culling does not pay.
+
+---
+
+## #32 Bare-metal wave (2027-01-01) — collision scratch, renderEntities column cache, spawner grid, Bare Metal toggle
+
+Full write-up: `docs/perf-bare-metal.md`. Headlines, all measured on
+Temurin 17.0.21.1 / Node 24 on one machine, browser FPS not measured:
+
+- **Collision (HOTSPOTS #0)**: `getCollidingBoundingBoxesInto` + per-entity
+  scratch + world-border hoist + chunk-per-column. `VerifyParticleCollision`
+  39,029 checks / 0 failures. `ParticleCollisionBench`: particle
+  141.6 → 103.1/109.8 ns/call, item 123.7 → 104.6/106.7, player
+  96.2 → 103.6/106.5 (noise). Allocations/call 4→2 public, 4→1 sweep.
+- **renderEntities (HOTSPOTS #1)**: 1024-slot generation-stamped column
+  cache; lookups 3,421 → ~245/call at R=12; JS kernel 1.52x
+  (`perfbench/js/bench_render_tick.js`).
+- **SpawnerAnimals (HOTSPOTS #8)**: 17x17 grid reuse; allocations/scan
+  289 → 0 stationary / 17 crossing; differential order-identical.
+- **Frustum p-vertex (HOTSPOTS #12)**: exact but 0.93x in V8 — rejected,
+  production unchanged (same standard as #2).
+- **Bare Metal toggle**: master + 7 sub-toggles, default OFF, persisted,
+  orthogonal to presets; flat lighting / particle cap / budgeted meshing /
+  cheap sky wired, aggressive culling / dynamic resolution / reduced far
+  tick are documented hooks in `BareMetal.java`.
+- **WASM**: TeaVM 0.9.2 pinned, bridge fixed to JAVASCRIPT, 188 `@JSBody`
+  sites — whole-game WASM is a project, not a flag
+  (`docs/perf/BUNDLE_WASM_AUDIT.md`).

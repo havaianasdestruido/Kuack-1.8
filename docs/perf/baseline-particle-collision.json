@@ -1,0 +1,1 @@
+{"results":[{"label":"particle AABB 0.2^3","samples":[141.6],"unit":"ns/call"},{"label":"item AABB 0.25^3","samples":[123.7],"unit":"ns/call"},{"label":"player AABB 0.6x1.8","samples":[96.2],"unit":"ns/call"}],"source":"ParticleCollisionBench, Temurin 17.0.21.1, antes da otimizacao de colisao (1 rodada, mediana interna do bench)"}

@@ -1,0 +1,774 @@
+{
+  "tool": "perfbench/audit_bundle.py",
+  "brotli_available": true,
+  "trees": {
+    "sources/main": {
+      "bytes": 17822700,
+      "files": 2464,
+      "by_ext": {
+        ".java": {
+          "bytes": 17818602,
+          "files": 2462
+        },
+        ".html": {
+          "bytes": 4098,
+          "files": 2
+        }
+      },
+      "largest": [
+        {
+          "bytes": 361053,
+          "path": "sources/main/java/org/apache/commons/lang3/StringUtils.java"
+        },
+        {
+          "bytes": 181665,
+          "path": "sources/main/java/net/lax1dude/eaglercraft/v1_8/opengl/ext/deferred/EaglerDeferredPipeline.java"
+        },
+        {
+          "bytes": 130026,
+          "path": "sources/main/java/com/google/common/collect/Maps.java"
+        },
+        {
+          "bytes": 124947,
+          "path": "sources/main/java/net/minecraft/client/renderer/EntityRenderer.java"
+        },
+        {
+          "bytes": 118238,
+          "path": "sources/main/java/net/minecraft/world/gen/structure/StructureOceanMonumentPieces.java"
+        },
+        {
+          "bytes": 107420,
+          "path": "sources/main/java/net/minecraft/client/renderer/RenderGlobal.java"
+        },
+        {
+          "bytes": 107374,
+          "path": "sources/main/java/net/minecraft/world/World.java"
+        },
+        {
+          "bytes": 106115,
+          "path": "sources/main/java/net/minecraft/world/gen/structure/StructureVillagePieces.java"
+        },
+        {
+          "bytes": 104063,
+          "path": "sources/main/java/net/lax1dude/eaglercraft/v1_8/xaerominimap/MinimapConfig.java"
+        },
+        {
+          "bytes": 98019,
+          "path": "sources/main/java/org/json/JSONObject.java"
+        }
+      ]
+    },
+    "sources/teavm": {
+      "bytes": 409586,
+      "files": 43,
+      "by_ext": {
+        ".java": {
+          "bytes": 409586,
+          "files": 43
+        }
+      },
+      "largest": [
+        {
+          "bytes": 46777,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java"
+        },
+        {
+          "bytes": 42419,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java"
+        },
+        {
+          "bytes": 28546,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java"
+        },
+        {
+          "bytes": 23849,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java"
+        },
+        {
+          "bytes": 23334,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformOpenGL.java"
+        },
+        {
+          "bytes": 18146,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/FixWebMDurationJS.java"
+        },
+        {
+          "bytes": 17500,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java"
+        },
+        {
+          "bytes": 16569,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMClientConfigAdapter.java"
+        },
+        {
+          "bytes": 13517,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/buffer/EaglerArrayByteBuffer.java"
+        },
+        {
+          "bytes": 13420,
+          "path": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/EarlyLoadScreen.java"
+        }
+      ]
+    },
+    "sources/lwjgl": {
+      "bytes": 311318,
+      "files": 38,
+      "by_ext": {
+        ".java": {
+          "bytes": 311318,
+          "files": 38
+        }
+      },
+      "largest": [
+        {
+          "bytes": 45426,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java"
+        },
+        {
+          "bytes": 32997,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/paulscode/lwjgl3/LibraryLWJGLOpenAL.java"
+        },
+        {
+          "bytes": 24398,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/paulscode/lwjgl3/SourceLWJGLOpenAL.java"
+        },
+        {
+          "bytes": 19935,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformOpenGL.java"
+        },
+        {
+          "bytes": 18818,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/paulscode/lwjgl3/ChannelLWJGLOpenAL.java"
+        },
+        {
+          "bytes": 17676,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java"
+        },
+        {
+          "bytes": 15348,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java"
+        },
+        {
+          "bytes": 14597,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/lwjgl/JDBCFilesystem.java"
+        },
+        {
+          "bytes": 11016,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/buffer/EaglerLWJGLByteBuffer.java"
+        },
+        {
+          "bytes": 8119,
+          "path": "sources/lwjgl/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java"
+        }
+      ]
+    },
+    "sources/resources": {
+      "bytes": 9021271,
+      "files": 3901,
+      "by_ext": {
+        ".ogg": {
+          "bytes": 3796485,
+          "files": 537
+        },
+        ".png": {
+          "bytes": 1696234,
+          "files": 1105
+        },
+        ".zip": {
+          "bytes": 1254365,
+          "files": 4
+        },
+        ".json": {
+          "bytes": 1040189,
+          "files": 1938
+        },
+        ".bmp": {
+          "bytes": 452289,
+          "files": 8
+        },
+        ".fsh": {
+          "bytes": 224190,
+          "files": 49
+        },
+        ".lang": {
+          "bytes": 209505,
+          "files": 1
+        },
+        ".mdl": {
+          "bytes": 85029,
+          "files": 15
+        },
+        ".bin": {
+          "bytes": 65536,
+          "files": 1
+        },
+        ".txt": {
+          "bytes": 64593,
+          "files": 8
+        },
+        ".vsh": {
+          "bytes": 42372,
+          "files": 22
+        },
+        ".ebp": {
+          "bytes": 29996,
+          "files": 187
+        },
+        ".csv": {
+          "bytes": 22308,
+          "files": 4
+        },
+        ".glsl": {
+          "bytes": 14542,
+          "files": 3
+        },
+        ".mcmeta": {
+          "bytes": 12739,
+          "files": 16
+        },
+        ".dat": {
+          "bytes": 9726,
+          "files": 2
+        },
+        ".lut": {
+          "bytes": 1173,
+          "files": 1
+        }
+      },
+      "largest": [
+        {
+          "bytes": 723569,
+          "path": "sources/resources/assets/eagler/resourcepacks/Nitro 8x [v1.01] by Fryne.zip"
+        },
+        {
+          "bytes": 349570,
+          "path": "sources/resources/assets/eagler/glsl/deferred/eagler_moon.bmp"
+        },
+        {
+          "bytes": 267938,
+          "path": "sources/resources/relay_download.zip"
+        },
+        {
+          "bytes": 255959,
+          "path": "sources/resources/plugin_download.zip"
+        },
+        {
+          "bytes": 209505,
+          "path": "sources/resources/assets/minecraft/lang/en_US.lang"
+        },
+        {
+          "bytes": 65536,
+          "path": "sources/resources/assets/minecraft/font/glyph_sizes.bin"
+        },
+        {
+          "bytes": 57333,
+          "path": "sources/resources/assets/minecraft/sounds/mob/enderdragon/end.ogg"
+        },
+        {
+          "bytes": 52509,
+          "path": "sources/resources/assets/minecraft/sounds/mob/endermen/stare.ogg"
+        },
+        {
+          "bytes": 37731,
+          "path": "sources/resources/assets/minecraft/sounds.json"
+        },
+        {
+          "bytes": 34406,
+          "path": "sources/resources/assets/eagler/CREDITS.txt"
+        }
+      ]
+    },
+    "sources/setup": {
+      "bytes": 87635359,
+      "files": 155,
+      "by_ext": {
+        ".so": {
+          "bytes": 36256976,
+          "files": 9
+        },
+        ".dll": {
+          "bytes": 34813784,
+          "files": 11
+        },
+        ".lang": {
+          "bytes": 8482601,
+          "files": 74
+        },
+        ".jar": {
+          "bytes": 7297825,
+          "files": 21
+        },
+        ".1": {
+          "bytes": 611384,
+          "files": 1
+        },
+        ".js": {
+          "bytes": 100266,
+          "files": 1
+        },
+        ".txt": {
+          "bytes": 50468,
+          "files": 14
+        },
+        "(sem ext)": {
+          "bytes": 8317,
+          "files": 4
+        },
+        ".bat": {
+          "bytes": 4045,
+          "files": 5
+        },
+        ".html": {
+          "bytes": 2955,
+          "files": 1
+        },
+        ".png": {
+          "bytes": 1721,
+          "files": 3
+        },
+        ".launch": {
+          "bytes": 1526,
+          "files": 1
+        },
+        ".gradle": {
+          "bytes": 1182,
+          "files": 2
+        },
+        ".sh": {
+          "bytes": 925,
+          "files": 4
+        },
+        ".prefs": {
+          "bytes": 842,
+          "files": 1
+        },
+        ".default": {
+          "bytes": 310,
+          "files": 1
+        },
+        ".properties": {
+          "bytes": 232,
+          "files": 2
+        }
+      },
+      "largest": [
+        {
+          "bytes": 26329224,
+          "path": "sources/setup/workspace_template/desktopRuntime/libwebrtc-java.so"
+        },
+        {
+          "bytes": 17419264,
+          "path": "sources/setup/workspace_template/desktopRuntime/webrtc-java.dll"
+        },
+        {
+          "bytes": 7977760,
+          "path": "sources/setup/workspace_template/desktopRuntime/libGLESv2.dll"
+        },
+        {
+          "bytes": 6874408,
+          "path": "sources/setup/workspace_template/desktopRuntime/libGLESv2.so"
+        },
+        {
+          "bytes": 4916728,
+          "path": "sources/setup/workspace_template/desktopRuntime/d3dcompiler_47.dll"
+        },
+        {
+          "bytes": 2021185,
+          "path": "sources/setup/workspace_template/desktopRuntime/javadoc/lwjgl-javadoc.jar"
+        },
+        {
+          "bytes": 1395080,
+          "path": "sources/setup/workspace_template/desktopRuntime/javadoc/lwjgl-opengles-javadoc.jar"
+        },
+        {
+          "bytes": 1338368,
+          "path": "sources/setup/workspace_template/desktopRuntime/OpenAL.dll"
+        },
+        {
+          "bytes": 1159944,
+          "path": "sources/setup/workspace_template/desktopRuntime/libopenal.so"
+        },
+        {
+          "bytes": 957728,
+          "path": "sources/setup/workspace_template/desktopRuntime/vulkan-1.dll"
+        }
+      ]
+    },
+    "buildtools": {
+      "bytes": 12314410,
+      "files": 77,
+      "by_ext": {
+        ".jar": {
+          "bytes": 11909579,
+          "files": 14
+        },
+        ".java": {
+          "bytes": 350263,
+          "files": 44
+        },
+        ".json": {
+          "bytes": 33513,
+          "files": 2
+        },
+        "(sem ext)": {
+          "bytes": 6993,
+          "files": 4
+        },
+        ".html": {
+          "bytes": 6271,
+          "files": 2
+        },
+        ".bat": {
+          "bytes": 2942,
+          "files": 1
+        },
+        ".txt": {
+          "bytes": 1864,
+          "files": 3
+        },
+        ".png": {
+          "bytes": 1844,
+          "files": 3
+        },
+        ".gradle": {
+          "bytes": 663,
+          "files": 2
+        },
+        ".mf": {
+          "bytes": 278,
+          "files": 1
+        },
+        ".properties": {
+          "bytes": 200,
+          "files": 1
+        }
+      },
+      "largest": [
+        {
+          "bytes": 9341451,
+          "path": "buildtools/deps/eclipse-formatter.jar"
+        },
+        {
+          "bytes": 1268433,
+          "path": "buildtools/deps/commons-io-2.11.0-javadoc.jar"
+        },
+        {
+          "bytes": 327135,
+          "path": "buildtools/deps/commons-io-2.11.0.jar"
+        },
+        {
+          "bytes": 223503,
+          "path": "buildtools/deps/java-diff-utils-4.11-javadoc.jar"
+        },
+        {
+          "bytes": 202513,
+          "path": "buildtools/BuildTools.jar"
+        },
+        {
+          "bytes": 175978,
+          "path": "buildtools/deps/json-20220320-javadoc.jar"
+        },
+        {
+          "bytes": 107024,
+          "path": "buildtools/deps/commons-csv-1.9.0-javadoc.jar"
+        },
+        {
+          "bytes": 70939,
+          "path": "buildtools/deps/json-20220320.jar"
+        },
+        {
+          "bytes": 69437,
+          "path": "buildtools/deps/java-diff-utils-4.11.jar"
+        },
+        {
+          "bytes": 63062,
+          "path": "buildtools/src/main/java/net/lax1dude/eaglercraft/v1_8/buildtools/gui/CompileLatestClientFrame.java"
+        }
+      ]
+    },
+    "perfbench": {
+      "bytes": 16750025,
+      "files": 4545,
+      "by_ext": {
+        ".class": {
+          "bytes": 13931592,
+          "files": 4386
+        },
+        ".java": {
+          "bytes": 603810,
+          "files": 84
+        },
+        ".json": {
+          "bytes": 573942,
+          "files": 16
+        },
+        ".log": {
+          "bytes": 550855,
+          "files": 3
+        },
+        ".png": {
+          "bytes": 311174,
+          "files": 2
+        },
+        ".txt": {
+          "bytes": 279337,
+          "files": 2
+        },
+        ".md": {
+          "bytes": 243094,
+          "files": 12
+        },
+        ".js": {
+          "bytes": 92761,
+          "files": 14
+        },
+        ".py": {
+          "bytes": 57977,
+          "files": 9
+        },
+        ".c": {
+          "bytes": 55595,
+          "files": 2
+        },
+        ".sh": {
+          "bytes": 20642,
+          "files": 9
+        },
+        ".pyc": {
+          "bytes": 9184,
+          "files": 1
+        },
+        ".h": {
+          "bytes": 7325,
+          "files": 1
+        },
+        ".mjs": {
+          "bytes": 6602,
+          "files": 1
+        },
+        ".wat": {
+          "bytes": 6135,
+          "files": 1
+        },
+        ".stamp": {
+          "bytes": 0,
+          "files": 2
+        }
+      },
+      "largest": [
+        {
+          "bytes": 550855,
+          "path": "perfbench/build/main-compile.log"
+        },
+        {
+          "bytes": 310176,
+          "path": "perfbench/profiler-report/raw/stream-prof.json"
+        },
+        {
+          "bytes": 271675,
+          "path": "perfbench/build/main-srcs.txt"
+        },
+        {
+          "bytes": 171293,
+          "path": "perfbench/assets/cpu-breakdown.png"
+        },
+        {
+          "bytes": 139881,
+          "path": "perfbench/assets/ram-breakdown.png"
+        },
+        {
+          "bytes": 113209,
+          "path": "perfbench/profiler-report/raw/gameplay-prof.json"
+        },
+        {
+          "bytes": 92079,
+          "path": "perfbench/FINDINGS.md"
+        },
+        {
+          "bytes": 75567,
+          "path": "perfbench/build/main/net/minecraft/client/renderer/EntityRenderer.class"
+        },
+        {
+          "bytes": 74058,
+          "path": "perfbench/build/main/net/minecraft/client/Minecraft.class"
+        },
+        {
+          "bytes": 68588,
+          "path": "perfbench/build/main/net/minecraft/client/network/NetHandlerPlayClient.class"
+        }
+      ]
+    },
+    "gateway": {
+      "bytes": 2060341,
+      "files": 174,
+      "by_ext": {
+        ".jar": {
+          "bytes": 1067323,
+          "files": 4
+        },
+        ".java": {
+          "bytes": 975720,
+          "files": 150
+        },
+        ".yml": {
+          "bytes": 8564,
+          "files": 11
+        },
+        ".json": {
+          "bytes": 6893,
+          "files": 4
+        },
+        ".txt": {
+          "bytes": 1419,
+          "files": 2
+        },
+        ".png": {
+          "bytes": 372,
+          "files": 1
+        },
+        "(sem ext)": {
+          "bytes": 50,
+          "files": 2
+        }
+      },
+      "largest": [
+        {
+          "bytes": 287739,
+          "path": "gateway/EaglercraftXVelocity/EaglerXVelocity-Latest.jar"
+        },
+        {
+          "bytes": 286926,
+          "path": "gateway/EaglercraftXBungee/EaglerXBungee-Latest.jar"
+        },
+        {
+          "bytes": 252235,
+          "path": "gateway/PlaceholderServer/PlaceholderServer-Latest.jar"
+        },
+        {
+          "bytes": 240423,
+          "path": "gateway/PlaceholderServer/Java-WebSocket-1.5.1-with-dependencies.jar"
+        },
+        {
+          "bytes": 58174,
+          "path": "gateway/EaglercraftXVelocity/src/main/java/net/lax1dude/eaglercraft/v1_8/plugin/gateway_velocity/server/HttpWebSocketHandler.java"
+        },
+        {
+          "bytes": 49505,
+          "path": "gateway/EaglercraftXBungee/src/main/java/net/lax1dude/eaglercraft/v1_8/plugin/gateway_bungeecord/server/HttpWebSocketHandler.java"
+        },
+        {
+          "bytes": 33407,
+          "path": "gateway/EaglercraftXVelocity/src/main/java/net/lax1dude/eaglercraft/v1_8/plugin/gateway_velocity/skins/Base64.java"
+        },
+        {
+          "bytes": 32898,
+          "path": "gateway/EaglercraftXVelocity/src/main/java/net/lax1dude/eaglercraft/v1_8/plugin/gateway_velocity/skins/SkinService.java"
+        },
+        {
+          "bytes": 32614,
+          "path": "gateway/EaglercraftXBungee/src/main/java/net/lax1dude/eaglercraft/v1_8/plugin/gateway_bungeecord/skins/SkinService.java"
+        },
+        {
+          "bytes": 25270,
+          "path": "gateway/EaglercraftXBungee/src/main/java/net/lax1dude/eaglercraft/v1_8/plugin/gateway_bungeecord/auth/DefaultAuthSystem.java"
+        }
+      ]
+    }
+  },
+  "samples": [
+    {
+      "path": "sources/resources/assets/minecraft/lang/en_US.lang",
+      "bytes": 209505,
+      "gzip9": 51785,
+      "brotli11": 43875
+    },
+    {
+      "path": "sources/resources/assets/eagler/resourcepacks/Nitro 8x [v1.01] by Fryne.zip",
+      "bytes": 723569,
+      "gzip9": 571092,
+      "brotli11": 553786
+    },
+    {
+      "path": "sources/resources/assets/eagler/glsl/deferred/eagler_moon.bmp",
+      "bytes": 349570,
+      "gzip9": 206053,
+      "brotli11": 157563
+    },
+    {
+      "path": "sources/resources/relay_download.zip",
+      "bytes": 267938,
+      "gzip9": 267669,
+      "brotli11": 267943
+    },
+    {
+      "path": "sources/resources/plugin_download.zip",
+      "bytes": 255959,
+      "gzip9": 255999,
+      "brotli11": 255964
+    },
+    {
+      "path": "sources/main/java/net/minecraft/client/Minecraft.java",
+      "bytes": 96728,
+      "gzip9": 22104,
+      "brotli11": 18887
+    },
+    {
+      "path": "buildtools/deps/eclipse-formatter.jar",
+      "bytes": 9341451,
+      "gzip9": 8787580,
+      "brotli11": 8694043
+    },
+    {
+      "path": "sources/resources/assets/minecraft/sounds.json",
+      "bytes": 37731,
+      "gzip9": 3790,
+      "brotli11": 3222
+    },
+    {
+      "path": "sources/resources/assets/minecraft/textures/gui/presets/drought.png",
+      "bytes": 26385,
+      "gzip9": 26413,
+      "brotli11": 26389
+    },
+    {
+      "path": "sources/resources/assets/minecraft/sounds/mob/enderdragon/end.ogg",
+      "bytes": 57333,
+      "gzip9": 56255,
+      "brotli11": 55864
+    }
+  ],
+  "missing_samples": [],
+  "duplicates_resources": [],
+  "dead_asset_candidates": [
+    {
+      "path": "buildtools/deps/commons-csv-1.9.0-javadoc.jar",
+      "bytes": 107024,
+      "why": "javadoc de dependência de build; build não precisa dele em runtime"
+    },
+    {
+      "path": "buildtools/deps/commons-io-2.11.0-javadoc.jar",
+      "bytes": 1268433,
+      "why": "javadoc de dependência de build; build não precisa dele em runtime"
+    },
+    {
+      "path": "buildtools/deps/java-diff-utils-4.11-javadoc.jar",
+      "bytes": 223503,
+      "why": "javadoc de dependência de build; build não precisa dele em runtime"
+    },
+    {
+      "path": "buildtools/deps/json-20220320-javadoc.jar",
+      "bytes": 175978,
+      "why": "javadoc de dependência de build; build não precisa dele em runtime"
+    },
+    {
+      "path": "sources/resources/assets/eagler/glsl/**/*.bmp (8 arquivos)",
+      "bytes": 452289,
+      "why": "BMP sem compressão; maior arquivo comprime 349.570 -> 157.563 B em brotli-11"
+    },
+    {
+      "path": "sources/resources/assets/eagler/resourcepacks/Xray_1.8.zip",
+      "bytes": 6899,
+      "why": "resource pack Xray embarcado no cliente; confirmar se é intencional"
+    }
+  ]
+}

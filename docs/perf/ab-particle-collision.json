@@ -1,0 +1,88 @@
+{
+  "comparison": {
+    "item AABB 0.25^3": {
+      "unit": "ns/call",
+      "before": {
+        "unit": "ns/call",
+        "n": 1,
+        "mean": 123.7,
+        "median": 123.7,
+        "p95": 123.7,
+        "p99": 123.7,
+        "min": 123.7,
+        "max": 123.7,
+        "stdev": 0.0
+      },
+      "after": {
+        "unit": "ns/call",
+        "n": 2,
+        "mean": 105.65,
+        "median": 104.6,
+        "p95": 106.7,
+        "p99": 106.7,
+        "min": 104.6,
+        "max": 106.7,
+        "stdev": 1.0500000000000043
+      },
+      "delta_pct_median": -15.440582053354898,
+      "delta_pct_p95": -13.7429264349232,
+      "speedup_median": 1.182600382409178
+    },
+    "particle AABB 0.2^3": {
+      "unit": "ns/call",
+      "before": {
+        "unit": "ns/call",
+        "n": 1,
+        "mean": 141.6,
+        "median": 141.6,
+        "p95": 141.6,
+        "p99": 141.6,
+        "min": 141.6,
+        "max": 141.6,
+        "stdev": 0.0
+      },
+      "after": {
+        "unit": "ns/call",
+        "n": 2,
+        "mean": 106.44999999999999,
+        "median": 103.1,
+        "p95": 109.8,
+        "p99": 109.8,
+        "min": 103.1,
+        "max": 109.8,
+        "stdev": 3.3500000000000014
+      },
+      "delta_pct_median": -27.189265536723166,
+      "delta_pct_p95": -22.457627118644066,
+      "speedup_median": 1.373423860329777
+    },
+    "player AABB 0.6x1.8": {
+      "unit": "ns/call",
+      "before": {
+        "unit": "ns/call",
+        "n": 1,
+        "mean": 96.2,
+        "median": 96.2,
+        "p95": 96.2,
+        "p99": 96.2,
+        "min": 96.2,
+        "max": 96.2,
+        "stdev": 0.0
+      },
+      "after": {
+        "unit": "ns/call",
+        "n": 2,
+        "mean": 105.05,
+        "median": 103.6,
+        "p95": 106.5,
+        "p99": 106.5,
+        "min": 103.6,
+        "max": 106.5,
+        "stdev": 1.4500000000000028
+      },
+      "delta_pct_median": 7.692307692307683,
+      "delta_pct_p95": 10.706860706860704,
+      "speedup_median": 0.9285714285714286
+    }
+  }
+}

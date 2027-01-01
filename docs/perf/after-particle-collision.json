@@ -1,0 +1,1 @@
+{"results":[{"label":"particle AABB 0.2^3","samples":[103.1,109.8],"unit":"ns/call"},{"label":"item AABB 0.25^3","samples":[104.6,106.7],"unit":"ns/call"},{"label":"player AABB 0.6x1.8","samples":[106.5,103.6],"unit":"ns/call"}],"source":"ParticleCollisionBench, Temurin 17.0.21.1, depois (2 rodadas, mediana interna do bench cada)"}
