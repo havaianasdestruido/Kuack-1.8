@@ -31,13 +31,12 @@ Consumers must go through `net.lax1dude.eaglercraft.v1_8.BareMetal`
 | Particle cap | OFF | particle limit tightened to 250 | yes — `EffectRenderer.addEffect` |
 | Budgeted meshing | OFF | chunk updates/frame tightened to 1 | yes — `ChunkUpdateManager.updateChunks` |
 | Cheap sky | OFF | cloud geometry not rendered at all | yes — `RenderGlobal.renderClouds` |
-| Aggressive culling | OFF | tighter frustum/entity distance | hook only — consume in `RenderGlobal.setupTerrain/renderEntities` |
-| Dynamic resolution | OFF | internal render scale down to 0.5×, HUD intact | hook only — consume in `Minecraft.resize`/`EntityRenderer` framebuffer |
-| Reduced far tick | OFF | entities beyond 32 blocks tick 1-in-4 (never local player) | hook only — consume in `World.updateEntities` |
+| Aggressive culling | OFF | entities/tile entities dispatched only < 32 blocks, chunk sections frustum-tested with 2-block inset (pop-in at 32 blocks / screen edge) | yes — `RenderGlobal` (wave 2) |
+| Dynamic resolution | OFF | adaptive internal render scale 1.0–0.5× in discrete steps with hysteresis, linear upscale, HUD native; FXAA suppressed while reduced, deferred shaders bypass it | yes — `EntityRenderer` + `DynamicResolution` (wave 2) |
+| Reduced far tick | OFF | client-only: entities beyond 32 blocks tick 1-in-4, phase-spread; never local player/criticals; integrated server untouched | yes — `World.updateEntities` (wave 2) |
 
-Hook-only items are specified in the `BareMetal.java` javadoc with exact
-file/method targets; they change gameplay/visuals more invasively and were
-left for a follow-up wave rather than half-wired.
+Wave 1 wired the first four; wave 2 (2027-01-01, same day) wired the
+remaining three. All seven sub-toggles are now live consumers.
 
 ## Profiler + benchmark harness
 
@@ -76,3 +75,45 @@ listed with sizes, nothing deleted.
 - `VerifyParticleCollision`: 39,029 checks, 0 failures.
 - `node perfbench/js/bench_render_tick.js`: ALL CHECKS PASSED.
 - Full TeaVM client build and in-browser FPS: **not run** in this wave.
+
+## Wave 2 — remaining hooks + Java profiler overlay (2027-01-01)
+
+Measured on this machine (Temurin 17 / Node 24); browser FPS still not
+measured — every number below is a dispatch/tick count, a kernel cost, or
+a declared model, never an FPS claim.
+
+| feature | evidence | measured |
+|---|---|---|
+| Aggressive culling (`RenderGlobal`, `ICamera.isBoxInFrustum`) | OFF-identical differential: 100,000 randomized cases + scene, ON ⊆ OFF, boundary/exemption cases; `tests/test_bare_metal_aggressive_culling.py` | deterministic scene (4,000 entities, 3,000 TEs, FOV 90): R=12 dispatched entities 229 → 82 (−64.2%), tile entities 271 → 46 (−83.0%), chunk sections 2,320 → 2,238 (−3.5%); decision kernel parity within noise (~0.9 ms/scene-pass both ways) — win is avoided render/GL dispatch. Data/chart: `docs/perf/aggressive-culling.json/.png` |
+| Dynamic resolution (`DynamicResolution` controller + `DynamicResolutionFramebuffer`) | OFF/1.0× path allocates no FBO and keeps the original viewport (source-level tests); controller scenarios on the real Java class + JS replica | modeled pixels at 1080p: 0.75× = 1.17 Mpx (−43.75%), 0.5× = 0.52 Mpx (−75%), blit touches native pixels once; simulated heavy load (26 ms @1.0×) settles at 0.75× in 50 frames, 0 reversals, single 500 ms hitch = 0 step changes; decision cost 8.4 ns/op (V8 replica), 6.4 ns/op (Java). Data/chart: `docs/perf/dynamic-resolution.json/.png` |
+| Reduced far tick (`World.updateEntities`, `ReducedFarTick`) | OFF = vanilla loop with one null test/entity; near/far/player/critical/phase tests | declared population 4,000 entities × 400 ticks: entity ticks 1,600,000 → 730,000 (−54.4%), per-tick ON min=mean=max=1,825 (no spike, phases [725,725,725,725]); decision 1.96 ns/op. Data/chart: `docs/perf/reduced-far-tick.json/.png` |
+| Profiler overlay (`FrameStats`, `ProfilerOverlay`, `FramePerformanceDebug` level 2) | `ProfilerOverlayBench verify` all checks (ring wrap, nearest-rank vs brute force, bucket mapping, snapshot shape); snapshot consumed by `perfbench/ab_harness.py` | synthetic frame (9 bucketed + 20 generic sections, 500 draws): OFF ~27 ns/frame, level 1 ~8.7 µs/frame, level 2 ~10.4 µs/frame — overlay adds ~1.7 µs/frame over console (0.06% of 16.7 ms); text refresh ~165 ns/frame amortized. Data/chart: `docs/perf/profiler-overlay-bench.json/.png` |
+
+Profiler overlay usage: `?profiler=2` (overlay + console), `?profiler=1`
+(console only, unchanged), `window.kuackProfiler.setLevel(2|1|0)` /
+`.overlay()` / `.snapshot()`; persistent via
+`localStorage.setItem('kuack.perfDebug','2')`. Panel: frame mean/p95 + FPS,
+work mean/p95, tick/meshing/terrain/entities/gui/render buckets (inclusive
+sections — do not sum), draw calls + vertices per frame, top-5 sections.
+GPU time is not measured (CPU submission only). Full detail:
+`docs/perf/PROFILER_OVERLAY.md`.
+
+Known limits, documented in code: dynamic resolution bypasses deferred
+shaders and suppresses FXAA while reduced, vsync quantizes its signal;
+aggressive culling pops in at 32 blocks and can prune a BFS corridor at the
+screen edge; reduced far tick makes far entities step/slow-motion on this
+client only (server simulation identical).
+
+### Verification run for wave 2
+
+- Python suite: 256 passed, 5 skipped, 1691 subtests (wave-1 baseline
+  193 passed, 9 skipped without JAVA_HOME; JVM-gated tests run with it).
+- `./perfbench/compile_main.sh`: 1566 problems / 106 error files. The +19
+  problems / +1 file vs wave 1 are exactly the `PlatformOpenGL`-unresolved
+  cascade of the new `DynamicResolutionFramebuffer.java` — the same category
+  as the existing `GameOverlayFramebuffer`/`EffectPipelineFXAA` in the
+  baseline list; all 11 GL methods verified present in both teavm and lwjgl
+  `PlatformOpenGL`. Baseline list updated accordingly.
+- One integration fix: missing `TileEntityBeacon` import in
+  `RenderGlobal.java` (caught by ECJ, fixed in the culling commit).
+- Full TeaVM client build and in-browser FPS: **not run**.

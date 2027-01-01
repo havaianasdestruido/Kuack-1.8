@@ -1287,3 +1287,34 @@ Temurin 17.0.21.1 / Node 24 on one machine, browser FPS not measured:
 - **WASM**: TeaVM 0.9.2 pinned, bridge fixed to JAVASCRIPT, 188 `@JSBody`
   sites — whole-game WASM is a project, not a flag
   (`docs/perf/BUNDLE_WASM_AUDIT.md`).
+
+---
+
+## #33 Bare-metal wave 2 (2027-01-01) — aggressive culling, dynamic resolution, reduced far tick, profiler overlay
+
+Full write-up: `docs/perf-bare-metal.md` (wave 2 section). All seven Bare
+Metal sub-toggles are now wired (default OFF, OFF-identical proven per
+front); browser FPS still not measured.
+
+- **Aggressive culling**: entities/TEs dispatched only < 32 blocks, chunk
+  sections frustum-tested with 2-block inset. Scene proxy: entities
+  229 → 82 (−64.2%), TEs 271 → 46 (−83.0%), sections −3.5% at R=12;
+  decision kernel parity. 100k-case OFF-identical differential.
+- **Dynamic resolution**: adaptive 1.0/0.875/0.75/0.625/0.5 steps, EMA +
+  dead band 14–18 ms + sustain/cooldown/backoff hysteresis, world FBO +
+  linear upscale, HUD native, FXAA suppressed while reduced, deferred
+  shaders bypass. Modeled 1080p pixels −43.75% at 0.75×, −75% at 0.5×;
+  decision 6.4 ns/op Java / 8.4 ns/op V8 replica.
+- **Reduced far tick**: client-only (`isRemote` gate), >32 blocks tick
+  1-in-4 phase-spread by entity id hash, criticals exempt, tile entities
+  out, integrated server untouched. Declared population: entity ticks
+  −54.4%, per-tick max = mean (no spike), decision 1.96 ns/op.
+- **Profiler overlay**: `?profiler=2` / `window.kuackProfiler.setLevel`,
+  frame/work/bucket mean+p95, draw calls + vertices counted in both
+  PlatformOpenGL layers, top-5 sections, snapshot JSON for ab_harness.
+  Synthetic overhead: OFF ~27 ns/frame, level 2 ~10.4 µs/frame
+  (~1.7 µs over console level 1).
+- **Verification**: Python 256 passed / 5 skipped; ECJ 1566 problems /
+  106 files (+19/+1 = PlatformOpenGL cascade of the new FBO class, same
+  baseline category as existing FBO classes; methods verified in both
+  platform layers). TeaVM full build / browser FPS not run.
