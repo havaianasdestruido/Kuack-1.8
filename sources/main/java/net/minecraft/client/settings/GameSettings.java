@@ -243,6 +243,23 @@ public class GameSettings {
 	public boolean disableBlur = false;
 	public boolean fog = true;
 	public boolean globalLighting = true;
+	/**+
+	 * "Bare Metal" extreme-optimisation master toggle (default OFF) and its
+	 * sub-toggles (also default OFF). A sub-toggle only takes effect while
+	 * the master is ON; consumers must gate through
+	 * {@code net.lax1dude.eaglercraft.v1_8.BareMetal} instead of reading the
+	 * sub-fields directly, so turning the master OFF restores the exact
+	 * previous behaviour without losing the saved sub-choices. Performance
+	 * presets deliberately do not touch these fields.
+	 */
+	public boolean bareMetal = false;
+	public boolean bareMetalFlatLighting = false;
+	public boolean bareMetalAggressiveCulling = false;
+	public boolean bareMetalDynamicResolution = false;
+	public boolean bareMetalCheapSky = false;
+	public boolean bareMetalReducedFarTick = false;
+	public boolean bareMetalBudgetedMeshing = false;
+	public boolean bareMetalParticleCap = false;
 	public int fxaa = 0;
 	public boolean shaders = false;
 	public boolean shadersAODisable = false;
@@ -706,6 +723,48 @@ public class GameSettings {
 			}
 		}
 
+		if (parOptions == GameSettings.Options.BARE_METAL) {
+			this.bareMetal = !this.bareMetal;
+			// Flat lighting reuses the global-lighting lightmap path;
+			// notify so a baked fullbright lightmap is refreshed.
+			if (this.mc != null && this.mc.entityRenderer != null) {
+				this.mc.entityRenderer.onGlobalLightingChanged();
+			}
+		}
+
+		if (parOptions == GameSettings.Options.BARE_METAL_FLAT_LIGHTING) {
+			this.bareMetalFlatLighting = !this.bareMetalFlatLighting;
+			// Flat lighting reuses the global-lighting lightmap path;
+			// notify so a baked fullbright lightmap is refreshed.
+			if (this.mc != null && this.mc.entityRenderer != null) {
+				this.mc.entityRenderer.onGlobalLightingChanged();
+			}
+		}
+
+		if (parOptions == GameSettings.Options.BARE_METAL_AGGRESSIVE_CULLING) {
+			this.bareMetalAggressiveCulling = !this.bareMetalAggressiveCulling;
+		}
+
+		if (parOptions == GameSettings.Options.BARE_METAL_DYNAMIC_RESOLUTION) {
+			this.bareMetalDynamicResolution = !this.bareMetalDynamicResolution;
+		}
+
+		if (parOptions == GameSettings.Options.BARE_METAL_CHEAP_SKY) {
+			this.bareMetalCheapSky = !this.bareMetalCheapSky;
+		}
+
+		if (parOptions == GameSettings.Options.BARE_METAL_REDUCED_FAR_TICK) {
+			this.bareMetalReducedFarTick = !this.bareMetalReducedFarTick;
+		}
+
+		if (parOptions == GameSettings.Options.BARE_METAL_BUDGETED_MESHING) {
+			this.bareMetalBudgetedMeshing = !this.bareMetalBudgetedMeshing;
+		}
+
+		if (parOptions == GameSettings.Options.BARE_METAL_PARTICLE_CAP) {
+			this.bareMetalParticleCap = !this.bareMetalParticleCap;
+		}
+
 		if (parOptions == GameSettings.Options.FXAA) {
 			this.fxaa = (this.fxaa + parInt1) % 3;
 		}
@@ -851,6 +910,22 @@ public class GameSettings {
 			return this.fog;
 		case GLOBAL_LIGHTING:
 			return this.globalLighting;
+		case BARE_METAL:
+			return this.bareMetal;
+		case BARE_METAL_FLAT_LIGHTING:
+			return this.bareMetalFlatLighting;
+		case BARE_METAL_AGGRESSIVE_CULLING:
+			return this.bareMetalAggressiveCulling;
+		case BARE_METAL_DYNAMIC_RESOLUTION:
+			return this.bareMetalDynamicResolution;
+		case BARE_METAL_CHEAP_SKY:
+			return this.bareMetalCheapSky;
+		case BARE_METAL_REDUCED_FAR_TICK:
+			return this.bareMetalReducedFarTick;
+		case BARE_METAL_BUDGETED_MESHING:
+			return this.bareMetalBudgetedMeshing;
+		case BARE_METAL_PARTICLE_CAP:
+			return this.bareMetalParticleCap;
 		case FULLSCREEN:
 			return this.mc.isFullScreen();
 		case FNAW_SKINS:
@@ -1290,6 +1365,38 @@ public class GameSettings {
 						this.globalLighting = astring[1].equals("true");
 					}
 
+					if (astring[0].equals("bareMetal")) {
+						this.bareMetal = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("bareMetalFlatLighting")) {
+						this.bareMetalFlatLighting = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("bareMetalAggressiveCulling")) {
+						this.bareMetalAggressiveCulling = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("bareMetalDynamicResolution")) {
+						this.bareMetalDynamicResolution = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("bareMetalCheapSky")) {
+						this.bareMetalCheapSky = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("bareMetalReducedFarTick")) {
+						this.bareMetalReducedFarTick = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("bareMetalBudgetedMeshing")) {
+						this.bareMetalBudgetedMeshing = astring[1].equals("true");
+					}
+
+					if (astring[0].equals("bareMetalParticleCap")) {
+						this.bareMetalParticleCap = astring[1].equals("true");
+					}
+
 					if (astring[0].equals("fxaa")) {
 						this.fxaa = (astring[1].equals("true") || astring[1].equals("false")) ? 0
 								: Integer.parseInt(astring[1]);
@@ -1523,6 +1630,14 @@ public class GameSettings {
 			printwriter.println("disableBlur:" + this.disableBlur);
 			printwriter.println("fog:" + this.fog);
 			printwriter.println("globalLighting:" + this.globalLighting);
+			printwriter.println("bareMetal:" + this.bareMetal);
+			printwriter.println("bareMetalFlatLighting:" + this.bareMetalFlatLighting);
+			printwriter.println("bareMetalAggressiveCulling:" + this.bareMetalAggressiveCulling);
+			printwriter.println("bareMetalDynamicResolution:" + this.bareMetalDynamicResolution);
+			printwriter.println("bareMetalCheapSky:" + this.bareMetalCheapSky);
+			printwriter.println("bareMetalReducedFarTick:" + this.bareMetalReducedFarTick);
+			printwriter.println("bareMetalBudgetedMeshing:" + this.bareMetalBudgetedMeshing);
+			printwriter.println("bareMetalParticleCap:" + this.bareMetalParticleCap);
 			printwriter.println("fxaa:" + this.fxaa);
 			printwriter.println("shaders:" + this.shaders);
 			printwriter.println("enableUpdateSvc:" + this.enableUpdateSvc);
@@ -1693,7 +1808,15 @@ public class GameSettings {
 		GAMEPAD_IGNORE_DPAD("options.gamepad.ignoreDpad", false, true),
 		GAMEPAD_DEADZONE("options.gamepad.deadzone", true, false, 0.0F, 0.5F, 0.05F),
 		PERFORMANCE_PRESET("options.performancePreset", false, false),
-		GLOBAL_LIGHTING("options.globalLighting", false, true);
+		GLOBAL_LIGHTING("options.globalLighting", false, true),
+		BARE_METAL("options.bareMetal", false, true),
+		BARE_METAL_FLAT_LIGHTING("options.bareMetal.flatLighting", false, true),
+		BARE_METAL_AGGRESSIVE_CULLING("options.bareMetal.aggressiveCulling", false, true),
+		BARE_METAL_DYNAMIC_RESOLUTION("options.bareMetal.dynamicResolution", false, true),
+		BARE_METAL_CHEAP_SKY("options.bareMetal.cheapSky", false, true),
+		BARE_METAL_REDUCED_FAR_TICK("options.bareMetal.reducedFarTick", false, true),
+		BARE_METAL_BUDGETED_MESHING("options.bareMetal.budgetedMeshing", false, true),
+		BARE_METAL_PARTICLE_CAP("options.bareMetal.particleCap", false, true);
 
 		private final boolean enumFloat;
 		private final boolean enumBoolean;

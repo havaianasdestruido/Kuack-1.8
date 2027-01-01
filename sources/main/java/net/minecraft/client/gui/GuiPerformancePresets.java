@@ -30,10 +30,22 @@ import net.minecraft.util.EnumChatFormatting;
  */
 public class GuiPerformancePresets extends GuiScreen {
 	private static final int PRESET_BUTTON_BASE_ID = 10;
+	private static final int BARE_METAL_BUTTON_ID = 30;
+	private static final int BARE_METAL_TOGGLE_BASE_ID = 40;
+
+	/** Master toggle first, then the sub-toggles in display order. */
+	private static final GameSettings.Options[] BARE_METAL_OPTIONS = new GameSettings.Options[] {
+			GameSettings.Options.BARE_METAL, GameSettings.Options.BARE_METAL_FLAT_LIGHTING,
+			GameSettings.Options.BARE_METAL_AGGRESSIVE_CULLING, GameSettings.Options.BARE_METAL_DYNAMIC_RESOLUTION,
+			GameSettings.Options.BARE_METAL_CHEAP_SKY, GameSettings.Options.BARE_METAL_REDUCED_FAR_TICK,
+			GameSettings.Options.BARE_METAL_BUDGETED_MESHING, GameSettings.Options.BARE_METAL_PARTICLE_CAP };
 
 	private final GuiScreen parentGuiScreen;
 	private final GameSettings guiGameSettings;
 	private final GuiButton[] presetButtons = new GuiButton[PerformancePresets.PRESET_COUNT];
+	private final GuiButton[] bareMetalToggleButtons = new GuiButton[BARE_METAL_OPTIONS.length];
+	private GuiButton bareMetalButton;
+	private boolean bareMetalPage = false;
 	protected String screenTitle = "Performance Presets";
 
 	public GuiPerformancePresets(GuiScreen parentScreenIn, GameSettings gameSettingsIn) {
@@ -42,8 +54,12 @@ public class GuiPerformancePresets extends GuiScreen {
 	}
 
 	public void initGui() {
-		this.screenTitle = I18n.format("options.performancePresets.title");
 		this.buttonList.clear();
+		if (this.bareMetalPage) {
+			this.initBareMetalGui();
+			return;
+		}
+		this.screenTitle = I18n.format("options.performancePresets.title");
 
 		int startY = 44;
 		int rowStep = 24;
@@ -63,7 +79,47 @@ public class GuiPerformancePresets extends GuiScreen {
 		}
 
 		this.updatePresetButtons();
+		this.bareMetalButton = new GuiButton(BARE_METAL_BUTTON_ID, this.width / 2 - 155, 140, 310, 20, "");
+		this.buttonList.add(this.bareMetalButton);
+		this.updateBareMetalButton();
 		this.buttonList.add(new GuiButton(200, this.width / 2 - 100, this.height - 27, I18n.format("gui.done")));
+	}
+
+	private void initBareMetalGui() {
+		this.screenTitle = I18n.format("options.bareMetal.title");
+		for (int i = 0; i < BARE_METAL_OPTIONS.length; ++i) {
+			GuiButton btn;
+			if (i == 0) {
+				// Master toggle spans the full width above the sub-toggles.
+				btn = new GuiButton(BARE_METAL_TOGGLE_BASE_ID + i, this.width / 2 - 155, 44, 310, 20, "");
+			} else {
+				int sub = i - 1;
+				btn = new GuiButton(BARE_METAL_TOGGLE_BASE_ID + i, this.width / 2 - 155 + (sub % 2) * 160,
+						72 + (sub >> 1) * 24, 150, 20, "");
+			}
+			this.bareMetalToggleButtons[i] = btn;
+			this.buttonList.add(btn);
+		}
+		this.updateBareMetalToggleButtons();
+		this.buttonList.add(new GuiButton(200, this.width / 2 - 100, this.height - 27, I18n.format("gui.done")));
+	}
+
+	private void updateBareMetalButton() {
+		if (this.bareMetalButton != null) {
+			this.bareMetalButton.displayString = this.guiGameSettings
+					.getKeyBinding(GameSettings.Options.BARE_METAL) + " >";
+			this.fitButtonLabel(this.bareMetalButton);
+		}
+	}
+
+	private void updateBareMetalToggleButtons() {
+		for (int i = 0; i < BARE_METAL_OPTIONS.length; ++i) {
+			GuiButton btn = this.bareMetalToggleButtons[i];
+			if (btn != null) {
+				btn.displayString = this.guiGameSettings.getKeyBinding(BARE_METAL_OPTIONS[i]);
+				this.fitButtonLabel(btn);
+			}
+		}
 	}
 
 	private void updatePresetButtons() {
@@ -103,7 +159,22 @@ public class GuiPerformancePresets extends GuiScreen {
 		}
 		if (parGuiButton.id == 200) {
 			this.mc.gameSettings.saveOptions();
-			this.mc.displayGuiScreen(this.parentGuiScreen);
+			if (this.bareMetalPage) {
+				this.bareMetalPage = false;
+				this.initGui();
+			} else {
+				this.mc.displayGuiScreen(this.parentGuiScreen);
+			}
+		} else if (parGuiButton.id == BARE_METAL_BUTTON_ID) {
+			this.bareMetalPage = true;
+			this.initGui();
+		} else if (parGuiButton.id >= BARE_METAL_TOGGLE_BASE_ID
+				&& parGuiButton.id < BARE_METAL_TOGGLE_BASE_ID + BARE_METAL_OPTIONS.length) {
+			int toggleIndex = parGuiButton.id - BARE_METAL_TOGGLE_BASE_ID;
+			GameAnalytics.logEvent("toggle_bare_metal", "toggle_index", toggleIndex);
+			// setOptionValue flips the field and persists the options.
+			this.guiGameSettings.setOptionValue(BARE_METAL_OPTIONS[toggleIndex], 1);
+			this.updateBareMetalToggleButtons();
 		} else if (parGuiButton.id >= PRESET_BUTTON_BASE_ID
 				&& parGuiButton.id < PRESET_BUTTON_BASE_ID + PerformancePresets.PRESET_COUNT) {
 			int presetId = parGuiButton.id - PRESET_BUTTON_BASE_ID;
@@ -116,6 +187,19 @@ public class GuiPerformancePresets extends GuiScreen {
 	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
 		this.drawDefaultBackground();
 		this.drawCenteredString(this.fontRendererObj, this.screenTitle, this.width / 2, 12, 16777215);
+
+		if (this.bareMetalPage) {
+			super.drawScreen(mouseX, mouseY, partialTicks);
+			List<String> lines = this.fontRendererObj
+					.listFormattedStringToWidth(I18n.format("options.bareMetal.note"), 310);
+			int textY = 176;
+			for (int i = 0; i < lines.size() && textY + 10 <= this.height - 34; ++i) {
+				this.drawCenteredString(this.fontRendererObj, EnumChatFormatting.GRAY + lines.get(i),
+						this.width / 2, textY, 10526880);
+				textY += 10;
+			}
+			return;
+		}
 
 		String currentText = I18n.format("options.performancePresets.current",
 				PerformancePresets.getDisplayName(this.guiGameSettings.performancePreset));
@@ -134,7 +218,7 @@ public class GuiPerformancePresets extends GuiScreen {
 
 		int boxLeft = this.width / 2 - 155;
 		int boxRight = this.width / 2 + 155;
-		int boxTop = 144;
+		int boxTop = 168;
 		int boxBottom = this.height - 34;
 		if (boxBottom - boxTop >= 46) {
 			drawRect(boxLeft, boxTop, boxRight, boxBottom, -1073741824);
