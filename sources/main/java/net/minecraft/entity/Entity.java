@@ -1,5 +1,6 @@
 package net.minecraft.entity;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftUUID;
@@ -97,6 +98,18 @@ public abstract class Entity implements ICommandSender {
 	public float prevRotationYaw;
 	public float prevRotationPitch;
 	private AxisAlignedBB boundingBox;
+	/**
+	 * Scratch lists reused by {@link #moveEntity}'s collision queries (the
+	 * per-particle hot path: {@code EntityFX.onUpdate} -> {@code moveEntity}),
+	 * so a move no longer allocates a result list and an entity list per
+	 * sweep. {@link #collisionScratchInUse} is held only for the duration of
+	 * one query; a re-entrant {@code moveEntity} on this same entity during a
+	 * query falls back to the allocating public API instead of clobbering the
+	 * outer query's lists.
+	 */
+	private final List<AxisAlignedBB> collisionScratchBoxes = new ArrayList<AxisAlignedBB>();
+	private final List<Entity> collisionScratchEntities = new ArrayList<Entity>();
+	private boolean collisionScratchInUse;
 	public boolean onGround;
 	public boolean isCollidedHorizontally;
 	public boolean isCollidedVertically;
@@ -450,6 +463,31 @@ public abstract class Entity implements ICommandSender {
 		return this.worldObj.getCollidingBoundingBoxes(this, bb).isEmpty() && !this.worldObj.isAnyLiquid(bb);
 	}
 
+	/**
+	 * Collision query for {@link #moveEntity} reusing this entity's scratch
+	 * lists. The returned list is this entity's scratch: it is cleared and
+	 * refilled by the next query, so callers must finish reading it before
+	 * querying again (moveEntity's sweeps are sequential; the step-up sweep
+	 * deliberately reuses the same scratch after the first sweep's list is
+	 * dead). If a query is already in flight on this entity (re-entrant
+	 * moveEntity from a collision callback), falls back to the allocating
+	 * public API, whose result is a fresh list.
+	 */
+	private List<AxisAlignedBB> getCollidingBoundingBoxesScratch(AxisAlignedBB bb) {
+		if (this.collisionScratchInUse) {
+			return this.worldObj.getCollidingBoundingBoxes(this, bb);
+		}
+
+		this.collisionScratchInUse = true;
+
+		try {
+			return this.worldObj.getCollidingBoundingBoxesInto(this, bb, this.collisionScratchBoxes,
+					this.collisionScratchEntities);
+		} finally {
+			this.collisionScratchInUse = false;
+		}
+	}
+
 	/**+
 	 * Tries to moves the entity by the passed in displacement.
 	 * Args: x, y, z
@@ -479,9 +517,9 @@ public abstract class Entity implements ICommandSender {
 			boolean flag = this.onGround && this.isSneaking() && this instanceof EntityPlayer;
 			if (flag) {
 				double d6;
-				for (d6 = 0.05D; x != 0.0D && this.worldObj
-						.getCollidingBoundingBoxes(this, this.getEntityBoundingBox().offset(x, -1.0D, 0.0D))
-						.isEmpty(); d3 = x) {
+				for (d6 = 0.05D; x != 0.0D
+						&& this.getCollidingBoundingBoxesScratch(this.getEntityBoundingBox().offset(x, -1.0D, 0.0D))
+								.isEmpty(); d3 = x) {
 					if (x < d6 && x >= -d6) {
 						x = 0.0D;
 					} else if (x > 0.0D) {
@@ -491,9 +529,9 @@ public abstract class Entity implements ICommandSender {
 					}
 				}
 
-				for (; z != 0.0D && this.worldObj
-						.getCollidingBoundingBoxes(this, this.getEntityBoundingBox().offset(0.0D, -1.0D, z))
-						.isEmpty(); d5 = z) {
+				for (; z != 0.0D
+						&& this.getCollidingBoundingBoxesScratch(this.getEntityBoundingBox().offset(0.0D, -1.0D, z))
+								.isEmpty(); d5 = z) {
 					if (z < d6 && z >= -d6) {
 						z = 0.0D;
 					} else if (z > 0.0D) {
@@ -504,8 +542,7 @@ public abstract class Entity implements ICommandSender {
 				}
 
 				for (; x != 0.0D && z != 0.0D
-						&& this.worldObj
-								.getCollidingBoundingBoxes(this, this.getEntityBoundingBox().offset(x, -1.0D, z))
+						&& this.getCollidingBoundingBoxesScratch(this.getEntityBoundingBox().offset(x, -1.0D, z))
 								.isEmpty(); d5 = z) {
 					if (x < d6 && x >= -d6) {
 						x = 0.0D;
@@ -526,8 +563,8 @@ public abstract class Entity implements ICommandSender {
 				}
 			}
 
-			List<AxisAlignedBB> list1 = this.worldObj.getCollidingBoundingBoxes(this,
-					this.getEntityBoundingBox().addCoord(x, y, z));
+			List<AxisAlignedBB> list1 = this
+					.getCollidingBoundingBoxesScratch(this.getEntityBoundingBox().addCoord(x, y, z));
 			AxisAlignedBB axisalignedbb = this.getEntityBoundingBox();
 
 			for (int i = 0, l = list1.size(); i < l; ++i) {
@@ -555,8 +592,10 @@ public abstract class Entity implements ICommandSender {
 				AxisAlignedBB axisalignedbb3 = this.getEntityBoundingBox();
 				this.setEntityBoundingBox(axisalignedbb);
 				y = (double) this.stepHeight;
-				List<AxisAlignedBB> list = this.worldObj.getCollidingBoundingBoxes(this,
-						this.getEntityBoundingBox().addCoord(d3, y, d5));
+				// Reuses the same scratch list as list1, which is dead from
+				// here on (its last read was the z sweep above).
+				List<AxisAlignedBB> list = this
+						.getCollidingBoundingBoxesScratch(this.getEntityBoundingBox().addCoord(d3, y, d5));
 				AxisAlignedBB axisalignedbb4 = this.getEntityBoundingBox();
 				AxisAlignedBB axisalignedbb5 = axisalignedbb4.addCoord(d3, 0.0D, d5);
 				double d9 = y;

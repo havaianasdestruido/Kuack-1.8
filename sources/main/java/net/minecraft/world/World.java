@@ -52,6 +52,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.village.VillageCollection;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
+import net.minecraft.world.border.EnumBorderStatus;
 import net.minecraft.world.border.WorldBorder;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
@@ -1069,13 +1070,79 @@ public abstract class World implements IBlockAccess {
 		this.worldAccesses.remove(worldAccess);
 	}
 
+	/**
+	 * Scratch reused by {@link #getCollidingBoundingBoxes} so the per-particle
+	 * collision query stops allocating a {@code MutableBlockPos} and an entity
+	 * list on every call. Guarded by {@link #collisionScratchDepth}: a nested
+	 * collision query on this same world (e.g. re-entered from a block's
+	 * {@code addCollisionBoxesToList}) sees depth &gt; 0 and falls back to fresh
+	 * allocations, so the outer query's scratch is never clobbered. Like the
+	 * block-bounds mutation inside {@code addCollisionBoxesToList}, this assumes
+	 * a world is only ticked/queried from one thread at a time (always true
+	 * under TeaVM, which has no threads).
+	 */
+	private final BlockPos.MutableBlockPos collisionScratchPos = new BlockPos.MutableBlockPos();
+	private final List<Entity> collisionScratchEntities = Lists.newArrayList();
+	private int collisionScratchDepth;
+
 	/**+
 	 * Returns a list of bounding boxes that collide with aabb
 	 * excluding the passed in entity's collision. Args: entity,
 	 * aabb
+	 *
+	 * The returned list is freshly allocated on every call and may be retained
+	 * by the caller, exactly as before; only the internal scratch is reused.
 	 */
 	public List<AxisAlignedBB> getCollidingBoundingBoxes(Entity entityIn, AxisAlignedBB bb) {
-		ArrayList arraylist = Lists.newArrayList();
+		ArrayList<AxisAlignedBB> arraylist = Lists.newArrayList();
+
+		if (this.collisionScratchDepth == 0) {
+			this.collisionScratchDepth = 1;
+
+			try {
+				this.getCollidingBoundingBoxesInto(entityIn, bb, arraylist, this.collisionScratchEntities,
+						this.collisionScratchPos);
+			} finally {
+				this.collisionScratchDepth = 0;
+			}
+		} else {
+			this.getCollidingBoundingBoxesInto(entityIn, bb, arraylist, Lists.<Entity>newArrayList(),
+					new BlockPos.MutableBlockPos());
+		}
+
+		return arraylist;
+	}
+
+	/**
+	 * Same query and same result (same boxes, same order) as
+	 * {@link #getCollidingBoundingBoxes}, but fills caller-owned scratch lists
+	 * instead of allocating: both lists are cleared first, {@code out} is
+	 * filled and returned, and {@code entityScratch} is left cleared. The
+	 * caller must finish reading {@code out} before passing it to another
+	 * query. This is the hot path used by {@code Entity.moveEntity} (and so
+	 * by every particle, via {@code EntityFX.onUpdate}).
+	 */
+	public List<AxisAlignedBB> getCollidingBoundingBoxesInto(Entity entityIn, AxisAlignedBB bb,
+			List<AxisAlignedBB> out, List<Entity> entityScratch) {
+		if (this.collisionScratchDepth == 0) {
+			this.collisionScratchDepth = 1;
+
+			try {
+				this.getCollidingBoundingBoxesInto(entityIn, bb, out, entityScratch, this.collisionScratchPos);
+			} finally {
+				this.collisionScratchDepth = 0;
+			}
+		} else {
+			this.getCollidingBoundingBoxesInto(entityIn, bb, out, entityScratch, new BlockPos.MutableBlockPos());
+		}
+
+		return out;
+	}
+
+	private void getCollidingBoundingBoxesInto(Entity entityIn, AxisAlignedBB bb, List<AxisAlignedBB> arraylist,
+			List<Entity> list, BlockPos.MutableBlockPos blockpos$mutableblockpos) {
+		arraylist.clear();
+		list.clear();
 		int i = MathHelper.floor_double(bb.minX);
 		int j = MathHelper.floor_double(bb.maxX + 1.0D);
 		int k = MathHelper.floor_double(bb.minY);
@@ -1086,7 +1153,16 @@ public abstract class World implements IBlockAccess {
 		boolean flag = entityIn.isOutsideBorder();
 		boolean flag1 = this.isInsideBorder(worldborder, entityIn);
 		IBlockState iblockstate = Blocks.stone.getDefaultState();
-		BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
+		IBlockState iblockstateAir = Blocks.air.getDefaultState();
+		// Hoist the border bounds out of the column loop, but only while the
+		// border is stationary: a moving border's diameter is a function of
+		// wall-clock time, so per-column contains() is kept for that case and
+		// the result stays identical either way.
+		boolean borderStationary = worldborder.getStatus() == EnumBorderStatus.STATIONARY;
+		double borderMinX = borderStationary ? worldborder.minX() : 0.0D;
+		double borderMinZ = borderStationary ? worldborder.minZ() : 0.0D;
+		double borderMaxX = borderStationary ? worldborder.maxX() : 0.0D;
+		double borderMaxZ = borderStationary ? worldborder.maxZ() : 0.0D;
 
 		for (int k1 = i; k1 < j; ++k1) {
 			for (int l1 = i1; l1 < j1; ++l1) {
@@ -1096,11 +1172,32 @@ public abstract class World implements IBlockAccess {
 					} else if (!flag && !flag1) {
 						entityIn.setOutsideBorder(true);
 					}
-					boolean inBorder = worldborder.contains((BlockPos) blockpos$mutableblockpos) || !flag1;
+					// Identical to worldborder.contains(pos) || !flag1: the
+					// stationary branch inlines contains(BlockPos) against the
+					// hoisted bounds, and contains() is still evaluated first
+					// (not short-circuited by !flag1) while the border moves.
+					boolean inBorder = (borderStationary
+							? (double) (k1 + 1) > borderMinX && (double) k1 < borderMaxX
+									&& (double) (l1 + 1) > borderMinZ && (double) l1 < borderMaxZ
+							: worldborder.contains((BlockPos) blockpos$mutableblockpos)) || !flag1;
+					// Resolve the column's chunk once instead of once per block
+					// via getBlockState. The isBlockLoaded gate above already
+					// proved x/z are in valid range, so for in-range y
+					// chunk.getBlockState(pos) is exactly what
+					// World.getBlockState(pos) returned, and out-of-range y
+					// was air in both. The chunk is only resolved when some y
+					// in the column is in range, matching the old code never
+					// touching the chunk provider for an all-out-of-range
+					// column (or an out-of-border one).
+					Chunk chunk = inBorder && k < 257 && l > 0 ? this.getChunkFromChunkCoords(k1 >> 4, l1 >> 4)
+							: null;
 
 					for (int i2 = k - 1; i2 < l; ++i2) {
 						blockpos$mutableblockpos.func_181079_c(k1, i2, l1);
-						IBlockState iblockstate1 = inBorder ? this.getBlockState(blockpos$mutableblockpos) : iblockstate;
+						IBlockState iblockstate1 = inBorder
+								? (i2 >= 0 && i2 < 256 ? chunk.getBlockState(blockpos$mutableblockpos)
+										: iblockstateAir)
+								: iblockstate;
 
 						iblockstate1.getBlock().addCollisionBoxesToList(this, blockpos$mutableblockpos, iblockstate1,
 								bb, arraylist, entityIn);
@@ -1109,24 +1206,44 @@ public abstract class World implements IBlockAccess {
 			}
 		}
 
+		// Inlined getEntitiesWithinAABBExcludingEntity(entityIn, bb.expand(0.25, 0.25, 0.25))
+		// -> getEntitiesInAABBexcluding(..., EntitySelectors.NOT_SPECTATING), filling the
+		// caller's scratch list instead of a fresh ArrayList. Same chunk range, same order.
 		double d0 = 0.25D;
-		List list = this.getEntitiesWithinAABBExcludingEntity(entityIn, bb.expand(d0, d0, d0));
+		AxisAlignedBB axisalignedbb1 = bb.expand(d0, d0, d0);
+		int i3 = MathHelper.floor_double((axisalignedbb1.minX - 2.0D) / 16.0D);
+		int j3 = MathHelper.floor_double((axisalignedbb1.maxX + 2.0D) / 16.0D);
+		int k3 = MathHelper.floor_double((axisalignedbb1.minZ - 2.0D) / 16.0D);
+		int l3 = MathHelper.floor_double((axisalignedbb1.maxZ + 2.0D) / 16.0D);
+
+		for (int i4 = i3; i4 <= j3; ++i4) {
+			for (int j4 = k3; j4 <= l3; ++j4) {
+				if (this.isChunkLoaded(i4, j4, true)) {
+					this.getChunkFromChunkCoords(i4, j4).getEntitiesWithinAABBForEntity(entityIn, axisalignedbb1,
+							list, EntitySelectors.NOT_SPECTATING);
+				}
+			}
+		}
 
 		for (int j2 = 0; j2 < list.size(); ++j2) {
-			if (entityIn.riddenByEntity != list && entityIn.ridingEntity != list) {
-				AxisAlignedBB axisalignedbb = ((Entity) list.get(j2)).getCollisionBoundingBox();
+			// Vanilla bug preserved verbatim: an Entity is never == a List, so
+			// this condition is always true, exactly as in the original code.
+			if ((Object) entityIn.riddenByEntity != (Object) list
+					&& (Object) entityIn.ridingEntity != (Object) list) {
+				AxisAlignedBB axisalignedbb = list.get(j2).getCollisionBoundingBox();
 				if (axisalignedbb != null && axisalignedbb.intersectsWith(bb)) {
 					arraylist.add(axisalignedbb);
 				}
 
-				axisalignedbb = entityIn.getCollisionBox((Entity) list.get(j2));
+				axisalignedbb = entityIn.getCollisionBox(list.get(j2));
 				if (axisalignedbb != null && axisalignedbb.intersectsWith(bb)) {
 					arraylist.add(axisalignedbb);
 				}
 			}
 		}
 
-		return arraylist;
+		// Do not retain references to nearby entities in reused scratch.
+		list.clear();
 	}
 
 	public boolean isInsideBorder(WorldBorder worldBorderIn, Entity entityIn) {
