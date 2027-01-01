@@ -1,0 +1,13 @@
+{
+  "bench": "ReducedFarTickBench",
+  "workload": {"entities": 4000, "localPlayer": 1, "near_le_32_blocks": 1000, "far_critical": 99, "far_33_to_128_blocks": 2900, "ticks": 400, "interval": 4, "far_distance_blocks": 32},
+  "entity_ticks_off": 1600000,
+  "entity_ticks_on": 730000,
+  "entity_tick_reduction_pct": 54.4,
+  "per_tick_on": {"mean": 1825.0, "min": 1825, "max": 1825, "off_every_tick": 4000},
+  "phase_counts_sequential_ids": [725, 725, 725, 725],
+  "phase_counts_stride4_ids": [704, 704, 764, 728],
+  "decision_ns_per_op": {"off": 0.01, "on": 1.96},
+  "checks": "OFF ticks everything; near/player/critical every tick; far exactly 1-in-4; exactly-32-blocks always ticks",
+  "note": "Ticks avoided + decision cost on the production decision class, standalone JVM. Not a browser FPS measurement. OFF ns/op is loop-invariant in this bench (JIT-hoisted); in production the OFF path never calls the decision -- World does one null test per entity."
+}

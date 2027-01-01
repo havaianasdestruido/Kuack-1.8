@@ -10,8 +10,10 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
+import net.lax1dude.eaglercraft.v1_8.BareMetal;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
+import net.lax1dude.eaglercraft.v1_8.ReducedFarTick;
 import java.util.Set;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftUUID;
 import net.lax1dude.eaglercraft.v1_8.HString;
@@ -27,9 +29,16 @@ import net.minecraft.block.BlockStairs;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.crash.CrashReport;
+import net.minecraft.client.Minecraft;
 import net.minecraft.crash.CrashReportCategory;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IProjectile;
+import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.entity.item.EntityTNTPrimed;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -1545,6 +1554,23 @@ public abstract class World implements IBlockAccess {
 		}
 		this.theProfiler.endStartSection("regular");
 
+		// Bare Metal reduced far tick: client world only. isRemote is false for
+		// the integrated server (WorldServer, separate worker context with no
+		// GameSettings/local player), so authoritative simulation is never
+		// reduced; see ReducedFarTick for the rule and gameplay effect. When
+		// the toggle is OFF farTickPlayer stays null and the loop below is
+		// exactly vanilla (one null test per entity, no distance computed).
+		Entity farTickPlayer = null;
+		long farTickWorldTick = 0L;
+		if (this.isRemote) {
+			Minecraft mc = Minecraft.getMinecraft();
+			if (mc != null && mc.thePlayer != null && mc.thePlayer.worldObj == this
+					&& BareMetal.isReducedFarTickEnabled(mc.gameSettings)) {
+				farTickPlayer = mc.thePlayer;
+				farTickWorldTick = this.getTotalWorldTime();
+			}
+		}
+
 		for (int i1 = 0; i1 < this.loadedEntityList.size(); ++i1) {
 			Entity entity2 = (Entity) this.loadedEntityList.get(i1);
 			if (entity2.ridingEntity != null) {
@@ -1554,6 +1580,25 @@ public abstract class World implements IBlockAccess {
 
 				entity2.ridingEntity.riddenByEntity = null;
 				entity2.ridingEntity = null;
+			}
+
+			if (farTickPlayer != null && !entity2.isDead) {
+				// Squared distance only, no sqrt, no allocation. The critical
+				// classification (instanceof checks) runs only for far entities.
+				// Dead entities are never skipped, so removal below is not delayed.
+				// A skipped mount also skips its rider this tick (riders tick via
+				// the mount's updateEntity recursion), keeping the pair in step.
+				double dx = entity2.posX - farTickPlayer.posX;
+				double dy = entity2.posY - farTickPlayer.posY;
+				double dz = entity2.posZ - farTickPlayer.posZ;
+				double distSq = dx * dx + dy * dy + dz * dz;
+				boolean critical = distSq > BareMetal.FAR_TICK_DISTANCE_SQ
+						&& isCriticalFarEntity(entity2, farTickPlayer);
+				if (!ReducedFarTick.shouldTick(true, entity2 == farTickPlayer, critical, distSq,
+						BareMetal.FAR_TICK_DISTANCE_SQ, entity2.getEntityId(), farTickWorldTick,
+						BareMetal.FAR_TICK_INTERVAL)) {
+					continue;
+				}
 			}
 
 			this.theProfiler.startSection("tick");
@@ -1647,6 +1692,47 @@ public abstract class World implements IBlockAccess {
 
 		this.theProfiler.endSection();
 		this.theProfiler.endSection();
+	}
+
+	/**
+	 * Entities that always tick at full rate under Bare Metal reduced far
+	 * tick, however far they are. Only called for entities already known to
+	 * be beyond {@code BareMetal.FAR_TICK_DISTANCE_SQ}, so the instanceof
+	 * checks are never paid for near entities. Allocation-free.
+	 *
+	 * <ul>
+	 * <li>Any player: bounded by player count, not mob count, and another
+	 * player approaching at quarter-rate interpolation is a PvP-visible
+	 * artefact.</li>
+	 * <li>A mount/vehicle carrying any player (including the local player),
+	 * and anything riding the local player: the pair must stay in step
+	 * with the player ticking every tick.</li>
+	 * <li>Recently hurt living entities ({@code hurtTime > 0}): in combat,
+	 * e.g. just hit by a long-range arrow; knockback/death must play out
+	 * at full rate. {@code hurtTime} is a public field, so this is one
+	 * instanceof plus one field read.</li>
+	 * <li>Projectiles, fireballs, primed TNT, falling blocks and fishing
+	 * hooks: short-lived and timing-critical; quarter-rate would freeze an
+	 * arrow mid-flight or stretch a TNT fuse to 4x its length.</li>
+	 * </ul>
+	 *
+	 * Everything else far away (mobs, items, XP orbs, boats/minecarts with
+	 * no player aboard, armour stands, paintings) is reduced. Tile entities
+	 * are not handled here at all and always tick; see ReducedFarTick.
+	 */
+	private static boolean isCriticalFarEntity(Entity entity, Entity localPlayer) {
+		if (entity instanceof EntityPlayer) {
+			return true;
+		}
+		if (entity.riddenByEntity instanceof EntityPlayer || entity.ridingEntity == localPlayer) {
+			return true;
+		}
+		if (entity instanceof EntityLivingBase && ((EntityLivingBase) entity).hurtTime > 0) {
+			return true;
+		}
+		return entity instanceof IProjectile || entity instanceof EntityFireball
+				|| entity instanceof EntityTNTPrimed || entity instanceof EntityFallingBlock
+				|| entity instanceof EntityFishHook;
 	}
 
 	public boolean addTileEntity(TileEntity tile) {
