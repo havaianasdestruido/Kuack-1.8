@@ -29,5 +29,13 @@ public interface ICamera {
 	 */
 	boolean isBoundingBoxInFrustum(AxisAlignedBB var1);
 
+	/**
+	 * Same test as {@link #isBoundingBoxInFrustum(AxisAlignedBB)} for a box
+	 * given by its corners, so callers can test an inset/shrunk box without
+	 * allocating an AxisAlignedBB (its fields are final). Frustum already
+	 * implements this; it is the only ICamera implementation.
+	 */
+	boolean isBoxInFrustum(double minX, double minY, double minZ, double maxX, double maxY, double maxZ);
+
 	void setPosition(double var1, double var3, double var5);
 }

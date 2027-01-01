@@ -1,0 +1,95 @@
+{
+  "benchmark": "bench_aggressive_culling",
+  "command": "node perfbench/js/bench_aggressive_culling.js --json docs/perf/aggressive-culling.json",
+  "node": "v24.22.1",
+  "parameters": {
+    "aggressiveEntityMaxDistanceSq": 1024,
+    "aggressiveTileEntityMaxDistanceSq": 1024,
+    "aggressiveChunkFrustumInset": 2
+  },
+  "scene": {
+    "seed": "mulberry32(0xC011EC7)",
+    "camera": [
+      8,
+      65.6,
+      8
+    ],
+    "fovVerticalDeg": 90,
+    "aspect": "16/9",
+    "entities": 4000,
+    "tileEntities": 3000,
+    "scatter": "x/z uniform [-128,128], y uniform [56,80]"
+  },
+  "scenarios": [
+    {
+      "renderDistanceChunks": 8,
+      "tileEntityPresetScale": 1,
+      "chunkSections": {
+        "off": 915,
+        "on": 869
+      },
+      "entities": {
+        "candidatesInOffSections": 1403,
+        "off": 229,
+        "on": 82
+      },
+      "tileEntities": {
+        "candidatesInOffSections": 1140,
+        "off": 271,
+        "on": 46
+      }
+    },
+    {
+      "renderDistanceChunks": 12,
+      "tileEntityPresetScale": 1,
+      "chunkSections": {
+        "off": 2320,
+        "on": 2238
+      },
+      "entities": {
+        "candidatesInOffSections": 1403,
+        "off": 229,
+        "on": 82
+      },
+      "tileEntities": {
+        "candidatesInOffSections": 1140,
+        "off": 271,
+        "on": 46
+      }
+    },
+    {
+      "renderDistanceChunks": 12,
+      "tileEntityPresetScale": 0.5,
+      "chunkSections": {
+        "off": 2320,
+        "on": 2238
+      },
+      "entities": {
+        "candidatesInOffSections": 1403,
+        "off": 229,
+        "on": 82
+      },
+      "tileEntities": {
+        "candidatesInOffSections": 1140,
+        "off": 82,
+        "on": 44
+      }
+    }
+  ],
+  "timing": {
+    "renderDistanceChunks": 12,
+    "repetitions": 15,
+    "off": {
+      "medianNsPerScenePass": 886590,
+      "sink": 8000
+    },
+    "on": {
+      "medianNsPerScenePass": 948532,
+      "sink": 2048
+    },
+    "note": "decision kernel only (section lookup + vanilla decision + aggressive gate); dispatch/render cost of surviving objects is not included"
+  },
+  "differentialOffIdenticalCases": 100000,
+  "failures": 0,
+  "proxyLimits": "Synthetic dispatch counts + decision-kernel ns only. No FPS, no GL/render cost, no EntityCulling occlusion queries, VisGraph gate assumed open. See header of perfbench/js/bench_aggressive_culling.js."
+}

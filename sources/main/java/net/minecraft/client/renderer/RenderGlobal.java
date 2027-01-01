@@ -80,6 +80,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemDye;
 import net.minecraft.item.ItemRecord;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityBeacon;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
@@ -133,6 +134,94 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	private final TextureManager renderEngine;
 	private final RenderManager renderManager;
 	private final EntityCulling entityCulling = new EntityCulling();
+
+	/**
+	 * Bare Metal aggressive culling parameters (only consulted while
+	 * {@link BareMetal#isAggressiveCullingEnabled} is true; default OFF keeps
+	 * every decision below identical to vanilla/Kuack). There is no frustum
+	 * margin to remove -- RenderChunk.boundingBox is exactly the 16^3 section
+	 * and ClippingHelper tests the exact planes, and Render.shouldRender
+	 * already frustum-tests the exact entity AABB -- so "tighter" here means:
+	 * <ul>
+	 * <li>chunk sections: frustum-test the section box inset by
+	 * {@link #AGGRESSIVE_CHUNK_FRUSTUM_INSET} blocks per side (16^3 tested as
+	 * 12^3) in setupTerrain's BFS, so sections only sliver-visible at the
+	 * screen edge are not dispatched (and do not expand the BFS);</li>
+	 * <li>entities: dispatch only within 32 blocks of the view entity
+	 * (vanilla range is averageEdgeLength * 64 * renderDistanceWeight,
+	 * ~64 blocks for a typical mob), exempting players, the view entity,
+	 * the mount ridden by the local player and ignoreFrustumCheck entities
+	 * (ender dragon, fish hook);</li>
+	 * <li>tile entities: dispatch only within 32 blocks (dispatcher default
+	 * is 64, already scaled down by performance presets -- this cap composes
+	 * as a min, never extends) and only when the exact block box is in the
+	 * frustum, exempting beacons (beam). Oversized tile-entity renderers
+	 * (e.g. banners) can clip at the screen edge while this is ON.</li>
+	 * </ul>
+	 * 32 blocks is half the vanilla entity/tile-entity distance, i.e. a
+	 * quarter of the dispatch area; pop-in at 32 blocks is the accepted cost
+	 * of the toggle. See perfbench/js/bench_aggressive_culling.js.
+	 */
+	private static final double AGGRESSIVE_ENTITY_MAX_DISTANCE_SQ = 32.0D * 32.0D;
+	private static final double AGGRESSIVE_TILE_ENTITY_MAX_DISTANCE_SQ = 32.0D * 32.0D;
+	private static final double AGGRESSIVE_CHUNK_FRUSTUM_INSET = 2.0D;
+
+	/** Aggressive-culling state seen by the last setupTerrain call. */
+	private boolean lastAggressiveCulling = false;
+
+	/**
+	 * Chunk-section frustum test for setupTerrain. OFF: the exact original
+	 * test. ON: the section box inset by AGGRESSIVE_CHUNK_FRUSTUM_INSET.
+	 */
+	private boolean isRenderChunkInFrustum(ICamera camera, RenderChunk renderChunk, boolean aggressiveCulling) {
+		if (!aggressiveCulling) {
+			return camera.isBoundingBoxInFrustum(renderChunk.boundingBox);
+		}
+		AxisAlignedBB box = renderChunk.boundingBox;
+		return camera.isBoxInFrustum(box.minX + AGGRESSIVE_CHUNK_FRUSTUM_INSET,
+				box.minY + AGGRESSIVE_CHUNK_FRUSTUM_INSET, box.minZ + AGGRESSIVE_CHUNK_FRUSTUM_INSET,
+				box.maxX - AGGRESSIVE_CHUNK_FRUSTUM_INSET, box.maxY - AGGRESSIVE_CHUNK_FRUSTUM_INSET,
+				box.maxZ - AGGRESSIVE_CHUNK_FRUSTUM_INSET);
+	}
+
+	/**
+	 * Whether aggressive culling skips dispatching this entity. Only called
+	 * while the toggle is effective. Distance is measured from the
+	 * interpolated view-entity position, the same point shouldRender uses.
+	 */
+	private boolean isAggressivelyCulledEntity(Entity entity, Entity renderViewEntity, double camX, double camY,
+			double camZ) {
+		if (entity == renderViewEntity || entity instanceof EntityPlayer || entity.ignoreFrustumCheck
+				|| entity.riddenByEntity == this.mc.thePlayer) {
+			return false;
+		}
+		double dx = entity.posX - camX;
+		double dy = entity.posY - camY;
+		double dz = entity.posZ - camZ;
+		return dx * dx + dy * dy + dz * dz >= AGGRESSIVE_ENTITY_MAX_DISTANCE_SQ;
+	}
+
+	/**
+	 * Whether aggressive culling skips dispatching this tile entity. Only
+	 * called while the toggle is effective. Distance uses the block centre,
+	 * matching TileEntity.getDistanceSq in the dispatcher.
+	 */
+	private boolean isAggressivelyCulledTileEntity(TileEntity tileEntity, ICamera camera, double camX, double camY,
+			double camZ) {
+		if (tileEntity instanceof TileEntityBeacon) {
+			return false;
+		}
+		BlockPos pos = tileEntity.getPos();
+		double dx = (double) pos.getX() + 0.5D - camX;
+		double dy = (double) pos.getY() + 0.5D - camY;
+		double dz = (double) pos.getZ() + 0.5D - camZ;
+		if (dx * dx + dy * dy + dz * dz >= AGGRESSIVE_TILE_ENTITY_MAX_DISTANCE_SQ) {
+			return true;
+		}
+		return !camera.isBoxInFrustum((double) pos.getX(), (double) pos.getY(), (double) pos.getZ(),
+				(double) pos.getX() + 1.0D, (double) pos.getY() + 1.0D, (double) pos.getZ() + 1.0D);
+	}
+
 	private WorldClient theWorld;
 	private Set<RenderChunk> chunksToUpdate = Sets.newLinkedHashSet();
 	/**+
@@ -545,6 +634,9 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 		if (this.renderEntitiesStartupCounter > 0) {
 			--this.renderEntitiesStartupCounter;
 		} else {
+			// Read once per call; OFF short-circuits every aggressive gate
+			// below, leaving all dispatch decisions unchanged.
+			boolean aggressiveCulling = BareMetal.isAggressiveCullingEnabled(this.mc.gameSettings);
 			boolean light = DynamicLightManager.isRenderingLights();
 			double d0 = renderViewEntity.prevPosX
 					+ (renderViewEntity.posX - renderViewEntity.prevPosX) * (double) partialTicks;
@@ -617,6 +709,15 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 							entity2 = (Entity) iterator.next();
 							flag2 = this.renderManager.shouldRender(entity2, camera, d0, d1, d2)
 									|| entity2.riddenByEntity == this.mc.thePlayer;
+							// Aggressive distance cap, applied before the dynamic
+							// light report so a culled entity also stops
+							// contributing light, and before entityCulling's
+							// occlusion query so far entities skip that too.
+							boolean aggressiveCulled = aggressiveCulling
+									&& this.isAggressivelyCulledEntity(entity2, renderViewEntity, d0, d1, d2);
+							if (aggressiveCulled) {
+								flag2 = false;
+							}
 							if (light) {
 								entity2.renderDynamicLightsEagler(partialTicks, flag2);
 							}
@@ -641,7 +742,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 									this.renderManager.renderEntitySimple(entity2, partialTicks);
 									break;
 								}
-							} else if (entity2 instanceof EntityWitherSkull
+							} else if (entity2 instanceof EntityWitherSkull && !aggressiveCulled
 									&& !this.entityCulling.shouldCullEntity(entity2)) {
 								this.mc.getRenderManager().renderWitherSkull(entity2, partialTicks);
 							}
@@ -661,7 +762,11 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 				if (!list1.isEmpty()) {
 					for (int m = 0, n = list1.size(); m < n; ++m) {
 						TileEntity tileentity = (TileEntity) list1.get(m);
-						if (!this.entityCulling.shouldCullTileEntity(tileentity)) {
+						// Aggressive gate first (cheap distance/frustum) so far or
+						// off-frustum tile entities also skip the occlusion query.
+						if ((!aggressiveCulling
+								|| !this.isAggressivelyCulledTileEntity(tileentity, camera, d0, d1, d2))
+								&& !this.entityCulling.shouldCullTileEntity(tileentity)) {
 							TileEntityRendererDispatcher.instance.renderTileEntity(tileentity, partialTicks, -1);
 						}
 					}
@@ -670,7 +775,9 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 
 			synchronized (this.field_181024_n) {
 				for (TileEntity tileentity : this.field_181024_n) {
-					if (!this.entityCulling.shouldCullTileEntity(tileentity)) {
+					if ((!aggressiveCulling
+							|| !this.isAggressivelyCulledTileEntity(tileentity, camera, d0, d1, d2))
+							&& !this.entityCulling.shouldCullTileEntity(tileentity)) {
 						TileEntityRendererDispatcher.instance.renderTileEntity(tileentity, partialTicks, -1);
 					}
 				}
@@ -942,6 +1049,13 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 		RenderChunk renderchunk = this.viewFrustum.getRenderChunk(blockpos1);
 		BlockPos blockpos = new BlockPos(MathHelper.floor_double(d3 / 16.0D) * 16,
 				MathHelper.floor_double(d4 / 16.0D) * 16, MathHelper.floor_double(d5 / 16.0D) * 16);
+		// Toggling aggressive culling must rebuild renderInfos even if the
+		// view entity has not moved/rotated since the last frame.
+		boolean aggressiveCulling = BareMetal.isAggressiveCullingEnabled(this.mc.gameSettings);
+		if (aggressiveCulling != this.lastAggressiveCulling) {
+			this.lastAggressiveCulling = aggressiveCulling;
+			this.displayListEntitiesDirty = true;
+		}
 		this.displayListEntitiesDirty = this.displayListEntitiesDirty || !this.chunksToUpdate.isEmpty()
 				|| viewEntity.posX != this.lastViewEntityX || viewEntity.posY != this.lastViewEntityY
 				|| viewEntity.posZ != this.lastViewEntityZ
@@ -994,7 +1108,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 						RenderChunk renderchunk1 = this.viewFrustum
 								.getRenderChunk(new BlockPos((j << 4) + 8, i, (k << 4) + 8));
 						if (renderchunk1 != null
-								&& ((ICamera) camera).isBoundingBoxInFrustum(renderchunk1.boundingBox)) {
+								&& this.isRenderChunkInFrustum(camera, renderchunk1, aggressiveCulling)) {
 							renderchunk1.setFrameIndex(frameCount);
 							linkedlist.add(new RenderGlobal.ContainerLocalRenderInformation(renderchunk1,
 									(EnumFacing) null, 0));
@@ -1020,7 +1134,7 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 									|| renderchunk3.getCompiledChunk().isVisible(enumfacing2.getOpposite(),
 											enumfacing1))
 							&& renderchunk2 != null && renderchunk2.setFrameIndex(frameCount)
-							&& ((ICamera) camera).isBoundingBoxInFrustum(renderchunk2.boundingBox)) {
+							&& this.isRenderChunkInFrustum(camera, renderchunk2, aggressiveCulling)) {
 						RenderGlobal.ContainerLocalRenderInformation renderglobal$containerlocalrenderinformation = new RenderGlobal.ContainerLocalRenderInformation(
 								renderchunk2, enumfacing1, renderglobal$containerlocalrenderinformation1.counter + 1);
 						renderglobal$containerlocalrenderinformation.setFacing
