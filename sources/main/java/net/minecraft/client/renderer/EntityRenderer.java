@@ -17,6 +17,7 @@ import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.Gamepad;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
+import net.lax1dude.eaglercraft.v1_8.BareMetal;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
@@ -714,7 +715,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	public void enableLightmap() {
-		if (!this.mc.gameSettings.globalLighting) {
+		if (!this.mc.gameSettings.globalLighting || BareMetal.isFlatLightingEnabled(this.mc.gameSettings)) {
 			return;
 		}
 		GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
@@ -730,7 +731,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 
 	public static void enableLightmapStatic() {
 		Minecraft minecraft = Minecraft.getMinecraft();
-		if (minecraft != null && minecraft.gameSettings != null && !minecraft.gameSettings.globalLighting) {
+		if (minecraft != null && minecraft.gameSettings != null && (!minecraft.gameSettings.globalLighting || BareMetal.isFlatLightingEnabled(minecraft.gameSettings))) {
 			return;
 		}
 		GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
@@ -746,7 +747,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	 */
 	public void onGlobalLightingChanged() {
 		this.globalLightmapBaked = false;
-		if (this.mc.gameSettings.globalLighting) {
+		if (this.mc.gameSettings.globalLighting && !BareMetal.isFlatLightingEnabled(this.mc.gameSettings)) {
 			this.lightmapUpdateNeeded = true;
 		} else {
 			this.bakeFullbrightLightmap();
@@ -779,7 +780,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	}
 
 	private void updateLightmap(float partialTicks) {
-		if (!this.mc.gameSettings.globalLighting) {
+		if (!this.mc.gameSettings.globalLighting || BareMetal.isFlatLightingEnabled(this.mc.gameSettings)) {
 			// Global lighting removed for performance: keep the lightmap at a
 			// constant fullbright value and skip the per-frame recompute and
 			// texture upload entirely.

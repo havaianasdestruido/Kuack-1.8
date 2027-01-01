@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import net.lax1dude.eaglercraft.v1_8.BareMetal;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
@@ -118,7 +119,8 @@ public class ChunkUpdateManager {
 		long millis = System.currentTimeMillis();
 		Minecraft mc = Minecraft.getMinecraft();
 		int maxUpdates = (mc != null && mc.gameSettings != null)
-				? PerformancePresets.getMaxChunkUpdatesPerFrame(mc.gameSettings.performancePreset)
+				? BareMetal.chunkUpdateLimit(mc.gameSettings,
+						PerformancePresets.getMaxChunkUpdatesPerFrame(mc.gameSettings.performancePreset))
 				: Integer.MAX_VALUE;
 		int updatesThisFrame = 0;
 		List<ChunkCompileTaskGenerator> deferred = new ArrayList<>();

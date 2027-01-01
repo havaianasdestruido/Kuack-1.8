@@ -11,6 +11,7 @@ import java.util.Map;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 import net.lax1dude.eaglercraft.v1_8.HString;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
+import net.lax1dude.eaglercraft.v1_8.BareMetal;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.entityculling.EntityCulling;
 
@@ -1539,6 +1540,9 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	}
 
 	public void renderClouds(float partialTicks, int pass) {
+		if (BareMetal.isCheapSkyEnabled(this.mc.gameSettings)) {
+			return; // Bare Metal cheap sky: no cloud geometry at all
+		}
 		if (this.mc.theWorld.provider.isSurfaceWorld()) {
 			if (this.mc.gameSettings.func_181147_e() == 2) {
 				this.renderCloudsFancy(partialTicks, pass);

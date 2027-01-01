@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
+import net.lax1dude.eaglercraft.v1_8.BareMetal;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.minecraft.AcceleratedEffectRenderer;
 import net.lax1dude.eaglercraft.v1_8.minecraft.IAcceleratedParticleEngine;
@@ -175,7 +176,8 @@ public class EffectRenderer {
 	public void addEffect(EntityFX effect) {
 		Minecraft mc = Minecraft.getMinecraft();
 		int maxParticles = (mc != null && mc.gameSettings != null)
-				? PerformancePresets.getMaxParticles(mc.gameSettings.performancePreset)
+				? BareMetal.particleLimit(mc.gameSettings,
+						PerformancePresets.getMaxParticles(mc.gameSettings.performancePreset))
 				: 4000;
 		if (maxParticles <= 0) {
 			return;

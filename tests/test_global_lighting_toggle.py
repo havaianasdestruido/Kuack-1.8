@@ -108,8 +108,8 @@ class GlobalLightingRendererTests(unittest.TestCase):
         start = self.renderer.index("public void enableLightmap() {")
         end = self.renderer.index("public static void disableLightmapStatic()", start)
         method = self.renderer[start:end]
-        self.assertIn("if (!this.mc.gameSettings.globalLighting)", method)
-        self.assertLess(method.index("if (!this.mc.gameSettings.globalLighting)"),
+        self.assertIn("if (!this.mc.gameSettings.globalLighting || BareMetal.isFlatLightingEnabled(this.mc.gameSettings))", method)
+        self.assertLess(method.index("if (!this.mc.gameSettings.globalLighting || BareMetal.isFlatLightingEnabled(this.mc.gameSettings))"),
                         method.index("GlStateManager.enableTexture2D()"),
                         "the gate must come before the texture unit is enabled")
 
@@ -126,9 +126,9 @@ class GlobalLightingRendererTests(unittest.TestCase):
         start = self.renderer.index("private void updateLightmap(float partialTicks) {")
         end = self.renderer.index("private float getNightVisionBrightness", start)
         method = self.renderer[start:end]
-        self.assertIn("if (!this.mc.gameSettings.globalLighting)", method)
+        self.assertIn("if (!this.mc.gameSettings.globalLighting || BareMetal.isFlatLightingEnabled(this.mc.gameSettings))", method)
         self.assertLess(
-            method.index("if (!this.mc.gameSettings.globalLighting)"),
+            method.index("if (!this.mc.gameSettings.globalLighting || BareMetal.isFlatLightingEnabled(this.mc.gameSettings))"),
             method.index("if (this.lightmapUpdateNeeded)"),
             "the gate must come before the per-frame update")
         # While gated off, the pending update flag is cleared and the fullbright
