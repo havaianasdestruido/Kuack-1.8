@@ -42,6 +42,14 @@ public class PlatformRuntime {
         return false;
     }
 
+    public static int getFramePerformanceDebugLevel() {
+        // Bench/test hook: -Dkuack.profiler.level=1|2 enables the profiler on the JVM.
+        return Integer.getInteger("kuack.profiler.level", 0);
+    }
+
+    public static void publishFramePerformanceSnapshot(String snapshot) {
+    }
+
     public static int getFramePerformanceDebugReportInterval() {
         return 60;
     }

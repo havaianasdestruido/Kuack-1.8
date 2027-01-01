@@ -1,5 +1,7 @@
 package net.lax1dude.eaglercraft.v1_8.internal;
 
+import net.lax1dude.eaglercraft.v1_8.ProfilerOverlay;
+
 import org.teavm.jso.webgl.WebGLUniformLocation;
 
 import net.lax1dude.eaglercraft.v1_8.internal.buffer.ByteBuffer;
@@ -385,21 +387,25 @@ public class PlatformOpenGL {
 	}
 	
 	public static final void _wglDrawArrays(int mode, int first, int count) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawArrays(count);
 		ctx.drawArrays(mode, first, count);
 		//checkErr("_wglDrawArrays(" + mode + ", " + first + ", " + count + ");");
 	}
 
 	public static final void _wglDrawArraysInstanced(int mode, int first, int count, int instanced) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawArraysInstanced(count, instanced);
 		ctx.drawArraysInstanced(mode, first, count, instanced);
 		//checkErr("_wglDrawArraysInstanced(" + mode + ", " + first + ", " + count + ", " + instanced + ");");
 	}
 	
 	public static final void _wglDrawElements(int mode, int count, int type, int offset) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawElements(count);
 		ctx.drawElements(mode, count, type, offset);
 		//checkErr("_wglDrawElements(" + mode + ", " + count + ", " + type + ", " + offset + ");");
 	}
 	
 	public static final void _wglDrawElementsInstanced(int mode, int count, int type, int offset, int instanced) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawElementsInstanced(count, instanced);
 		ctx.drawElementsInstanced(mode, count, type, offset, instanced);
 		//checkErr("_wglDrawElementsInstanced(" + mode + ", " + count + ", " + type + ", " + offset + ", " + instanced + ");");
 	}

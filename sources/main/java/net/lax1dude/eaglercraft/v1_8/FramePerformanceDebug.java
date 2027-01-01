@@ -12,13 +12,18 @@ import net.lax1dude.eaglercraft.v1_8.internal.PlatformRuntime;
 /**
  * Opt-in frame profiler for investigating production-only performance issues.
  *
- * Disabled by default. When enabled it gathers bounded, per-frame samples and reports only
- * once per configured window so the profiler does not flood the console or allocate on every
- * frame. Timings are CPU-side JavaScript/main-thread timings; WebGL GPU execution is asynchronous
- * and cannot be reliably measured from this Java code.
+ * Disabled by default. Level 1 (?profiler=1) gathers bounded, per-frame samples and reports
+ * only once per configured window so the profiler does not flood the console or allocate on
+ * every frame. Level 2 (?profiler=2, window.kuackProfiler.setLevel(2)) additionally shows
+ * the in-game ProfilerOverlay panel and counts draw calls; it is a diagnostic tool toggle,
+ * independent of the Bare Metal performance preset. Timings are CPU-side
+ * JavaScript/main-thread timings; WebGL GPU execution is asynchronous and cannot be
+ * reliably measured from this Java code.
  */
 public final class FramePerformanceDebug {
 	private static boolean ENABLED;
+	private static int LEVEL;
+	private static boolean snapshotRequested;
 	private static final int REPORT_EVERY = clamp(PlatformRuntime.getFramePerformanceDebugReportInterval(), 30, 600);
 	private static final int MAX_NESTING = 24;
 	private static final int MAX_REPORTED_SECTIONS = 512;
@@ -41,6 +46,8 @@ public final class FramePerformanceDebug {
 	private static long currentFrameWork;
 	private static long intervalElapsed;
 	private static long intervalWork;
+	private static final String[] topNames = new String[ProfilerOverlay.TOP_SECTIONS];
+	private static final double[] topAvgMs = new double[ProfilerOverlay.TOP_SECTIONS];
 
 	private FramePerformanceDebug() {
 	}
@@ -50,16 +57,34 @@ public final class FramePerformanceDebug {
 		return ENABLED;
 	}
 
+	/** Current profiler level: 0 off, 1 console report, 2 console + overlay. */
+	public static int getLevel() {
+		return LEVEL;
+	}
+
 	private static int clamp(int value, int min, int max) {
 		return value < min ? min : (value > max ? max : value);
 	}
 
 	/** Begin timing this game-loop iteration. No-op in normal production use. */
 	public static void beginFrame() {
-		boolean enabled = PlatformRuntime.isFramePerformanceDebugEnabled();
-		if (enabled != ENABLED) {
+		// The platform poll encodes a pending snapshot() request as +4, so
+		// exporting JSON costs nothing until someone actually asks for it.
+		int polled = PlatformRuntime.getFramePerformanceDebugLevel();
+		if (polled >= 4) {
+			snapshotRequested = true;
+			polled -= 4;
+		}
+		int level = polled;
+		if (level < 0) level = 0;
+		if (level > 2) level = 2;
+		boolean enabled = level >= 1;
+		if (enabled != ENABLED || level != LEVEL) {
+			boolean wasEnabled = ENABLED;
 			ENABLED = enabled;
-			if (enabled) {
+			LEVEL = level;
+			ProfilerOverlay.setVisible(level >= 2);
+			if (enabled && !wasEnabled) {
 				// Allocate only on activation, and start a fresh window after every re-enable.
 				frameSamples = new long[REPORT_EVERY];
 				intervalSamples = new long[REPORT_EVERY];
@@ -70,6 +95,11 @@ public final class FramePerformanceDebug {
 				frameCount = samplesWritten = sampleCursor = 0;
 				lastFrameStartedAt = intervalElapsed = intervalWork = 0L;
 				sectionLimitReached = nestingLimitReached = false;
+				ProfilerOverlay.reset();
+				if (level >= 2) ProfilerOverlay.refresh(topNames, topAvgMs, 0);
+			} else if (enabled && level >= 2) {
+				// Level 1 -> 2: show the panel immediately with collected data.
+				ProfilerOverlay.refresh(topNames, topAvgMs, computeTopSections());
 			}
 		}
 		if (!ENABLED) return;
@@ -122,6 +152,7 @@ public final class FramePerformanceDebug {
 			}
 		}
 		if (stats != null) stats.frameNanos += elapsed;
+		if (LEVEL >= 2) ProfilerOverlay.onSection(name, elapsed);
 	}
 
 	/** Finish the game-loop iteration and print a bounded rolling diagnostic report. */
@@ -138,7 +169,52 @@ public final class FramePerformanceDebug {
 		++frameCount;
 		intervalElapsed += currentFrameInterval;
 		intervalWork += currentFrameWork;
-		if (frameCount >= REPORT_EVERY) report();
+		boolean refreshDue = ProfilerOverlay.onFrame(currentFrameInterval, currentFrameWork);
+		if (refreshDue && LEVEL >= 2) {
+			ProfilerOverlay.refresh(topNames, topAvgMs, computeTopSections());
+		}
+		if (frameCount >= REPORT_EVERY) {
+			// Publish before report() clears the per-section window totals.
+			int top = computeTopSections();
+			PlatformRuntime.publishFramePerformanceSnapshot(
+					ProfilerOverlay.snapshotJson(LEVEL, topNames, topAvgMs, top));
+			snapshotRequested = false;
+			report();
+		} else if (snapshotRequested) {
+			int top = computeTopSections();
+			PlatformRuntime.publishFramePerformanceSnapshot(
+					ProfilerOverlay.snapshotJson(LEVEL, topNames, topAvgMs, top));
+			snapshotRequested = false;
+		}
+	}
+
+	/**
+	 * Fills topNames/topAvgMs with the slowest sections of the current report
+	 * window (avg ms per frame, slowest first) and returns how many. Runs at
+	 * most every 30 frames; the arrays are preallocated.
+	 */
+	private static int computeTopSections() {
+		int found = 0;
+		if (sections == null || frameCount <= 0) return 0;
+		for (Map.Entry<String, SectionStats> e : sections.entrySet()) {
+			long total = e.getValue().windowTotal;
+			int pos = found;
+			while (pos > 0 && topAvgMs[pos - 1] < total) --pos;
+			if (pos >= ProfilerOverlay.TOP_SECTIONS) continue;
+			int last = Math.min(found, ProfilerOverlay.TOP_SECTIONS - 1);
+			for (int i = last; i > pos; --i) {
+				topNames[i] = topNames[i - 1];
+				topAvgMs[i] = topAvgMs[i - 1];
+			}
+			topNames[pos] = e.getKey();
+			// Stored as window-total nanos during selection; converted below.
+			topAvgMs[pos] = total;
+			if (found < ProfilerOverlay.TOP_SECTIONS) ++found;
+		}
+		for (int i = 0; i < found; ++i) {
+			topAvgMs[i] = topAvgMs[i] / (double) frameCount / 1000000.0D;
+		}
+		return found;
 	}
 
 	private static void report() {

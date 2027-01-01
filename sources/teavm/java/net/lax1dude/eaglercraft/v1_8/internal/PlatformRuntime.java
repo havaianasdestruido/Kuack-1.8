@@ -486,11 +486,21 @@ public class PlatformRuntime {
 	}
 
 	/**
-	 * Opt-in browser diagnostics. Query string and localStorage activation are intentionally
-	 * explicit so verbose profiling never adds cost or console noise to ordinary production use.
+	 * Opt-in browser diagnostics. Query string (?profiler=1 console, ?profiler=2 console +
+	 * in-game overlay) and localStorage activation are intentionally explicit so verbose
+	 * profiling never adds cost or console noise to ordinary production use. Runtime control:
+	 * window.kuackProfiler.enable()/disable()/setLevel(0|1|2)/overlay()/snapshot().
 	 */
-	@JSBody(params = { }, script = "try { var cfg = window.__KUACK_FRAME_PERF__; if (!cfg || typeof cfg !== 'object') { var enabled = /(?:^|[?&])(?:perfDebug|profiler)=(?:1|true)(?:&|$)/i.test(window.location.search || ''); try { enabled = enabled || window.localStorage.getItem('kuack.perfDebug') === '1'; } catch (e) {} cfg = window.__KUACK_FRAME_PERF__ = { enabled: enabled, reportEvery: 120 }; } if (!window.kuackProfiler) { window.kuackProfiler = { enable: function() { cfg.enabled = true; }, disable: function() { cfg.enabled = false; } }; } return !!cfg.enabled; } catch (e) { return false; }")
+	@JSBody(params = { }, script = "try { var cfg = window.__KUACK_FRAME_PERF__; if (!cfg || typeof cfg !== 'object') { var m = /(?:^|[?&])(?:perfDebug|profiler)=(1|2|true)(?:&|$)/i.exec(window.location.search || ''); var level = m ? (m[1] === '2' ? 2 : 1) : 0; try { var stored = window.localStorage.getItem('kuack.perfDebug'); if (stored === '2') level = Math.max(level, 2); else if (stored === '1') level = Math.max(level, 1); } catch (e) {} cfg = window.__KUACK_FRAME_PERF__ = { level: level, enabled: level > 0, reportEvery: 120, snapshotJson: null }; } if (typeof cfg.level !== 'number') cfg.level = cfg.enabled ? 1 : 0; cfg.enabled = cfg.level > 0; if (!window.kuackProfiler) { window.kuackProfiler = { enable: function() { if (cfg.level < 1) cfg.level = 1; cfg.enabled = true; }, disable: function() { cfg.level = 0; cfg.enabled = false; }, setLevel: function(n) { n = Math.max(0, Math.min(2, Math.floor(Number(n) || 0))); cfg.level = n; cfg.enabled = n > 0; return cfg.level; }, getLevel: function() { return cfg.level; }, overlay: function(on) { return window.kuackProfiler.setLevel(on === false ? 1 : 2); }, snapshot: function() { cfg.snapshotRequested = true; try { return cfg.snapshotJson ? JSON.parse(cfg.snapshotJson) : null; } catch (e) { return null; } } }; } return cfg.level > 0; } catch (e) { return false; }")
 	public static native boolean isFramePerformanceDebugEnabled();
+
+	/** Profiler level 0/1/2 (?profiler=1 console, ?profiler=2 console + overlay), +4 when snapshot() was requested. */
+	@JSBody(params = { }, script = "try { var cfg = window.__KUACK_FRAME_PERF__; if (!cfg || typeof cfg !== 'object') { var m = /(?:^|[?&])(?:perfDebug|profiler)=(1|2|true)(?:&|$)/i.exec(window.location.search || ''); var level = m ? (m[1] === '2' ? 2 : 1) : 0; try { var stored = window.localStorage.getItem('kuack.perfDebug'); if (stored === '2') level = Math.max(level, 2); else if (stored === '1') level = Math.max(level, 1); } catch (e) {} cfg = window.__KUACK_FRAME_PERF__ = { level: level, enabled: level > 0, reportEvery: 120, snapshotJson: null }; } if (typeof cfg.level !== 'number') cfg.level = cfg.enabled ? 1 : 0; cfg.enabled = cfg.level > 0; if (!window.kuackProfiler) { window.kuackProfiler = { enable: function() { if (cfg.level < 1) cfg.level = 1; cfg.enabled = true; }, disable: function() { cfg.level = 0; cfg.enabled = false; }, setLevel: function(n) { n = Math.max(0, Math.min(2, Math.floor(Number(n) || 0))); cfg.level = n; cfg.enabled = n > 0; return cfg.level; }, getLevel: function() { return cfg.level; }, overlay: function(on) { return window.kuackProfiler.setLevel(on === false ? 1 : 2); }, snapshot: function() { cfg.snapshotRequested = true; try { return cfg.snapshotJson ? JSON.parse(cfg.snapshotJson) : null; } catch (e) { return null; } } }; } return cfg.level + (cfg.snapshotRequested ? 4 : 0); } catch (e) { return 0; }")
+	public static native int getFramePerformanceDebugLevel();
+
+	/** Stores the latest snapshot JSON for window.kuackProfiler.snapshot(). */
+	@JSBody(params = { "snapshot" }, script = "try { var cfg = window.__KUACK_FRAME_PERF__; if (cfg) { cfg.snapshotJson = snapshot; cfg.snapshotRequested = false; } } catch (e) {}")
+	public static native void publishFramePerformanceSnapshot(String snapshot);
 
 	@JSBody(params = { }, script = "try { var cfg = window.__KUACK_FRAME_PERF__; var n = cfg && Number(cfg.reportEvery); return Number.isFinite(n) ? Math.max(30, Math.min(600, Math.floor(n))) : 120; } catch (e) { return 120; }")
 	public static native int getFramePerformanceDebugReportInterval();

@@ -5,6 +5,7 @@ import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
+import net.lax1dude.eaglercraft.v1_8.ProfilerOverlay;
 import net.lax1dude.eaglercraft.v1_8.minecraft.EaglerTextureAtlasSprite;
 
 import com.google.common.base.Predicate;
@@ -101,6 +102,9 @@ public class GuiIngame extends Gui {
 	private int field_175192_A;
 	private int field_175193_B;
 	private int playerHealth = 0;
+	// Cached ProfilerOverlay panel width, recomputed only when its text changes.
+	private int profilerOverlayTextVersion = -1;
+	private int profilerOverlayWidth = 0;
 	private int lastPlayerHealth = 0;
 	/**+
 	 * The last recorded system time
@@ -319,6 +323,11 @@ public class GuiIngame extends Gui {
 	}
 
 	public void renderGameOverlayCrosshairs(int scaledResWidth, int scaledResHeight) {
+		// Profiler overlay (?profiler=2): drawn here because this runs every
+		// frame outside the cached HUD framebuffer. One boolean check when off.
+		if (ProfilerOverlay.isVisible()) {
+			this.renderProfilerOverlay();
+		}
 		if (this.showCrosshair()) {
 			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 			this.mc.getTextureManager().bindTexture(icons);
@@ -327,6 +336,34 @@ public class GuiIngame extends Gui {
 			GlStateManager.enableAlpha();
 			this.drawTexturedModalRect(scaledResWidth / 2 - 7, scaledResHeight / 2 - 7, 0, 0, 16, 16);
 		}
+	}
+
+	private void renderProfilerOverlay() {
+		String[] lines = ProfilerOverlay.lines();
+		int count = ProfilerOverlay.lineCount();
+		if (count <= 0) return;
+		FontRenderer font = this.getFontRenderer();
+		if (ProfilerOverlay.textVersion() != this.profilerOverlayTextVersion) {
+			this.profilerOverlayTextVersion = ProfilerOverlay.textVersion();
+			int width = 0;
+			for (int i = 0; i < count; ++i) {
+				width = Math.max(width, font.getStringWidth(lines[i]));
+			}
+			this.profilerOverlayWidth = width;
+		}
+		int x = 2;
+		int y = 2;
+		if (this.mc.gameSettings.showDebugInfo) {
+			y += this.overlayDebug.lastLeftHeight + 2;
+		}
+		GlStateManager.enableBlend();
+		drawRect(x - 1, y - 1, x + this.profilerOverlayWidth + 2, y + count * 9 + 1, 0xA0000000);
+		for (int i = 0; i < count; ++i) {
+			font.drawStringWithShadow(lines[i], (float) x, (float) (y + i * 9),
+					i == 0 ? 0xFFFF55 : 0xE0E0E0);
+		}
+		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+		GlStateManager.enableAlpha();
 	}
 
 	protected void renderTooltip(ScaledResolution sr, float partialTicks) {

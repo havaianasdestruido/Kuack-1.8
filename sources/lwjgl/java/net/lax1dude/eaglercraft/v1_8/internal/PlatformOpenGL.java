@@ -1,5 +1,7 @@
 package net.lax1dude.eaglercraft.v1_8.internal;
 
+import net.lax1dude.eaglercraft.v1_8.ProfilerOverlay;
+
 import net.lax1dude.eaglercraft.v1_8.internal.buffer.EaglerLWJGLAllocator;
 import net.lax1dude.eaglercraft.v1_8.internal.buffer.ByteBuffer;
 import net.lax1dude.eaglercraft.v1_8.internal.buffer.FloatBuffer;
@@ -373,18 +375,22 @@ public class PlatformOpenGL {
 	}
 
 	public static final void _wglDrawArrays(int mode, int first, int count) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawArrays(count);
 		glDrawArrays(mode, first, count);
 	}
 
 	public static final void _wglDrawArraysInstanced(int mode, int first, int count, int instanced) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawArraysInstanced(count, instanced);
 		glDrawArraysInstanced(mode, first, count, instanced);
 	}
 
 	public static final void _wglDrawElements(int mode, int count, int type, int offset) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawElements(count);
 		glDrawElements(mode, count, type, offset);
 	}
 
 	public static final void _wglDrawElementsInstanced(int mode, int count, int type, int offset, int instanced) {
+		if (ProfilerOverlay.countingDraws) ProfilerOverlay.onDrawElementsInstanced(count, instanced);
 		glDrawElementsInstanced(mode, count, type, offset, instanced);
 	}
 

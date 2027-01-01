@@ -454,6 +454,13 @@ public class PlatformRuntime {
 		return false;
 	}
 
+	public static int getFramePerformanceDebugLevel() {
+		return 0;
+	}
+
+	public static void publishFramePerformanceSnapshot(String snapshot) {
+	}
+
 	public static int getFramePerformanceDebugReportInterval() {
 		return 120;
 	}

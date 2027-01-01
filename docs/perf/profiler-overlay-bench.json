@@ -1,0 +1,21 @@
+{
+  "label": "profiler-overlay overhead",
+  "method": "Temurin 17 JVM, median of 7 trials after warmup (10000 frames/trial for frame overhead); synthetic frame = 9 bucketed sections + 20 generic profiler sections + 500 draw calls, no game work; level 1/2 include console report build every 60 frames (stub report interval) and, at level 2, text refresh every 30 frames (snapshot JSON is on demand, measured separately). Browser @JSBody level poll not measured (one call/frame, pre-existing at level 1).",
+  "results": [
+    {"label": "frame overhead OFF (level 0)", "group": "frame", "nsPerOp": 26.74},
+    {"label": "frame overhead level 1 (console)", "group": "frame", "nsPerOp": 8680.73},
+    {"label": "frame overhead level 2 (overlay)", "group": "frame", "nsPerOp": 10395.15},
+    {"label": "ring push (600 cap)", "group": "kernel", "nsPerOp": 5.11},
+    {"label": "summarize 600 (mean/median/p95/p99)", "group": "kernel", "nsPerOp": 1383.00},
+    {"label": "summarize 240 (bucket)", "group": "kernel", "nsPerOp": 3395.96},
+    {"label": "bucketFor hit (tick)", "group": "kernel", "nsPerOp": 3.07},
+    {"label": "bucketFor miss (generic profiler path)", "group": "kernel", "nsPerOp": 5.30},
+    {"label": "draw hook branch OFF", "group": "draw", "nsPerOp": 0.15},
+    {"label": "draw hook count ON", "group": "draw", "nsPerOp": 0.81},
+    {"label": "text refresh (15 lines)", "group": "refresh", "nsPerOp": 4953.17},
+    {"label": "text refresh amortized /frame (every 30)", "group": "refresh", "nsPerOp": 165.11},
+    {"label": "snapshot JSON (600 samples)", "group": "refresh", "nsPerOp": 29012.45},
+    {"label": "snapshot amortized /frame if requested every 30", "group": "refresh", "nsPerOp": 967.08}
+  ],
+  "checksum": 1945182208000
+}
