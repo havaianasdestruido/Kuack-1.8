@@ -18,11 +18,13 @@ import net.lax1dude.eaglercraft.v1_8.FramePerformanceDebug;
 import net.lax1dude.eaglercraft.v1_8.Gamepad;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.BareMetal;
+import net.lax1dude.eaglercraft.v1_8.DynamicResolution;
 import net.lax1dude.eaglercraft.v1_8.PerformancePresets;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.EffectPipelineFXAA;
+import net.lax1dude.eaglercraft.v1_8.opengl.DynamicResolutionFramebuffer;
 import net.lax1dude.eaglercraft.v1_8.opengl.GameOverlayFramebuffer;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.OpenGlHelper;
@@ -181,6 +183,12 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	private boolean useShader;
 	private int frameCount;
 	private GameOverlayFramebuffer overlayFramebuffer;
+	private final DynamicResolution dynamicResolution = new DynamicResolution();
+	private final DynamicResolutionFramebuffer dynamicResolutionFramebuffer = new DynamicResolutionFramebuffer();
+	private long dynamicResolutionLastFrameNano = 0L;
+	private boolean dynamicResolutionActive = false;
+	private int dynamicResolutionWidth = 0;
+	private int dynamicResolutionHeight = 0;
 	private float eagPartialTicks = 0.0f;
 
 	public float currentProjMatrixFOV = 0.0f;
@@ -1191,11 +1199,21 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		this.getMouseOver(partialTicks);
 		FramePerformanceDebug.endSection();
 
-		boolean fxaa = !this.mc.gameSettings.shaders
+		// Bare Metal dynamic resolution: at a reduced step the world renders
+		// into an offscreen framebuffer and is upscaled below, before the
+		// HUD. OFF or scale 1.0 leaves this path exactly as it was. FXAA is
+		// skipped while reduced (its target is display-sized; the linear
+		// upscale is the cheaper filter at that point).
+		boolean dynamicResolutionReduced = this.updateDynamicResolution();
+		boolean fxaa = !dynamicResolutionReduced && !this.mc.gameSettings.shaders
 				&& ((this.mc.gameSettings.fxaa == 0 && this.mc.gameSettings.fancyGraphics)
 						|| this.mc.gameSettings.fxaa == 1);
 		if (fxaa) {
 			EffectPipelineFXAA.begin(this.mc.displayWidth, this.mc.displayHeight);
+		} else if (dynamicResolutionReduced) {
+			this.dynamicResolutionFramebuffer.beginRender(this.dynamicResolutionWidth,
+					this.dynamicResolutionHeight);
+			GlStateManager.viewport(0, 0, this.dynamicResolutionWidth, this.dynamicResolutionHeight);
 		}
 
 		VoiceTagRenderer.clearTagsDrawnSet();
@@ -1257,9 +1275,95 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 
 		if (fxaa) {
 			EffectPipelineFXAA.end();
+		} else if (dynamicResolutionReduced) {
+			this.blitDynamicResolution();
 		}
+		this.dynamicResolutionActive = false;
 
 		this.mc.mcProfiler.endSection();
+	}
+
+	/**
+	 * Feed the frame interval to the dynamic-resolution controller and
+	 * decide whether this frame renders reduced. Returns false (original
+	 * direct-to-canvas path) when the toggle is OFF, the scale is 1.0, or
+	 * deferred shaders are on: that pipeline owns display-sized targets
+	 * and must not be wrapped in another framebuffer.
+	 */
+	private boolean updateDynamicResolution() {
+		if (!BareMetal.isDynamicResolutionEnabled(this.mc.gameSettings)) {
+			if (this.dynamicResolutionFramebuffer.isAllocated()) {
+				this.dynamicResolutionFramebuffer.destroy();
+				this.dynamicResolution.reset();
+			}
+			this.dynamicResolutionLastFrameNano = 0L;
+			this.dynamicResolutionActive = false;
+			return false;
+		}
+		if (this.mc.gameSettings.shaders) {
+			this.dynamicResolutionLastFrameNano = 0L;
+			this.dynamicResolutionActive = false;
+			return false;
+		}
+		long nowNano = System.nanoTime();
+		if (this.dynamicResolutionLastFrameNano != 0L) {
+			this.dynamicResolution.update(
+					(float) (nowNano - this.dynamicResolutionLastFrameNano) * 1.0E-6F);
+		}
+		this.dynamicResolutionLastFrameNano = nowNano;
+		if (!this.dynamicResolution.isReduced()) {
+			this.dynamicResolutionActive = false;
+			return false;
+		}
+		int step = this.dynamicResolution.getStep();
+		this.dynamicResolutionWidth = DynamicResolution.scaledDimension(this.mc.displayWidth, step);
+		this.dynamicResolutionHeight = DynamicResolution.scaledDimension(this.mc.displayHeight, step);
+		this.dynamicResolutionActive = true;
+		return true;
+	}
+
+	/** Window resized: drop the frame-interval baseline and cooldowns. */
+	public void resetDynamicResolutionTimer() {
+		this.dynamicResolutionLastFrameNano = 0L;
+		this.dynamicResolution.onResize();
+	}
+
+	/**
+	 * Upscale the reduced world framebuffer onto the native canvas. Runs
+	 * before the HUD/GUI, which therefore stays at native resolution;
+	 * mouse coordinates and picking only ever use displayWidth/Height.
+	 */
+	private void blitDynamicResolution() {
+		this.dynamicResolutionFramebuffer.endRender();
+		GlStateManager.viewport(0, 0, this.mc.displayWidth, this.mc.displayHeight);
+		GlStateManager.disableLighting();
+		GlStateManager.disableFog();
+		GlStateManager.disableBlend();
+		GlStateManager.disableAlpha();
+		GlStateManager.disableDepth();
+		GlStateManager.depthMask(false);
+		GlStateManager.enableTexture2D();
+		GlStateManager.bindTexture(this.dynamicResolutionFramebuffer.getTexture());
+		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+		GlStateManager.matrixMode(GL_PROJECTION);
+		GlStateManager.loadIdentity();
+		GlStateManager.ortho(0.0D, (double) this.mc.displayWidth, (double) this.mc.displayHeight, 0.0D,
+				1000.0D, 3000.0D);
+		GlStateManager.matrixMode(GL_MODELVIEW);
+		GlStateManager.loadIdentity();
+		GlStateManager.translate(0.0F, 0.0F, -2000.0F);
+		Tessellator tessellator = Tessellator.getInstance();
+		WorldRenderer worldrenderer = tessellator.getWorldRenderer();
+		worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX);
+		worldrenderer.pos(0.0D, (double) this.mc.displayHeight, -90.0D).tex(0.0D, 0.0D).endVertex();
+		worldrenderer.pos((double) this.mc.displayWidth, (double) this.mc.displayHeight, -90.0D)
+				.tex(1.0D, 0.0D).endVertex();
+		worldrenderer.pos((double) this.mc.displayWidth, 0.0D, -90.0D).tex(1.0D, 1.0D).endVertex();
+		worldrenderer.pos(0.0D, 0.0D, -90.0D).tex(0.0D, 1.0D).endVertex();
+		tessellator.draw();
+		GlStateManager.depthMask(true);
+		GlStateManager.enableDepth();
+		GlStateManager.enableAlpha();
 	}
 
 	private void renderWorldPass(int pass, float partialTicks, long finishTimeNano) {
@@ -1268,7 +1372,11 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		boolean flag = this.isDrawBlockOutline();
 		GlStateManager.enableCull();
 		this.mc.mcProfiler.endStartSection("clear");
-		GlStateManager.viewport(0, 0, this.mc.displayWidth, this.mc.displayHeight);
+		if (this.dynamicResolutionActive) {
+			GlStateManager.viewport(0, 0, this.dynamicResolutionWidth, this.dynamicResolutionHeight);
+		} else {
+			GlStateManager.viewport(0, 0, this.mc.displayWidth, this.mc.displayHeight);
+		}
 		this.updateFogColor(partialTicks);
 		GlStateManager.clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		this.mc.mcProfiler.endStartSection("camera");

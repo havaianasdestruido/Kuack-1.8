@@ -1532,6 +1532,13 @@ public class Minecraft implements IThreadListener {
 	private void resize(int width, int height) {
 		this.displayWidth = Math.max(1, width);
 		this.displayHeight = Math.max(1, height);
+		if (this.entityRenderer != null) {
+			// Dynamic resolution keeps its scale step; its framebuffer
+			// reallocates lazily at the new scaled size next frame. Only
+			// the frame-interval baseline/cooldowns restart, so the
+			// resize hitch cannot trigger a spurious step change.
+			this.entityRenderer.resetDynamicResolutionTimer();
+		}
 		ScaledResolution scaledresolution = new ScaledResolution(this);
 		if (this.currentScreen != null) {
 			this.currentScreen.onResize(this, scaledresolution.getScaledWidth(), scaledresolution.getScaledHeight());

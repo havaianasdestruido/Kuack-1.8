@@ -12,6 +12,7 @@ net/lax1dude/eaglercraft/v1_8/log4j/Logger.java
 net/lax1dude/eaglercraft/v1_8/minecraft/EaglerFolderResourcePack.java
 net/lax1dude/eaglercraft/v1_8/minecraft/TextureAnimationCache.java
 net/lax1dude/eaglercraft/v1_8/opengl/DrawUtils.java
+net/lax1dude/eaglercraft/v1_8/opengl/DynamicResolutionFramebuffer.java
 net/lax1dude/eaglercraft/v1_8/opengl/EaglerMeshLoader.java
 net/lax1dude/eaglercraft/v1_8/opengl/EaglercraftGPU.java
 net/lax1dude/eaglercraft/v1_8/opengl/EffectPipelineFXAA.java
