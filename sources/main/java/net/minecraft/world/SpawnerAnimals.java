@@ -48,6 +48,65 @@ public final class SpawnerAnimals {
 	 */
 	private final Set<ChunkCoordIntPair> eligibleChunksForSpawning = Sets.newHashSet();
 
+	/**
+	 * Reusable 17x17 grid of chunk-coordinate pairs for the eligible-chunk
+	 * scan, indexed [(l + 8) * 17 + (i1 + 8)] for l, i1 in [-8, 8] around
+	 * (pairGridChunkX, pairGridChunkZ). The scan runs every server tick and
+	 * the square only changes when the player crosses a chunk border, so in
+	 * steady state this allocates nothing; crossing a border shifts the grid
+	 * and reuses the overlapping pairs (17 new pairs for a 1-chunk step).
+	 * ChunkCoordIntPair is immutable with value equals/hashCode, so reusing
+	 * instances leaves the eligible set's contents and iteration order
+	 * identical. Bounded: two fixed 289-entry arrays (ping-pong on shift).
+	 * See perfbench/js/bench_render_tick.js.
+	 */
+	private static final boolean[] PAIR_GRID_BORDER = new boolean[289];
+
+	static {
+		for (int l = -8; l <= 8; ++l) {
+			for (int i1 = -8; i1 <= 8; ++i1) {
+				PAIR_GRID_BORDER[(l + 8) * 17 + (i1 + 8)] = l == -8 || l == 8 || i1 == -8 || i1 == 8;
+			}
+		}
+	}
+
+	private ChunkCoordIntPair[] pairGrid = new ChunkCoordIntPair[289];
+	private ChunkCoordIntPair[] pairGridAlt = new ChunkCoordIntPair[289];
+	private int pairGridChunkX;
+	private int pairGridChunkZ;
+	private boolean pairGridValid;
+
+	private void ensurePairGrid(int chunkX, int chunkZ) {
+		if (this.pairGridValid && chunkX == this.pairGridChunkX && chunkZ == this.pairGridChunkZ) {
+			return;
+		}
+		int dx = chunkX - this.pairGridChunkX;
+		int dz = chunkZ - this.pairGridChunkZ;
+		if (this.pairGridValid && dx >= -16 && dx <= 16 && dz >= -16 && dz <= 16) {
+			for (int l = -8; l <= 8; ++l) {
+				for (int i1 = -8; i1 <= 8; ++i1) {
+					int ol = l + dx;
+					int oi = i1 + dz;
+					this.pairGridAlt[(l + 8) * 17 + (i1 + 8)] = ol >= -8 && ol <= 8 && oi >= -8 && oi <= 8
+							? this.pairGrid[(ol + 8) * 17 + (oi + 8)]
+							: new ChunkCoordIntPair(l + chunkX, i1 + chunkZ);
+				}
+			}
+		} else {
+			for (int l = -8; l <= 8; ++l) {
+				for (int i1 = -8; i1 <= 8; ++i1) {
+					this.pairGridAlt[(l + 8) * 17 + (i1 + 8)] = new ChunkCoordIntPair(l + chunkX, i1 + chunkZ);
+				}
+			}
+		}
+		ChunkCoordIntPair[] swap = this.pairGrid;
+		this.pairGrid = this.pairGridAlt;
+		this.pairGridAlt = swap;
+		this.pairGridChunkX = chunkX;
+		this.pairGridChunkZ = chunkZ;
+		this.pairGridValid = true;
+	}
+
 	/**+
 	 * adds all chunks within the spawn radius of the players to
 	 * eligibleChunksForSpawning. pars: the world, hostileCreatures,
@@ -67,19 +126,20 @@ public final class SpawnerAnimals {
 				if (!entityplayer.isSpectator()) {
 					int j = MathHelper.floor_double(entityplayer.posX / 16.0D);
 					int k = MathHelper.floor_double(entityplayer.posZ / 16.0D);
-					byte b0 = 8;
 
-					for (int l = -b0; l <= b0; ++l) {
-						for (int i1 = -b0; i1 <= b0; ++i1) {
-							boolean flag = l == -b0 || l == b0 || i1 == -b0 || i1 == b0;
-							ChunkCoordIntPair chunkcoordintpair = new ChunkCoordIntPair(l + j, i1 + k);
-							if (!this.eligibleChunksForSpawning.contains(chunkcoordintpair)
-									&& spawnHostileMobs.theChunkProviderServer.chunkExists(chunkcoordintpair.chunkXPos,
-											chunkcoordintpair.chunkZPos)) {
-								++i;
-								if (!flag && spawnHostileMobs.getWorldBorder().contains(chunkcoordintpair)) {
-									this.eligibleChunksForSpawning.add(chunkcoordintpair);
-								}
+					// Flat index order is exactly the old nested l/i1 visit
+					// order, so set insertion (and iteration) order is
+					// unchanged; only the pair instances are reused.
+					this.ensurePairGrid(j, k);
+					for (int idx = 0; idx < 289; ++idx) {
+						ChunkCoordIntPair chunkcoordintpair = this.pairGrid[idx];
+						if (!this.eligibleChunksForSpawning.contains(chunkcoordintpair)
+								&& spawnHostileMobs.theChunkProviderServer.chunkExists(chunkcoordintpair.chunkXPos,
+										chunkcoordintpair.chunkZPos)) {
+							++i;
+							if (!PAIR_GRID_BORDER[idx]
+									&& spawnHostileMobs.getWorldBorder().contains(chunkcoordintpair)) {
+								this.eligibleChunksForSpawning.add(chunkcoordintpair);
 							}
 						}
 					}

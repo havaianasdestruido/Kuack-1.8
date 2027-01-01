@@ -138,6 +138,52 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	 * List of OpenGL lists for the current render pass
 	 */
 	private List<RenderGlobal.ContainerLocalRenderInformation> renderInfos = Lists.newArrayListWithCapacity(69696);
+
+	/**
+	 * Direct-mapped cache of chunk columns for the entity-render loops.
+	 * renderInfos holds up to 16 sections per (chunkX, chunkZ) column, and the
+	 * BFS order almost never puts two sections of one column next to each
+	 * other, so a 1-entry memo does not hit. Entries are stamped with a
+	 * generation that is bumped at the start of each renderEntities /
+	 * renderShadowLODEntities call, so a cached Chunk is only ever reused
+	 * within the call that looked it up and can never go stale across frames
+	 * (chunk unload/reload between frames is always re-looked-up). Bounded:
+	 * 4 fixed 1024-entry arrays. See perfbench/js/bench_render_tick.js.
+	 */
+	private final int[] entityChunkCacheX = new int[1024];
+	private final int[] entityChunkCacheZ = new int[1024];
+	private final int[] entityChunkCacheGen = new int[1024];
+	private final Chunk[] entityChunkCache = new Chunk[1024];
+	private int entityChunkCacheGeneration = 0;
+
+	private void beginEntityChunkCache() {
+		// Drop Chunk references so unloaded chunks are never retained between
+		// calls; the generation stamp alone would leave up to 1024 stale refs.
+		for (int i = 0; i < this.entityChunkCache.length; ++i) {
+			this.entityChunkCache[i] = null;
+		}
+		if (this.entityChunkCacheGeneration == Integer.MAX_VALUE) {
+			for (int i = 0; i < this.entityChunkCacheGen.length; ++i) {
+				this.entityChunkCacheGen[i] = 0;
+			}
+			this.entityChunkCacheGeneration = 0;
+		}
+		++this.entityChunkCacheGeneration;
+	}
+
+	private Chunk getChunkColumnCached(int chunkX, int chunkZ) {
+		int slot = (chunkX * 0x9E3779B9 ^ chunkZ * 0x85EBCA6B) >>> 22 & 1023;
+		if (this.entityChunkCacheGen[slot] == this.entityChunkCacheGeneration
+				&& this.entityChunkCacheX[slot] == chunkX && this.entityChunkCacheZ[slot] == chunkZ) {
+			return this.entityChunkCache[slot];
+		}
+		Chunk chunk = this.theWorld.getChunkFromChunkCoords(chunkX, chunkZ);
+		this.entityChunkCacheGen[slot] = this.entityChunkCacheGeneration;
+		this.entityChunkCacheX[slot] = chunkX;
+		this.entityChunkCacheZ[slot] = chunkZ;
+		this.entityChunkCache[slot] = chunk;
+		return chunk;
+	}
 	private final Set<TileEntity> field_181024_n = Sets.newHashSet();
 	private ViewFrustum viewFrustum;
 	/**+
@@ -542,14 +588,20 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 
 			this.theWorld.theProfiler.endStartSection("entities");
 
+			this.beginEntityChunkCache();
 			label738: for (int ii = 0, ll = this.renderInfos.size(); ii < ll; ++ii) {
 				RenderGlobal.ContainerLocalRenderInformation renderglobal$containerlocalrenderinformation = this.renderInfos
 						.get(ii);
-				Chunk chunk = this.theWorld.getChunkFromBlockCoords(
-						renderglobal$containerlocalrenderinformation.renderChunk.getPosition());
-				ClassInheritanceMultiMap classinheritancemultimap = chunk
-						.getEntityLists()[renderglobal$containerlocalrenderinformation.renderChunk.getPosition().getY()
-								/ 16];
+				// getChunkFromBlockCoords(pos) is exactly
+				// getChunkFromChunkCoords(pos.getX() >> 4, pos.getZ() >> 4);
+				// the column cache dedupes that lookup across the sections of
+				// one column. RenderChunk positions are only ever set by
+				// ViewFrustum to (x, section * 16, z) with section in [0, 15],
+				// so getY() >> 4 is identical to getY() / 16 here.
+				BlockPos renderChunkPos = renderglobal$containerlocalrenderinformation.renderChunk.getPosition();
+				Chunk chunk = this.getChunkColumnCached(renderChunkPos.getX() >> 4, renderChunkPos.getZ() >> 4);
+				ClassInheritanceMultiMap classinheritancemultimap = chunk.getEntityLists()[renderChunkPos.getY()
+						>> 4];
 				if (!classinheritancemultimap.isEmpty()) {
 					Iterator iterator = classinheritancemultimap.iterator();
 
@@ -683,14 +735,17 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 			renderManager.setRenderPosition(d3, d4, d5);
 
 			this.theWorld.theProfiler.endStartSection("shadow_entities");
+			this.beginEntityChunkCache();
 			for (RenderGlobal.ContainerLocalRenderInformation containerlocalrenderinformation : this.renderInfos) {
 				RenderChunk currentRenderChunk = containerlocalrenderinformation.renderChunk;
 
 				if (!entityChunkCull.shouldCull(currentRenderChunk)) {
-					Chunk chunk = this.theWorld
-							.getChunkFromBlockCoords(containerlocalrenderinformation.renderChunk.getPosition());
+					// Same column-cache dedupe as renderEntities (see there).
+					BlockPos renderChunkPos = currentRenderChunk.getPosition();
+					Chunk chunk = this.getChunkColumnCached(renderChunkPos.getX() >> 4,
+							renderChunkPos.getZ() >> 4);
 					ClassInheritanceMultiMap<Entity> classinheritancemultimap = chunk
-							.getEntityLists()[containerlocalrenderinformation.renderChunk.getPosition().getY() / 16];
+							.getEntityLists()[renderChunkPos.getY() >> 4];
 					if (!classinheritancemultimap.isEmpty()) {
 						Iterator<Entity> iterator = classinheritancemultimap.iterator();
 						while (iterator.hasNext()) {
