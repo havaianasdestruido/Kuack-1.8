@@ -1,0 +1,1610 @@
+{
+ "generated_by": "perfbench/wasm-feasibility/inventory_jsbody.py",
+ "total_jsbody": 190,
+ "files_with_jsbody": 24,
+ "files_importing_org_teavm_jso": 39,
+ "jso_files": [
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/OpenGLObjects.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAnalytics.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAssets.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAudio.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformNetworking.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformOpenGL.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformUpdateSvc.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/buffer/EaglerArrayBufferAllocator.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/buffer/EaglerArrayByteBuffer.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/buffer/EaglerArrayFloatBuffer.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/buffer/EaglerArrayIntBuffer.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/buffer/EaglerArrayShortBuffer.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ArrayBufferInputStream.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/DebugConsoleWindow.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/EPKLoader.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/FixWebMDurationJS.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMClientConfigAdapter.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMClientConfigAdapterHooks.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMServerQuery.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUpdateThread.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/WebGL2RenderingContext.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/WebGLQuery.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/WebGLVertexArray.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsAssetsURI.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsHooks.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRelay.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsServer.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/server/internal/ServerPlatformSingleplayer.java",
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/server/internal/teavm/WorkerMain.java"
+ ],
+ "by_category": {
+  "dom-window-document": 35,
+  "opts-config-glue": 34,
+  "webrtc-voice": 32,
+  "input-pointer-keyboard-touch": 27,
+  "timers-raf-worker": 15,
+  "webgl-canvas": 11,
+  "file-blob-download-upload": 11,
+  "storage-indexeddb": 11,
+  "network-websocket-http": 5,
+  "teavm-js-runtime-internals": 4,
+  "media-recording": 3,
+  "analytics-telemetry": 2
+ },
+ "by_file": {
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java": 39,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java": 25,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java": 21,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java": 20,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java": 16,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java": 10,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java": 9,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java": 8,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java": 7,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java": 6,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/DebugConsoleWindow.java": 3,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/FixWebMDurationJS.java": 3,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRelay.java": 3,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAnalytics.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAssets.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformNetworking.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformUpdateSvc.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMServerQuery.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsAssetsURI.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsHooks.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsServer.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/server/internal/ServerPlatformSingleplayer.java": 2,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMClientConfigAdapter.java": 1,
+  "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/server/internal/teavm/WorkerMain.java": 1
+ },
+ "script_chars_total": 37893,
+ "entries": [
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAnalytics.java",
+   "line": 29,
+   "method": "logDesignEvent",
+   "category": "analytics-telemetry",
+   "script_chars": 207,
+   "script_preview": "try { if (typeof window.GameAnalytics !== 'function') { return; } var fields = {}; if (fieldsJson) { fields = JSON.parse(fieldsJson); } window.GameAnalytics('ad"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAnalytics.java",
+   "line": 42,
+   "method": "logErrorEvent",
+   "category": "analytics-telemetry",
+   "script_chars": 138,
+   "script_preview": "try { if (typeof window.GameAnalytics !== 'function') { return; } window.GameAnalytics('addErrorEvent', severity, message); } catch (e) {}"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 53,
+   "method": "setWindowTitle0",
+   "category": "dom-window-document",
+   "script_chars": 21,
+   "script_preview": "document.title = str;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 101,
+   "method": "getClipboard1",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 181,
+   "script_preview": "if(!window.navigator.clipboard || !window.navigator.clipboard.readText) cb(\\\"\\\"); else window.navigator.clipboard.readText().then(function(s) { cb(s); }, functi"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 104,
+   "method": "setClipboard0",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 73,
+   "script_preview": "if(window.navigator.clipboard) window.navigator.clipboard.writeText(str);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 186,
+   "method": "saveScreenshot",
+   "category": "webgl-canvas",
+   "script_chars": 98,
+   "script_preview": "var a=document.createElement(\\\"a\\\");a.href=cvs.toDataURL(\\\"image/png\\\");a.download=name;a.click();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 222,
+   "method": "getFileChooserResult",
+   "category": "file-blob-download-upload",
+   "script_chars": 216,
+   "script_preview": "if(inputElement.files.length > 0) { const value = inputElement.files[0]; value.arrayBuffer().then(function(arr){ callback(value.name, arr); }) .catch(function()"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 230,
+   "method": "setAcceptSelection",
+   "category": "file-blob-download-upload",
+   "script_chars": 28,
+   "script_preview": "inputElement.accept = value;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 233,
+   "method": "setMultipleSelection",
+   "category": "file-blob-download-upload",
+   "script_chars": 31,
+   "script_preview": "inputElement.multiple = enable;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 271,
+   "method": "documentWrite",
+   "category": "dom-window-document",
+   "script_chars": 27,
+   "script_preview": "doc.write(str);doc.close();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformApplication.java",
+   "line": 301,
+   "method": "downloadBytesImpl",
+   "category": "file-blob-download-upload",
+   "script_chars": 193,
+   "script_preview": "var hr = window.URL.createObjectURL(new Blob([buf], {type: \\\"octet/stream\\\"})); var a = document.createElement(\\\"a\\\"); a.href = hr; a.download = name; a.click()"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAssets.java",
+   "line": 84,
+   "method": "youEagler",
+   "category": "webgl-canvas",
+   "script_chars": 36,
+   "script_preview": "return { willReadFrequently: true };"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformAssets.java",
+   "line": 87,
+   "method": "disableImageSmoothing",
+   "category": "webgl-canvas",
+   "script_chars": 34,
+   "script_preview": "ctx.imageSmoothingEnabled = false;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java",
+   "line": 174,
+   "method": "createIDBFactory",
+   "category": "storage-indexeddb",
+   "script_chars": 63,
+   "script_preview": "return ((typeof indexedDB) !== 'undefined') ? indexedDB : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java",
+   "line": 236,
+   "method": "readRow",
+   "category": "storage-indexeddb",
+   "script_chars": 103,
+   "script_preview": "return (typeof obj === \\\"undefined\\\") ? null : ((typeof obj.data === \\\"undefined\\\") ? null : obj.data);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java",
+   "line": 239,
+   "method": "makeTheFuckingKeyWork",
+   "category": "storage-indexeddb",
+   "script_chars": 13,
+   "script_preview": "return [obj];"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java",
+   "line": 263,
+   "method": "readKey",
+   "category": "storage-indexeddb",
+   "script_chars": 130,
+   "script_preview": "return ((typeof k) === \\\"string\\\") ? k : (((typeof k) === \\\"undefined\\\") ? null : (((typeof k[0]) === \\\"string\\\") ? k[0] : null));"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java",
+   "line": 266,
+   "method": "readRowKey",
+   "category": "storage-indexeddb",
+   "script_chars": 143,
+   "script_preview": "return ((typeof k) === \\\"undefined\\\") ? null : (((typeof k.path) === \\\"undefined\\\") ? null : (((typeof k.path) === \\\"string\\\") ? k[0] : null));"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformFilesystem.java",
+   "line": 327,
+   "method": "writeRow",
+   "category": "storage-indexeddb",
+   "script_chars": 32,
+   "script_preview": "return { path: pat, data: dat };"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 131,
+   "method": "onBeforeCloseRegister",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 46,
+   "script_preview": "window.onbeforeunload = () => {return false;};"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 311,
+   "method": "hasBeenActive",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 109,
+   "script_preview": "if(window.navigator.userActivation){return window.navigator.userActivation.hasBeenActive;}else{return false;}"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 314,
+   "method": "getOffsetX",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 17,
+   "script_preview": "return m.offsetX;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 317,
+   "method": "getOffsetY",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 17,
+   "script_preview": "return m.offsetY;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 320,
+   "method": "getWhich",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 15,
+   "script_preview": "return e.which;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 323,
+   "method": "checkGamepadSupported",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 40,
+   "script_preview": "return !!(window.navigator.getGamepads);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 326,
+   "method": "getGamepadConnected",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 100,
+   "script_preview": "var gps = window.navigator.getGamepads(); return gps ? (gps[i] != null && gps[i].connected) : false;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 329,
+   "method": "getGamepadButton",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 163,
+   "script_preview": "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; var btn = g ? g.buttons[b] : null; return (btn && (btn.pressed || btn.value > 0.5)) ? 1 :"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 332,
+   "method": "getGamepadAxis",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 166,
+   "script_preview": "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; var axes = g ? g.axes : null; return (axes && a >= 0 && a < axes.length) ? (+axes[a] || 0"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 335,
+   "method": "getGamepadAxisCount",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 112,
+   "script_preview": "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; return (g && g.axes) ? g.axes.length : 0;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 338,
+   "method": "getGamepadStandardMapping",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 117,
+   "script_preview": "var gps = window.navigator.getGamepads(); var g = gps ? gps[i] : null; return g ? (g.mapping === 'standard') : false;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 361,
+   "method": "getVisibilityState",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 45,
+   "script_preview": "return (doc.visibilityState === \\\"visible\\\");"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 765,
+   "method": "isPointerLocked",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 43,
+   "script_preview": "return document.pointerLockElement != null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 838,
+   "method": "fullscreenMediaQuery",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 57,
+   "script_preview": "return window.matchMedia(\\\"(display-mode: fullscreen)\\\");"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 841,
+   "method": "mediaQueryMatches",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 26,
+   "script_preview": "return mediaQuery.matches;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 864,
+   "method": "lockKeys",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 33,
+   "script_preview": "window.navigator.keyboard.lock();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 867,
+   "method": "unlockKeys",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 35,
+   "script_preview": "window.navigator.keyboard.unlock();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 870,
+   "method": "checkKeyboardLockSupported",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 71,
+   "script_preview": "return !!(window.navigator.keyboard && window.navigator.keyboard.lock);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 873,
+   "method": "exitFullscreen",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 26,
+   "script_preview": "document.exitFullscreen();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformInput.java",
+   "line": 876,
+   "method": "requestFullscreen",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 28,
+   "script_preview": "element.requestFullscreen();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformNetworking.java",
+   "line": 59,
+   "method": "isString",
+   "category": "network-websocket-http",
+   "script_chars": 33,
+   "script_preview": "return typeof obj === \\\"string\\\";"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformNetworking.java",
+   "line": 178,
+   "method": "nativeBinarySend",
+   "category": "network-websocket-http",
+   "script_chars": 18,
+   "script_preview": "sock.send(buffer);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 207,
+   "method": "youEagler",
+   "category": "opts-config-glue",
+   "script_chars": 172,
+   "script_preview": "return {antialias: false, depth: false, powerPreference: \\\"high-performance\\\", desynchronized: true, preserveDrawingBuffer: false, premultipliedAlpha: false, al"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 242,
+   "method": "getUserAgentString",
+   "category": "dom-window-document",
+   "script_chars": 34,
+   "script_preview": "return window.navigator.userAgent;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 370,
+   "method": "doFetchDownload",
+   "category": "network-websocket-http",
+   "script_chars": 202,
+   "script_preview": "fetch(uri, { cache: forceCache, mode: \\\"cors\\\" }) .then(function(res) { return res.arrayBuffer(); }).then(function(arr) { callback(arr); }) .catch(function(err)"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 454,
+   "method": "printNativeExceptionToConsoleTeaVM",
+   "category": "dom-window-document",
+   "script_chars": 17,
+   "script_preview": "console.error(o);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 494,
+   "method": "isFramePerformanceDebugEnabled",
+   "category": "storage-indexeddb",
+   "script_chars": 1292,
+   "script_preview": "try { var cfg = window.__KUACK_FRAME_PERF__; if (!cfg || typeof cfg !== 'object') { var m = /(?:^|[?&])(?:perfDebug|profiler)=(1|2|true)(?:&|$)/i.exec(window.lo"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 498,
+   "method": "getFramePerformanceDebugLevel",
+   "category": "storage-indexeddb",
+   "script_chars": 1318,
+   "script_preview": "try { var cfg = window.__KUACK_FRAME_PERF__; if (!cfg || typeof cfg !== 'object') { var m = /(?:^|[?&])(?:perfDebug|profiler)=(1|2|true)(?:&|$)/i.exec(window.lo"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 502,
+   "method": "publishFramePerformanceSnapshot",
+   "category": "dom-window-document",
+   "script_chars": 132,
+   "script_preview": "try { var cfg = window.__KUACK_FRAME_PERF__; if (cfg) { cfg.snapshotJson = snapshot; cfg.snapshotRequested = false; } } catch (e) {}"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 505,
+   "method": "getFramePerformanceDebugReportInterval",
+   "category": "dom-window-document",
+   "script_chars": 190,
+   "script_preview": "try { var cfg = window.__KUACK_FRAME_PERF__; var n = cfg && Number(cfg.reportEvery); return Number.isFinite(n) ? Math.max(30, Math.min(600, Math.floor(n))) : 12"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 508,
+   "method": "logFramePerformanceDebug",
+   "category": "webgl-canvas",
+   "script_chars": 1231,
+   "script_preview": "var cfg = window.__KUACK_FRAME_PERF__; if (cfg && cfg.enabled === false) return; var p = window.performance || {}; var mem = p.memory || null; var env = { runti"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 531,
+   "method": "requireSSL",
+   "category": "dom-window-document",
+   "script_chars": 96,
+   "script_preview": "return window.location.protocol && window.location.protocol.toLowerCase().startsWith(\\\"https\\\");"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 534,
+   "method": "isOfflineDownloadURL",
+   "category": "file-blob-download-upload",
+   "script_chars": 95,
+   "script_preview": "return window.location.protocol && window.location.protocol.toLowerCase().startsWith(\\\"file\\\");"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 553,
+   "method": "captureStreamAndAddAudio",
+   "category": "webgl-canvas",
+   "script_chars": 92,
+   "script_preview": "const stream = canvas.captureStream(); stream.addTrack(audio.getTracks()[0]); return stream;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 556,
+   "method": "createMediaRecorder",
+   "category": "webrtc-voice",
+   "script_chars": 190,
+   "script_preview": "const rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported(\\\"video/webm;codecs=vp9,opus\\\") ? \\\"video/webm;codecs=vp9,opus\\\" : \\\"video/webm\\"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 559,
+   "method": "stopRec",
+   "category": "media-recording",
+   "script_chars": 11,
+   "script_preview": "rec.stop();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 562,
+   "method": "canRec",
+   "category": "media-recording",
+   "script_chars": 35,
+   "script_preview": "return \\\"MediaRecorder\\\" in window;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformRuntime.java",
+   "line": 593,
+   "method": "getMic0",
+   "category": "webrtc-voice",
+   "script_chars": 421,
+   "script_preview": "if (\\\"navigator\\\" in window && \\\"mediaDevices\\\" in window.navigator && \\\"getUserMedia\\\" in window.navigator.mediaDevices) { try { window.navigator.mediaDevices."
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformUpdateSvc.java",
+   "line": 38,
+   "method": "grabEaglercraftXClientSignature",
+   "category": "dom-window-document",
+   "script_chars": 174,
+   "script_preview": "if(typeof window.eaglercraftXClientSignature !== \\\"string\\\") return null; var ret = window.eaglercraftXClientSignature; window.eaglercraftXClientSignature = nul"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformUpdateSvc.java",
+   "line": 41,
+   "method": "grabEaglercraftXClientBundle",
+   "category": "dom-window-document",
+   "script_chars": 165,
+   "script_preview": "if(typeof window.eaglercraftXClientBundle !== \\\"string\\\") return null; var ret = window.eaglercraftXClientBundle; window.eaglercraftXClientBundle = null; return"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+   "line": 51,
+   "method": "isSupported",
+   "category": "webrtc-voice",
+   "script_chars": 172,
+   "script_preview": "return typeof window.RTCPeerConnection !== \\\"undefined\\\" && typeof navigator.mediaDevices !== \\\"undefined\\\" && typeof navigator.mediaDevices.getUserMedia !== \\\""
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+   "line": 54,
+   "method": "getFirstStream",
+   "category": "webrtc-voice",
+   "script_chars": 23,
+   "script_preview": "return item.streams[0];"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+   "line": 57,
+   "method": "setSrcObject",
+   "category": "webrtc-voice",
+   "script_chars": 30,
+   "script_preview": "return aud.srcObject = stream;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+   "line": 60,
+   "method": "removeAud",
+   "category": "webrtc-voice",
+   "script_chars": 20,
+   "script_preview": "return aud.remove();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+   "line": 63,
+   "method": "addStream",
+   "category": "webrtc-voice",
+   "script_chars": 78,
+   "script_preview": "return stream.getTracks().forEach((track) => { pc.addTrack(track, stream); });"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+   "line": 66,
+   "method": "mute",
+   "category": "webrtc-voice",
+   "script_chars": 54,
+   "script_preview": "return rawStream.getAudioTracks()[0].enabled = !muted;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformVoiceClient.java",
+   "line": 69,
+   "method": "addIceCandidate",
+   "category": "webrtc-voice",
+   "script_chars": 76,
+   "script_preview": "return peerConnection.addIceCandidate(new RTCIceCandidate(JSON.parse(str)));"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 55,
+   "method": "supported",
+   "category": "webrtc-voice",
+   "script_chars": 57,
+   "script_preview": "return typeof window.RTCPeerConnection !== \\\"undefined\\\";"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 58,
+   "method": "closeIt",
+   "category": "webrtc-voice",
+   "script_chars": 20,
+   "script_preview": "return item.close();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 61,
+   "method": "getReadyState",
+   "category": "webrtc-voice",
+   "script_chars": 23,
+   "script_preview": "return item.readyState;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 64,
+   "method": "sendIt",
+   "category": "webrtc-voice",
+   "script_chars": 25,
+   "script_preview": "return item.send(buffer);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 67,
+   "method": "hasCandidate",
+   "category": "webrtc-voice",
+   "script_chars": 24,
+   "script_preview": "return !!item.candidate;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 70,
+   "method": "getConnectionState",
+   "category": "webrtc-voice",
+   "script_chars": 28,
+   "script_preview": "return item.connectionState;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 73,
+   "method": "getSdpMLineIndex",
+   "category": "webrtc-voice",
+   "script_chars": 36,
+   "script_preview": "return item.candidate.sdpMLineIndex;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 76,
+   "method": "getCandidate",
+   "category": "webrtc-voice",
+   "script_chars": 32,
+   "script_preview": "return item.candidate.candidate;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 79,
+   "method": "createRTCPeerConnection",
+   "category": "webrtc-voice",
+   "script_chars": 115,
+   "script_preview": "return new RTCPeerConnection({ iceServers: JSON.parse(iceServers), optional: [ { DtlsSrtpKeyAgreement: true } ] });"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 82,
+   "method": "createDataChannel",
+   "category": "webrtc-voice",
+   "script_chars": 46,
+   "script_preview": "return peerConnection.createDataChannel(name);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 85,
+   "method": "setBinaryType",
+   "category": "webrtc-voice",
+   "script_chars": 32,
+   "script_preview": "return (item.binaryType = type);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 88,
+   "method": "getData",
+   "category": "webrtc-voice",
+   "script_chars": 17,
+   "script_preview": "return item.data;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 91,
+   "method": "getChannel",
+   "category": "webrtc-voice",
+   "script_chars": 20,
+   "script_preview": "return item.channel;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 94,
+   "method": "createOffer",
+   "category": "webrtc-voice",
+   "script_chars": 42,
+   "script_preview": "return peerConnection.createOffer(h1, h2);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 97,
+   "method": "setLocalDescription",
+   "category": "webrtc-voice",
+   "script_chars": 56,
+   "script_preview": "return peerConnection.setLocalDescription(desc, h1, h2);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 100,
+   "method": "setRemoteDescription",
+   "category": "webrtc-voice",
+   "script_chars": 60,
+   "script_preview": "return peerConnection.setRemoteDescription(JSON.parse(str));"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 103,
+   "method": "addIceCandidates",
+   "category": "webrtc-voice",
+   "script_chars": 153,
+   "script_preview": "const candidateList = JSON.parse(str); for (let i = 0; i < candidateList.length; ++i) { peerConnection.addIceCandidate(candidateList[i]); }; return null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 106,
+   "method": "addIceCandidates2",
+   "category": "webrtc-voice",
+   "script_chars": 174,
+   "script_preview": "const candidateList = JSON.parse(str); for (let i = 0; i < candidateList.length; ++i) { peerConnection.addIceCandidate(new RTCIceCandidate(candidateList[i])); }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 109,
+   "method": "setRemoteDescription2",
+   "category": "webrtc-voice",
+   "script_chars": 68,
+   "script_preview": "return peerConnection.setRemoteDescription(JSON.parse(str), h1, h2);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 112,
+   "method": "createAnswer",
+   "category": "webrtc-voice",
+   "script_chars": 43,
+   "script_preview": "return peerConnection.createAnswer(h1, h2);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/PlatformWebRTC.java",
+   "line": 537,
+   "method": "isString",
+   "category": "webrtc-voice",
+   "script_chars": 33,
+   "script_preview": "return typeof obj === \\\"string\\\";"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 59,
+   "method": "getRunningFlag",
+   "category": "dom-window-document",
+   "script_chars": 167,
+   "script_preview": "if((typeof window.__isEaglerX188Running === \\\"string\\\") && window.__isEaglerX188Running === \\\"yes\\\") return true; window.__isEaglerX188Running = \\\"yes\\\"; return"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 198,
+   "method": "getEaglerXOpts",
+   "category": "dom-window-document",
+   "script_chars": 207,
+   "script_preview": "if(typeof window.eaglercraftXOpts === \\\"undefined\\\") {return null;} else if(typeof window.eaglercraftXOpts === \\\"string\\\") {return JSON.parse(window.eaglercraft"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 224,
+   "method": "setWindowErrorHandler",
+   "category": "dom-window-document",
+   "script_chars": 321,
+   "script_preview": "window.addEventListener(\\\"error\\\", function(e) { handler( (typeof e.message === \\\"string\\\") ? e.message : null, (typeof e.filename === \\\"string\\\") ? e.filename "
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 620,
+   "method": "setInnerText",
+   "category": "dom-window-document",
+   "script_chars": 19,
+   "script_preview": "el.innerText = str;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 623,
+   "method": "getString",
+   "category": "opts-config-glue",
+   "script_chars": 63,
+   "script_preview": "try { return \\\"\\\"+window[v]; } catch(e) { return \\\"<error>\\\"; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 626,
+   "method": "getStringNav",
+   "category": "dom-window-document",
+   "script_chars": 73,
+   "script_preview": "try { return \\\"\\\"+window.navigator[v]; } catch(e) { return \\\"<error>\\\"; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 629,
+   "method": "getStringScreen",
+   "category": "dom-window-document",
+   "script_chars": 70,
+   "script_preview": "try { return \\\"\\\"+window.screen[v]; } catch(e) { return \\\"<error>\\\"; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 632,
+   "method": "getStringLocation",
+   "category": "dom-window-document",
+   "script_chars": 72,
+   "script_preview": "try { return \\\"\\\"+window.location[v]; } catch(e) { return \\\"<error>\\\"; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 635,
+   "method": "getArrayNav",
+   "category": "dom-window-document",
+   "script_chars": 163,
+   "script_preview": "try { return (window.navigator && typeof window.navigator[v] !== 'undefined') ? JSON.stringify(window.navigator[v]) : 'undefined'; } catch(e) { return '<error>'"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 638,
+   "method": "getTimeZone",
+   "category": "opts-config-glue",
+   "script_chars": 239,
+   "script_preview": "try { if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) { var opts = Intl.DateTimeFormat().resolvedOptions(); return (opts && opts.timeZone) ? ('' + opts."
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 641,
+   "method": "getTimezoneOffsetMinutes",
+   "category": "dom-window-document",
+   "script_chars": 84,
+   "script_preview": "try { return '' + (new Date()).getTimezoneOffset(); } catch(e) { return '<error>'; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 644,
+   "method": "getIntlLocale",
+   "category": "opts-config-glue",
+   "script_chars": 235,
+   "script_preview": "try { if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) { var opts = Intl.DateTimeFormat().resolvedOptions(); return (opts && opts.locale) ? ('' + opts.lo"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 647,
+   "method": "getUptimeSeconds",
+   "category": "timers-raf-worker",
+   "script_chars": 187,
+   "script_preview": "try { if (window.performance && typeof window.performance.now === 'function') { return (window.performance.now() / 1000).toFixed(2); } return 'undefined'; } cat"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 650,
+   "method": "getUserAgentDataField",
+   "category": "dom-window-document",
+   "script_chars": 150,
+   "script_preview": "try { var uad = window.navigator && window.navigator.userAgentData; if (!uad) return 'undefined'; return '' + uad[f]; } catch(e) { return '<error>'; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 653,
+   "method": "getUserAgentDataBrands",
+   "category": "dom-window-document",
+   "script_chars": 180,
+   "script_preview": "try { var uad = window.navigator && window.navigator.userAgentData; if (!uad || !uad.brands) return 'undefined'; return JSON.stringify(uad.brands); } catch(e) {"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 656,
+   "method": "getConnectionField",
+   "category": "dom-window-document",
+   "script_chars": 214,
+   "script_preview": "try { var c = window.navigator && (window.navigator.connection || window.navigator.mozConnection || window.navigator.webkitConnection); if (!c) return 'undefine"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 659,
+   "method": "getVisualViewportSummary",
+   "category": "dom-window-document",
+   "script_chars": 215,
+   "script_preview": "try { var vv = window.visualViewport; if (!vv) return 'undefined'; return vv.width + 'x' + vv.height + ' (scale=' + vv.scale + ', offset=' + vv.offsetLeft + ','"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 662,
+   "method": "getScreenOrientationSummary",
+   "category": "dom-window-document",
+   "script_chars": 174,
+   "script_preview": "try { var o = window.screen && window.screen.orientation; if (!o) return 'undefined'; return (o.type || 'unknown') + ' (' + o.angle + 'deg)'; } catch(e) { retur"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 665,
+   "method": "getTouchSupport",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 148,
+   "script_preview": "try { return '' + (('ontouchstart' in window) || (window.navigator && (window.navigator.maxTouchPoints || 0) > 0)); } catch(e) { return '<error>'; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 668,
+   "method": "getPointerCapability",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 517,
+   "script_preview": "try { if (!window.matchMedia) return 'undefined'; var p = window.matchMedia('(pointer: fine)').matches ? 'fine' : (window.matchMedia('(pointer: coarse)').matche"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 671,
+   "method": "getHoverCapability",
+   "category": "dom-window-document",
+   "script_chars": 385,
+   "script_preview": "try { if (!window.matchMedia) return 'undefined'; var h = window.matchMedia('(hover: hover)').matches ? 'hover' : (window.matchMedia('(hover: none)').matches ? "
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 674,
+   "method": "getColorGamut",
+   "category": "dom-window-document",
+   "script_chars": 309,
+   "script_preview": "try { if (!window.matchMedia) return 'undefined'; if (window.matchMedia('(color-gamut: rec2020)').matches) return 'rec2020'; if (window.matchMedia('(color-gamut"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 677,
+   "method": "getDynamicRange",
+   "category": "dom-window-document",
+   "script_chars": 250,
+   "script_preview": "try { if (!window.matchMedia) return 'undefined'; if (window.matchMedia('(dynamic-range: high)').matches) return 'high'; if (window.matchMedia('(dynamic-range: "
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 680,
+   "method": "getPrefersColorScheme",
+   "category": "dom-window-document",
+   "script_chars": 264,
+   "script_preview": "try { if (!window.matchMedia) return 'undefined'; if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'; if (window.matchMedia('(prefers-"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 683,
+   "method": "getPrefersReducedMotion",
+   "category": "dom-window-document",
+   "script_chars": 181,
+   "script_preview": "try { if (!window.matchMedia) return 'undefined'; return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'no-preference'; } catch(e) "
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 686,
+   "method": "getInIframeStatus",
+   "category": "dom-window-document",
+   "script_chars": 92,
+   "script_preview": "try { return '' + (window.top !== window.self); } catch(e) { return 'true (cross-origin)'; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 689,
+   "method": "getDocumentVisibilityState",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 103,
+   "script_preview": "try { return '' + (document ? document.visibilityState : 'undefined'); } catch(e) { return '<error>'; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 692,
+   "method": "getDocumentHasFocus",
+   "category": "dom-window-document",
+   "script_chars": 143,
+   "script_preview": "try { return (document && typeof document.hasFocus === 'function') ? ('' + document.hasFocus()) : 'undefined'; } catch(e) { return '<error>'; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 695,
+   "method": "getDocumentFullscreen",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 165,
+   "script_preview": "try { return '' + !!(document && (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement)); } catch(e) { return '<error"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 698,
+   "method": "getDocumentPointerLocked",
+   "category": "input-pointer-keyboard-touch",
+   "script_chars": 168,
+   "script_preview": "try { return '' + !!(document && (document.pointerLockElement || document.mozPointerLockElement || document.webkitPointerLockElement)); } catch(e) { return '<er"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 701,
+   "method": "getPerformanceMemoryField",
+   "category": "dom-window-document",
+   "script_chars": 245,
+   "script_preview": "try { var mem = window.performance && window.performance.memory; if (!mem || typeof mem[f] !== 'number') return 'Not exposed by this browser'; return (mem[f] / "
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 704,
+   "method": "getBrowserFeaturesSummary",
+   "category": "webrtc-voice",
+   "script_chars": 793,
+   "script_preview": "try { var ls = false; try { ls = !!window.localStorage; } catch(e) { ls = false; } return 'WebGL2=' + (typeof WebGL2RenderingContext !== 'undefined') + ', WebAs"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 707,
+   "method": "getCompactDeviceDetailsJS",
+   "category": "webgl-canvas",
+   "script_chars": 839,
+   "script_preview": "try { var nav = window.navigator || {}; var scr = window.screen || {}; var mem = window.performance && window.performance.memory; var heap = (mem && typeof mem."
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 710,
+   "method": "isWebGL2Context",
+   "category": "webgl-canvas",
+   "script_chars": 129,
+   "script_preview": "try { return typeof WebGL2RenderingContext !== 'undefined' && ctx instanceof WebGL2RenderingContext; } catch(e) { return false; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 713,
+   "method": "isWebGLContextLost",
+   "category": "webgl-canvas",
+   "script_chars": 116,
+   "script_preview": "try { return !!(ctx && typeof ctx.isContextLost === 'function' && ctx.isContextLost()); } catch(e) { return false; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 716,
+   "method": "hasWebGLExtension",
+   "category": "webgl-canvas",
+   "script_chars": 75,
+   "script_preview": "try { return !!(ctx && ctx.getExtension(ext)); } catch(e) { return false; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 719,
+   "method": "getWebGLParamString",
+   "category": "webgl-canvas",
+   "script_chars": 327,
+   "script_preview": "try { if (!ctx) return 'null'; var v = ctx.getParameter(pname); if (v === null || typeof v === 'undefined') return '' + v; if (typeof v.length === 'number' && t"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 722,
+   "method": "getWebGLContextAttributes",
+   "category": "webgl-canvas",
+   "script_chars": 169,
+   "script_preview": "try { if (!ctx || typeof ctx.getContextAttributes !== 'function') return 'undefined'; return JSON.stringify(ctx.getContextAttributes()); } catch(e) { return '<e"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/ClientMain.java",
+   "line": 745,
+   "method": "getArray",
+   "category": "opts-config-glue",
+   "script_chars": 147,
+   "script_preview": "try { return (typeof window[v] !== \\\"undefined\\\") ? JSON.stringify(window[v]) : \\\"[\\\\\\\"<error>\\\\\\\"]\\\"; } catch(e) { return \\\"[\\\\\\\"<error>\\\\\\\"]\\\"; }"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/DebugConsoleWindow.java",
+   "line": 77,
+   "method": "documentWrite",
+   "category": "dom-window-document",
+   "script_chars": 27,
+   "script_preview": "doc.write(str);doc.close();"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/DebugConsoleWindow.java",
+   "line": 156,
+   "method": "isScrollToEnd",
+   "category": "dom-window-document",
+   "script_chars": 68,
+   "script_preview": "return (win.innerHeight + win.pageYOffset) >= doc.body.offsetHeight;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/DebugConsoleWindow.java",
+   "line": 159,
+   "method": "scrollToEnd0",
+   "category": "timers-raf-worker",
+   "script_chars": 92,
+   "script_preview": "setTimeout(function(){win.scrollTo(0, doc.body.scrollHeight || doc.body.clientHeight);}, 1);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/FixWebMDurationJS.java",
+   "line": 32,
+   "method": "isOldScriptStillLoaded",
+   "category": "media-recording",
+   "script_chars": 56,
+   "script_preview": "return typeof window.ysFixWebmDuration !== \\\"undefined\\\""
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/FixWebMDurationJS.java",
+   "line": 59,
+   "method": "getRecUrlImpl",
+   "category": "file-blob-download-upload",
+   "script_chars": 84,
+   "script_preview": "lib(e.data, duration, function(b) { cb(URL.createObjectURL(b)); }, { logger: lgg });"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/FixWebMDurationJS.java",
+   "line": 86,
+   "method": "register",
+   "category": "file-blob-download-upload",
+   "script_chars": 14207,
+   "script_preview": "function m(a,b){a.prototype=Object.create(b.prototype);a.prototype.constructor=a}function e(a,b){this.name=a||\\\"Unknown\\\";this.type=b||\\\"Unknown\\\"}function l(a,"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMClientConfigAdapter.java",
+   "line": 258,
+   "method": "getSystemLanguageTags",
+   "category": "dom-window-document",
+   "script_chars": 619,
+   "script_preview": "try { var nav = (typeof navigator !== \\\"undefined\\\") ? navigator : null; if (!nav) return \\\"\\\"; var list = []; if (nav.languages && nav.languages.length > 0) { "
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMServerQuery.java",
+   "line": 59,
+   "method": "isString",
+   "category": "network-websocket-http",
+   "script_chars": 33,
+   "script_preview": "return typeof obj === \\\"string\\\";"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMServerQuery.java",
+   "line": 139,
+   "method": "nativeBinarySend",
+   "category": "network-websocket-http",
+   "script_chars": 18,
+   "script_preview": "sock.send(buffer);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 36,
+   "method": "freeDataURL",
+   "category": "file-blob-download-upload",
+   "script_chars": 25,
+   "script_preview": "URL.revokeObjectURL(url);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 39,
+   "method": "getDataURL",
+   "category": "file-blob-download-upload",
+   "script_chars": 58,
+   "script_preview": "return URL.createObjectURL(new Blob([buf], {type: mime}));"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 42,
+   "method": "addEventListener",
+   "category": "dom-window-document",
+   "script_chars": 36,
+   "script_preview": "obj.addEventListener(name, handler);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 45,
+   "method": "dumpJSStackTrace",
+   "category": "opts-config-glue",
+   "script_chars": 27,
+   "script_preview": "return (new Error()).stack;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 74,
+   "method": "wrapByteArray0",
+   "category": "teavm-js-runtime-internals",
+   "script_chars": 31,
+   "script_preview": "return $rt_createByteArray(buf)"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 133,
+   "method": "wrapIntArray0",
+   "category": "teavm-js-runtime-internals",
+   "script_chars": 30,
+   "script_preview": "return $rt_createIntArray(buf)"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 178,
+   "method": "wrapFloatArray0",
+   "category": "teavm-js-runtime-internals",
+   "script_chars": 32,
+   "script_preview": "return $rt_createFloatArray(buf)"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/TeaVMUtils.java",
+   "line": 223,
+   "method": "wrapShortArray0",
+   "category": "teavm-js-runtime-internals",
+   "script_chars": 32,
+   "script_preview": "return $rt_createShortArray(buf)"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsAssetsURI.java",
+   "line": 23,
+   "method": "getURL",
+   "category": "opts-config-glue",
+   "script_chars": 58,
+   "script_preview": "return (typeof this.url === \\\"string\\\") ? this.url : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsAssetsURI.java",
+   "line": 26,
+   "method": "getPath",
+   "category": "opts-config-glue",
+   "script_chars": 59,
+   "script_preview": "return (typeof this.path === \\\"string\\\") ? this.path : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsHooks.java",
+   "line": 23,
+   "method": "getLocalStorageSavedHook",
+   "category": "storage-indexeddb",
+   "script_chars": 88,
+   "script_preview": "return (typeof this.localStorageSaved === \\\"function\\\") ? this.localStorageSaved : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsHooks.java",
+   "line": 26,
+   "method": "getLocalStorageLoadedHook",
+   "category": "storage-indexeddb",
+   "script_chars": 90,
+   "script_preview": "return (typeof this.localStorageLoaded === \\\"function\\\") ? this.localStorageLoaded : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRelay.java",
+   "line": 23,
+   "method": "getAddr",
+   "category": "opts-config-glue",
+   "script_chars": 60,
+   "script_preview": "return (typeof this.addr === \\\"string\\\") ? this.addr : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRelay.java",
+   "line": 26,
+   "method": "getComment",
+   "category": "opts-config-glue",
+   "script_chars": 65,
+   "script_preview": "return (typeof this.comment === \\\"string\\\") ? this.comment : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRelay.java",
+   "line": 29,
+   "method": "getPrimary",
+   "category": "opts-config-glue",
+   "script_chars": 68,
+   "script_preview": "return (typeof this.primary === \\\"boolean\\\") ? this.primary : false;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 24,
+   "method": "getContainer",
+   "category": "opts-config-glue",
+   "script_chars": 70,
+   "script_preview": "return (typeof this.container === \\\"string\\\") ? this.container : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 27,
+   "method": "getAssetsURI",
+   "category": "opts-config-glue",
+   "script_chars": 70,
+   "script_preview": "return (typeof this.assetsURI === \\\"string\\\") ? this.assetsURI : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 30,
+   "method": "getAssetsURIArray",
+   "category": "opts-config-glue",
+   "script_chars": 70,
+   "script_preview": "return (typeof this.assetsURI === \\\"object\\\") ? this.assetsURI : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 33,
+   "method": "getLang",
+   "category": "opts-config-glue",
+   "script_chars": 59,
+   "script_preview": "return (typeof this.lang === \\\"string\\\") ? this.lang : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 36,
+   "method": "getJoinServer",
+   "category": "opts-config-glue",
+   "script_chars": 71,
+   "script_preview": "return (typeof this.joinServer === \\\"string\\\") ? this.joinServer : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 39,
+   "method": "getLocalesURI",
+   "category": "opts-config-glue",
+   "script_chars": 71,
+   "script_preview": "return (typeof this.localesURI === \\\"string\\\") ? this.localesURI : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 42,
+   "method": "getWorldsDB",
+   "category": "opts-config-glue",
+   "script_chars": 67,
+   "script_preview": "return (typeof this.worldsDB === \\\"string\\\") ? this.worldsDB : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 45,
+   "method": "getResourcePacksDB",
+   "category": "opts-config-glue",
+   "script_chars": 81,
+   "script_preview": "return (typeof this.resourcePacksDB === \\\"string\\\") ? this.resourcePacksDB : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 48,
+   "method": "getDemoMode",
+   "category": "opts-config-glue",
+   "script_chars": 68,
+   "script_preview": "return (typeof this.demoMode === \\\"boolean\\\") ? this.demoMode : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 51,
+   "method": "getServers",
+   "category": "opts-config-glue",
+   "script_chars": 66,
+   "script_preview": "return (typeof this.servers === \\\"object\\\") ? this.servers : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 54,
+   "method": "getRelays",
+   "category": "opts-config-glue",
+   "script_chars": 64,
+   "script_preview": "return (typeof this.relays === \\\"object\\\") ? this.relays : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 57,
+   "method": "getCheckShaderGLErrors",
+   "category": "opts-config-glue",
+   "script_chars": 90,
+   "script_preview": "return (typeof this.checkShaderGLErrors === \\\"boolean\\\") ? this.checkShaderGLErrors : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 60,
+   "method": "getEnableDownloadOfflineButton",
+   "category": "file-blob-download-upload",
+   "script_chars": 106,
+   "script_preview": "return (typeof this.enableDownloadOfflineButton === \\\"boolean\\\") ? this.enableDownloadOfflineButton : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 63,
+   "method": "getDownloadOfflineButtonLink",
+   "category": "file-blob-download-upload",
+   "script_chars": 101,
+   "script_preview": "return (typeof this.downloadOfflineButtonLink === \\\"string\\\") ? this.downloadOfflineButtonLink : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 66,
+   "method": "getHtml5CursorSupport",
+   "category": "opts-config-glue",
+   "script_chars": 88,
+   "script_preview": "return (typeof this.html5CursorSupport === \\\"boolean\\\") ? this.html5CursorSupport : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 69,
+   "method": "getAllowUpdateSvc",
+   "category": "opts-config-glue",
+   "script_chars": 80,
+   "script_preview": "return (typeof this.allowUpdateSvc === \\\"boolean\\\") ? this.allowUpdateSvc : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 72,
+   "method": "getAllowUpdateDL",
+   "category": "opts-config-glue",
+   "script_chars": 78,
+   "script_preview": "return (typeof this.allowUpdateDL === \\\"boolean\\\") ? this.allowUpdateDL : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 75,
+   "method": "getLogInvalidCerts",
+   "category": "opts-config-glue",
+   "script_chars": 82,
+   "script_preview": "return (typeof this.logInvalidCerts === \\\"boolean\\\") ? this.logInvalidCerts : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 78,
+   "method": "getEnableSignatureBadge",
+   "category": "opts-config-glue",
+   "script_chars": 92,
+   "script_preview": "return (typeof this.enableSignatureBadge === \\\"boolean\\\") ? this.enableSignatureBadge : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 81,
+   "method": "getCheckRelaysForUpdates",
+   "category": "opts-config-glue",
+   "script_chars": 94,
+   "script_preview": "return (typeof this.checkRelaysForUpdates === \\\"boolean\\\") ? this.checkRelaysForUpdates : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 84,
+   "method": "getAllowVoiceClient",
+   "category": "webrtc-voice",
+   "script_chars": 84,
+   "script_preview": "return (typeof this.allowVoiceClient === \\\"boolean\\\") ? this.allowVoiceClient : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 87,
+   "method": "getAllowFNAWSkins",
+   "category": "opts-config-glue",
+   "script_chars": 80,
+   "script_preview": "return (typeof this.allowFNAWSkins === \\\"boolean\\\") ? this.allowFNAWSkins : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 90,
+   "method": "getHooks",
+   "category": "opts-config-glue",
+   "script_chars": 62,
+   "script_preview": "return (typeof this.hooks === \\\"object\\\") ? this.hooks : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 93,
+   "method": "getLocalStorageNamespace",
+   "category": "storage-indexeddb",
+   "script_chars": 93,
+   "script_preview": "return (typeof this.localStorageNamespace === \\\"string\\\") ? this.localStorageNamespace : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsRoot.java",
+   "line": 96,
+   "method": "getEnableMinceraft",
+   "category": "opts-config-glue",
+   "script_chars": 82,
+   "script_preview": "return (typeof this.enableMinceraft === \\\"boolean\\\") ? this.enableMinceraft : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsServer.java",
+   "line": 23,
+   "method": "getAddr",
+   "category": "opts-config-glue",
+   "script_chars": 60,
+   "script_preview": "return (typeof this.addr === \\\"string\\\") ? this.addr : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/internal/teavm/opts/JSEaglercraftXOptsServer.java",
+   "line": 26,
+   "method": "getName",
+   "category": "opts-config-glue",
+   "script_chars": 59,
+   "script_preview": "return (typeof this.name === \\\"string\\\") ? this.name : def;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 43,
+   "method": "loadIntegratedServerSourceOverride",
+   "category": "timers-raf-worker",
+   "script_chars": 121,
+   "script_preview": "return (typeof window.eaglercraftXClientScriptElement !== \\\"undefined\\\") ? window.eaglercraftXClientScriptElement : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 46,
+   "method": "loadIntegratedServerSourceOverrideURL",
+   "category": "timers-raf-worker",
+   "script_chars": 110,
+   "script_preview": "return (typeof window.eaglercraftXClientScriptURL === \\\"string\\\") ? window.eaglercraftXClientScriptURL : null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 49,
+   "method": "loadIntegratedServerSourceStack",
+   "category": "timers-raf-worker",
+   "script_chars": 62,
+   "script_preview": "try{throw new Error();}catch(ex){return ex.stack;}return null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 52,
+   "method": "loadIntegratedServerSourceURL",
+   "category": "timers-raf-worker",
+   "script_chars": 89,
+   "script_preview": "if(typeof csc.src === \\\"string\\\" && csc.src.length > 0) return csc.src; else return null;"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 55,
+   "method": "loadIntegratedServerSourceInline",
+   "category": "timers-raf-worker",
+   "script_chars": 177,
+   "script_preview": "const cscText = csc.text; if(typeof cscText === \\\"string\\\" && cscText.length > 0) return new Blob([cscText, tail], { type: \\\"text/javascript;charset=utf8\\\" }); "
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 71,
+   "method": "registerPacketHandler",
+   "category": "timers-raf-worker",
+   "script_chars": 57,
+   "script_preview": "w.onmessage = function(o) { wb(o.data.ch, o.data.dat); };"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 74,
+   "method": "sendWorkerPacket",
+   "category": "timers-raf-worker",
+   "script_chars": 37,
+   "script_preview": "w.postMessage({ ch: ch, dat : dat });"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 77,
+   "method": "sendWorkerStartPacket",
+   "category": "timers-raf-worker",
+   "script_chars": 36,
+   "script_preview": "w.postMessage({ msg : workerArgs });"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 100,
+   "method": "createWorkerScriptURL",
+   "category": "timers-raf-worker",
+   "script_chars": 36,
+   "script_preview": "return URL.createObjectURL(blobObj);"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/internal/ClientPlatformSingleplayer.java",
+   "line": 103,
+   "method": "createBlobObj",
+   "category": "timers-raf-worker",
+   "script_chars": 77,
+   "script_preview": "return new Blob([cscText, tail], { type: \\\"text/javascript;charset=utf8\\\" });"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/server/internal/ServerPlatformSingleplayer.java",
+   "line": 66,
+   "method": "registerPacketHandler",
+   "category": "timers-raf-worker",
+   "script_chars": 55,
+   "script_preview": "onmessage = function(o) { wb(o.data.ch, o.data.dat); };"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/server/internal/ServerPlatformSingleplayer.java",
+   "line": 77,
+   "method": "sendPacketTeaVM",
+   "category": "timers-raf-worker",
+   "script_chars": 35,
+   "script_preview": "postMessage({ ch: ch, dat : dat });"
+  },
+  {
+   "file": "sources/teavm/java/net/lax1dude/eaglercraft/v1_8/sp/server/internal/teavm/WorkerMain.java",
+   "line": 80,
+   "method": "setOnMessage",
+   "category": "timers-raf-worker",
+   "script_chars": 44,
+   "script_preview": "onmessage = function(o) { wb(o.data.msg); };"
+  }
+ ]
+}
