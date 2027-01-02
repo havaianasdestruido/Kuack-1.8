@@ -561,10 +561,10 @@ public class CompileLatestClientHeadless {
 							indexWriter.println(line);
 							continue;
 						}
-						if(addScripts != null && srcSubStr.equals("classes.js")) {
+						if(addScripts != null && (srcSubStr.equals("classes.js") || srcSubStr.equals("kuack-loader.js"))) {
 							for(int i = 0, l = addScripts.size(); i < l; ++i) {
 								String addSrc = addScripts.get(i);
-								indexWriter.println(line.replace("classes.js", addSrc));
+								indexWriter.println(line.replace(srcSubStr, addSrc));
 								System.out.println("Added <script> tag with src \"" + addSrc + "\" to index.html");
 							}
 						}
@@ -581,6 +581,16 @@ public class CompileLatestClientHeadless {
 			
 			if(productionFavicon != null) {
 				FileUtils.copyFile(productionFavicon, new File(outputDirectory, "favicon." + faviconExt));
+			}
+
+			// Dual-target loader + WasmGC runtime ship next to index.html
+			// (docs/perf/DUAL_TARGET_LOADER.md); absent files are not an error
+			// for JS-only packaging.
+			for(String loaderFile : new String[] { "kuack-loader.js", "wasm-gc-runtime.js" }) {
+				File loaderSrc = new File(repositoryFolder, "buildtools/" + loaderFile);
+				if(loaderSrc.isFile()) {
+					FileUtils.copyFile(loaderSrc, new File(outputDirectory, loaderFile));
+				}
 			}
 			
 			System.out.println();

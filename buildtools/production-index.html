@@ -30,7 +30,9 @@
 		<meta property="og:description" content="Play Minecraft 1.8.8 in your browser, no download needed." />
 		<meta property="og:image" content="https://pato.is-a.dev/Kuack-1.8/favicon.png" />
 		<link type="image/png" rel="shortcut icon" href="favicon.png" />
-		<script type="text/javascript" src="classes.js"></script>
+		<!-- Dual-target loader: picks classes.wasm (WasmGC) or classes.js (JS fallback).
+		     Override with ?target=js|wasmgc. See docs/perf/DUAL_TARGET_LOADER.md -->
+		<script type="text/javascript" src="kuack-loader.js"></script>
 		<script type="text/javascript">
 			"use strict";
 			window.addEventListener("load", () => {
@@ -66,7 +68,7 @@
 						if(s) window.eaglercraftXOpts.joinServer = s;
 					}
 					
-					main();
+					KuackLoader.launch(); // was: main() after a static classes.js tag
 					
 				}
 			});

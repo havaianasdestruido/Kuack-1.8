@@ -3,6 +3,11 @@
 
 
 <!--
+Offline single-file build: JS target ONLY, by design (dual-target spike F3).
+The hosted dist/ serves classes.wasm (WasmGC) + classes.js (fallback) via
+kuack-loader.js; this file keeps the inlined classes.js so it runs on every
+browser (incl. Safari < 18.2, no WasmGC) and so the singleplayer worker can
+re-read the inlined script text. See docs/perf/DUAL_TARGET_LOADER.md.
 
 This file is from ${date}, there is no official eagler download link anymore, check the websites and discords of your favorite eagler servers for new versions
 

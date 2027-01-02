@@ -55,9 +55,9 @@ def rewrite_like_headless_compiler(template, favicon_ext="png",
                 # Inline <script> block: no src attribute to inspect.
                 output.append(line)
                 continue
-            if add_scripts and src == "classes.js":
+            if add_scripts and src in ("classes.js", "kuack-loader.js"):
                 for added in add_scripts:
-                    output.append(line.replace("classes.js", added))
+                    output.append(line.replace(src, added))
             if remove_scripts and src in remove_scripts:
                 continue
         # Java writes the original line through as well (fall-through).
@@ -95,12 +95,15 @@ class ProductionIndexTemplateTests(unittest.TestCase):
     def test_removable_scripts_are_still_removed(self):
         template = read(PRODUCTION_INDEX)
         rewritten = rewrite_like_headless_compiler(
-            template, remove_scripts=["classes.js"])
-        self.assertNotIn('src="classes.js"', "\n".join(rewritten))
+            template, remove_scripts=["kuack-loader.js"])
+        self.assertNotIn('src="kuack-loader.js"', "\n".join(rewritten))
 
-    def test_classes_js_script_tag_is_present(self):
+    def test_loader_script_tag_is_present(self):
+        # Dual-target loader (TeaVM 0.17.1 spike): production index loads
+        # kuack-loader.js, which picks classes.js (default) or classes.wasm
+        # (?target=wasmgc opt-in). The ext template stays JS-only.
         self.assertRegex(read(PRODUCTION_INDEX),
-                         r'<script[^>]*src="classes\.js"')
+                         r'<script[^>]*src="kuack-loader\.js"')
 
     def test_offline_template_has_script_injection_placeholder(self):
         template = read(OFFLINE_TEMPLATE)
