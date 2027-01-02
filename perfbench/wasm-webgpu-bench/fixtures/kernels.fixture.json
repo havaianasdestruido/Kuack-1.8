@@ -1,0 +1,1 @@
+{"fixture": true, "kernels": [{"name": "fixture-kernel", "size": 1024, "js_ms": 2.0, "wasm_ms": 1.0}]}

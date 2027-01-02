@@ -1,0 +1,269 @@
+{
+  "sources": {
+    "baseline": "medido",
+    "inventory_F1": "medido",
+    "kernels_F2": "medido",
+    "webgpu_F3": "mock/fixture"
+  },
+  "artifacts": [
+    {
+      "artifact": "EaglercraftX_1.8_Offline_International.html",
+      "status": "medido",
+      "bytes": 32464315,
+      "gzip9": 15383965,
+      "brotli11": 15021288
+    },
+    {
+      "artifact": "EaglercraftX_1.8_Offline_en_US.html",
+      "status": "medido",
+      "bytes": 29441000,
+      "gzip9": 13094304,
+      "brotli11": 12751591
+    },
+    {
+      "artifact": "assets.epk",
+      "status": "medido",
+      "bytes": 10556690,
+      "gzip9": 10551552,
+      "brotli11": 10556726
+    },
+    {
+      "artifact": "classes.js",
+      "status": "medido",
+      "bytes": 15359517,
+      "gzip9": 2436362,
+      "brotli11": 1816405
+    },
+    {
+      "artifact": "favicon.png",
+      "status": "medido",
+      "bytes": 736,
+      "gzip9": 759,
+      "brotli11": 740
+    },
+    {
+      "artifact": "index.html",
+      "status": "medido",
+      "bytes": 3500,
+      "gzip9": 1474,
+      "brotli11": 1086
+    },
+    {
+      "artifact": "lang/ (todos)",
+      "status": "medido",
+      "bytes": 8482601,
+      "gzip9": null,
+      "brotli11": null
+    }
+  ],
+  "inventory": [
+    {
+      "metric": "total_jsbody",
+      "value": 190,
+      "status": "medido"
+    },
+    {
+      "metric": "files_with_jsbody",
+      "value": 24,
+      "status": "medido"
+    },
+    {
+      "metric": "files_importing_org_teavm_jso",
+      "value": 39,
+      "status": "medido"
+    },
+    {
+      "metric": "script_chars_total",
+      "value": 37893,
+      "status": "medido"
+    }
+  ],
+  "kernels": [
+    {
+      "kernel": "ao",
+      "size": 256,
+      "js": 0.011735095215759855,
+      "wasm": 0.005196882866950978,
+      "speedup_wasm_vs_js": 2.258,
+      "status": "medido"
+    },
+    {
+      "kernel": "ao",
+      "size": 4096,
+      "js": 0.1886185522388071,
+      "wasm": 0.08203146915584453,
+      "speedup_wasm_vs_js": 2.299,
+      "status": "medido"
+    },
+    {
+      "kernel": "ao",
+      "size": 65536,
+      "js": 4.125781916666635,
+      "wasm": 1.7683331785714083,
+      "speedup_wasm_vs_js": 2.333,
+      "status": "medido"
+    },
+    {
+      "kernel": "ao-teavmjs",
+      "size": 4096,
+      "js": 0.11836760613810778,
+      "wasm": 0.08209673114754087,
+      "speedup_wasm_vs_js": 1.442,
+      "status": "medido"
+    },
+    {
+      "kernel": "ao-teavmjs",
+      "size": 65536,
+      "js": 3.1151676875000476,
+      "wasm": 1.7572805357142767,
+      "speedup_wasm_vs_js": 1.773,
+      "status": "medido"
+    },
+    {
+      "kernel": "aabb",
+      "size": 100,
+      "js": 0.005155982885870067,
+      "wasm": 0.0030620154868727027,
+      "speedup_wasm_vs_js": 1.684,
+      "status": "medido"
+    },
+    {
+      "kernel": "aabb",
+      "size": 4000,
+      "js": 1.462134911764652,
+      "wasm": 1.3179442368421548,
+      "speedup_wasm_vs_js": 1.109,
+      "status": "medido"
+    },
+    {
+      "kernel": "aabb",
+      "size": 65536,
+      "js": 24.994826500000272,
+      "wasm": 23.301057000000583,
+      "speedup_wasm_vs_js": 1.073,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma-naive",
+      "size": 1024,
+      "js": 0.02678087664733795,
+      "wasm": 0.01745668546409784,
+      "speedup_wasm_vs_js": 1.534,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma-naive",
+      "size": 65536,
+      "js": 6.8422562857142895,
+      "wasm": 4.904919300000256,
+      "speedup_wasm_vs_js": 1.395,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma-naive",
+      "size": 1048576,
+      "js": 110.09305999999924,
+      "wasm": 79.1905259999985,
+      "speedup_wasm_vs_js": 1.39,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma",
+      "size": 1024,
+      "js": 0.026838336691408726,
+      "wasm": 0.01688057070365392,
+      "speedup_wasm_vs_js": 1.59,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma",
+      "size": 65536,
+      "js": 6.738134428570837,
+      "wasm": 4.854347399999824,
+      "speedup_wasm_vs_js": 1.388,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma",
+      "size": 1048576,
+      "js": 107.72292599999491,
+      "wasm": 78.51040600000124,
+      "speedup_wasm_vs_js": 1.372,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma-teavmjs",
+      "size": 65536,
+      "js": 5.859165000000758,
+      "wasm": 4.85282720000032,
+      "speedup_wasm_vs_js": 1.207,
+      "status": "medido"
+    },
+    {
+      "kernel": "gamma-teavmjs",
+      "size": 1048576,
+      "js": 94.73494299999584,
+      "wasm": 79.0735199999981,
+      "speedup_wasm_vs_js": 1.198,
+      "status": "medido"
+    }
+  ],
+  "submit": [
+    {
+      "scene": "16 sections",
+      "webgl_ms": 0.0008,
+      "webgpu_ms": 0.0029,
+      "speedup_webgpu_vs_webgl": 0.276,
+      "status": "mock/fixture"
+    },
+    {
+      "scene": "16 sections +reupload",
+      "webgl_ms": 0.0015,
+      "webgpu_ms": 0.0032,
+      "speedup_webgpu_vs_webgl": 0.469,
+      "status": "mock/fixture"
+    },
+    {
+      "scene": "64 sections",
+      "webgl_ms": 0.0043,
+      "webgpu_ms": 0.0205,
+      "speedup_webgpu_vs_webgl": 0.21,
+      "status": "mock/fixture"
+    },
+    {
+      "scene": "64 sections +reupload",
+      "webgl_ms": 0.0062,
+      "webgpu_ms": 0.0216,
+      "speedup_webgpu_vs_webgl": 0.287,
+      "status": "mock/fixture"
+    },
+    {
+      "scene": "256 sections",
+      "webgl_ms": 0.0215,
+      "webgpu_ms": 0.0602,
+      "speedup_webgpu_vs_webgl": 0.357,
+      "status": "mock/fixture"
+    },
+    {
+      "scene": "256 sections +reupload",
+      "webgl_ms": 0.0267,
+      "webgpu_ms": 0.0572,
+      "speedup_webgpu_vs_webgl": 0.467,
+      "status": "mock/fixture"
+    },
+    {
+      "scene": "1024 sections",
+      "webgl_ms": 0.1182,
+      "webgpu_ms": 0.2651,
+      "speedup_webgpu_vs_webgl": 0.446,
+      "status": "mock/fixture"
+    },
+    {
+      "scene": "1024 sections +reupload",
+      "webgl_ms": 0.1223,
+      "webgpu_ms": 0.3877,
+      "speedup_webgpu_vs_webgl": 0.315,
+      "status": "mock/fixture"
+    }
+  ]
+}

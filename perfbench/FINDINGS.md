@@ -1318,3 +1318,37 @@ front); browser FPS still not measured.
   106 files (+19/+1 = PlatformOpenGL cascade of the new FBO class, same
   baseline category as existing FBO classes; methods verified in both
   platform layers). TeaVM full build / browser FPS not run.
+
+---
+
+## #34 WASM + WebGPU wave (2027-01-01) — feasibility proven, kernels measured, WebGPU pilot
+
+Full write-up: `docs/perf/WASM_WEBGPU.md`; feasibility in
+`docs/perf/WASM_FEASIBILITY.md`; generated comparison in
+`docs/perf/wasm-webgpu-compare.md`.
+
+- **Whole-game WASM on pinned TeaVM 0.9.2: proven wall.** Classic
+  `WEBASSEMBLY` target exists, but a program using `@JSBody`/JSO fails
+  (exit 2, native method without annotation) and the emitted module does
+  not instantiate. 190 `@JSBody` in 24 files, 39 files import
+  `org.teavm.jso` (inventory JSON + regenerator script committed).
+- **TeaVM 0.17.1 WasmGC: JSO compiles and runs** (isolated experiment in
+  Node); bridge breaks in 1 known error, all 78 `org.teavm.*` imports of
+  the game exist, `jso-apis` ships 101 WebGPU classes. Float loop parity,
+  `long` ~8.7x vs JS emulation, WasmGC artifact smaller on the toy
+  program (28,324 B vs 82,909 B JS). Game size/FPS in WasmGC NOT proven;
+  upgrade is the owner's decision, spike = compile whole game both targets.
+- **Hot kernels WASM (clang wasm32, batch, marshalling included)**:
+  AO 2.26-2.33x vs bit-exact JS twin (1.44-1.77x vs TeaVM-style JS-double),
+  AABB sweep 1.07-1.11x (noise margin, measured 0.94x under contention),
+  gamma 1.37-1.59x. Bit-exact equivalence, 0 mismatches over AO 250k
+  faces / AABB 240k sweeps / gamma 1.2M texels. kernels.wasm 4,209 B,
+  embedded base64, `?wasm=1` loader with identical JS fallback, not yet
+  wired into hot paths.
+- **WebGPU terrain pilot**: BLOCK vertex format (28B) maps 1:1 to WebGPU
+  vertex formats, section buffers upload unconverted. Deterministic voxel
+  scene, WebGL vs WGSL WebGPU, `?renderer=webgpu` with automatic WebGL
+  fallback. No GPU on this machine: encode numbers are declared mock
+  (WebGPU mock slower, 256B/section uniform copy), no FPS claim.
+- **Baseline**: classes.js 15,359,517 B, gzip-9 2,436,362, brotli-11
+  1,816,405; parse-only median ~403 ms in Node (noisy, shared VM).

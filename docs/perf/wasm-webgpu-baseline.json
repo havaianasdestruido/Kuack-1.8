@@ -1,0 +1,118 @@
+{
+  "kind": "wasm-webgpu-baseline",
+  "measured": true,
+  "method": "bytes/gzip-9 (mtime=0)/brotli (q11 <=16MiB, q5 acima) sobre dist/; parse-only via Node vm.Script sem executar; node --check; probes WASM/clang/navigator.gpu. Nenhum build TeaVM rodado.",
+  "machine": {
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "python": "3.12.3",
+    "node": "v24.22.1"
+  },
+  "dist_dir": "/home/hatch/workspace/kuack-1.8-opt/dist",
+  "artifacts": {
+    "EaglercraftX_1.8_Offline_International.html": {
+      "bytes": 32464315,
+      "sha256": "d5e6590bd41d3e38d425fd4a3b807c620db3d19dcbf3e61f6a6cedabc22e03bc",
+      "gzip9": 15383965,
+      "brotli": 15021288,
+      "brotli_quality": 5
+    },
+    "EaglercraftX_1.8_Offline_en_US.html": {
+      "bytes": 29441000,
+      "sha256": "6e85a323248524158c2cf80344a7406ab479477b742511d3ee0ddb097e24b77f",
+      "gzip9": 13094304,
+      "brotli": 12751591,
+      "brotli_quality": 5
+    },
+    "assets.epk": {
+      "bytes": 10556690,
+      "sha256": "44de8dec43b3039d5e55118fdba11c2cae6ca0e5c3b7595aff56832faa7a4200",
+      "gzip9": 10551552,
+      "brotli": 10556726,
+      "brotli_quality": 11
+    },
+    "classes.js": {
+      "bytes": 15359517,
+      "sha256": "e0f9259d99297fba6bc9d59fb7e4bfa2493ede59b914beaff3bf3c1e1a9cf872",
+      "gzip9": 2436362,
+      "brotli": 1816405,
+      "brotli_quality": 11
+    },
+    "favicon.png": {
+      "bytes": 736,
+      "sha256": "a2d0098ad2642de4e64fe6131691099bd07e8b83e0aa15a3f51953836b9ead50",
+      "gzip9": 759,
+      "brotli": 740,
+      "brotli_quality": 11
+    },
+    "index.html": {
+      "bytes": 3500,
+      "sha256": "d0aaf1fd4b2a515d046a85aa855281c2f588ac620e5b46e41a1a6943df4ecff1",
+      "gzip9": 1474,
+      "brotli": 1086,
+      "brotli_quality": 11
+    },
+    "lang/ (todos)": {
+      "bytes": 8482601,
+      "files": 74
+    }
+  },
+  "classes_js_parse_only": {
+    "runs_ms": [
+      398.5,
+      407.8,
+      551.8,
+      402.7,
+      341.7
+    ],
+    "median_ms": 402.7,
+    "min_ms": 341.7
+  },
+  "collector_parse_only": {
+    "runs_ms": [
+      0.4,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "median_ms": 0.1,
+    "min_ms": 0.1
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "navigator_gpu": "undefined",
+    "wasm_minimal_add_2_3": 5,
+    "node_check_classes": {
+      "exit": 0,
+      "wall_s_incl_node_startup": 0.498
+    },
+    "clang": {
+      "version": "Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)",
+      "wasm32_exit": 0,
+      "wasm_bytes": 337,
+      "instantiated_add_40_2": "42"
+    },
+    "chromium": null
+  },
+  "not_measured": [
+    "tempo de build (não rodado nesta frente)",
+    "startup/frame time no navegador (só o navegador do Pato prova)",
+    "WebGPU real (navigator.gpu ausente em Node; sem Chromium headless aqui)"
+  ]
+}
