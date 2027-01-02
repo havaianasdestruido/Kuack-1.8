@@ -2,7 +2,7 @@
 # Rebuild the two prebuilt JARs the build depends on from their sources in this repo:
 #
 #   buildtools/BuildTools.jar   the headless/GUI compiler (CI runs this JAR directly)
-#   buildtools/TeaVMBridge.jar  the TeaVM 0.9.2 bridge, loaded separately at transpile time
+#   buildtools/TeaVMBridge.jar  the TeaVM 0.17.1 bridge, loaded separately at transpile time
 #
 # Both are committed because the client build must work without a bootstrapping
 # compile step. Run this (and commit the JARs) after touching buildtools/src or

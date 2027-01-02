@@ -42,22 +42,26 @@ public class TeaVMBinaries {
 		}
 	}
 
-	public static final MavenJAREntry teavmCore = new MavenJAREntry("org/teavm/teavm-core/0.9.2/teavm-core-0.9.2.jar");
-	public static final MavenJAREntry teavmCli = new MavenJAREntry("org/teavm/teavm-cli/0.9.2/teavm-cli-0.9.2.jar");
-	public static final MavenJAREntry teavmTooling = new MavenJAREntry("org/teavm/teavm-tooling/0.9.2/teavm-tooling-0.9.2.jar");
-	public static final MavenJAREntry teavmPlatform = new MavenJAREntry("org/teavm/teavm-platform/0.9.2/teavm-platform-0.9.2.jar");
-	public static final MavenJAREntry teavmClasslib = new MavenJAREntry("org/teavm/teavm-classlib/0.9.2/teavm-classlib-0.9.2.jar");
-	public static final MavenJAREntry teavmInterop = new MavenJAREntry("org/teavm/teavm-interop/0.9.2/teavm-interop-0.9.2.jar");
-	public static final MavenJAREntry teavmJSO = new MavenJAREntry("org/teavm/teavm-jso/0.9.2/teavm-jso-0.9.2.jar");
-	public static final MavenJAREntry teavmJSOApis = new MavenJAREntry("org/teavm/teavm-jso-apis/0.9.2/teavm-jso-apis-0.9.2.jar");
-	public static final MavenJAREntry teavmJSOImpl = new MavenJAREntry("org/teavm/teavm-jso-impl/0.9.2/teavm-jso-impl-0.9.2.jar");
-	public static final MavenJAREntry teavmRelocatedLibsASM = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm/0.9.2/teavm-relocated-libs-asm-0.9.2.jar");
-	public static final MavenJAREntry teavmRelocatedLibsASMAnalysis = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-analysis/0.9.2/teavm-relocated-libs-asm-analysis-0.9.2.jar");
-	public static final MavenJAREntry teavmRelocatedLibsASMCommons = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-commons/0.9.2/teavm-relocated-libs-asm-commons-0.9.2.jar");
-	public static final MavenJAREntry teavmRelocatedLibsASMTree = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-tree/0.9.2/teavm-relocated-libs-asm-tree-0.9.2.jar");
-	public static final MavenJAREntry teavmRelocatedLibsASMUtil = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-util/0.9.2/teavm-relocated-libs-asm-util-0.9.2.jar");
-	public static final MavenJAREntry teavmRelocatedLibsHPPC = new MavenJAREntry("org/teavm/teavm-relocated-libs-hppc/0.9.2/teavm-relocated-libs-hppc-0.9.2.jar");
-	public static final MavenJAREntry teavmRelocatedLibsRhino = new MavenJAREntry("org/teavm/teavm-relocated-libs-rhino/0.9.2/teavm-relocated-libs-rhino-0.9.2.jar");
+	public static final MavenJAREntry teavmCore = new MavenJAREntry("org/teavm/teavm-core/0.17.1/teavm-core-0.17.1.jar");
+	// teavm-cli does not exist for 0.17.1 (404 on Maven Central); the bridge uses teavm-tooling directly
+	public static final MavenJAREntry teavmExtensionSpi = new MavenJAREntry("org/teavm/teavm-extension-spi/0.17.1/teavm-extension-spi-0.17.1.jar");
+	public static final MavenJAREntry teavmExtensionSpiUtil = new MavenJAREntry("org/teavm/teavm-extension-spi-util/0.17.1/teavm-extension-spi-util-0.17.1.jar");
+	public static final MavenJAREntry teavmExtensionApis = new MavenJAREntry("org/teavm/teavm-extension-apis/0.17.1/teavm-extension-apis-0.17.1.jar");
+	public static final MavenJAREntry teavmExtensionBridge = new MavenJAREntry("org/teavm/teavm-extension-bridge/0.17.1/teavm-extension-bridge-0.17.1.jar");
+	public static final MavenJAREntry teavmTooling = new MavenJAREntry("org/teavm/teavm-tooling/0.17.1/teavm-tooling-0.17.1.jar");
+	public static final MavenJAREntry teavmPlatform = new MavenJAREntry("org/teavm/teavm-platform/0.17.1/teavm-platform-0.17.1.jar");
+	public static final MavenJAREntry teavmClasslib = new MavenJAREntry("org/teavm/teavm-classlib/0.17.1/teavm-classlib-0.17.1.jar");
+	public static final MavenJAREntry teavmInterop = new MavenJAREntry("org/teavm/teavm-interop/0.17.1/teavm-interop-0.17.1.jar");
+	public static final MavenJAREntry teavmJSO = new MavenJAREntry("org/teavm/teavm-jso/0.17.1/teavm-jso-0.17.1.jar");
+	public static final MavenJAREntry teavmJSOApis = new MavenJAREntry("org/teavm/teavm-jso-apis/0.17.1/teavm-jso-apis-0.17.1.jar");
+	public static final MavenJAREntry teavmJSOImpl = new MavenJAREntry("org/teavm/teavm-jso-impl/0.17.1/teavm-jso-impl-0.17.1.jar");
+	public static final MavenJAREntry teavmRelocatedLibsASM = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm/0.17.1/teavm-relocated-libs-asm-0.17.1.jar");
+	public static final MavenJAREntry teavmRelocatedLibsASMAnalysis = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-analysis/0.17.1/teavm-relocated-libs-asm-analysis-0.17.1.jar");
+	public static final MavenJAREntry teavmRelocatedLibsASMCommons = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-commons/0.17.1/teavm-relocated-libs-asm-commons-0.17.1.jar");
+	public static final MavenJAREntry teavmRelocatedLibsASMTree = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-tree/0.17.1/teavm-relocated-libs-asm-tree-0.17.1.jar");
+	public static final MavenJAREntry teavmRelocatedLibsASMUtil = new MavenJAREntry("org/teavm/teavm-relocated-libs-asm-util/0.17.1/teavm-relocated-libs-asm-util-0.17.1.jar");
+	public static final MavenJAREntry teavmRelocatedLibsHPPC = new MavenJAREntry("org/teavm/teavm-relocated-libs-hppc/0.17.1/teavm-relocated-libs-hppc-0.17.1.jar");
+	public static final MavenJAREntry teavmRelocatedLibsRhino = new MavenJAREntry("org/teavm/teavm-relocated-libs-rhino/0.17.1/teavm-relocated-libs-rhino-0.17.1.jar");
 	public static final MavenJAREntry asm = new MavenJAREntry("org/ow2/asm/asm/9.5/asm-9.5.jar");
 	public static final MavenJAREntry asmAnalysis = new MavenJAREntry("org/ow2/asm/asm-analysis/9.5/asm-analysis-9.5.jar");
 	public static final MavenJAREntry asmCommons = new MavenJAREntry("org/ow2/asm/asm-commons/9.5/asm-commons-9.5.jar");
@@ -65,12 +69,13 @@ public class TeaVMBinaries {
 	public static final MavenJAREntry asmUtil = new MavenJAREntry("org/ow2/asm/asm-util/9.5/asm-util-9.5.jar");
 	public static final MavenJAREntry hppc = new MavenJAREntry("com/carrotsearch/hppc/0.9.1/hppc-0.9.1.jar");
 	public static final MavenJAREntry rhino = new MavenJAREntry("org/mozilla/rhino/1.7.14/rhino-1.7.14.jar");
-	public static final MavenJAREntry teavmMetaprogrammingAPI = new MavenJAREntry("org/teavm/teavm-metaprogramming-api/0.9.2/teavm-metaprogramming-api-0.9.2.jar");
-	public static final MavenJAREntry teavmMetaprogrammingImpl = new MavenJAREntry("org/teavm/teavm-metaprogramming-impl/0.9.2/teavm-metaprogramming-impl-0.9.2.jar");
+	public static final MavenJAREntry teavmMetaprogrammingAPI = new MavenJAREntry("org/teavm/teavm-metaprogramming-api/0.17.1/teavm-metaprogramming-api-0.17.1.jar");
+	public static final MavenJAREntry teavmMetaprogrammingImpl = new MavenJAREntry("org/teavm/teavm-metaprogramming-impl/0.17.1/teavm-metaprogramming-impl-0.17.1.jar");
 	public static final MavenJAREntry teavmJodaTime = new MavenJAREntry("joda-time/joda-time/2.12.2/joda-time-2.12.2.jar");
 	public static final MavenJAREntry teavmJZLIB = new MavenJAREntry("com/jcraft/jzlib/1.1.3/jzlib-1.1.3.jar");
 
-	private static final MavenJAREntry[] jarsList = new MavenJAREntry[] { teavmCore, teavmCli, teavmTooling,
+	private static final MavenJAREntry[] jarsList = new MavenJAREntry[] { teavmCore, teavmTooling, teavmExtensionSpi, teavmExtensionSpiUtil,
+			teavmExtensionApis, teavmExtensionBridge,
 			teavmPlatform, teavmClasslib, teavmInterop, teavmJSO, teavmJSOApis, teavmJSOImpl, teavmRelocatedLibsASM,
 			teavmRelocatedLibsASMAnalysis, teavmRelocatedLibsASMCommons, teavmRelocatedLibsASMTree,
 			teavmRelocatedLibsASMUtil, teavmRelocatedLibsHPPC, teavmRelocatedLibsRhino, asm, asmAnalysis, asmCommons,
@@ -202,7 +207,8 @@ public class TeaVMBinaries {
 	}
 
 	public static File[] getTeaVMCompilerClasspath() {
-		return new File[] { teavmCore.file, teavmCli.file, teavmTooling.file, teavmInterop.file,
+		return new File[] { teavmCore.file, teavmTooling.file, teavmExtensionSpi.file, teavmExtensionSpiUtil.file,
+				teavmExtensionApis.file, teavmExtensionBridge.file, teavmInterop.file,
 				teavmRelocatedLibsASM.file, teavmRelocatedLibsASMAnalysis.file, teavmRelocatedLibsASMCommons.file,
 				teavmRelocatedLibsASMTree.file, teavmRelocatedLibsASMUtil.file, teavmRelocatedLibsHPPC.file,
 				teavmRelocatedLibsRhino.file, asm.file, asmAnalysis.file, asmCommons.file, asmTree.file, asmUtil.file,
@@ -210,11 +216,15 @@ public class TeaVMBinaries {
 	}
 
 	public static String[] getTeaVMRuntimeClasspath() {
+		// 0.17.1 moved the runtime classes (org.teavm.runtime.*, PlatformDetector, ...)
+		// into teavm-core, so core must also be on the transpiled classpath, not only
+		// the compiler classpath; without it the build fails with 106 "was not found"
+		// errors (measured in the spike). Listed last so classlib wins any overlap.
 		return new String[] { teavmJodaTime.file.getAbsolutePath(), teavmJZLIB.file.getAbsolutePath(),
 				teavmClasslib.file.getAbsolutePath(), teavmInterop.file.getAbsolutePath(), teavmJSO.file.getAbsolutePath(),
 				teavmJSOApis.file.getAbsolutePath(), teavmJSOImpl.file.getAbsolutePath(),
 				teavmMetaprogrammingAPI.file.getAbsolutePath(), teavmMetaprogrammingImpl.file.getAbsolutePath(),
-				teavmPlatform.file.getAbsolutePath() };
+				teavmPlatform.file.getAbsolutePath(), teavmCore.file.getAbsolutePath() };
 	}
 
 }

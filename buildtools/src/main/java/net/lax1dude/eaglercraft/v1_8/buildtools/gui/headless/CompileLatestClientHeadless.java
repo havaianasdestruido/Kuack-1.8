@@ -127,6 +127,8 @@ public class CompileLatestClientHeadless {
 		boolean minifying = true;
 		String optimizationLevel = "ADVANCED";
 		boolean assertionsRemoved = false;
+		String targetType = "JAVASCRIPT";
+		String jsModuleType = "UMD";
 		try {
 			repositoryFolder = new File(configJSON.optString("repositoryFolder", "."));
 			String mcpStr = configJSON.optString("modCoderPack", null);
@@ -203,6 +205,15 @@ public class CompileLatestClientHeadless {
 			}
 			optimizationLevel = optimizationLevel.toUpperCase();
 			assertionsRemoved = configJSON.optBoolean("assertionsRemoved", false);
+			targetType = configJSON.optString("targetType", "JAVASCRIPT").toUpperCase();
+			if(!"JAVASCRIPT".equals(targetType) && !"WEBASSEMBLY_GC".equals(targetType)) {
+				throw new JSONException("targetType must be one of: JAVASCRIPT, WEBASSEMBLY_GC");
+			}
+			jsModuleType = configJSON.optString("jsModuleType", "UMD").toUpperCase();
+			if(!"UMD".equals(jsModuleType) && !"COMMON_JS".equals(jsModuleType)
+					&& !"NONE".equals(jsModuleType) && !"ES2015".equals(jsModuleType)) {
+				throw new JSONException("jsModuleType must be one of: UMD, COMMON_JS, NONE, ES2015");
+			}
 		}catch(JSONException ex) {
 			System.err.println("CONFIG ERROR: " + ex.toString());
 			System.err.println();
@@ -229,6 +240,13 @@ public class CompileLatestClientHeadless {
 		System.out.println(" - Minifying: " + minifying);
 		System.out.println(" - Optimization Level: " + optimizationLevel);
 		System.out.println(" - Remove Assertions: " + assertionsRemoved);
+		System.out.println(" - Target Type: " + targetType);
+		System.out.println(" - JS Module Type: " + jsModuleType);
+		if(generateOffline && "WEBASSEMBLY_GC".equals(targetType)) {
+			// the offline template embeds classes.js as text; there is no classes.js in a WasmGC build
+			System.out.println(" - Generate Offline: disabled for WEBASSEMBLY_GC (template embeds classes.js)");
+			generateOffline = false;
+		}
 		System.out.println(" - Write Source Map: " + writeSourceMap);
 		System.out.println(" - Keep Temp Files: " + keepTemporaryFiles);
 		System.out.println(" - Add Scripts: " + (addScripts == null ? "[ ]" : "[ " + String.join(", ", addScripts).replace('\\', '/') + " ]"));
@@ -439,7 +457,9 @@ public class CompileLatestClientHeadless {
 			teavmArgs.put("assertionsRemoved", assertionsRemoved);
 			teavmArgs.put("targetDirectory", outputDirectory.getAbsolutePath());
 			teavmArgs.put("generateSourceMaps", writeSourceMap);
-			teavmArgs.put("targetFileName", "classes.js");
+			teavmArgs.put("targetType", targetType);
+			teavmArgs.put("jsModuleType", jsModuleType);
+			teavmArgs.put("targetFileName", "WEBASSEMBLY_GC".equals(targetType) ? "classes.wasm" : "classes.js");
 			
 			System.out.println();
 			

@@ -7,13 +7,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.teavm.diagnostics.Problem;
-import org.teavm.diagnostics.ProblemProvider;
+import org.teavm.backend.javascript.JSModuleType;
+import org.teavm.diagnostics.ProblemSeverity;
 import org.teavm.tooling.TeaVMTargetType;
 import org.teavm.tooling.builder.BuildException;
 import org.teavm.tooling.builder.BuildResult;
 import org.teavm.tooling.builder.BuildStrategy;
 import org.teavm.tooling.builder.InProcessBuildStrategy;
+import org.teavm.tooling.builder.RenderedProblem;
 import org.teavm.vm.TeaVMOptimizationLevel;
 import org.teavm.vm.TeaVMPhase;
 import org.teavm.vm.TeaVMProgressFeedback;
@@ -50,6 +51,9 @@ public class TeaVMBridgeImpl {
 	 * <tr><td><b>targetDirectory</b></td><td>-&gt; BuildStrategy.setTargetDirectory(String)</td></tr>
 	 * <tr><td><b>targetFileName</b></td><td>-&gt; BuildStrategy.setTargetFileName(String)</td></tr>
 	 * <tr><td><b>assertionsRemoved</b></td><td>-&gt; BuildStrategy.setAssertionsRemoved(boolean) (optional, defaults to false)</td></tr>
+	 * <tr><td><b>targetType</b></td><td>-&gt; BuildStrategy.setTargetType(TeaVMTargetType) (optional, defaults to JAVASCRIPT)</td></tr>
+	 * <tr><td><b>jsModuleType</b></td><td>-&gt; BuildStrategy.setJsModuleType(JSModuleType) (optional, defaults to UMD, the 0.9.2 wrapper shape)</td></tr>
+	 * <tr><td><b>asyncEnabled</b></td><td>-&gt; BuildStrategy.setAsyncEnabled(boolean) (optional, defaults to true; @Async was always on in 0.9.2)</td></tr>
 	 * </table>
 	 * <br>
 	 */
@@ -86,7 +90,12 @@ public class TeaVMBridgeImpl {
 		buildStrategy.setSourceMapsFileGenerated(((Boolean)options.get("generateSourceMaps")).booleanValue());
 		buildStrategy.setTargetDirectory((String)options.get("targetDirectory"));
 		buildStrategy.setTargetFileName((String)options.get("targetFileName"));
-		buildStrategy.setTargetType(TeaVMTargetType.JAVASCRIPT);
+		Object targetType = options.get("targetType");
+		buildStrategy.setTargetType(targetType != null ? TeaVMTargetType.valueOf((String)targetType) : TeaVMTargetType.JAVASCRIPT);
+		Object jsModuleType = options.get("jsModuleType");
+		buildStrategy.setJsModuleType(jsModuleType != null ? JSModuleType.valueOf((String)jsModuleType) : JSModuleType.UMD);
+		Object asyncEnabled = options.get("asyncEnabled");
+		buildStrategy.setAsyncEnabled(asyncEnabled == null || ((Boolean)asyncEnabled).booleanValue());
 		
 		buildStrategy.setProgressListener(new TeaVMProgressListener() {
 			
@@ -118,48 +127,30 @@ public class TeaVMBridgeImpl {
 		System.out.println("[TeaVMBridge] Build complete! Took " + ((System.currentTimeMillis() - start) / 1000l) + " seconds");
 		
 		boolean returnError = false;
-		ProblemProvider prov = result.getProblems();
-		if(prov != null) {
-			List<Problem> problems = prov.getProblems();
-			if(problems != null && problems.size() > 0) {
-				returnError = true;
-				System.err.println("[TeaVMBridge] Encountered " + problems.size() + " problems while building:");
-				for(int i = 0, l = problems.size(); i < l; ++i) {
-					Problem p = problems.get(i);
-					System.err.println("[TeaVMBridge]     - " + p.getSeverity() + ": " + p.getClass() + " : " + p.getLocation() + " - " + p.getText() + " - params: " + collectionToString(p.getParams()));
+		// 0.17.1: BuildResult.getProblems() is List<RenderedProblem>, not ProblemProvider.
+		// Only severity ERROR fails the build; WARNINGs are reported but do not fail it
+		// (0.9.2 bridge treated every problem as an error).
+		List<RenderedProblem> problems = result.getProblems();
+		if(problems != null && problems.size() > 0) {
+			int errors = 0;
+			for(int i = 0, l = problems.size(); i < l; ++i) {
+				if(problems.get(i).getSeverity() == ProblemSeverity.ERROR) {
+					++errors;
 				}
-				System.err.println();
 			}
-			
-			List<Problem> severeProblems = prov.getSevereProblems();
-			if(severeProblems != null && severeProblems.size() > 0) {
-				returnError = true;
-				System.err.println("[TeaVMBridge] Encountered " + severeProblems.size() + " high-severity problems while building:");
-				for(int i = 0, l = severeProblems.size(); i < l; ++i) {
-					Problem p = severeProblems.get(i);
-					System.err.println("[TeaVMBridge]     - " + p.getSeverity() + ": " + p.getClass() + " : " + p.getLocation() + " - " + p.getText() + " - params: " + collectionToString(p.getParams()));
+			returnError = errors > 0;
+			System.err.println("[TeaVMBridge] Encountered " + problems.size() + " problems while building (" + errors + " errors):");
+			for(int i = 0, l = problems.size(); i < l; ++i) {
+				RenderedProblem prob = problems.get(i);
+				System.err.println("[TeaVMBridge]     - " + prob.getSeverity() + ": " + prob.getText());
+				if(prob.getStackTrace() != null && prob.getStackTrace().length() > 0) {
+					System.err.println(prob.getStackTrace());
 				}
-				System.err.println();
 			}
+			System.err.println();
 		}
 		
 		return !returnError;
-	}
-
-	private static String collectionToString(Object[] params) {
-		if(params.length == 0) {
-			return "[ ]";
-		}
-		StringBuilder ret = new StringBuilder();
-		ret.append("[ ");
-		for(int i = 0; i < params.length; ++i) {
-			if(i > 0) {
-				ret.append(" , ");
-			}
-			ret.append(params[i]);
-		}
-		ret.append(" ]");
-		return ret.toString();
 	}
 
 }
