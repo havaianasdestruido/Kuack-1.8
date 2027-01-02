@@ -3,8 +3,8 @@ package net.lax1dude.eaglercraft.v1_8.internal.teavm;
 import org.teavm.interop.Async;
 import org.teavm.interop.AsyncCallback;
 import org.teavm.jso.JSBody;
+import org.teavm.jso.JSByRef;
 import org.teavm.jso.JSObject;
-import org.teavm.jso.JSProperty;
 import org.teavm.jso.browser.Window;
 import org.teavm.jso.typedarrays.ArrayBuffer;
 import org.teavm.jso.typedarrays.ArrayBufferView;
@@ -45,203 +45,307 @@ public class TeaVMUtils {
 	@JSBody(params = {}, script = "return (new Error()).stack;")
 	public static native String dumpJSStackTrace();
 
-	private static abstract class TeaVMArrayObject implements JSObject {
-		@JSProperty
-	    public abstract ArrayBufferView getData();
-	}
+	// Array <-> typed-array conversion.
+	//
+	// This used to poke at TeaVM 0.9.2 JS-runtime internals: the "$rt_create*Array"
+	// helper functions and the ".data" property of the JS object that represented a
+	// Java array. Those internals still exist in the 0.17.1 JAVASCRIPT target, but
+	// they do not exist in the 0.17.1 WEBASSEMBLY_GC target (the generated module
+	// fails to validate), so they cannot be used anymore.
+	//
+	// The supported replacement is @JSByRef, the same mechanism the 0.17.1
+	// typed-array API itself is built on (see Int8Array.fromJavaArray/toJavaArray
+	// and their copy* variants in teavm-jso-apis). "optional = true" is required:
+	// a plain @JSByRef is a build error in the WasmGC target ("not supported in
+	// Wasm GC"). With optional = true the semantics are:
+	//   - JAVASCRIPT target: zero-copy alias, exactly like the old $rt_create*
+	//     code. Mutating the Java array is visible through the typed array and
+	//     vice versa.
+	//   - WEBASSEMBLY_GC target: snapshot copy in both directions, because a
+	//     WasmGC array cannot alias a JS typed array. Callers must not rely on
+	//     later mutations crossing over; every current caller either consumes
+	//     the data immediately (send/download/write) or reads it immediately
+	//     (wrap of received data), so this is safe, just not free.
+	// Note: @JSByRef(optional = ...) does not exist in TeaVM 0.9.2, so this file
+	// no longer compiles against the 0.9.2 jars. That is the price of WasmGC
+	// support; the JAVASCRIPT-target behaviour is unchanged.
+	//
+	// The scripts below deliberately mirror the old constructions, including
+	// wrapping the whole underlying ArrayBuffer (ignoring byteOffset/length of
+	// a sub-view), so behaviour on the JAVASCRIPT target is identical, latent
+	// quirks included.
+
+	@JSBody(params = { "arr" }, script = "return new Int8Array(arr.buffer);")
+	private static native Int8Array unwrapByteArray0(@JSByRef(optional = true) byte[] arr);
 
 	public static Int8Array unwrapByteArray(byte[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return Int8Array.create(((TeaVMArrayObject)(Object)buf).getData().getBuffer());
+		return unwrapByteArray0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr.buffer;")
+	private static native ArrayBuffer unwrapByteArrayBuffer0(@JSByRef(optional = true) byte[] arr);
 
 	public static ArrayBuffer unwrapArrayBuffer(byte[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData().getBuffer();
+		return unwrapByteArrayBuffer0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr;")
+	private static native ArrayBufferView unwrapByteArrayView0(@JSByRef(optional = true) byte[] arr);
 
 	public static ArrayBufferView unwrapArrayBufferView(byte[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData();
+		return unwrapByteArrayView0(buf);
 	}
 
-	@JSBody(params = { "buf" }, script = "return $rt_createByteArray(buf)")
-	private static native JSObject wrapByteArray0(JSObject buf);
+	@JSBody(params = { "buf" }, script = "return new Int8Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native byte[] wrapByteArray0(Int8Array buf);
+
+	@JSBody(params = { "buf" }, script = "return new Int8Array(buf);")
+	@JSByRef(optional = true)
+	private static native byte[] wrapByteArrayBuffer0(ArrayBuffer buf);
+
+	@JSBody(params = { "buf" }, script = "return new Int8Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native byte[] wrapByteArrayBufferView0(ArrayBufferView buf);
 
 	public static byte[] wrapByteArray(Int8Array buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (byte[])(Object)wrapByteArray0(buf.getBuffer());
+		return wrapByteArray0(buf);
 	}
 
 	public static byte[] wrapByteArrayBuffer(ArrayBuffer buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (byte[])(Object)wrapByteArray0(buf);
+		return wrapByteArrayBuffer0(buf);
 	}
 
 	public static byte[] wrapByteArrayBufferView(ArrayBufferView buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (byte[])(Object)wrapByteArray0(buf.getBuffer());
+		return wrapByteArrayBufferView0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return new Uint8Array(arr.buffer);")
+	private static native Uint8Array unwrapUnsignedByteArray0(@JSByRef(optional = true) byte[] arr);
 
 	public static Uint8Array unwrapUnsignedByteArray(byte[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return Uint8Array.create(((TeaVMArrayObject)(Object)buf).getData().getBuffer());
+		return unwrapUnsignedByteArray0(buf);
 	}
+
+	@JSBody(params = { "buf" }, script = "return new Int8Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native byte[] wrapUnsignedByteArray0(Uint8Array buf);
 
 	public static byte[] wrapUnsignedByteArray(Uint8Array buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (byte[])(Object)wrapByteArray0(buf.getBuffer());
+		return wrapUnsignedByteArray0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return new Int32Array(arr.buffer);")
+	private static native Int32Array unwrapIntArray0(@JSByRef(optional = true) int[] arr);
 
 	public static Int32Array unwrapIntArray(int[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return Int32Array.create(((TeaVMArrayObject)(Object)buf).getData().getBuffer());
+		return unwrapIntArray0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr.buffer;")
+	private static native ArrayBuffer unwrapIntArrayBuffer0(@JSByRef(optional = true) int[] arr);
 
 	public static ArrayBuffer unwrapArrayBuffer(int[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData().getBuffer();
+		return unwrapIntArrayBuffer0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr;")
+	private static native ArrayBufferView unwrapIntArrayView0(@JSByRef(optional = true) int[] arr);
 
 	public static ArrayBufferView unwrapArrayBufferView(int[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData();
+		return unwrapIntArrayView0(buf);
 	}
 
-	@JSBody(params = { "buf" }, script = "return $rt_createIntArray(buf)")
-	private static native JSObject wrapIntArray0(JSObject buf);
+	@JSBody(params = { "buf" }, script = "return new Int32Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native int[] wrapIntArray0(Int32Array buf);
+
+	@JSBody(params = { "buf" }, script = "return new Int32Array(buf);")
+	@JSByRef(optional = true)
+	private static native int[] wrapIntArrayBuffer0(ArrayBuffer buf);
+
+	@JSBody(params = { "buf" }, script = "return new Int32Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native int[] wrapIntArrayBufferView0(ArrayBufferView buf);
 
 	public static int[] wrapIntArray(Int32Array buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (int[])(Object)wrapIntArray0(buf.getBuffer());
+		return wrapIntArray0(buf);
 	}
 
 	public static int[] wrapIntArrayBuffer(ArrayBuffer buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (int[])(Object)wrapIntArray0(buf);
+		return wrapIntArrayBuffer0(buf);
 	}
 
 	public static int[] wrapIntArrayBufferView(ArrayBufferView buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (int[])(Object)wrapIntArray0(buf.getBuffer());
+		return wrapIntArrayBufferView0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return new Float32Array(arr.buffer);")
+	private static native Float32Array unwrapFloatArray0(@JSByRef(optional = true) float[] arr);
 
 	public static Float32Array unwrapFloatArray(float[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return Float32Array.create(((TeaVMArrayObject)(Object)buf).getData().getBuffer());
+		return unwrapFloatArray0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr.buffer;")
+	private static native ArrayBuffer unwrapFloatArrayBuffer0(@JSByRef(optional = true) float[] arr);
 
 	public static ArrayBuffer unwrapArrayBuffer(float[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData().getBuffer();
+		return unwrapFloatArrayBuffer0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr;")
+	private static native ArrayBufferView unwrapFloatArrayView0(@JSByRef(optional = true) float[] arr);
 
 	public static ArrayBufferView unwrapArrayBufferView(float[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData();
+		return unwrapFloatArrayView0(buf);
 	}
 
-	@JSBody(params = { "buf" }, script = "return $rt_createFloatArray(buf)")
-	private static native JSObject wrapFloatArray0(JSObject buf);
+	@JSBody(params = { "buf" }, script = "return new Float32Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native float[] wrapFloatArray0(Float32Array buf);
+
+	@JSBody(params = { "buf" }, script = "return new Float32Array(buf);")
+	@JSByRef(optional = true)
+	private static native float[] wrapFloatArrayBuffer0(ArrayBuffer buf);
+
+	@JSBody(params = { "buf" }, script = "return new Float32Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native float[] wrapFloatArrayBufferView0(ArrayBufferView buf);
 
 	public static float[] wrapFloatArray(Float32Array buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (float[])(Object)wrapFloatArray0(buf.getBuffer());
+		return wrapFloatArray0(buf);
 	}
 
 	public static float[] wrapFloatArrayBuffer(ArrayBuffer buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (float[])(Object)wrapFloatArray0(buf);
+		return wrapFloatArrayBuffer0(buf);
 	}
 
 	public static float[] wrapFloatArrayBufferView(ArrayBufferView buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (float[])(Object)wrapFloatArray0(buf.getBuffer());
+		return wrapFloatArrayBufferView0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return new Int16Array(arr.buffer);")
+	private static native Int16Array unwrapShortArray0(@JSByRef(optional = true) short[] arr);
 
 	public static Int16Array unwrapShortArray(short[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return Int16Array.create(((TeaVMArrayObject)(Object)buf).getData().getBuffer());
+		return unwrapShortArray0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr.buffer;")
+	private static native ArrayBuffer unwrapShortArrayBuffer0(@JSByRef(optional = true) short[] arr);
 
 	public static ArrayBuffer unwrapArrayBuffer(short[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData().getBuffer();
+		return unwrapShortArrayBuffer0(buf);
 	}
+
+	@JSBody(params = { "arr" }, script = "return arr;")
+	private static native ArrayBufferView unwrapShortArrayView0(@JSByRef(optional = true) short[] arr);
 
 	public static ArrayBufferView unwrapArrayBufferView(short[] buf) {
 		if(buf == null) {
 			return null;
 		}
-		return ((TeaVMArrayObject)(Object)buf).getData();
+		return unwrapShortArrayView0(buf);
 	}
 
-	@JSBody(params = { "buf" }, script = "return $rt_createShortArray(buf)")
-	private static native JSObject wrapShortArray0(JSObject buf);
+	@JSBody(params = { "buf" }, script = "return new Int16Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native short[] wrapShortArray0(Int16Array buf);
+
+	@JSBody(params = { "buf" }, script = "return new Int16Array(buf);")
+	@JSByRef(optional = true)
+	private static native short[] wrapShortArrayBuffer0(ArrayBuffer buf);
+
+	@JSBody(params = { "buf" }, script = "return new Int16Array(buf.buffer);")
+	@JSByRef(optional = true)
+	private static native short[] wrapShortArrayBufferView0(ArrayBufferView buf);
 
 	public static short[] wrapShortArray(Int16Array buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (short[])(Object)wrapShortArray0(buf.getBuffer());
+		return wrapShortArray0(buf);
 	}
 
 	public static short[] wrapShortArrayBuffer(ArrayBuffer buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (short[])(Object)wrapShortArray0(buf);
+		return wrapShortArrayBuffer0(buf);
 	}
 
 	public static short[] wrapShortArrayBuffer(ArrayBufferView buf) {
 		if(buf == null) {
 			return null;
 		}
-		return (short[])(Object)wrapShortArray0(buf.getBuffer());
+		return wrapShortArrayBufferView0(buf);
 	}
 
 	@Async

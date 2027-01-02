@@ -247,7 +247,7 @@ public class PlatformVoiceClient {
 				readyState = EnumVoiceChannelReadyState.ABORTED;
 				return;
 			}
-			microphoneVolumeAudioContext = AudioContext.create();
+			microphoneVolumeAudioContext = PlatformAudio.createAudioContext();
 			mute(localRawMediaStream, true);
 			localMediaStream = microphoneVolumeAudioContext.createMediaStreamDestination();
 			localMediaStreamGain = microphoneVolumeAudioContext.createGain();

@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.SoundCategory;
 import org.teavm.interop.Async;
 import org.teavm.interop.AsyncCallback;
+import org.teavm.jso.JSBody;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.dom.events.EventListener;
 import org.teavm.jso.typedarrays.ArrayBuffer;
@@ -49,6 +50,12 @@ public class PlatformAudio {
 	static final Logger logger = LogManager.getLogger("BrowserAudio");
 	
 	static AudioContext audioctx = null;
+
+	// TeaVM 0.17.1 jso-apis AudioContext.create() emits "return new Context();"
+	// without defining Context (0.9.2 defined it), which throws
+	// ReferenceError in every browser. Create it ourselves instead.
+	@JSBody(script = "var Context = window.AudioContext || window.webkitAudioContext; return new Context();")
+	static native AudioContext createAudioContext();
 	static MediaStreamAudioDestinationNode recDest = null;
 	private static final Map<String, BrowserAudioResource> soundCache = new HashMap();
 	
@@ -168,7 +175,7 @@ public class PlatformAudio {
 	static void initialize() {
 		
 		try {
-			audioctx = AudioContext.create();
+			audioctx = createAudioContext();
 			recDest = audioctx.createMediaStreamDestination();
 		}catch(Throwable t) {
 			throw new PlatformRuntime.RuntimeInitializationFailureException("Could not initialize audio context!", t);
