@@ -1352,3 +1352,76 @@ Full write-up: `docs/perf/WASM_WEBGPU.md`; feasibility in
   (WebGPU mock slower, 256B/section uniform copy), no FPS claim.
 - **Baseline**: classes.js 15,359,517 B, gzip-9 2,436,362, brotli-11
   1,816,405; parse-only median ~403 ms in Node (noisy, shared VM).
+<!-- Entrada pronta pra colar no fim de perfbench/FINDINGS.md (depois da #34).
+     Formato das #32-#34: título, write-up linkado, bullets medidos,
+     verificação e o que não foi provado. -->
+
+---
+
+## #35 TeaVM upgrade spike 0.9.2 → 0.17.1 (2027-01-02) — whole game compiles on JS + WasmGC, WasmGC is bigger on the wire
+
+Full write-up: `docs/perf/TEAVM_UPGRADE_SPIKE.md`; dual-target loader in
+`docs/perf/DUAL_TARGET_LOADER.md`; generated comparison in
+`docs/perf/teavm-upgrade-compare.md` (+ JSON/PNG, harness in
+`perfbench/teavm-upgrade/`).
+
+- **Whole game compiles on both 0.17.1 targets** (same source + internals
+  fix, ADVANCED + minifying, exit 0): JS UMD 76s wall, `classes.js`
+  13,367,866 B / gzip-9 2,341,494 / brotli-11 1,755,056; WasmGC 71s,
+  `classes.wasm` 11,983,996 B / gzip-9 4,028,795 / brotli-11 2,744,054.
+  Baseline 0.9.2 JS: 95s (cited, not remeasured), 15,359,517 B / gzip-9
+  2,436,362 / brotli-11 1,816,405. Build times are one sample each on a
+  shared VM — order of magnitude, not a build benchmark.
+- **JS 0.17.1 beats baseline on everything measured**: raw −13.0%, gzip-9
+  −3.9%, brotli-11 −3.4%, Node parse-only median 373.4 ms vs 418.8 ms
+  (n=21, fresh process per rep, same invocation; distributions overlap,
+  baseline runs bimodal under concurrent load, loadavg 0.61→1.29).
+  Offline downloads shrink too: en_US 29,441,000 → 27,449,349 B (−6.8%),
+  International −6.1%. Smallest download of the three targets.
+- **WasmGC trades download for compile**: smallest raw (−22.0% vs baseline)
+  but gzip-9 **+65.3%** and brotli-11 +51.0% vs baseline (+72.1%/+56.4% vs
+  JS 0.17.1) — wasm compresses far worse than minified JS.
+  `WebAssembly.compile` median 64.5 ms (p95 82.1, n=21) vs JS parse 373.4 ms
+  is a different operation: instantiate (harness stub failed: memory
+  1 page < declared initial 40; separate smoke instantiated with proper
+  stubs), runtime JS and boot are not in that number. Sequential
+  break-even model vs JS 0.17.1: the extra 1,687,301 gzip bytes only pay
+  for the ~309 ms saved above ~44 Mbit/s (~26 Mbit/s brotli) — derived,
+  not measured; streaming compile and code cache change it in practice.
+- **Incompatibilities, all with literal errors in the write-up**: pin/cli
+  (`teavm-cli-0.17.1` 404), bridge `RenderedProblem`, `teavm-core` missing
+  from the runtime classpath (106 `org.teavm.runtime.* was not found`),
+  JS-runtime internals `$rt_create*`/`.data` (WasmGC does not instantiate:
+  `expected type externref, found local.get of type (ref null 50)`) fixed
+  with `@JSByRef(optional=true)` — alias on JS, **snapshot copy on WasmGC,
+  cost per packet/asset NOT measured** — and dual-compat with 0.9.2 proven
+  impossible (`cannot find symbol: method optional()`). Integration must
+  also fix the `addScripts` anchor (`src.equals("classes.js")` vs the new
+  loader tag; extra scripts vanish silently, 2 template tests red).
+- **Packaging**: dual hosted dist 44,443,228 B raw (visitor downloads one
+  target: 2,346,920 B gzip JS vs 4,042,733 B gzip WasmGC incl.
+  loader/runtime); offline stays JS-only by design. Singleplayer worker is
+  hybrid phase 1 (WasmGC client + JS worker, re-downloads `classes.js`);
+  WasmGC worker is unproven phase 2. Support Chrome 119+ / Firefox 120+ /
+  Safari 18.2+ with 15-byte feature-detect probe + automatic JS fallback
+  (loader 14/14 in Node; real no-WasmGC engine not proven).
+- **Recommendation**: upgrade compiler to 0.17.1 with JS as default after
+  the browser checklist passes on JS; ship WasmGC opt-in
+  (`?target=wasmgc`), not `auto`, until checklist + time-to-menu + frame
+  time are measured in a real browser. `@Async` (18 uses, now explicitly
+  enabled) and threads/`synchronized` semantics are compile-proven only.
+  Browser FPS/startup still not measured; kernels (`?wasm=1`, #34) remain
+  the no-upgrade fallback.
+- **Headless boot (same stubs, real `main([])`, Node)**: JS 0.17.1 reaches
+  the menu render loop like baseline (532 rAF iterations, GL stub calls);
+  require median 983 ms vs 511 ms baseline (~1.9x, n=11) despite smaller
+  file. Two blockers found: jso-apis 0.17.1 `AudioContext.create()` emits
+  `return new Context();` undefined (`ReferenceError: Context is not
+  defined`, breaks in browsers too) — fixed with own `@JSBody` in
+  PlatformAudio/PlatformVoiceClient, both targets rebuilt exit 0. WasmGC
+  dies synchronously on first `@Async` suspension
+  (`asyncRequestAnimationFrame`): `RangeError: Maximum call stack size
+  exceeded`, infinite recursion, root cause unproven, browser check
+  pending — loader therefore defaults `auto` to JS, WasmGC opt-in only.
+  JS 0.17.1 integrated worker boots headless (hybrid worker proven in
+  simulation 13/13); WebRTC/voice still browser-only evidence.
