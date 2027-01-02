@@ -1,0 +1,80 @@
+{
+  "scope": "CPU encode cost against MOCK WebGPU/WebGL objects in Node. No GPU, no driver, no FPS. Not a rendering benchmark.",
+  "machine": {
+    "node": "v24.22.1",
+    "platform": "linux x64"
+  },
+  "sceneReal": {
+    "sections": 68,
+    "quads": 24156,
+    "vertices": 96624,
+    "bufferBytes": 3285216,
+    "avgSectionBytes": 48312,
+    "buildMs": 399.4,
+    "vertexFormat": "BLOCK 28B: float32x3@0 unorm8x4@12 float32x2@16 uint16x2@24"
+  },
+  "mockEncode": [
+    {
+      "sections": 16,
+      "dynamicReuploadOneSection": false,
+      "webgpuMockEncodeMsPerFrame": 0.0029,
+      "webglMockEncodeMsPerFrame": 0.0008,
+      "ratioWebglOverWebgpu": 0.26
+    },
+    {
+      "sections": 16,
+      "dynamicReuploadOneSection": true,
+      "webgpuMockEncodeMsPerFrame": 0.0032,
+      "webglMockEncodeMsPerFrame": 0.0015,
+      "ratioWebglOverWebgpu": 0.46
+    },
+    {
+      "sections": 64,
+      "dynamicReuploadOneSection": false,
+      "webgpuMockEncodeMsPerFrame": 0.0205,
+      "webglMockEncodeMsPerFrame": 0.0043,
+      "ratioWebglOverWebgpu": 0.21
+    },
+    {
+      "sections": 64,
+      "dynamicReuploadOneSection": true,
+      "webgpuMockEncodeMsPerFrame": 0.0216,
+      "webglMockEncodeMsPerFrame": 0.0062,
+      "ratioWebglOverWebgpu": 0.29
+    },
+    {
+      "sections": 256,
+      "dynamicReuploadOneSection": false,
+      "webgpuMockEncodeMsPerFrame": 0.0602,
+      "webglMockEncodeMsPerFrame": 0.0215,
+      "ratioWebglOverWebgpu": 0.36
+    },
+    {
+      "sections": 256,
+      "dynamicReuploadOneSection": true,
+      "webgpuMockEncodeMsPerFrame": 0.0572,
+      "webglMockEncodeMsPerFrame": 0.0267,
+      "ratioWebglOverWebgpu": 0.47
+    },
+    {
+      "sections": 1024,
+      "dynamicReuploadOneSection": false,
+      "webgpuMockEncodeMsPerFrame": 0.2651,
+      "webglMockEncodeMsPerFrame": 0.1182,
+      "ratioWebglOverWebgpu": 0.45
+    },
+    {
+      "sections": 1024,
+      "dynamicReuploadOneSection": true,
+      "webgpuMockEncodeMsPerFrame": 0.3877,
+      "webglMockEncodeMsPerFrame": 0.1223,
+      "ratioWebglOverWebgpu": 0.32
+    }
+  ],
+  "notMeasured": [
+    "GPU frame time",
+    "driver submit cost",
+    "FPS",
+    "real WebGPU vs WebGL2 in a browser"
+  ]
+}
