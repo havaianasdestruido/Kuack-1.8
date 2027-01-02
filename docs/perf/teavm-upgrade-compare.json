@@ -1,0 +1,845 @@
+{
+  "schema": "teavm-upgrade-compare/1",
+  "generated_at": "2027-01-02T15:56:07.868949+00:00",
+  "method": "tamanhos gzip-9/brotli-11 dos artefatos principais; parse/compile/instantiate em Node com processo novo por repetição (não é boot); build lido de entrada declarada; startup não medido; ausente = não medido, nunca zero",
+  "environment": {
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "python": "3.12.3",
+    "node": "v24.22.1",
+    "loadavg_start": [
+      0.611328125,
+      0.6982421875,
+      0.453125
+    ],
+    "loadavg_end": [
+      1.2919921875,
+      0.9208984375,
+      0.5615234375
+    ],
+    "note": "VM compartilhada: tempos variam com a carga de outras frentes"
+  },
+  "targets": [
+    {
+      "label": "0.9.2-js",
+      "dir": "dist",
+      "status": "medido",
+      "reason": null,
+      "artifacts": [
+        {
+          "name": "EaglercraftX_1.8_Offline_International.html",
+          "principal": false,
+          "bytes": 32464315,
+          "sha256": "eb11fc26aeb875ebc0fb8981143874b13b2ba29f14776f4c9ecfd0d05405c312"
+        },
+        {
+          "name": "EaglercraftX_1.8_Offline_en_US.html",
+          "principal": false,
+          "bytes": 29441000,
+          "sha256": "95e497119997c88663b66741507dad139f409c3d40a948017089698e46507e42"
+        },
+        {
+          "name": "assets.epk",
+          "principal": false,
+          "bytes": 10556690,
+          "sha256": "d8bdc7a1f75d00b86d2e86118f59d0e55fb8416d33f071588a144b063915b920"
+        },
+        {
+          "name": "classes.js",
+          "principal": true,
+          "bytes": 15359517,
+          "sha256": "e0f9259d99297fba6bc9d59fb7e4bfa2493ede59b914beaff3bf3c1e1a9cf872",
+          "gzip9": 2436362,
+          "brotli11": 1816405,
+          "parse": {
+            "status": "medido",
+            "operation": [
+              "vm.Script parse-only (compila, não executa; não é boot)"
+            ],
+            "method": "processo Node novo por repetição; leitura do arquivo fora do cronômetro; warmup sintético x3 descartado; sufixo único anti code-cache (JS)",
+            "reps_requested": 21,
+            "warmup_per_process": 3,
+            "timing": {
+              "n": 21,
+              "runs_ms": [
+                711.47,
+                558.09,
+                379.84,
+                390.2,
+                401.84,
+                459.88,
+                629.03,
+                645.37,
+                387.73,
+                375.98,
+                445.71,
+                373.26,
+                376.05,
+                403.09,
+                467.4,
+                383.86,
+                401.97,
+                420.81,
+                438.2,
+                430.72,
+                418.8
+              ],
+              "median_ms": 418.8,
+              "p95_ms": 645.37,
+              "min_ms": 373.26,
+              "max_ms": 711.47,
+              "mean_ms": 452.35
+            }
+          }
+        },
+        {
+          "name": "favicon.png",
+          "principal": false,
+          "bytes": 736,
+          "sha256": "a2d0098ad2642de4e64fe6131691099bd07e8b83e0aa15a3f51953836b9ead50"
+        },
+        {
+          "name": "index.html",
+          "principal": true,
+          "bytes": 3500,
+          "sha256": "d0aaf1fd4b2a515d046a85aa855281c2f588ac620e5b46e41a1a6943df4ecff1",
+          "gzip9": 1474,
+          "brotli11": 1086
+        }
+      ],
+      "principal_totals": {
+        "files": [
+          "classes.js",
+          "index.html"
+        ],
+        "bytes": 15363017,
+        "gzip9": 2437836,
+        "brotli11": 1817491
+      },
+      "build_time": {
+        "seconds": 95.0,
+        "status": "declarado em entrada",
+        "source": "STATUS.md do spike (baseline do coordenador: build 95s); citado, não remedido pela F4"
+      },
+      "startup": {
+        "status": "não medido",
+        "reason": "boot/startup do jogo exige navegador com globals reais; parse/compile/instantiate em Node não é boot"
+      }
+    },
+    {
+      "label": "0.17.1-js",
+      "dir": "teavm017-exp/dist-js017",
+      "status": "medido",
+      "reason": null,
+      "artifacts": [
+        {
+          "name": "EaglercraftX_1.8_Offline_International.html",
+          "principal": false,
+          "bytes": 30472664,
+          "sha256": "6d2dd7bc3ecdffbe483fec0fcf7e82e84726e3c4a99e2bfd9ab1bd83a55ff4a7"
+        },
+        {
+          "name": "EaglercraftX_1.8_Offline_en_US.html",
+          "principal": false,
+          "bytes": 27449349,
+          "sha256": "6fb1fc6188706f3e19ac93e479f3a05baccce332f59827759e1c065320ce8053"
+        },
+        {
+          "name": "assets.epk",
+          "principal": false,
+          "bytes": 10556690,
+          "sha256": "98aaf4f9c32535c0f2ca8dccc797284ea640de70818f71f93cd053d7bf08b3c7"
+        },
+        {
+          "name": "classes.js",
+          "principal": true,
+          "bytes": 13367866,
+          "sha256": "8d5b6d267d61a174a196abcc6f02a93dfe26d24bcf197f5ff0194bbc9202939a",
+          "gzip9": 2341494,
+          "brotli11": 1755056,
+          "parse": {
+            "status": "medido",
+            "operation": [
+              "vm.Script parse-only (compila, não executa; não é boot)"
+            ],
+            "method": "processo Node novo por repetição; leitura do arquivo fora do cronômetro; warmup sintético x3 descartado; sufixo único anti code-cache (JS)",
+            "reps_requested": 21,
+            "warmup_per_process": 3,
+            "timing": {
+              "n": 21,
+              "runs_ms": [
+                495.3,
+                365.22,
+                424.39,
+                421.99,
+                386.12,
+                366.73,
+                399.0,
+                364.71,
+                371.47,
+                377.62,
+                365.93,
+                391.82,
+                389.58,
+                372.07,
+                375.42,
+                370.32,
+                396.69,
+                373.45,
+                364.14,
+                362.6,
+                370.59
+              ],
+              "median_ms": 373.45,
+              "p95_ms": 424.39,
+              "min_ms": 362.6,
+              "max_ms": 495.3,
+              "mean_ms": 385.96
+            }
+          }
+        },
+        {
+          "name": "favicon.png",
+          "principal": false,
+          "bytes": 736,
+          "sha256": "a2d0098ad2642de4e64fe6131691099bd07e8b83e0aa15a3f51953836b9ead50"
+        },
+        {
+          "name": "index.html",
+          "principal": true,
+          "bytes": 3500,
+          "sha256": "d0aaf1fd4b2a515d046a85aa855281c2f588ac620e5b46e41a1a6943df4ecff1",
+          "gzip9": 1474,
+          "brotli11": 1086
+        }
+      ],
+      "principal_totals": {
+        "files": [
+          "classes.js",
+          "index.html"
+        ],
+        "bytes": 13371366,
+        "gzip9": 2342968,
+        "brotli11": 1756142
+      },
+      "build_time": {
+        "seconds": 76.0,
+        "status": "lido de log",
+        "source": "teavm017-exp/logs/build-js017.log (BUILD_SECONDS=)"
+      },
+      "startup": {
+        "status": "não medido",
+        "reason": "boot/startup do jogo exige navegador com globals reais; parse/compile/instantiate em Node não é boot"
+      }
+    },
+    {
+      "label": "0.17.1-wasmgc",
+      "dir": "teavm017-exp/dist-wasmgc",
+      "status": "medido",
+      "reason": null,
+      "artifacts": [
+        {
+          "name": "assets.epk",
+          "principal": false,
+          "bytes": 10556690,
+          "sha256": "2c52fca9e3e653f290b7331facf3fff2f10de315ce79c89f6a61d4ce30d25144"
+        },
+        {
+          "name": "classes.wasm",
+          "principal": true,
+          "bytes": 11983996,
+          "sha256": "3879b8d429b5dec0e802956b292fef5636fa9c606c1d996b726bbedf1788e1f2",
+          "gzip9": 4028795,
+          "brotli11": 2744054,
+          "compile_instantiate": {
+            "status": "medido",
+            "operation": [
+              "WebAssembly.compile (não executa; não é boot)"
+            ],
+            "method": "processo Node novo por repetição; leitura do arquivo fora do cronômetro; warmup sintético x3 descartado; sufixo único anti code-cache (JS)",
+            "reps_requested": 21,
+            "warmup_per_process": 3,
+            "timing": {
+              "n": 21,
+              "runs_ms": [
+                59.19,
+                68.45,
+                81.59,
+                67.69,
+                63.18,
+                65.83,
+                59.45,
+                62.05,
+                60.31,
+                82.14,
+                64.33,
+                62.67,
+                60.32,
+                73.42,
+                64.48,
+                67.9,
+                108.36,
+                63.97,
+                70.55,
+                63.32,
+                64.57
+              ],
+              "median_ms": 64.48,
+              "p95_ms": 82.14,
+              "min_ms": 59.19,
+              "max_ms": 108.36,
+              "mean_ms": 68.27
+            },
+            "imports": [
+              {
+                "module": "env",
+                "name": "memory",
+                "kind": "memory"
+              },
+              {
+                "module": "teavmJso",
+                "name": "wrapInt",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "getProperty",
+                "kind": "function"
+              },
+              {
+                "module": "teavmDate",
+                "name": "currentTimeMillis",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod1",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callFunction1",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "unwrapInt",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod2",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "createClass",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "unwrapJavaObject",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "javaObjectToJS",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "defineMethod",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callFunction2",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "setProperty",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "asFunction",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "createFunction1",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod0",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "wrapFloat",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callFunction0",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "unwrapBoolean",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "cos",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "sin",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "createFunction0",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "createFunction2",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callFunction3",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod3",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "wrapBoolean",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "wrapObject",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "global",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "unwrapDouble",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod4",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "wrapDouble",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "atan2",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "createFunction3",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "construct3",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "unwrapShort",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod5",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "atan",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "functionAsObject",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callFunction4",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "sameRef",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMemory",
+                "name": "linearMemory",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod9",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "construct1",
+                "kind": "function"
+              },
+              {
+                "module": "wasm:js-string",
+                "name": "fromCharCode",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "instanceOf",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod10",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "exp",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "unwrapFloat",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "createFunction4",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "unwrapByte",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "getJSException",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "wrapByte",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod6",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "defineFunction",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "defineStaticMethod",
+                "kind": "function"
+              },
+              {
+                "module": "wasm:js-string",
+                "name": "concat",
+                "kind": "function"
+              },
+              {
+                "module": "wasm:js-string",
+                "name": "substring",
+                "kind": "function"
+              },
+              {
+                "module": "wasm:js-string",
+                "name": "fromCharCodeArray",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "createFunction5",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callFunction5",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "isUndefined",
+                "kind": "function"
+              },
+              {
+                "module": "wasm:js-string",
+                "name": "length",
+                "kind": "function"
+              },
+              {
+                "module": "wasm:js-string",
+                "name": "charCodeAt",
+                "kind": "function"
+              },
+              {
+                "module": "wasm:js-string",
+                "name": "intoCharCodeArray",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMemory",
+                "name": "notifyHeapResized",
+                "kind": "function"
+              },
+              {
+                "module": "teavm",
+                "name": "takeStackTrace",
+                "kind": "function"
+              },
+              {
+                "module": "teavm",
+                "name": "decorateException",
+                "kind": "function"
+              },
+              {
+                "module": "teavmAsync",
+                "name": "offer",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "pow",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "stringBuiltinsSupported",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "hashCode",
+                "kind": "function"
+              },
+              {
+                "module": "teavmConsole",
+                "name": "putcharStderr",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "log",
+                "kind": "function"
+              },
+              {
+                "module": "teavm",
+                "name": "deref",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "random",
+                "kind": "function"
+              },
+              {
+                "module": "teavm",
+                "name": "createWeakRef",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "asin",
+                "kind": "function"
+              },
+              {
+                "module": "teavmConsole",
+                "name": "putcharStdout",
+                "kind": "function"
+              },
+              {
+                "module": "teavmAsync",
+                "name": "kill",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMath",
+                "name": "acos",
+                "kind": "function"
+              },
+              {
+                "module": "teavmJso",
+                "name": "callMethod8",
+                "kind": "function"
+              },
+              {
+                "module": "teavmMemory",
+                "name": "heapOffset",
+                "kind": "global"
+              },
+              {
+                "module": "teavmMemory",
+                "name": "maxSize",
+                "kind": "global"
+              }
+            ],
+            "stubs": [
+              "env.memory: Memory({initial:1})",
+              "teavmJso.wrapInt: function -> 0",
+              "teavmJso.getProperty: function -> 0",
+              "teavmDate.currentTimeMillis: function -> 0",
+              "teavmJso.callMethod1: function -> 0",
+              "teavmJso.callFunction1: function -> 0",
+              "teavmJso.unwrapInt: function -> 0",
+              "teavmJso.callMethod2: function -> 0",
+              "teavmJso.createClass: function -> 0",
+              "teavmJso.unwrapJavaObject: function -> 0",
+              "teavmJso.javaObjectToJS: function -> 0",
+              "teavmJso.defineMethod: function -> 0",
+              "teavmJso.callFunction2: function -> 0",
+              "teavmJso.setProperty: function -> 0",
+              "teavmJso.asFunction: function -> 0",
+              "teavmJso.createFunction1: function -> 0",
+              "teavmJso.callMethod0: function -> 0",
+              "teavmJso.wrapFloat: function -> 0",
+              "teavmJso.callFunction0: function -> 0",
+              "teavmJso.unwrapBoolean: function -> 0",
+              "teavmMath.cos: function -> 0",
+              "teavmMath.sin: function -> 0",
+              "teavmJso.createFunction0: function -> 0",
+              "teavmJso.createFunction2: function -> 0",
+              "teavmJso.callFunction3: function -> 0",
+              "teavmJso.callMethod3: function -> 0",
+              "teavmJso.wrapBoolean: function -> 0",
+              "teavmJso.wrapObject: function -> 0",
+              "teavmJso.global: function -> 0",
+              "teavmJso.unwrapDouble: function -> 0",
+              "teavmJso.callMethod4: function -> 0",
+              "teavmJso.wrapDouble: function -> 0",
+              "teavmMath.atan2: function -> 0",
+              "teavmJso.createFunction3: function -> 0",
+              "teavmJso.construct3: function -> 0",
+              "teavmJso.unwrapShort: function -> 0",
+              "teavmJso.callMethod5: function -> 0",
+              "teavmMath.atan: function -> 0",
+              "teavmJso.functionAsObject: function -> 0",
+              "teavmJso.callFunction4: function -> 0",
+              "teavmJso.sameRef: function -> 0",
+              "teavmMemory.linearMemory: function -> 0",
+              "teavmJso.callMethod9: function -> 0",
+              "teavmJso.construct1: function -> 0",
+              "wasm:js-string.fromCharCode: function -> 0",
+              "teavmJso.instanceOf: function -> 0",
+              "teavmJso.callMethod10: function -> 0",
+              "teavmMath.exp: function -> 0",
+              "teavmJso.unwrapFloat: function -> 0",
+              "teavmJso.createFunction4: function -> 0",
+              "teavmJso.unwrapByte: function -> 0",
+              "teavmJso.getJSException: function -> 0",
+              "teavmJso.wrapByte: function -> 0",
+              "teavmJso.callMethod6: function -> 0",
+              "teavmJso.defineFunction: function -> 0",
+              "teavmJso.defineStaticMethod: function -> 0",
+              "wasm:js-string.concat: function -> 0",
+              "wasm:js-string.substring: function -> 0",
+              "wasm:js-string.fromCharCodeArray: function -> 0",
+              "teavmJso.createFunction5: function -> 0",
+              "teavmJso.callFunction5: function -> 0",
+              "teavmJso.isUndefined: function -> 0",
+              "wasm:js-string.length: function -> 0",
+              "wasm:js-string.charCodeAt: function -> 0",
+              "wasm:js-string.intoCharCodeArray: function -> 0",
+              "teavmMemory.notifyHeapResized: function -> 0",
+              "teavm.takeStackTrace: function -> 0",
+              "teavm.decorateException: function -> 0",
+              "teavmAsync.offer: function -> 0",
+              "teavmMath.pow: function -> 0",
+              "teavmJso.stringBuiltinsSupported: function -> 0",
+              "teavmJso.hashCode: function -> 0",
+              "teavmConsole.putcharStderr: function -> 0",
+              "teavmMath.log: function -> 0",
+              "teavm.deref: function -> 0",
+              "teavmMath.random: function -> 0",
+              "teavm.createWeakRef: function -> 0",
+              "teavmMath.asin: function -> 0",
+              "teavmConsole.putcharStdout: function -> 0",
+              "teavmAsync.kill: function -> 0",
+              "teavmMath.acos: function -> 0",
+              "teavmJso.callMethod8: function -> 0",
+              "teavmMemory.heapOffset: Global(i32 mutável, 0)",
+              "teavmMemory.maxSize: Global(i32 mutável, 0)"
+            ],
+            "instantiate": {
+              "status": "falhou com os stubs declarados",
+              "timing": null,
+              "errors": [
+                "WebAssembly.instantiate(): Import #0 \"env\" \"memory\": memory import has 1 pages which is smaller than the declared initial of 40"
+              ]
+            }
+          }
+        },
+        {
+          "name": "favicon.png",
+          "principal": false,
+          "bytes": 736,
+          "sha256": "a2d0098ad2642de4e64fe6131691099bd07e8b83e0aa15a3f51953836b9ead50"
+        },
+        {
+          "name": "index.html",
+          "principal": true,
+          "bytes": 3500,
+          "sha256": "d0aaf1fd4b2a515d046a85aa855281c2f588ac620e5b46e41a1a6943df4ecff1",
+          "gzip9": 1474,
+          "brotli11": 1086
+        }
+      ],
+      "principal_totals": {
+        "files": [
+          "classes.wasm",
+          "index.html"
+        ],
+        "bytes": 11987496,
+        "gzip9": 4030269,
+        "brotli11": 2745140
+      },
+      "build_time": {
+        "seconds": 71.0,
+        "status": "lido de log",
+        "source": "teavm017-exp/logs/build-wasmgc.log (BUILD_SECONDS=)"
+      },
+      "startup": {
+        "status": "não medido",
+        "reason": "boot/startup do jogo exige navegador com globals reais; parse/compile/instantiate em Node não é boot"
+      }
+    }
+  ]
+}
